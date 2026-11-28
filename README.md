@@ -2,7 +2,7 @@
 
 SpeakTab lets you read Guitar Pro files, plain-text tablature, chord charts and scores with a keyboard, screen reader or Braille display. Follow a part by beat or measure and play a passage. Android exports a readable text file. The Composer lets you write and edit music.
 
-In SpeakTab for Windows 1.0.78, press Ctrl+O in the Reader or Composer to open your music. You can also choose File > Open (Alt+F, then O). The file list opens on All files, so you can open a Guitar Pro tab, another score, a PDF, a scan, a saved reading or an editable SpeakTab project without changing the file type.
+In SpeakTab for Windows 1.0.79, press Ctrl+O in the Reader or Composer to open your music. You can also choose File > Open (Alt+F, then O). The file list opens on All files, so you can open a Guitar Pro tab, another score, a PDF, a scan, a saved reading or an editable SpeakTab project without changing the file type.
 
 For a chord chart or score, choose **Settings > Reading > Nashville numbers** (**Alt+S, then R, then N**) to add number chords beside the printed names. Use the written major key when the score supplies one, or choose a major tonic. In a structured score, **Ctrl+Alt+Y** reads the selected measure's supplied chords and lyrics in beat order; **Alt+N, then Y** opens the same view. For a supplied `.txt` chart with printed Nashville numbers and lyrics, open it with **Ctrl+O**, press **Ctrl+1** for the original text, move the text cursor with Up Arrow or Down Arrow, then press **Ctrl+Alt+Y** to read the printed number-and-lyric line at or after the cursor. SpeakTab does not turn those source lines into invented measures or beats. To paste a plain-text number chart, press **Ctrl+N**, paste the chart, then press **Ctrl+Enter** to open it as read-only practice bars; numbers alone do not establish played pitches, fingering or exact beat timing. In Composer, choose a Nashville major tonic in Score settings before entering a number chord, then preview the resolved chord and notes before accepting.
 
@@ -16,23 +16,25 @@ To explore experimental music Braille for a supported MusicXML score, open the o
 
 ## Current downloads
 
-### Windows 1.0.78
+### Windows 1.0.79
 
-- [Complete Windows ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab-Windows.zip)
-- [Windows user manual in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.User.Manual.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.User.Manual.rtf)
-- [Windows keyboard shortcuts in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Windows.Keyboard.Shortcuts.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Windows.Keyboard.Shortcuts.rtf)
+The Reader now speaks the written duration of notes and rests, such as “quarter note” or “dotted eighth note.” If a source does not provide a reliable written value, it clearly labels the measured quarter-note-beat length. The Windows user manual is still a work in progress; the downloadable Word and RTF editions contain the current instructions and keyboard reference.
+
+- [Complete Windows ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab-Windows.zip)
+- [Windows user manual in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.User.Manual.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.User.Manual.rtf)
+- [Windows keyboard shortcuts in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Windows.Keyboard.Shortcuts.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Windows.Keyboard.Shortcuts.rtf)
 
 #### Optional Windows guides and courses
 
-- [Windows Quick Start in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Quick.Start.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Quick.Start.rtf)
-- [Guided tutorials in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Guided.Tutorials.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Guided.Tutorials.rtf)
-- [Composition lessons in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Composition.Lessons.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Composition.Lessons.rtf)
-- [Introductory Braille music lessons in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Braille.Music.Lessons.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Braille.Music.Lessons.rtf)
-- [Practice scores for the guided tutorials (ZIP)](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab-Samples.zip)
+- [Windows Quick Start in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Quick.Start.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Quick.Start.rtf)
+- [Guided tutorials in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Guided.Tutorials.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Guided.Tutorials.rtf)
+- [Composition lessons in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Composition.Lessons.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Composition.Lessons.rtf)
+- [Introductory Braille music lessons in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Braille.Music.Lessons.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Braille.Music.Lessons.rtf)
+- [Practice scores for the guided tutorials (ZIP)](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab-Samples.zip)
 
 **Updating from Windows 1.0.67 or earlier:** Download the complete ZIP, extract it to a new folder, and open SpeakTab.exe there. Keep the previous folder until you have found your personal Saved Readings and My Music. The older update checker cannot find the new public 1.x tag. From 1.0.68 onward, use Help > Check for updates for future releases. Settings > Saved readings > Choose saved readings folder (Alt+S, then S, then F) can point to an existing folder.
 
-**Already using Windows 1.0.68 through 1.0.77?** Help > Check for updates (Alt+H, then E) can find 1.0.78 and verify the complete ZIP before installation. Save your work first.
+**Already using Windows 1.0.68 through 1.0.78?** Help > Check for updates (Alt+H, then E) can find 1.0.79 and verify the complete ZIP before installation. Save your work first.
 
 ### SpeakTab Android 0.6.12 beta 5 for Android 15 or later
 
@@ -59,13 +61,13 @@ This compatibility beta has the same repaired-chart Nashville Reader behavior an
 
 ### Voice commands for Windows and Android
 
-The voice reference explains how to start listening and which phrases SpeakTab recognises on each platform. [Download the Word reference](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Voice.Commands.docx) or [download the RTF reference](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab.Voice.Commands.rtf).
+The voice reference explains how to start listening and which phrases SpeakTab recognises on each platform. [Download the Word reference](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Voice.Commands.docx) or [download the RTF reference](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab.Voice.Commands.rtf).
 
 ## For developers
 
 Download the source for the edition you want to build. Each ZIP includes build instructions.
 
-- [Windows 1.0.78 source code (ZIP)](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.78/SpeakTab-Source.zip)
+- [Windows 1.0.79 source code (ZIP)](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.79/SpeakTab-Source.zip)
 - [Android 15 or later, 0.6.12 beta 5 source code (ZIP)](https://github.com/edenkizerccr-coder/speaktab/releases/download/android-v0.6.12-beta5/SpeakTab-Android-Source-0.6.12-beta5.zip)
 - [Android 12–14, 0.6.12 compatibility beta 4 source code (ZIP)](https://github.com/edenkizerccr-coder/speaktab/releases/download/android-compat-v0.6.12-beta4/SpeakTab-Android-Source-0.6.12-beta4.zip)
 
@@ -90,6 +92,6 @@ The **ChatGPT** menu (**Alt+C**) contains written-question actions: **F5** focus
 The complete Windows ZIP includes the Airfont 380 Final General MIDI SoundFont and its attribution. It also has an embedded built-in sound library. In Settings > Playback and practice, Instrument sound for this reading (Alt+S, then P, then S) follows the score's instrument when set to Automatic. Use automatic SoundFont (Alt+S, then P, then R, then U) chooses the included Airfont bank. Use built-in sounds (Alt+S, then P, then R, then S) enables SoundFont acoustic guitar (Alt+S, then P, then B, then S) and Original acoustic guitar (Alt+S, then P, then B, then O). Enhanced acoustic guitar sound in the playback dialog (Alt+S, then P, then S) adds stereo room sound to compatible built-in guitar playback. PDF recognition and conversion require musical review. The introductory Braille lessons do not claim complete formal Music Braille Code transcription. Software checks do not replace direct testing with a screen reader, Braille display, Android device, speaker or microphone.
 
 - [SpeakTab website](https://speaktab.pages.dev/)
-- [Release notes and all downloads](https://github.com/edenkizerccr-coder/speaktab/releases/tag/v1.0.78)
+- [Release notes and all downloads](https://github.com/edenkizerccr-coder/speaktab/releases/tag/v1.0.79)
 
 Thanks to Chris (Chessel85), creator of [Recall Score](https://github.com/Chessel85/RecallScore), for ideas behind pitch-focused reading, direct MIDI playback and web TAB import. Airfont 380 Final is by Milton Paredes of mpj factory studios; its attribution is included with the Windows download. For a problem, tell the developer your app version, file or exercise, keys pressed, expected result and actual result. [Contact the developer](https://speaktab.pages.dev/contact.html).
