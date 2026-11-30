@@ -26,7 +26,8 @@ namespace AccessibleGuitarTabReader
         {
             if (command != "read all notes here" && command != "next note in chord" &&
                 command != "previous note in chord") return null;
-            if (PositionCount() == 0) return "Open a chart first.";
+            bool italian = AppLocale.Language == "it-IT";
+            if (PositionCount() == 0) return italian ? "Apri prima uno spartito o una tabella di accordi." : "Open a chart first.";
 
             int position = Math.Max(0, SelectedGlobalIndex());
             int timeStart = TimeStart(position);
@@ -40,13 +41,17 @@ namespace AccessibleGuitarTabReader
 
             List<VoiceChordTone> tones = VoiceChordTones(position);
             if (tones.Count == 0)
-                return "No supplied pitched notes at this position. Your place is unchanged.";
+                return italian ? "Non ci sono note con altezza indicata in questa posizione. La posizione non cambia." :
+                    "No supplied pitched notes at this position. Your place is unchanged.";
 
             if (command == "read all notes here")
             {
-                string all = (tones.Count == 1 ? "One pitched note" :
-                    tones.Count.ToString(CultureInfo.InvariantCulture) + " simultaneous pitched notes") +
-                    " at this position, low to high: " +
+                string all = (italian
+                    ? tones.Count == 1 ? "Una nota con altezza indicata" :
+                        tones.Count.ToString(CultureInfo.InvariantCulture) + " note simultanee con altezza indicata"
+                    : tones.Count == 1 ? "One pitched note" :
+                        tones.Count.ToString(CultureInfo.InvariantCulture) + " simultaneous pitched notes") +
+                    (italian ? " in questa posizione, dal grave all'acuto: " : " at this position, low to high: ") +
                     String.Join(", ", tones.Select(t => t.Display).ToArray()) + ".";
                 detailBox.Text = all;
                 return all;
@@ -56,18 +61,21 @@ namespace AccessibleGuitarTabReader
             int next = voiceChordToneIndex < 0 ?
                 (direction > 0 ? 0 : tones.Count - 1) : voiceChordToneIndex + direction;
             if (next < 0 || next >= tones.Count)
-                return "No " + (direction > 0 ? "next" : "previous") +
+                return italian ? "Non c'è una nota " + (direction > 0 ? "successiva" : "precedente") +
+                    " in questo accordo. La posizione non cambia." :
+                    "No " + (direction > 0 ? "next" : "previous") +
                     " note in this chord. Your place is unchanged.";
             voiceChordToneIndex = next;
-            string result = "Note " + (next + 1).ToString(CultureInfo.InvariantCulture) +
-                " of " + tones.Count.ToString(CultureInfo.InvariantCulture) +
-                " at this position: " + tones[next].Display + ".";
+            string result = (italian ? "Nota " : "Note ") + (next + 1).ToString(CultureInfo.InvariantCulture) +
+                (italian ? " di " : " of ") + tones.Count.ToString(CultureInfo.InvariantCulture) +
+                (italian ? " in questa posizione: " : " at this position: ") + tones[next].Display + ".";
             detailBox.Text = result;
             return result;
         }
 
         private List<VoiceChordTone> VoiceChordTones(int position)
         {
+            bool italian = AppLocale.Language == "it-IT";
             var tones = new List<VoiceChordTone>();
             var seen = new HashSet<string>(StringComparer.Ordinal);
             if (beatChart == null)
@@ -80,7 +88,8 @@ namespace AccessibleGuitarTabReader
                         int midi = openMidiNotes[s] + frets[s];
                         if (midi < 0 || midi > 127) continue;
                         tones.Add(new VoiceChordTone {
-                            Midi = midi, Pitch = ReadingStringPitch(midi),
+                            Midi = midi, Pitch = italian || AppLocale.UseSolfege
+                                ? ItalianMusicReadout.PitchLabel(ReadingStringPitch(midi)) : ReadingStringPitch(midi),
                             StringIndex = s, Staff = "", Voice = "", Held = false
                         });
                     }
@@ -96,7 +105,8 @@ namespace AccessibleGuitarTabReader
                         note.StringIndex.ToString(CultureInfo.InvariantCulture);
                     if (!seen.Add(key)) return;
                     tones.Add(new VoiceChordTone {
-                        Midi = note.Midi, Pitch = ReadingPitch(note, true),
+                        Midi = note.Midi, Pitch = italian || AppLocale.UseSolfege
+                            ? ItalianMusicReadout.PitchLabel(ReadingPitch(note, true)) : ReadingPitch(note, true),
                         Staff = note.SourceStaff ?? "", Voice = note.SourceVoice ?? "",
                         StringIndex = note.StringIndex, Held = held
                     });
@@ -135,13 +145,13 @@ namespace AccessibleGuitarTabReader
                 .Where(g => g.Count() > 1).Select(g => g.Key), StringComparer.Ordinal);
             foreach (VoiceChordTone tone in tones)
             {
-                string context = tone.StringIndex >= 0 ? "string " +
+                string context = tone.StringIndex >= 0 ? (italian ? "corda " : "string ") +
                     (tone.StringIndex + 1).ToString(CultureInfo.InvariantCulture) :
-                    !String.IsNullOrWhiteSpace(tone.Staff) ? "staff " + tone.Staff :
-                    !String.IsNullOrWhiteSpace(tone.Voice) ? "voice " + tone.Voice : "";
+                    !String.IsNullOrWhiteSpace(tone.Staff) ? (italian ? "pentagramma " : "staff ") + tone.Staff :
+                    !String.IsNullOrWhiteSpace(tone.Voice) ? (italian ? "voce " : "voice ") + tone.Voice : "";
                 tone.Display = tone.Pitch +
                     (repeated.Contains(tone.Pitch) && context.Length > 0 ? " (" + context + ")" : "") +
-                    (tone.Held ? " (held)" : "");
+                    (tone.Held ? (italian ? " (tenuta)" : " (held)") : "");
             }
             return tones;
         }

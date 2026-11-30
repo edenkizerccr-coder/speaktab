@@ -6,7 +6,7 @@ The repository owner can invite a collaborator who needs to push directly: open 
 
 ## Build inputs
 
-- [Windows source and build notes](Windows/) are versioned here. The [complete Windows 1.0.88 source ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.88/SpeakTab-Source.zip) contains the large sound, recognition, vendor and documentation inputs required by the build script.
+- [Windows source and build notes](Windows/) are versioned here. The [complete Windows 1.0.89 source ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.89/SpeakTab-Source.zip) contains the large sound, recognition, vendor and documentation inputs required by the build script.
 - [Android main beta source and build notes](Android/) are versioned here. The [complete Android beta 5 source ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/android-v0.6.12-beta5/SpeakTab-Android-Source-0.6.12-beta5.zip) contains its large libraries and assets. Android 12–14 has a separate compatibility source package in Releases.
 
 Do not include personal scores, recordings, account keys, local file paths or unrelated work in issues or pull requests. Describe a reproducible problem with the SpeakTab version, file type, command used, expected result and actual result.

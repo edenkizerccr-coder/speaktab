@@ -13,6 +13,9 @@ internal static class ReaderSettingsMenuProbe
     [STAThread]
     private static void Main()
     {
+        typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale", true)
+            .GetMethod("Select", BindingFlags.Static | BindingFlags.NonPublic)
+            .Invoke(null, new object[] { "en-US" });
         typeof(ReaderForm).GetField("ShortcutSettingsPathOverride", BindingFlags.Static | BindingFlags.NonPublic)
             .SetValue(null, System.IO.Path.Combine(System.IO.Path.GetTempPath(), Guid.NewGuid() + ".json"));
         using (var reader = ReaderProbeSetup.Create())
@@ -29,11 +32,16 @@ internal static class ReaderSettingsMenuProbe
             var keyboard = Item(help.DropDownItems, "Keyboard");
             Require(menu.OfType<ToolStripMenuItem>().All(i => Plain(i) != "Keyboard"),
                 "Keyboard is a Help submenu, not a top-level menu");
-            Require(reading.DropDownItems.OfType<ToolStripMenuItem>().Count() == 8, "reading settings count");
+            Require(reading.DropDownItems.OfType<ToolStripMenuItem>().Count() == 9, "reading settings count");
+            var noteNames = Item(reading.DropDownItems, "Note names");
+            Require(noteNames.AccessibleDescription.Contains("Alt S, then R, then M"),
+                "independent note-name setting is discoverable by its menu route");
             Require(Item(reading.DropDownItems, "Nashville numbers").Text.StartsWith("&N") &&
                 Item(reading.DropDownItems, "Nashville numbers").AccessibleDescription.Contains("major tonic"),
                 "Nashville key choice is in Reading with an exact access key and purpose");
-            Require(playback.DropDownItems.OfType<ToolStripMenuItem>().Count() == 9, "playback settings count");
+            Require(playback.DropDownItems.OfType<ToolStripMenuItem>().Count() == 10, "playback settings count");
+            Require(Item(playback.DropDownItems, "MIDI foot pedal control").ShortcutKeys ==
+                (Keys.Control | Keys.Alt | Keys.F7), "MIDI pedal setting keeps its direct shortcut");
             Require(writtenChat.DropDownItems.OfType<ToolStripMenuItem>().Count() == 5 &&
                 teacher.DropDownItems.OfType<ToolStripMenuItem>().Count() == 3 &&
                 voice.DropDownItems.OfType<ToolStripMenuItem>().Count() == 1,
@@ -93,7 +101,7 @@ internal static class ReaderSettingsMenuProbe
             CheckSettingDialog(true);
             CheckChoiceSettingDialog();
             CheckPlaybackExplanations();
-            CheckVoiceSettingDialog(Item(writtenChat.DropDownItems, "Speak ChatGPT answers on/off"));
+            CheckVoiceSettingDialog(Item(writtenChat.DropDownItems, "Speak written answers on/off"));
             CheckBrailleCourse();
         }
         CheckShortcutMigration("Help > Keyboard shortcuts", "Help > Keyboard > Complete keyboard reference");
@@ -301,7 +309,7 @@ internal static class ReaderSettingsMenuProbe
             var load = type.GetMethod("ReadReadingLessons", BindingFlags.Static | BindingFlags.NonPublic);
             string text = (string)load.Invoke(null, new object[] { AppDomain.CurrentDomain.BaseDirectory });
             Require(Regex.Matches(text, @"(?m)^\d\d ").Count == 22 &&
-                text.Contains("22 Compose a four measure piano piece"), "all 22 reading lessons load");
+                text.Contains("22 Read a four measure piano piece"), "all 22 reading lessons load");
             form.Show();
             Application.DoEvents();
             Require(chooser.Visible && reading.Visible && lessonList.Visible &&

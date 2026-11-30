@@ -106,13 +106,15 @@ namespace AccessibleGuitarTabReader
             chatCompatibility.Keep('C', chatConnectSetting);
             chatCompatibility.Keep('H', chatModelSetting);
             chatCompatibility.Keep('R', chatRefreshSetting);
+            FindSettingCommand(chat, "Open or hide written ChatGPT questions").Text =
+                "&Open or hide written AI questions";
             FindSettingCommand(chat, "Focus ChatGPT question").Text = "&Focus written question";
             FindSettingCommand(chat, "Read full answer").Text = "R&ead full written answer";
-            FindSettingCommand(chat, "Connection status").Text = "ChatGPT co&nnection status";
+            FindSettingCommand(chat, "Connection status").Text = "Answer service status (&N)";
             FindSettingCommand(chat, "Temporarily silence ChatGPT speech").Text =
-                "Temporarily si&lence ChatGPT speech";
+                "Temporarily si&lence written answer speech";
             FindSettingCommand(chat, "Resume ChatGPT speech").Text =
-                "Res&ume ChatGPT speech";
+                "Res&ume written answer speech";
 
             // F12 is playback feedback, independent of either AI conversation.
             FindSettingCommand(playback, "Silence or resume playback announcements").Text =

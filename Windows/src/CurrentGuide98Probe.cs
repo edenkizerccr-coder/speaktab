@@ -8,7 +8,7 @@ class CurrentGuide98Probe {
   foreach(string value in new[]{"bass","ukulele","Ctrl+T","Ctrl+2","Ctrl+3","Ctrl+4","Ctrl+PageUp","Ctrl+PageDown","Alt+S, then P, then F","Airfont"})Check(manual.IndexOf(value,StringComparison.OrdinalIgnoreCase)>=0&&guide.IndexOf(value,StringComparison.OrdinalIgnoreCase)>=0,"Manual and guide retain reading route "+value);
   Check(!guide.Contains("chooser currently supports six-string")&&!guide.Contains("part selection still requires supported six-string"),"No guitar-only part restriction remains in help");
   using(var reader=ReaderProbeSetup.Create()){
-   string[] names={"File","Navigate","Playback","Practice","ChatGPT","AI teacher","Voice control","Settings","Help"},keys={"F","N","P","R","C","A","V","S","H"};var menus=reader.MainMenuStrip.Items.OfType<ToolStripMenuItem>().ToArray();
+   string[] names={"File","Navigate","Playback","Practice","ChatGPT, Claude and Gemini","AI teacher","Voice control","Settings","Help"},keys={"F","N","P","R","C","A","V","S","H"};var menus=reader.MainMenuStrip.Items.OfType<ToolStripMenuItem>().ToArray();
    Check(menus.Length==names.Length,"All current menus retained");for(int i=0;i<names.Length;i++){int at=menus[i].Text.IndexOf('&');Check(menus[i].Text.Replace("&","")==names[i]&&at>=0&&menus[i].Text.Substring(at+1,1).ToUpperInvariant()==keys[i],"Current menu key "+names[i]);}
   }
   using(var form=new UserGuideForm(guide)){

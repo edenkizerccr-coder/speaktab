@@ -43,11 +43,11 @@ namespace AccessibleGuitarTabReader
             if (NashvilleNumbers.IsNumberChordSymbol(chord)) return String.Empty;
             string tonic = NashvilleTonicAt(position);
             if (tonic.Length == 0)
-                return " (Nashville number unavailable: choose a major tonic)";
+                return AppLocale.Text("music.nashville.number.unavailable.tonic", " (Nashville number unavailable: choose a major tonic)");
             string number;
             return NashvilleNumbers.TryNumberChord(chord, tonic, out number)
-                ? " (Nashville " + number + ")"
-                : " (Nashville number unavailable for this chord spelling)";
+                ? String.Format(AppLocale.Text("music.nashville.number", " (Nashville {0})"), number)
+                : AppLocale.Text("music.nashville.number.unavailable.spelling", " (Nashville number unavailable for this chord spelling)");
         }
 
         private void ShowNashvilleNumbers()
@@ -84,28 +84,31 @@ namespace AccessibleGuitarTabReader
         {
             Match written = Regex.Match(step.SpokenText ?? String.Empty,
                 @"\bbeat\s+\d+(?:\.\d+)?(?:\s+(?:and|e|a))?\b", RegexOptions.IgnoreCase);
-            return written.Success ? written.Value.ToLowerInvariant() : "beat " + step.Beat;
+            string english = written.Success ? written.Value.ToLowerInvariant() : "beat " + step.Beat;
+            return AppLocale.Language == "it-IT"
+                ? AppLocale.Text("music.nashville.beat", "beat") + StaffNotation.NumericBeatLabel(english).Substring(4)
+                : english;
         }
 
         private string MeasureChordsAndLyricsText(int position)
         {
             if (beatChart == null || position < 0 || position >= beatChart.Beats.Count)
-                return "Open a chord chart or score first.";
+                return AppLocale.Text("music.nashville.open.first", "Open a chord chart or score first.");
             int measure = beatChart.Beats[position].Bar;
             int first = position;
             while (first > 0 && beatChart.Beats[first - 1].Bar == measure) first--;
             int last = position;
             while (last + 1 < beatChart.Beats.Count && beatChart.Beats[last + 1].Bar == measure) last++;
-            var text = new StringBuilder("Measure " + measure + ".\r\n");
+            var text = new StringBuilder(AppLocale.Text("music.nashville.measure", "Measure ") + measure + ".\r\n");
             if (beatChart.TimingIsInferred)
-                text.Append("Inferred practice measure; the source does not establish exact bar or lyric timing.\r\n");
+                text.Append(AppLocale.Text("music.nashville.inferred", "Inferred practice measure; the source does not establish exact bar or lyric timing.\r\n"));
             string writtenKey = beatChart.Beats[position].CurrentWrittenKeySignature;
             if (String.IsNullOrWhiteSpace(writtenKey)) writtenKey = beatChart.OpeningKeySignature;
-            text.Append("Written key: ").Append(String.IsNullOrWhiteSpace(writtenKey) ? "not supplied" : writtenKey).Append(".\r\n");
+            text.Append(AppLocale.Text("music.nashville.written.key", "Written key: ")).Append(String.IsNullOrWhiteSpace(writtenKey) ? AppLocale.Text("music.nashville.not.supplied", "not supplied") : ItalianMusicReadout.KeySignature(writtenKey)).Append(".\r\n");
             string tonic = NashvilleTonicAt(position);
-            if (nashvilleChoice == 0) text.Append("Nashville numbers: off.\r\n");
-            else if (tonic.Length == 0) text.Append("Nashville tonic: unavailable; choose a major tonic in Settings, Reading, Nashville numbers.\r\n");
-            else text.Append("Nashville tonic: ").Append(tonic).Append(" major").Append(nashvilleChoice == 1 ? " from the written key" : " chosen for this reading").Append(".\r\n");
+            if (nashvilleChoice == 0) text.Append(AppLocale.Text("music.nashville.off", "Nashville numbers: off.\r\n"));
+            else if (tonic.Length == 0) text.Append(AppLocale.Text("music.nashville.tonic.unavailable", "Nashville tonic: unavailable; choose a major tonic in Settings, Reading, Nashville numbers.\r\n"));
+            else text.Append(AppLocale.Text("music.nashville.tonic", "Nashville tonic: ")).Append(ItalianMusicReadout.KeySignature(tonic + " major")).Append(nashvilleChoice == 1 ? AppLocale.Text("music.nashville.from.key", " from the written key") : AppLocale.Text("music.nashville.chosen", " chosen for this reading")).Append(".\r\n");
             bool hasChord = false, hasLyric = false;
             for (int at = first; at <= last;)
             {
@@ -133,13 +136,13 @@ namespace AccessibleGuitarTabReader
                     text.Append(MeasureBeatLabel(beatChart.Beats[at])).Append(": ");
                     if (chords.Count > 0)
                     {
-                        text.Append("Printed chord: ").Append(String.Join("; ", chords.ToArray()));
+                        text.Append(AppLocale.Text("music.nashville.printed.chord", "Printed chord: ")).Append(String.Join("; ", chords.ToArray()));
                         hasChord = true;
                     }
                     if (lyrics.Count > 0)
                     {
                         if (chords.Count > 0) text.Append(". ");
-                        text.Append("Supplied lyrics: ").Append(String.Join(" / ", lyrics.ToArray()).Replace("\r\n", " / "));
+                        text.Append(AppLocale.Text("music.nashville.supplied.lyrics", "Supplied lyrics: ")).Append(String.Join(" / ", lyrics.ToArray()).Replace("\r\n", " / "));
                         hasLyric = true;
                     }
                     text.Append(".\r\n");
@@ -148,44 +151,55 @@ namespace AccessibleGuitarTabReader
             }
             if (!hasChord)
             {
-                text.Append("No printed chord names in this measure.\r\n");
+                text.Append(AppLocale.Text("music.nashville.no.chords", "No printed chord names in this measure.\r\n"));
                 BeatStep previous = beatChart.Beats.Take(first).LastOrDefault(
                     step => !String.IsNullOrWhiteSpace(step.ChordName));
                 if (previous != null)
-                    text.Append("Most recent supplied chord before this measure: ")
+                    text.Append(AppLocale.Text("music.nashville.previous.chord", "Most recent supplied chord before this measure: "))
                         .Append(previous.ChordName)
                         .Append(NashvilleForChord(beatChart.Beats.IndexOf(previous), previous.ChordName))
-                        .Append(" in measure ").Append(previous.Bar)
-                        .Append(". The source does not repeat it here.\r\n");
+                        .Append(AppLocale.Text("music.nashville.in.measure", " in measure ")).Append(previous.Bar)
+                        .Append(AppLocale.Text("music.nashville.not.repeated", ". The source does not repeat it here.\r\n"));
             }
-            if (!hasLyric) text.Append("No supplied lyrics in this measure.\r\n");
+            if (!hasLyric) text.Append(AppLocale.Text("music.nashville.no.lyrics", "No supplied lyrics in this measure.\r\n"));
             return text.ToString().TrimEnd();
+        }
+
+        private static string ItalianSourceLineDescription(SuppliedTextChart.Line line)
+        {
+            if (line == null) return AppLocale.Text("music.nashville.no.source.line", "No supplied Nashville number and lyric line was found.");
+            return AppLocale.Text("music.nashville.source.line", "Source text line ") + line.SourceLine +
+                AppLocale.Text("music.nashville.printed.numbers", ". Printed Nashville numbers: ") +
+                String.Join(", ", line.Chords) +
+                AppLocale.Text("music.nashville.line.lyrics", ". Supplied lyrics: ") + line.Lyrics +
+                AppLocale.Text("music.nashville.line.timing", ". This source line is not a verified musical measure; no bar or beat timing was supplied.");
         }
 
         private void ShowMeasureChordsAndLyrics()
         {
             int position = SelectedGlobalIndex();
             bool textLine = IsReadOnlyTextSource();
-            string title = "Measure chords and lyrics";
-            string accessible = "Printed chords and supplied lyrics for the selected measure";
+            string title = AppLocale.Text("music.nashville.dialog.measure.title", "Measure chords and lyrics");
+            string accessible = AppLocale.Text("music.nashville.dialog.measure.accessible", "Printed chords and supplied lyrics for the selected measure");
             string content;
             if (textLine)
             {
                 var lines = SuppliedTextChart.Read(sourceBox.Text);
                 if (lines.Count == 0)
                 {
-                    AnnounceReaderStatus("No supplied Nashville number and lyric lines were identified. Ctrl+1 reads the complete text.");
+                    AnnounceReaderStatus(AppLocale.Text("music.nashville.no.lines", "No supplied Nashville number and lyric lines were identified. Ctrl+1 reads the complete text."));
                     return;
                 }
                 int sourceLine = sourceBox.GetLineFromCharIndex(sourceBox.SelectionStart) + 1;
-                content = SuppliedTextChart.Describe(SuppliedTextChart.AtOrAfter(lines, sourceLine)) +
-                    "\r\n\r\nTo inspect another source line, press Ctrl+1, move with Up or Down Arrow, then press Ctrl+Alt+Y again.";
-                title = "Chart line chords and lyrics";
-                accessible = "Printed Nashville numbers and supplied lyrics for the selected source line";
+                var line = SuppliedTextChart.AtOrAfter(lines, sourceLine);
+                content = (AppLocale.Language == "it-IT" ? ItalianSourceLineDescription(line) : SuppliedTextChart.Describe(line)) +
+                    AppLocale.Text("music.nashville.another.source.line", "\r\n\r\nTo inspect another source line, press Ctrl+1, move with Up or Down Arrow, then press Ctrl+Alt+Y again.");
+                title = AppLocale.Text("music.nashville.dialog.line.title", "Chart line chords and lyrics");
+                accessible = AppLocale.Text("music.nashville.dialog.line.accessible", "Printed Nashville numbers and supplied lyrics for the selected source line");
             }
             else if (position < 0 || beatChart == null)
             {
-                AnnounceReaderStatus("Open a chord chart or score and select a measure first.");
+                AnnounceReaderStatus(AppLocale.Text("music.nashville.select.measure", "Open a chord chart or score and select a measure first."));
                 return;
             }
             else content = MeasureChordsAndLyricsText(position);
@@ -200,7 +214,7 @@ namespace AccessibleGuitarTabReader
                     ReadOnly = true, Multiline = true, ScrollBars = ScrollBars.Both,
                     Dock = DockStyle.Fill, WordWrap = true, TabIndex = 0
                 };
-                var close = new Button { Text = "&Close", DialogResult = DialogResult.OK,
+                var close = new Button { Text = AppLocale.MenuText("music.nashville.close", "&Close"), DialogResult = DialogResult.OK,
                     Dock = DockStyle.Bottom, TabIndex = 1 };
                 dialog.Controls.Add(reading);
                 dialog.Controls.Add(close);

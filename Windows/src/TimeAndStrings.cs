@@ -25,12 +25,20 @@ namespace AccessibleGuitarTabReader
         private Dictionary<BeatStep,int> staticStepIndex;
         private string ScoreVoicePrefix(string staff,string voice)
         {
-            if(!buildingStaticScoreRows)return StaffNotation.VoicePrefix(beatChart,staff,voice);
+            if(!buildingStaticScoreRows)
+            {
+                string supplied=StaffNotation.VoicePrefix(beatChart,staff,voice);
+                return AppLocale.Language=="it-IT"
+                    ?System.Text.RegularExpressions.Regex.Replace(supplied,@"\bVoice\b","Voce")
+                    :supplied;
+            }
             if(String.IsNullOrWhiteSpace(voice))return String.Empty;
-            if(staticScoreInstrument!="Piano/keyboard")return "Voice "+voice+": ";
+            if(staticScoreInstrument!="Piano/keyboard")
+                return (AppLocale.Language=="it-IT"?"Voce ":"Voice ")+voice+": ";
             List<string> voices;
             if(staticScoreVoices==null||!staticScoreVoices.TryGetValue(staff??String.Empty,out voices)||voices.Count<=1)return String.Empty;
-            return "Voice "+(voices.IndexOf(voice)+1).ToString(CultureInfo.InvariantCulture)+": ";
+            return (AppLocale.Language=="it-IT"?"Voce ":"Voice ")+
+                (voices.IndexOf(voice)+1).ToString(CultureInfo.InvariantCulture)+": ";
         }
         private void PrepareStaticScoreVoices()
         {
@@ -162,9 +170,13 @@ namespace AccessibleGuitarTabReader
             eventList.SelectedIndex=labels.Count==0?-1:staticFirstRow[positions[0]];
             eventList.EndUpdate();
             staticScoreRowsReady=true;
-            eventList.AccessibleName="Notes and chords";
-            eventList.AccessibleDescription="Up and Down move through every row at the current beat. Left and Right follow the selected staff when one is selected; otherwise they move through all beats. Ctrl Left and Right jump by measure. Tab reads the full explanation.";
-            listLabel.Text="Score notes by beat. Up and Down: every row at this beat. Left and Right: new notes on the selected staff when available.";
+            eventList.AccessibleName=AppLocale.Language=="it-IT"?"Note e accordi":"Notes and chords";
+            eventList.AccessibleDescription=AppLocale.Language=="it-IT"
+                ?"Freccia su e giù scorrono tutte le righe del movimento corrente. Freccia sinistra e destra seguono il pentagramma selezionato oppure scorrono tutti i movimenti. Ctrl+freccia sinistra e destra spostano di battuta. Tab legge la spiegazione completa."
+                :"Up and Down move through every row at the current beat. Left and Right follow the selected staff when one is selected; otherwise they move through all beats. Ctrl Left and Right jump by measure. Tab reads the full explanation.";
+            listLabel.Text=AppLocale.Language=="it-IT"
+                ?"Note della partitura per movimento. Su/Giù: ogni riga del movimento. Sinistra/Destra: nuove note del pentagramma selezionato, quando disponibili."
+                :"Score notes by beat. Up and Down: every row at this beat. Left and Right: new notes on the selected staff when available.";
         }
         private void SelectStaticScoreRows(int choiceIndex,int requestedPosition,bool focusPositions)
         {
@@ -293,12 +305,22 @@ namespace AccessibleGuitarTabReader
                     if (!beatChart.TimingIsInferred)
                     {
                         var written=beatChart.Beats[i].PlaybackNotes.Where(n=>n.StringIndex==stringIndex).ToList();
-                        if(written.Count>0)foreach(var note in written){string duration=StaffNotation.WrittenDuration(note);if(!mutedDurations.Contains(duration))mutedDurations.Add(duration);}
-                        else {string duration=WrittenBeatLength(beatChart.Beats[i].SpokenText);if(duration.Length>0&&!mutedDurations.Contains(duration))mutedDurations.Add(duration);}
+                        if(written.Count>0)foreach(var note in written)
+                        {
+                            string duration=AppLocale.Language=="it-IT"
+                                ?ItalianMusicReadout.Duration(note,beatChart.Beats[i].PlaybackQuarter>=0)
+                                :StaffNotation.WrittenDuration(note);
+                            if(!mutedDurations.Contains(duration))mutedDurations.Add(duration);
+                        }
+                        else if(AppLocale.Language!="it-IT")
+                        {
+                            string duration=WrittenBeatLength(beatChart.Beats[i].SpokenText);
+                            if(duration.Length>0&&!mutedDurations.Contains(duration))mutedDurations.Add(duration);
+                        }
                     }
                 }
             }
-            string prefix="String "+(stringIndex+1)+": ";
+            string prefix=(AppLocale.Language=="it-IT"?"Corda ":"String ")+(stringIndex+1)+": ";
             string mutedLength = mutedDurations.Count == 0 ? String.Empty : ", " + String.Join(" / ", mutedDurations);
             hasDuration = frets.Count > 0 ? ShortStringLength(position, stringIndex).Length > 0 : mutedLength.Length > 0;
             if (compactNavigation && recallStyleNavigation)
@@ -309,6 +331,25 @@ namespace AccessibleGuitarTabReader
             }
 
             string tieNotice="";if(beatChart!=null){bool starts=Enumerable.Range(TimeStart(position),TimeEnd(position)-TimeStart(position)+1).Any(i=>beatChart.Beats[i].PlaybackNotes.Any(n=>n.StringIndex==stringIndex&&(!n.Tie||!HasTieOrigin(beatChart.Beats[i],n))&&(n.TieStart||SoundingDuration(beatChart.Beats[i],n)>n.Duration+0.000001)));if(starts)tieNotice=" Tied.";}
+            if(AppLocale.Language=="it-IT")
+            {
+                string length=ItalianShortStringLength(position,stringIndex);
+                string cues=ItalianShortTechniqueCues(ShortStringTechniqueCues(position,stringIndex));
+                string tied=tieNotice.Length>0?", legata":"";
+                if(compactNavigation&&CompactPairsActive)
+                {
+                    string pair=(stringIndex+1).ToString(CultureInfo.InvariantCulture)+"-";
+                    if(frets.Count>0)return String.Join("; ",frets.Select(f=>pair+f.ToString(CultureInfo.InvariantCulture)+
+                        ItalianShortStringLength(position,stringIndex,f)).ToArray())+tied+cues+".";
+                    return unpitched.Count>0?pair+"x"+mutedLength+cues+".":null;
+                }
+                if(frets.Count==0)return unpitched.Count==0?null:
+                    prefix+"smorzata"+mutedLength+cues+".";
+                return prefix+String.Join("; ",frets.Select(f=>
+                    (f==0?"a vuoto":"tasto "+f)+", "+StringPitchAtTime(position,stringIndex,f)+
+                    ItalianShortStringLength(position,stringIndex,f)).ToArray())+cues+tied+
+                    (frets.Count>1?". Più note su questa corda; leggere la spiegazione completa.":".");
+            }
             if(compactNavigation&&CompactPairsActive)
             {
                 string pairPrefix=(stringIndex+1).ToString(CultureInfo.InvariantCulture)+"-";
@@ -319,6 +360,46 @@ namespace AccessibleGuitarTabReader
             }
             if(frets.Count==0)return unpitched.Count==0?null:prefix+String.Join("; ",unpitched.Distinct().ToArray())+mutedLength+ShortStringTechniqueCues(position,stringIndex)+".";
             return prefix+String.Join("; ",frets.Select(f=>(f==0?"open":"fret "+f)+", "+StringPitchAtTime(position,stringIndex,f)+ShortStringLength(position,stringIndex,f)).ToArray())+ShortStringTechniqueCues(position,stringIndex)+(frets.Count>1?". Multiple notes on this string; check full explanation.":".")+tieNotice;
+        }
+        private string ItalianShortStringLength(int position,int stringIndex,int fret=-1)
+        {
+            if(beatChart==null||beatChart.TimingIsInferred)return String.Empty;
+            var lengths=new List<string>();
+            for(int index=TimeStart(position);index<=TimeEnd(position);index++)
+            {
+                var step=beatChart.Beats[index];
+                if(fret>=0&&(step.Frets==null||step.Frets.Length<=stringIndex||
+                    step.Frets[stringIndex]!=fret))continue;
+                foreach(var note in step.PlaybackNotes.Where(n=>n.StringIndex==stringIndex))
+                {
+                    if(note.Tie&&HasTieOrigin(step,note))continue;
+                    string length=ItalianMusicReadout.Duration(note,step.PlaybackQuarter>=0);
+                    if(note.Duration>0&&!lengths.Contains(length))lengths.Add(length);
+                }
+            }
+            return lengths.Count==0?String.Empty:", "+String.Join(" / ",lengths.ToArray());
+        }
+        private static string ItalianShortTechniqueCues(string source)
+        {
+            if(String.IsNullOrEmpty(source))return String.Empty;
+            var terms=new[]{
+                new[]{"hammer-on/pull-off","legatura ascendente o discendente"},
+                new[]{"hammer-on","legatura ascendente"},
+                new[]{"pull-off","legatura discendente"},
+                new[]{"ghost note","nota fantasma"},
+                new[]{"palm muted","smorzata con il palmo"},
+                new[]{"harmonic","armonico"},
+                new[]{"accent","accento"},
+                new[]{"slide","glissando"},
+                new[]{"bend","bending"},
+                new[]{"release","rilascio"}
+            };
+            string result=source;
+            foreach(var term in terms)
+                result=System.Text.RegularExpressions.Regex.Replace(result,
+                    System.Text.RegularExpressions.Regex.Escape(term[0]),term[1],
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            return result;
         }
         private string StringPitchAtTime(int position,int stringIndex,int fret)
         {
@@ -387,7 +468,20 @@ namespace AccessibleGuitarTabReader
             timing=StaffNotation.NumericBeatLabel(timing);
             if(buildingStaticScoreRows)PrepareStaticReaderPosition(position);
             else PrepareReaderPosition(position);
-            string heading=(readerMeasureEntry?"Measure "+choice.Number+(PositionHasNewAttack(position)?", "+timing:""):Char.ToUpperInvariant(timing[0])+timing.Substring(1));
+            string heading;
+            if(AppLocale.Language=="it-IT")
+            {
+                string positionBeat=beatChart!=null
+                    ?beatChart.Beats[position].Beat.ToString("0.###",CultureInfo.InvariantCulture)
+                    :timing.Replace("estimated beat ","").Replace("beat ","");
+                heading=readerMeasureEntry
+                    ?"Battuta "+choice.Number+(PositionHasNewAttack(position)?", movimento "+positionBeat:"")
+                    :"Movimento "+positionBeat;
+            }
+            else
+                heading=readerMeasureEntry?"Measure "+choice.Number+
+                    (PositionHasNewAttack(position)?", "+timing:""):
+                    Char.ToUpperInvariant(timing[0])+timing.Substring(1);
 
             changingMeasure=true;
             if(!buildingStaticScoreRows)selectedMeasureIndex=choiceIndex;
@@ -407,31 +501,52 @@ namespace AccessibleGuitarTabReader
                     if(note.Tie && HasTieOrigin(beatChart.Beats[i],note))continue;
                     bool hasFret=note.StringIndex>=0 && note.StringIndex<1000 && beatChart.Beats[i].Frets!=null && beatChart.Beats[i].Frets.Length>note.StringIndex && beatChart.Beats[i].Frets[note.StringIndex]>=0;
                     if(hasFret)continue;
-                    string pitch=ReadingPitch(note);
+                    string pitch=ItalianMusicReadout.PitchLabel(ReadingPitch(note));
                     string row = pitch;
                     if (!recallStyleNavigation)
                     {
                         double sounding=SoundingDuration(beatChart.Beats[i],note);
-                        row=(note.Tie?"Hold ":"")+pitch+", "+(note.IsGrace?"grace note":StaffNotation.WrittenDuration(note));
-                        if(note.Tie)row+=", tied hold";
-                        if(sounding>note.Duration+0.000001)row+=", tied";
-                        if(note.StringIndex>=0 && note.StringIndex<1000)row+=", string "+(note.StringIndex+1);
+                        if(AppLocale.Language=="it-IT")
+                        {
+                            row=(note.Tie?"Tenuta ":"")+pitch+", "+
+                                ItalianMusicReadout.Duration(note,!beatChart.TimingIsInferred&&
+                                    beatChart.Beats[i].PlaybackQuarter>=0);
+                            if(note.Tie)row+=", tenuta da legatura";
+                            if(sounding>note.Duration+0.000001)row+=", legata";
+                            if(note.StringIndex>=0 && note.StringIndex<1000)row+=", corda "+(note.StringIndex+1);
+                        }
+                        else
+                        {
+                            row=(note.Tie?"Hold ":"")+pitch+", "+(note.IsGrace?"grace note":StaffNotation.WrittenDuration(note));
+                            if(note.Tie)row+=", tied hold";
+                            if(sounding>note.Duration+0.000001)row+=", tied";
+                            if(note.StringIndex>=0 && note.StringIndex<1000)row+=", string "+(note.StringIndex+1);
+                        }
                     }
 
                     if (showStaffAndVoiceLabels && !beatChart.IsMidiImport)
                         row = String.IsNullOrWhiteSpace(note.SourceStaff) ? ScoreVoicePrefix(note.SourceStaff, note.SourceVoice) + row :
-                            "Staff " + note.SourceStaff + ": " + ScoreVoicePrefix(note.SourceStaff, note.SourceVoice) + row;
+                            (AppLocale.Language=="it-IT"?"Pentagramma ":"Staff ") + note.SourceStaff + ": " +
+                            ScoreVoicePrefix(note.SourceStaff, note.SourceVoice) + row;
                     eventList.Items.Add(row+".");visiblePositionIndexes.Add(position);visibleStringIndexes.Add(1000+note.Midi);visibleScoreStaffs.Add(note.SourceStaff);pitchRows=true;
                 }
                 var restRows=new HashSet<string>();
                 for(int i=TimeStart(position);i<=TimeEnd(position);i++)foreach(var rest in beatChart.Beats[i].PlaybackRests){
-                    string row=(showStaffAndVoiceLabels?StaffNotation.Label(beatChart,beatChart.Beats[i].Bar,rest.SourceStaff,rest.SourceVoice):String.Empty)+StaffNotation.WrittenDuration(rest)+".";
+                    string row=AppLocale.Language=="it-IT"
+                        ?(showStaffAndVoiceLabels&&!String.IsNullOrWhiteSpace(rest.SourceStaff)
+                            ?"Pentagramma "+rest.SourceStaff+", "+
+                                ScoreVoicePrefix(rest.SourceStaff,rest.SourceVoice):String.Empty)+
+                            ItalianMusicReadout.Duration(rest,!beatChart.TimingIsInferred&&
+                                beatChart.Beats[i].PlaybackQuarter>=0)+"."
+                        :(showStaffAndVoiceLabels?StaffNotation.Label(beatChart,beatChart.Beats[i].Bar,
+                            rest.SourceStaff,rest.SourceVoice):String.Empty)+StaffNotation.WrittenDuration(rest)+".";
                     if(!restRows.Add(row))continue;
                     eventList.Items.Add(row);visiblePositionIndexes.Add(position);visibleStringIndexes.Add(-1);visibleScoreStaffs.Add(rest.SourceStaff);
                 }
             }
             bool restPresent=beatChart!=null&&Enumerable.Range(TimeStart(position),TimeEnd(position)-TimeStart(position)+1).Any(i=>beatChart.Beats[i].PlaybackRests.Count>0);
-            if(!pitchRows&&!restPresent&&timingDuration.Length>0&&(!stringRows||!allStringLengths))heading+="; "+timingDuration;
+            if(AppLocale.Language!="it-IT"&&!pitchRows&&!restPresent&&timingDuration.Length>0&&
+                (!stringRows||!allStringLengths))heading+="; "+timingDuration;
             var markings=new List<string>();
             var positionLyrics=new List<string>();
             var positionStrokes=new List<string>();
@@ -441,8 +556,10 @@ namespace AccessibleGuitarTabReader
                 !String.IsNullOrWhiteSpace(choice.InferredChord))
             {
                 markings.Add(choice.InferredChord.IndexOf(" or ",StringComparison.OrdinalIgnoreCase)>=0
-                    ? "Chord candidates from notes: "+choice.InferredChord+" (not printed)"
-                    : "Inferred chord "+choice.InferredChord+" (not printed)");
+                    ? (AppLocale.Language=="it-IT"?"Possibili accordi dedotti dalle note: ":"Chord candidates from notes: ")+
+                        choice.InferredChord+(AppLocale.Language=="it-IT"?" (non scritti)":" (not printed)")
+                    : (AppLocale.Language=="it-IT"?"Accordo dedotto ":"Inferred chord ")+
+                        choice.InferredChord+(AppLocale.Language=="it-IT"?" (non scritto)":" (not printed)"));
                 chordChangeAtTime=true;
             }
             int markStart=beatChart==null?position:TimeStart(position);
@@ -453,10 +570,18 @@ namespace AccessibleGuitarTabReader
                 if(beatChart!=null)
                 {
                     var step=beatChart.Beats[i];
-                    if(!PositionHasNewAttack(position)&&!String.IsNullOrWhiteSpace(step.NotationContext)&&(i==0||step.NotationContext!=beatChart.Beats[i-1].NotationContext))markings.Add(ReaderNotation(step.NotationContext));
+                    if(!PositionHasNewAttack(position)&&!String.IsNullOrWhiteSpace(step.NotationContext)&&
+                        (i==0||step.NotationContext!=beatChart.Beats[i-1].NotationContext))
+                    {
+                        string notation=ReaderNotation(step.NotationContext);
+                        markings.Add(AppLocale.Language=="it-IT"
+                            ?ItalianNotationContext(notation,step.CurrentWrittenKeySignature):notation);
+                    }
                     if(!String.IsNullOrWhiteSpace(step.Section)&&(i==0||step.Section!=beatChart.Beats[i-1].Section))
-                        markings.Add("Section: "+ReaderNotation(step.Section));
-                    positionStrokes.AddRange(WrittenPatterns.StrokeCues(step.WrittenStroke));
+                        markings.Add((AppLocale.Language=="it-IT"?"Sezione: ":"Section: ")+ReaderNotation(step.Section));
+                    positionStrokes.AddRange(AppLocale.Language=="it-IT"
+                        ?WrittenPatterns.StrokeCues(step.WrittenStroke).Select(WrittenPatterns.ItalianStrokeCue)
+                        :WrittenPatterns.StrokeCues(step.WrittenStroke));
                     string instruction=ShortSourceInstructions(step);
                     var dynamic=NavigationDynamic.Match(instruction);
                     if(dynamic.Success)
@@ -471,34 +596,46 @@ namespace AccessibleGuitarTabReader
                     if(beatChart.TimingIsInferred && beatChart.ChordLyricCueVersion>=1 &&
                         step.Beat==1 && !String.IsNullOrWhiteSpace(step.ChordName))
                     {
-                        markings.Add("Printed chord "+step.ChordName+NashvilleForChord(i,step.ChordName));
+                        markings.Add((AppLocale.Language=="it-IT"?"Accordo scritto ":"Printed chord ")+
+                            step.ChordName+NashvilleForChord(i,step.ChordName));
                         chordChangeAtTime=true;
                     }
                     else if(step.IsChange && !String.IsNullOrWhiteSpace(step.ChordName))
                     {
-                        markings.Add("Chord change to "+step.ChordName+NashvilleForChord(i,step.ChordName));
+                        markings.Add((AppLocale.Language=="it-IT"?"Cambio di accordo a ":"Chord change to ")+
+                            step.ChordName+NashvilleForChord(i,step.ChordName));
                         chordChangeAtTime=true;
                     }
                     if(step.IsInferredChange && !String.IsNullOrWhiteSpace(step.InferredChordName))
                     {
-                        markings.Add("Possible change to "+step.InferredChordName+" (inferred from notes)");
+                        markings.Add(AppLocale.Language=="it-IT"
+                            ?"Possibile cambio a "+step.InferredChordName+" (dedotto dalle note)"
+                            :"Possible change to "+step.InferredChordName+" (inferred from notes)");
                         chordChangeAtTime=true;
                     }
                     string lyric=NavigationLyric(step);
                     if(!String.IsNullOrWhiteSpace(lyric))
                     {
-                        string label=(step.LyricIsVocal?"Lyrics: ":"Text beneath notes: ")+lyric.Replace("\r\n"," / ");
+                        string label=(AppLocale.Language=="it-IT"
+                            ?step.LyricIsVocal?"Testo cantato: ":"Testo sotto le note: "
+                            :step.LyricIsVocal?"Lyrics: ":"Text beneath notes: ")+
+                            lyric.Replace("\r\n"," / ");
                         if(!positionLyrics.Contains(label))positionLyrics.Add(label);
                     }
                 }
                 foreach(System.Text.RegularExpressions.Match repeat in System.Text.RegularExpressions.Regex.Matches(
                     speech??String.Empty,@"\brepeat (?:starts here|ends, count \d+)\b",System.Text.RegularExpressions.RegexOptions.IgnoreCase))
-                    markings.Add(repeat.Value);
+                    markings.Add(AppLocale.Language=="it-IT"
+                        ?repeat.Value.StartsWith("repeat starts",StringComparison.OrdinalIgnoreCase)
+                            ?"La ripetizione inizia qui"
+                            :"Fine ripetizione, "+System.Text.RegularExpressions.Regex.Match(repeat.Value,@"\d+").Value+" esecuzioni"
+                        :repeat.Value);
                 if(beatChart==null||!System.Text.RegularExpressions.Regex.IsMatch(speech??String.Empty,@"\bstring\s+\d+\b",System.Text.RegularExpressions.RegexOptions.IgnoreCase))
                 foreach(System.Text.RegularExpressions.Match mark in System.Text.RegularExpressions.Regex.Matches(
                     speech??String.Empty,
                     @"(?i)\b(?:hammer-on/pull-off(?: start| destination)?|hammer-on|pull-off|slide|bend|vibrato|harmonic|palm muted|ghost note|staccato|accent)\b"))
-                    markings.Add(mark.Value);
+                    markings.Add(AppLocale.Language=="it-IT"
+                        ?ItalianShortTechniqueCues(mark.Value):mark.Value);
             }
             if(markings.Count>0)
             {
@@ -532,8 +669,15 @@ namespace AccessibleGuitarTabReader
                 if(String.IsNullOrWhiteSpace(summary))summary=beatChart==null?document.Events[position].Detail:beatChart.Beats[position].Detail;
                 if (beatChart != null)
                     summary = ReaderNotation(WrittenPatterns.WithoutStrokeLabel(summary ?? String.Empty, beatChart.Beats[position].WrittenStroke));
-                if(System.Text.RegularExpressions.Regex.IsMatch(summary??"",@"\brest\b",System.Text.RegularExpressions.RegexOptions.IgnoreCase))summary="Rest.";
-                if(String.IsNullOrWhiteSpace(summary))summary=beatChart!=null && !String.IsNullOrWhiteSpace(beatChart.Beats[position].ChordName)?beatChart.Beats[position].ChordName+NashvilleForChord(position,beatChart.Beats[position].ChordName)+" chord.":"Unpitched position. Read the full explanation.";
+                if(System.Text.RegularExpressions.Regex.IsMatch(summary??"",@"\brest\b",System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                    summary=AppLocale.Language=="it-IT"?"Pausa.":"Rest.";
+                if(String.IsNullOrWhiteSpace(summary))
+                    summary=beatChart!=null && !String.IsNullOrWhiteSpace(beatChart.Beats[position].ChordName)
+                        ?beatChart.Beats[position].ChordName+NashvilleForChord(position,beatChart.Beats[position].ChordName)+
+                            (AppLocale.Language=="it-IT"?" accordo.":" chord.")
+                        :AppLocale.Language=="it-IT"
+                            ?"Posizione senza altezza indicata. Leggere la spiegazione completa."
+                            :"Unpitched position. Read the full explanation.";
                 eventList.Items.Add(Brief(summary,240));visiblePositionIndexes.Add(position);visibleStringIndexes.Add(-1);visibleScoreStaffs.Add(null);
             }
             int nextRow=chordChangeAtTime?0:selectedString>=0?visibleStringIndexes.IndexOf(selectedString):-1;
@@ -562,9 +706,18 @@ namespace AccessibleGuitarTabReader
             eventList.EndUpdate();
             currentScoreHeading=heading;
             if(buildingStaticScoreRows){changingMeasure=false;return;}
-            if(eventList.AccessibleName!="Notes and chords")eventList.AccessibleName="Notes and chords";
-            eventList.AccessibleDescription=(pitchRows?"Up and Down read simultaneous score notes at this time. ":"Up and Down read strings at this same time. ")+"Left and Right follow the selected staff to its next or previous new note when available; otherwise they move through score time. Ctrl Left and Right jump by measure. Tab reads the full explanation.";
-            string caption=pitchRows?"Notes at this beat. Up/Down: notes; Left/Right: selected staff when available.":"Strings at this beat. Up/Down: strings; Left/Right: selected staff when available.";
+            string listName=AppLocale.Language=="it-IT"?"Note e accordi":"Notes and chords";
+            if(eventList.AccessibleName!=listName)eventList.AccessibleName=listName;
+            eventList.AccessibleDescription=AppLocale.Language=="it-IT"
+                ?(pitchRows?"Freccia su e giù leggono le note simultanee. ":"Freccia su e giù leggono le corde dello stesso momento. ")+
+                    "Freccia sinistra e destra seguono il pentagramma selezionato alla nota successiva o precedente, quando disponibile; altrimenti scorrono la musica. Ctrl+freccia sinistra e destra spostano di battuta. Tab legge la spiegazione completa."
+                :(pitchRows?"Up and Down read simultaneous score notes at this time. ":"Up and Down read strings at this same time. ")+
+                    "Left and Right follow the selected staff to its next or previous new note when available; otherwise they move through score time. Ctrl Left and Right jump by measure. Tab reads the full explanation.";
+            string caption=AppLocale.Language=="it-IT"
+                ?pitchRows?"Note del movimento. Su/Giù: note; Sinistra/Destra: pentagramma selezionato quando disponibile."
+                    :"Corde del movimento. Su/Giù: corde; Sinistra/Destra: pentagramma selezionato quando disponibile."
+                :pitchRows?"Notes at this beat. Up/Down: notes; Left/Right: selected staff when available."
+                    :"Strings at this beat. Up/Down: strings; Left/Right: selected staff when available.";
             if(listLabel.Text!=caption)listLabel.Text=caption;
             changingMeasure=false;
             bool priorProgrammatic=programmaticScoreSelection;

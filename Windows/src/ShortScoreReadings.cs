@@ -9,6 +9,7 @@ namespace AccessibleGuitarTabReader {
  public sealed partial class ReaderForm {
   // Read the cached group for this beat, including all its simultaneous rows.
   private string ShortScoreReadingPosition(int index) {
+   if(AppLocale.Language=="it-IT")return FormatReadingOutputPosition(index);
    int first;
    if(!staticScoreRowsReady||!staticFirstRow.TryGetValue(index,out first))
     return FormatReadingOutputPosition(index);

@@ -138,5 +138,26 @@ namespace AccessibleGuitarTabReader
                 default: return "";
             }
         }
+        public static string EasierShapeItalian(string chord, int[] tuning)
+        {
+            if (tuning == null || !tuning.SequenceEqual(new[] { 64, 59, 55, 50, 45, 40 })) return "";
+            string symbol = (chord ?? "").Trim();
+            switch (symbol)
+            {
+                case "F":
+                    return "Diteggiatura suggerita per F senza barré: corda 4, tasto 3 (anulare); corda 3, tasto 2 (medio); corda 2, tasto 1 (indice). Suona solo le corde 4, 3 e 2. È una disposizione ridotta delle note di F.";
+                case "F#": case "Gb":
+                    return "Diteggiatura suggerita per " + symbol + " senza barré: corda 4, tasto 4 (anulare); corda 3, tasto 3 (medio); corda 2, tasto 2 (indice). Suona solo le corde 4, 3 e 2: è una disposizione ridotta delle note dell'accordo.";
+                case "Bm":
+                    return "Diteggiatura suggerita per Bm senza barré: corda 4, tasto 4 (mignolo); corda 3, tasto 4 (anulare); corda 2, tasto 3 (medio); corda 1, tasto 2 (indice). Evita le corde 5 e 6: è una disposizione ridotta delle note dell'accordo.";
+                case "Cm":
+                    return "Diteggiatura suggerita per Cm senza barré: corda 4, tasto 5 (mignolo); corda 3, tasto 5 (anulare); corda 2, tasto 4 (medio); corda 1, tasto 3 (indice). Evita le corde 5 e 6: è una disposizione ridotta delle note dell'accordo.";
+                case "Bb": case "A#":
+                    return "Diteggiatura suggerita per " + symbol + " senza barré completo: corda 4, tasto 3 (indice); corda 3, tasto 3 (medio); corda 2, tasto 3 (anulare). Suona solo queste tre corde: è una disposizione ridotta delle note dell'accordo.";
+                case "B":
+                    return "Diteggiatura suggerita per B senza barré completo: corda 4, tasto 4 (indice); corda 3, tasto 4 (medio); corda 2, tasto 4 (anulare). Suona solo queste tre corde: è una disposizione ridotta delle note dell'accordo.";
+                default: return "";
+            }
+        }
     }
 }

@@ -270,6 +270,7 @@ namespace AccessibleGuitarTabReader
         private string FormatPracticePosition(int index)
         {
             if(index<0||index>=PositionCount())return String.Empty;
+            if(AppLocale.Language=="it-IT")return FormatItalianPracticePosition(index);
             int measure=MeasureAtPosition(index);var lines=new List<string>();var extra=new List<string>();
             string original;bool staffNotes=false,suggested=false,held=false;
             if(beatChart==null){
@@ -434,7 +435,10 @@ namespace AccessibleGuitarTabReader
                 readerContextDocument=reading;readerContextMeasure=measure;readerContextPosition=index;
             }
             string description=FormatReadingOutputPosition(index);
-            if(!readerMeasureEntry){description=Regex.Replace(description,@"^Measure \d+(?:, |\.\s*)","");description=Regex.Replace(description,@"^beat ","Beat ");}
+            if(!readerMeasureEntry){description=AppLocale.Language=="it-IT"
+                ?Regex.Replace(description,@"^Battuta \d+,\s*",String.Empty)
+                :Regex.Replace(description,@"^Measure \d+(?:, |\.\s*)","");
+                if(AppLocale.Language!="it-IT")description=Regex.Replace(description,@"^beat ","Beat ");}
             string staffs=readerBeforeStaffs,voices=readerBeforeVoices;
             readerPositionDescription=VerticalStaffLabels(description,ref staffs,ref voices);
             readerSeenStaffs=staffs;readerSeenVoices=voices;
@@ -462,7 +466,9 @@ namespace AccessibleGuitarTabReader
                 text=readerPositionDescription;
             }
             else text=FormatReadingOutputPosition(index);
-            string opening=index>=0&&TimeStart(index)==0?OpeningScoreSignatures():String.Empty;
+            string opening=index>=0&&TimeStart(index)==0
+                ?AppLocale.Language=="it-IT"?ItalianOpeningScoreSignatures():OpeningScoreSignatures()
+                :String.Empty;
             return opening.Length==0?text:opening+".\r\n"+text;
         }
         // A known linked continuation is not a new main-reader item, even if

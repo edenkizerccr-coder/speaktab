@@ -47,8 +47,9 @@ namespace AccessibleGuitarTabReader
         private SoundPlayer player;
         private bool closing;
         private bool speechMuted;private CancellationTokenSource speechOnly;
+        private string writtenProviderName="ChatGPT";
         public bool SpeechMuted {get{return speechMuted;}}
-        public void SetSpeechMuted(bool muted,bool announce=true){if(dedicatedTeacher==true||teacher!=null){speechMuted=false;if(teacher!=null)teacher.SpeakReplies=true;if(announce)status.Text="AI teacher uses spoken replies. F9 ends the teacher and microphone.";return;}speechMuted=muted;if(muted){if(speechOnly!=null)speechOnly.Cancel();if(player!=null)player.Stop();}if(announce)status.Text=muted?"ChatGPT speech silenced. Teacher and microphone unchanged.":"ChatGPT speech resumed. Teacher and microphone unchanged.";}
+        public void SetSpeechMuted(bool muted,bool announce=true){if(dedicatedTeacher==true||teacher!=null){speechMuted=false;if(teacher!=null)teacher.SpeakReplies=true;if(announce)status.Text="AI teacher uses spoken replies. F9 ends the teacher and microphone.";return;}speechMuted=muted;if(muted){if(speechOnly!=null)speechOnly.Cancel();if(player!=null)player.Stop();}if(announce)status.Text=muted?writtenProviderName+" speech silenced. Teacher and microphone unchanged.":writtenProviderName+" speech resumed. Teacher and microphone unchanged.";}
         private bool restoringVoicePreferences=true;
         private bool? dedicatedTeacher;
         public Action StartTeacherRequested,StopTeacherRequested;
@@ -85,7 +86,7 @@ namespace AccessibleGuitarTabReader
         {
             if(dedicatedTeacher==true)return "AI teacher: live voice. F8 starts; F9 stops.";
             string selected = AnswerModelDescription == null ? "the answer provider's selected model" : AnswerModelDescription();
-            if(dedicatedTeacher==false)return "ChatGPT: "+selected+". "+(speak.Checked?"Windows voice on.":"Written replies.");
+            if(dedicatedTeacher==false)return writtenProviderName+": "+selected+". "+(speak.Checked?"Windows voice on.":"Written replies.");
             return IsTeacherRoute
                 ? "F8 starts the live teacher; F9 stops. Live teacher: " + LiveGuitarTeacher.Model + " using your OpenAI teacher API access key. The answer-model selection does not change the live teacher."
                 : "F8 records a regular question; F9 stops. Answers: " + selected + ". Speech: " + (windowsVoice.Checked ? "Windows voice, no voice API charge." : "gpt-4o-mini-tts using your OpenAI teacher API access key.");
@@ -113,7 +114,7 @@ namespace AccessibleGuitarTabReader
             voiceKey=new TextBox{Width=210,UseSystemPasswordChar=true,Text=String.IsNullOrWhiteSpace(initialVoiceKey)?savedVoiceKey:initialVoiceKey,AccessibleName="AI teacher API access key"};settings.Controls.Add(voiceKey);
             voice=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=90,AccessibleName="AI voice"};voice.Items.AddRange(new object[]{"marin","cedar","coral","sage","nova","ash"});voice.SelectedIndex=0;settings.Controls.Add(voice);
             remember=new CheckBox{Text="Remember AI teacher API access key securely on this Windows account",AutoSize=true,Checked=savedVoiceKey.Length>0};settings.Controls.Add(remember);
-            var saveVoice=new Button{Text="Save voice setup",AutoSize=true};saveVoice.Click+=delegate{try{if(dedicatedTeacher==false){SaveVoicePreferences();status.Text="ChatGPT speech choice saved.";return;}if(remember.Checked){if(!HaveVoiceKey())return;VoiceProfile.Save(voiceKey.Text);}else VoiceProfile.Forget();SaveVoicePreferences();status.Text="Voice setup saved. AI voice requires API credit separately from ChatGPT.";}catch(Exception ex){status.Text=ex.Message;}};settings.Controls.Add(saveVoice);saveVoiceButton=saveVoice;
+            var saveVoice=new Button{Text="Save voice setup",AutoSize=true};saveVoice.Click+=delegate{try{if(dedicatedTeacher==false){SaveVoicePreferences();status.Text=writtenProviderName+" speech choice saved.";return;}if(remember.Checked){if(!HaveVoiceKey())return;VoiceProfile.Save(voiceKey.Text);}else VoiceProfile.Forget();SaveVoicePreferences();status.Text="Voice setup saved. AI voice requires API credit separately from ChatGPT.";}catch(Exception ex){status.Text=ex.Message;}};settings.Controls.Add(saveVoice);saveVoiceButton=saveVoice;
             var preview=new Button{Text="Test voice (Ctrl+Alt+T)",AutoSize=true,AccessibleName="Test selected voice, Control Alt T"};preview.Click+=async delegate{await TestVoiceAsync();};settings.Controls.Add(preview);previewButton=preview;
             settings.Controls.Add(new Label{Text="Speed:",AutoSize=true});speechSpeed=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=75,AccessibleName="Speech speed, Control Alt Up faster, Control Alt Down slower"};speechSpeed.Items.AddRange(new object[]{"1.0x","1.25x","1.5x","1.75x","2.0x"});speechSpeed.SelectedIndex=1;settings.Controls.Add(speechSpeed);
             handsFree=new CheckBox{Text="Restart ChatGPT question dictation after replies",Checked=true,AutoSize=true};settings.Controls.Add(handsFree);
@@ -147,7 +148,7 @@ namespace AccessibleGuitarTabReader
             microphoneStatusTimer.Interval=4000;microphoneStatusTimer.Tick+=delegate{
                 if(!conversationWanted || conversationRecognizer==null || operation!=null)return;
                 string message=recognitionStatus.StartsWith("Repeated")?recognitionStatus:dedicatedTeacher==false
-                    ?microphonePeak>0?"ChatGPT dictation receives sound. Speak a question, then pause. Stop ChatGPT ends dictation.":"ChatGPT dictation is listening; no sound detected yet. Speak when ready, or choose Stop ChatGPT."
+                    ?microphonePeak>0?writtenProviderName+" dictation receives sound. Speak a question, then pause. Stop "+writtenProviderName+" ends dictation.":writtenProviderName+" dictation is listening; no sound detected yet. Speak when ready, or choose Stop "+writtenProviderName+"."
                     :microphonePeak>0?"Microphone receives sound. Speak a question, then pause. F8 sends; F9 cancels.":"Listening; no sound detected yet. This does not mean your microphone is missing. Speak when ready. F9 stops.";
                 if(status.Text!=message)status.Text=message;
                 microphoneStatusTimer.Stop();
@@ -181,6 +182,23 @@ namespace AccessibleGuitarTabReader
             answer.AccessibleName=teacherOnly?"AI teacher reply":"ChatGPT answer";answer.AccessibleDescription=teacherOnly?"Read the AI teacher reply here. F6 switches to the separate written ChatGPT answer.":"F6 focuses the full written ChatGPT answer.";
             modeIntro.Text=teacherOnly?"AI teacher gives spoken conversational music guidance and can run supported app actions. F8 connects its voice service and starts listening; F9 ends the teacher and microphone. Replies remain readable as a transcript. F12 quiets playback announcements only; the teacher stays spoken.":"Ask music questions here. F5 focuses the question; Enter sends; F6 reads the answer. Speak ChatGPT answers enables optional local read-aloud; leave it off for text only. Start microphone questions sends recognized questions after a pause and can restart after replies. Stop ChatGPT ends it.";
             status.Text="Ready.";
+            RefreshModelRouting();
+        }
+        public void SetWrittenProviderName(string name)
+        {
+            if(dedicatedTeacher==true)return;
+            writtenProviderName=name=="Claude"?"Claude":name=="Gemini"?"Gemini":"ChatGPT";
+            Text=AccessibleName=writtenProviderName;
+            question.AccessibleName="Ask "+writtenProviderName;
+            answer.AccessibleName=writtenProviderName+" answer";
+            answer.AccessibleDescription="F6 focuses the full written "+writtenProviderName+" answer.";
+            speak.Text="Speak "+writtenProviderName+" answers (off: text only)";
+            speak.AccessibleName="Speak "+writtenProviderName+" answers";
+            handsFree.Text="Restart "+writtenProviderName+" question dictation after replies";
+            stop.Text="Stop "+writtenProviderName;
+            voiceSettings.AccessibleName=writtenProviderName+" speech settings";
+            voiceSettings.AccessibleDescription="Optional spoken "+writtenProviderName+" answers use local Windows voice, not the teacher API key.";
+            modeIntro.Text="Ask music questions here. F5 focuses the question; Enter sends; F6 reads the answer. Speak "+writtenProviderName+" answers enables optional local read-aloud; leave it off for text only. Start microphone questions sends recognized questions after a pause and can restart after replies. Stop "+writtenProviderName+" ends it.";
             RefreshModelRouting();
         }
         public bool ShowTeacherSetupDialog(IWin32Window owner, string focusTarget)
@@ -242,10 +260,10 @@ namespace AccessibleGuitarTabReader
             if(keys==(Keys.Control|Keys.D2) && ReturnToReading!=null){ReturnToReading();return true;}
             if(teacher!=null && (keys==(Keys.Control|Keys.Alt|Keys.H) || keys==(Keys.Control|Keys.Alt|Keys.Up) || keys==(Keys.Control|Keys.Alt|Keys.Down))){status.Text="Live lesson is active. F9 stops it before changing voice settings.";return true;}
             if(keys==(Keys.Control|Keys.Alt|Keys.V)){if(dedicatedTeacher==true)ShowTeacherSetupDialog(ParentForm,"voice");else{voiceSettings.Visible=true;voice.Focus();}return true;}
-            if(keys==(Keys.Control|Keys.Alt|Keys.S)){if(dedicatedTeacher==true){status.Text="AI teacher always uses spoken replies. Speak ChatGPT answers changes only the separate ChatGPT conversation.";return true;}speak.Checked=!speak.Checked;return true;}
+            if(keys==(Keys.Control|Keys.Alt|Keys.S)){if(dedicatedTeacher==true){status.Text="AI teacher always uses spoken replies. Speak written answers changes only the separate written question conversation.";return true;}speak.Checked=!speak.Checked;return true;}
             if(keys==(Keys.Control|Keys.Alt|Keys.T)){if(dedicatedTeacher!=true)voiceSettings.Visible=true;await TestVoiceAsync();return true;}
             if(keys==(Keys.Control|Keys.Alt|Keys.K)){if(dedicatedTeacher==true)ShowTeacherSetupDialog(ParentForm,"save");else{voiceSettings.Visible=true;saveVoiceButton.PerformClick();}return true;}
-            if(keys==(Keys.Control|Keys.Alt|Keys.H)){if(dedicatedTeacher==true){status.Text="This preference belongs to ChatGPT question dictation. AI teacher listens after F8 until F9. Voice control uses Ctrl+Alt+L separately.";}else{handsFree.Checked=!handsFree.Checked;status.Text="Restart ChatGPT question dictation after replies: "+(handsFree.Checked?"on.":"off.")+" Start dictation explicitly to begin. Stop ChatGPT ends written question dictation. F9 stops the separate AI teacher. Voice control is separate.";}FocusVoiceStatus();return true;}
+            if(keys==(Keys.Control|Keys.Alt|Keys.H)){if(dedicatedTeacher==true){status.Text="This preference belongs to ChatGPT question dictation. AI teacher listens after F8 until F9. Voice control uses Ctrl+Alt+L separately.";}else{handsFree.Checked=!handsFree.Checked;status.Text="Restart "+writtenProviderName+" question dictation after replies: "+(handsFree.Checked?"on.":"off.")+" Start dictation explicitly to begin. Stop "+writtenProviderName+" ends written question dictation. F9 stops the separate AI teacher. Voice control is separate.";}FocusVoiceStatus();return true;}
             if(keys==(Keys.Control|Keys.Alt|Keys.Up)){speechSpeed.SelectedIndex=Math.Min(speechSpeed.Items.Count-1,speechSpeed.SelectedIndex+1);return true;}
             if(keys==(Keys.Control|Keys.Alt|Keys.Down)){speechSpeed.SelectedIndex=Math.Max(0,speechSpeed.SelectedIndex-1);return true;}
             if(keys==(Keys.Control|Keys.Alt|Keys.O)){if(dedicatedTeacher==true)ShowTeacherSetupDialog(ParentForm,"key");else{voiceSettings.Visible=true;speak.Focus();}return true;}
@@ -346,14 +364,14 @@ namespace AccessibleGuitarTabReader
         {
             if(teacher!=null || teacherConnecting!=null){status.Text="Live lesson is active or connecting. Press F9 before testing voice.";return;}
             if(IsTeacherRoute){await TestLiveVoiceAsync();return;}
-            if(operation!=null){status.Text="Voice test not started. Another task is running. "+(dedicatedTeacher==false?"Choose Stop ChatGPT to end it, then Test voice again.":"Press F9 to stop it, then Test voice again.");FocusVoiceStatus();return;}
+            if(operation!=null){status.Text="Voice test not started. Another task is running. "+(dedicatedTeacher==false?"Choose Stop "+writtenProviderName+" to end it, then Test voice again.":"Press F9 to stop it, then Test voice again.");FocusVoiceStatus();return;}
             if(!windowsVoice.Checked&&!HaveVoiceKey())return;
             Stop();
             var current=BeginOperation();
             previewButton.Text="Testing voice...";
             try
             {
-                status.Text=windowsVoice.Checked?"Testing Windows voice. No API key is being checked. "+(dedicatedTeacher==false?"Choose Stop ChatGPT to cancel.":"F9 cancels."):"Testing AI voice. Contacting voice service; this can take up to 30 seconds. F9 cancels.";
+                status.Text=windowsVoice.Checked?"Testing Windows voice. No API key is being checked. "+(dedicatedTeacher==false?"Choose Stop "+writtenProviderName+" to cancel.":"F9 cancels."):"Testing AI voice. Contacting voice service; this can take up to 30 seconds. F9 cancels.";
                 FocusVoiceStatus();
                 // Let the status paint and reach assistive technology before starting audio.
                 await Task.Delay(350,current.Token);
@@ -397,7 +415,7 @@ namespace AccessibleGuitarTabReader
                 finally{EndOperation(current);if(!closing){previewButton.Enabled=true;previewButton.Text="Test voice (Ctrl+Alt+T)";FocusVoiceStatus();}}
             }
         }
-        private bool HaveVoiceKey() { if (!String.IsNullOrWhiteSpace(voiceKey.Text)) return true; status.Text = "Enter your OpenAI API key in AI teacher API access key to record or speak. Typed questions still work. Claude's key and ChatGPT sign-in cannot be used as the voice key."; voiceKey.Focus(); return false; }
+        private bool HaveVoiceKey() { if (!String.IsNullOrWhiteSpace(voiceKey.Text)) return true; status.Text = "Enter your OpenAI API key in AI teacher API access key to record or speak. Typed questions still work. Claude or Gemini keys and ChatGPT sign-in cannot be used as the voice key."; voiceKey.Focus(); return false; }
         private void SetBusy(bool busy) { askButton.Enabled = !busy; record.Enabled = !busy; replay.Enabled = !busy && lastAnswer.Length > 0; voiceKey.Enabled = voice.Enabled = infer.Enabled = windowsVoice.Enabled = !busy; }
         private CancellationTokenSource BeginOperation() { var current = new CancellationTokenSource(); operation = current; SetBusy(true); return current; }
                 private async void EndOperation(CancellationTokenSource current) {
@@ -412,7 +430,7 @@ namespace AccessibleGuitarTabReader
             if(teacherConnecting!=null){status.Text="Live teacher is connecting. F9 cancels.";return;}
             if(teacher!=null){status.Text="AI teacher is already listening continuously. Speak naturally; F9 stops.";return;}
             if(IsTeacherRoute){await StartLiveLessonAsync();return;}
-            if(conversationWanted){if(lastHeard.Length>0){PauseConversationMicrophone();question.Text=lastHeard;await AskAsync();}else status.Text=dedicatedTeacher==false?"ChatGPT dictation is listening. Say your question and pause; Stop ChatGPT ends dictation.":"Listening. Say your question and pause; F9 stops.";return;}
+            if(conversationWanted){if(lastHeard.Length>0){PauseConversationMicrophone();question.Text=lastHeard;await AskAsync();}else status.Text=dedicatedTeacher==false?writtenProviderName+" dictation is listening. Say your question and pause; Stop "+writtenProviderName+" ends dictation.":"Listening. Say your question and pause; F9 stops.";return;}
             if (microphone != null) { await FinishRecordingAsync(true); return; }
             if (operation != null) return;
             StartConversation(); return;
@@ -448,10 +466,10 @@ namespace AccessibleGuitarTabReader
             question.Clear();
             try
             {
-                status.Text = dedicatedTeacher==false?"Asking ChatGPT. Please wait.":"Asking. Microphone off. " + ModelRoutingDescription();
+                status.Text = dedicatedTeacher==false?"Asking "+writtenProviderName+". Please wait.":"Asking. Microphone off. " + ModelRoutingDescription();
                 string result = await ask(input, infer.Checked, String.Join("\n", history.ToArray()), current.Token); current.Token.ThrowIfCancellationRequested();
                 if (closing || requestSerial!=writtenRequestSerial) return;
-                if (String.IsNullOrWhiteSpace(result)) throw new InvalidOperationException("ChatGPT returned no answer.");
+                if (String.IsNullOrWhiteSpace(result)) throw new InvalidOperationException(writtenProviderName+" returned no answer.");
                 lastAnswer = result; answer.Text = result; answer.Select(0, 0);
                 history.Add("Student: " + input + "\nGuide: " + result); if (history.Count > 10) history.RemoveAt(0);
                 status.Text = "Answer ready. You can ask a follow-up.";
@@ -481,7 +499,7 @@ namespace AccessibleGuitarTabReader
         {
             if (dedicatedTeacher==false || windowsVoice.Checked)
             {
-                status.Text = dedicatedTeacher==false?"Speaking the written ChatGPT answer with Windows voice. Stop ChatGPT stops it. Microphone off.":"Speaking with Windows voice. F9 stops it. Microphone off.";
+                status.Text = dedicatedTeacher==false?"Speaking the written "+writtenProviderName+" answer with Windows voice. Stop "+writtenProviderName+" stops it. Microphone off.":"Speaking with Windows voice. F9 stops it. Microphone off.";
                 await WindowsReaderVoice.SpeakAsync(text, token, speechSpeed.SelectedIndex*2);
                 if (!closing) status.Text = "Finished speaking. Ready for your next question.";
                 return;
@@ -646,7 +664,7 @@ namespace AccessibleGuitarTabReader
                     }); } catch(InvalidOperationException) { }
                 };
                 engine.SetInputToDefaultAudioDevice();engine.RecognizeAsync(RecognizeMode.Multiple);microphoneStatusTimer.Start();
-                status.Text=dedicatedTeacher==false?"ChatGPT dictation is listening. Pause to send. Stop ChatGPT ends dictation.":"Listening. Ask any question or follow up on the last answer. Pause when finished. F9 ends conversation; microphone pauses while the guide answers.";
+                status.Text=dedicatedTeacher==false?writtenProviderName+" dictation is listening. Pause to send. Stop "+writtenProviderName+" ends dictation.":"Listening. Ask any question or follow up on the last answer. Pause when finished. F9 ends conversation; microphone pauses while the guide answers.";
             }
             catch(Exception ex){conversationWanted=false;PauseConversationMicrophone();converse.Text=ConversationButtonText;status.Text="Could not start conversation: "+ex.Message;}
         }

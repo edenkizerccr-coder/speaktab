@@ -51,8 +51,9 @@ namespace AccessibleGuitarTabReader
     {
         internal const string SettingsHelp =
             "Press Alt+S in the Reader to open Settings. Press R for Reading, P for Playback and practice, " +
-            "C for ChatGPT, A for AI teacher, V for Voice control, K for Keyboard, or S for Saved readings. " +
+            "C for ChatGPT, Claude and Gemini, A for AI teacher, V for Voice control, K for Keyboard, S for Saved readings, W for the welcome guide, or L for Interface language. " +
             "With any first-level Settings group highlighted, Enter opens that group; Reading then selects Pitch-only reading. Right Arrow opens Help, the next top-level menu. " +
+            "For note names in either interface language, press Alt+S, then R, then M and choose Do, Re, Mi or C, D, E. " +
             "Inside an opened Settings group, Left and Right Arrow keep their usual submenu behavior. Help > Find a command is Alt+H, then F, or Ctrl+Alt+P. " +
             "After you open a setting dialog, its named control has focus. Press Tab to read what it does and Shift+Tab to return. " +
             "Tab to Apply or Save to confirm a change, or press Escape to cancel the dialog.";
@@ -68,7 +69,7 @@ namespace AccessibleGuitarTabReader
             settings.AccessibleDescription = "Enter opens a highlighted Settings group; Reading then selects Pitch-only reading. Right Arrow on the first-level Settings list opens Help, the next top-level menu. Help > Find a command is Alt+H, then F, or Ctrl+Alt+P.";
             var reading = new ToolStripMenuItem("&Reading");
             var sound = new ToolStripMenuItem("&Playback and practice");
-            var writtenChat = new ToolStripMenuItem("&ChatGPT");
+            var writtenChat = new ToolStripMenuItem("&ChatGPT, Claude and Gemini");
             var teacher = new ToolStripMenuItem("&AI teacher");
             var speech = new ToolStripMenuItem("&Voice control");
             settings.DropDownItems.AddRange(new ToolStripItem[] { reading, sound, writtenChat, teacher, speech });
@@ -95,6 +96,14 @@ namespace AccessibleGuitarTabReader
                 "Choose Off, Use written major key, or an explicit major tonic for Nashville numbers in this reading. Printed chord names remain beside the numbers. Use a chosen tonic when the source has no written major key.",
                 ShowNashvilleNumbers, inlineHelp: true);
             AddSetting(reading, navigate, "Skip Beat attributes", caption: "Skip &Beat attributes now");
+            var noteNames = NewMenuItem(AppLocale.Language == "it-IT"
+                ? "No&mi delle note... — Alt+S, poi R, poi M"
+                : "Note na&mes... — Alt+S, then R, then M", Keys.None, delegate { ChooseNoteNames(); });
+            noteNames.Name = "NoteNameStyle";
+            noteNames.AccessibleDescription = AppLocale.Language == "it-IT"
+                ? "Tasti del menu Alt+S, poi R, poi M. Scegli Do, Re, Mi o C, D, E per i nomi delle note nelle descrizioni. La scelta è indipendente dalla lingua dell'interfaccia."
+                : "Menu keys Alt+S, then R, then M. Choose Do, Re, Mi or C, D, E for note names in descriptions. This is independent of interface language.";
+            reading.DropDownItems.Add(noteNames);
 
             AddSetting(sound, playback, "Playback settings", caption: "Speed, tempo and instrument sound...");
             AddSettingsAction(sound, "Default speed, tempo and guitar options...",
@@ -124,6 +133,10 @@ namespace AccessibleGuitarTabReader
             acousticSource.Owner.Items.Remove(acousticSource);
             Disposed += delegate { acousticSource.Dispose(); };
             AddSetting(sound, playback, "Playback parts...");
+            var midiFootPedal = FindSettingCommand(playback, "MIDI foot pedal control...");
+            MoveToSettings(midiFootPedal);
+            midiFootPedal.AccessibleDescription = "Choose a MIDI input, select an action, then press Learn selected action and the pedal. Save to enable or disable pedal control. Ctrl+Alt+F7 opens this setting directly. Keyboard shortcuts stay available.";
+            sound.DropDownItems.Add(midiFootPedal);
             MoveToSettings(FindSettingCommand(playback, "Choose instrument sound..."));
 
             var localSetting = AddSetting(speech, voice, "Voice control settings", caption: "Local voice command settings");
@@ -132,11 +145,11 @@ namespace AccessibleGuitarTabReader
             MoveToSettings(teacherVoice);
             var teacherProfile = AddSetting(teacher, voice, "Teacher profile and spoken onboarding...");
             AddSetting(teacher, voice, "Add alternate lesson reference file...", caption: "Add lesson reference file");
-            var chatSpeech = AddSetting(writtenChat, voice, "Speak ChatGPT answers on/off");
-            var chatDictation = AddSetting(writtenChat, voice, "Restart ChatGPT dictation after replies", caption: "Restart ChatGPT dictati&on after replies");
-            chatModelSetting = AddSetting(writtenChat, chat, "Choose model", caption: "C&hoose ChatGPT model");
+            var chatSpeech = AddSetting(writtenChat, voice, "Speak ChatGPT answers on/off", caption: "S&peak written answers on/off");
+            var chatDictation = AddSetting(writtenChat, voice, "Restart ChatGPT dictation after replies", caption: "Restart written question dictati&on after replies");
+            chatModelSetting = AddSetting(writtenChat, chat, "Choose model", caption: "C&hoose written answer model");
             chatConnectSetting = AddSetting(writtenChat, chat, "Connect ChatGPT", caption: "Con&nect ChatGPT for questions and repair");
-            chatRefreshSetting = AddSetting(writtenChat, chat, "Refresh models", caption: "&Refresh ChatGPT models");
+            chatRefreshSetting = AddSetting(writtenChat, chat, "Refresh models", caption: "&Refresh selected answer models");
             var oldVoiceSettings = LegacyMenuDropDown.Attach(speech);
             oldVoiceSettings.Keep('L', localSetting);
             oldVoiceSettings.Keep('A', teacherSetting);
@@ -261,11 +274,11 @@ namespace AccessibleGuitarTabReader
                 case "Add alternate lesson reference file...": return "Choose an optional reference file for the current AI teacher lesson. Ctrl+Alt+F opens the same chooser. This does not start the teacher or its microphone.";
                 case "Choose AI voice": return "Choose the speaking voice for the optional conversational AI teacher. This is separate from naming the teacher in Teacher profile. Ctrl+Shift+K opens the provider access key; F8 starts the teacher.";
                 case "Teacher profile and spoken onboarding...": return "Tell the optional AI teacher about your instrument, experience and learning preferences. Complete the profile with the keyboard or spoken interview. AI teacher voice and key setup in this Settings group chooses the voice and microphone. F8 starts the teacher; F9 ends it.";
-                case "Speak ChatGPT answers on/off": return "Choose whether SpeakTab reads written ChatGPT replies aloud. F6 focuses the answer so you can read it with your screen reader or Braille display.";
+                case "Speak ChatGPT answers on/off": return "Choose whether SpeakTab reads written ChatGPT, Claude or Gemini replies aloud. F6 focuses the answer so you can read it with your screen reader or Braille display.";
                 case "Restart ChatGPT dictation after replies": return "Decide whether to reopen the microphone after a reply when you were already dictating. Leave off to start dictation yourself each time.";
-                case "Choose model": return "Choose an available model for written ChatGPT questions. The in-app repair window has its own model choice. Ctrl+Alt+M focuses the written question model.";
+                case "Choose model": return "Choose an available model for the selected ChatGPT, Claude or Gemini written-question service. Ctrl+Alt+J in the question window changes service; Ctrl+Alt+M focuses its model list. The in-app repair window has its own model choice.";
                 case "Connect ChatGPT": return "Sign in to your ChatGPT account for written questions and the default in-app score repair option. F4 opens the same connection. The live AI teacher uses a separate API key under Settings > AI teacher.";
-                case "Refresh models": return "Reload the models available to your connected ChatGPT account. This does not send a question or change the AI teacher.";
+                case "Refresh models": return "Reload models for the selected ChatGPT account, Claude API key or Gemini API key in the written-question window. This does not send a question or change the AI teacher.";
                 case "Customize keyboard shortcuts...": return "Review the command list and change editable shortcuts. Save the assignments to use them again. Alt+S, then K, then M opens the shortcut editor.";
                 case "Set up Braille for JAWS...": return "Install SpeakTab's music Braille script for JAWS 2026 or 2027. After setup, reopen SpeakTab. In a lesson, turn on Use computer Braille display if the cells do not display directly. NVDA users can choose their output table without running this JAWS setup.";
                 case "Show welcome guide at startup": return "Uncheck Show welcome guide at startup to go directly to the Reader on future launches. To read the introduction later, press Alt+S, then W in the Reader; Tab to Open welcome guide now and press Space.";

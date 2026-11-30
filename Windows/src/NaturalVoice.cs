@@ -107,7 +107,7 @@ namespace AccessibleGuitarTabReader
                     "\r\n\r\n" +
                     "TEACHER API KEY SETUP\r\nUse the OpenAI voice key dashboard below to create a provider API key. Ctrl+Shift+K opens the AI teacher setup dialog at the masked key field. In the same dialog, choose whether to remember the key, then Save or Cancel. Remember stores it securely for this Windows account; leaving Remember off keeps it for this session only and removes an older saved key. Ctrl+Alt+K opens the setup dialog at Save. Keep the key private. Saving it does not start the microphone or make a purchase." +
                     "\r\n\r\n" +
-                    "OTHER REPAIR PROVIDERS\r\nSome in-app repair windows also offer separate OpenAI or Claude API key modes. Choose the provider and model in that repair window. The written ChatGPT account connection and the AI teacher key do not automatically configure those modes. The Claude key setup button below opens provider instructions." +
+                    "OTHER REPAIR PROVIDERS\r\nSome in-app repair windows also offer separate OpenAI, Claude or Gemini API key modes. Choose the provider and model in that repair window. The written ChatGPT account connection and the AI teacher key do not automatically configure those modes. The Claude key setup button below opens provider instructions." +
                     "\r\n\r\n" +
                     "CHATGPT WEBSITE HANDOFF\r\nA prepared ChatGPT website request uses a separate browser session. Opening the handoff does not send a question or attach a file. Sign in and submit it on that website if you choose to use it." };
             var row = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 50 };

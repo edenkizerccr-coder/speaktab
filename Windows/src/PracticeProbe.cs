@@ -41,7 +41,8 @@ class PracticeProbe {
  }
  using(var r=ReaderProbeSetup.Create()){
  var top=r.MainMenuStrip.Items.Cast<ToolStripItem>().OfType<ToolStripMenuItem>().ToArray();
- Check(String.Join(",",top.Select(i=>i.Text.Replace("&","")).ToArray())=="File,Navigate,Playback,Practice,ChatGPT,Voice,Settings,Help","Practice is next to Playback and Settings precedes Help in the main menu order");
+ string topNames=String.Join(",",top.Select(i=>i.Text.Replace("&","")).ToArray());
+ Check(topNames=="File,Navigate,Playback,Practice,ChatGPT, Claude and Gemini,AI teacher,Voice control,Settings,Help","Practice is next to Playback and Settings precedes Help in the main menu order: "+topNames);
  var navigate=top.First(i=>i.Text.Replace("&","")=="Navigate");
  var navigationActions=navigate.DropDownItems.OfType<ToolStripMenuItem>().Select(i=>i.Text.Replace("&","")).ToArray();
  Check(new[]{"Previous position","Next position","First note group","Last note group"}.All(name=>navigationActions.Any(item=>item.StartsWith(name,StringComparison.Ordinal)))&&
@@ -49,16 +50,16 @@ class PracticeProbe {
        "Score movement remains in Navigate while explanation copy uses Ctrl+3, Ctrl+A, Ctrl+C");
  var practice=top.First(i=>i.Text.Replace("&","")=="Practice");
  Check(practice.AccessibleDescription.Contains("Alt R")&&practice.DropDownItems.OfType<ToolStripMenuItem>().Any(i=>i.Text.Replace("&","").StartsWith("Loop a measure range"))&&practice.DropDownItems.OfType<ToolStripMenuItem>().Any(i=>i.Text.Replace("&","").StartsWith("Set loop start"))&&practice.DropDownItems.OfType<ToolStripMenuItem>().Any(i=>i.Text.Replace("&","").StartsWith("Set loop end")),"Practice has Alt+R and both measure and beat loop routes");
- var voice=top.First(i=>i.Text.Replace("&","")=="Voice");
+ var voice=top.First(i=>i.Text.Replace("&","")=="Voice control");
  var assigned=(System.Collections.Generic.IEnumerable<ReaderShortcutAction>)Get(r,"readerShortcutActions");
  Check(new[]{Keys.Control|Keys.Alt|Keys.V,Keys.Control|Keys.Alt|Keys.R,Keys.Control|Keys.Alt|Keys.K}.All(key=>assigned.Any(i=>i.Key==key)),"AI voice, remember key and save setup shortcuts remain assigned after setup moves to Settings");
  var file=top.First(i=>i.Text.Replace("&","")=="File");
  var repair=file.DropDownItems.OfType<ToolStripMenuItem>().First(i=>i.Text.Replace("&","").StartsWith("PDF and score repair"));
- Check(top.First(i=>i.Text.Replace("&","")=="ChatGPT").DropDownItems.OfType<ToolStripMenuItem>().Any(i=>i.Text.Replace("&","")=="Refresh models")&&repair.DropDownItems.OfType<ToolStripMenuItem>().Any(i=>i.Text.Replace("&","").StartsWith("Review repair notes"))&&!file.DropDownItems.OfType<ToolStripMenuItem>().Any(i=>i.Text.Replace("&","").Contains("Acknowledge")),"Refresh models and repeatable repair-notes review have menu routes");
+ Check(top.First(i=>i.Text.Replace("&","")=="ChatGPT, Claude and Gemini").DropDownItems.OfType<ToolStripMenuItem>().Any(i=>i.Text.Replace("&","")=="Refresh models")&&repair.DropDownItems.OfType<ToolStripMenuItem>().Any(i=>i.Text.Replace("&","").StartsWith("Review repair notes"))&&!file.DropDownItems.OfType<ToolStripMenuItem>().Any(i=>i.Text.Replace("&","").Contains("Acknowledge")),"Refresh models and repeatable repair-notes review have menu routes");
  r.Size=new System.Drawing.Size(1000,700);r.Show();Application.DoEvents();r.PerformLayout();r.MainMenuStrip.PerformLayout();
  var split=(Form)Get(r,"chatWindow");
  split.Width=500;split.Show(r);Application.DoEvents();r.PerformLayout();r.MainMenuStrip.PerformLayout();
- Check(r.MainMenuStrip.Width>=r.ClientSize.Width-20&&top.All(i=>i.Placement==ToolStripItemPlacement.Main),"All eight menus stay on the full-width bar with chat open at minimum window size");
+ Check(r.MainMenuStrip.Width>=r.ClientSize.Width-20&&top.All(i=>i.Placement==ToolStripItemPlacement.Main),"All nine menus stay on the full-width bar with chat open at minimum window size");
  Call(r,"ShowTutorials");var tutorial=(TutorialsForm)Get(r,"tutorialsForm");
  Check(tutorial!=null&&tutorial.Visible&&r.Enabled&&r.MainMenuStrip.Enabled,"Tutorial stays open without blocking the main menus");
  Call(r,"ShowTutorials");Check(Object.ReferenceEquals(tutorial,Get(r,"tutorialsForm")),"Help reuses the open tutorial instead of stacking windows");tutorial.Close();

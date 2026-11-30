@@ -208,6 +208,14 @@ namespace AccessibleGuitarTabReader {
    return new Dictionary<string,object>{{"model",model},{"max_tokens",8192},{"system",InstructionsFor(request)},{"messages",new object[]{new Dictionary<string,object>{{"role","user"},{"content",blocks.ToArray()}}}}};
   }
   static readonly HttpClient Http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false}){Timeout=Timeout.InfiniteTimeSpan,MaxResponseContentBufferSize=8*1024*1024};
+  public static Task<string> SendProviderAsync(int provider,string key,string model,RepairAttachment a,string question,CancellationToken token,string effort){
+   if(provider==3){
+    if(!String.IsNullOrEmpty(effort))throw new ArgumentException("Use the model default effort for Gemini repair.");
+    return GeminiAiClient.RepairAsync(key,model,a,"File: "+a.Name+"\nUser request: "+question,InstructionsFor(question),token);
+   }
+   if(provider!=1&&provider!=2)throw new ArgumentException("Choose a repair provider.");
+   return SendApiAsync(provider==1,key,model,a,question,token,effort);
+  }
   public static Task<string> SendApiAsync(bool claude,string key,string model,RepairAttachment a,string question,CancellationToken token){return SendApiAsync(claude,key,model,a,question,token,null);}
   public static async Task<string> SendApiAsync(bool claude,string key,string model,RepairAttachment a,string question,CancellationToken token,string effort){
    if(String.IsNullOrWhiteSpace(key))throw new ArgumentException("Enter the selected provider's API key.");if(String.IsNullOrWhiteSpace(model))throw new ArgumentException("Load or enter a model with file/vision support.");

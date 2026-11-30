@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -37,6 +37,7 @@ namespace AccessibleGuitarTabReader
             if (args.Length > 0 && args[0] == "--install-speaktab-update") { Environment.Exit(SpeakTabUpdates.Install(args)); return; }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            AppLocale.LoadPreference();
             ReaderForm form = new ReaderForm();
             if (args.Length > 0 && File.Exists(args[0]))
             {
@@ -304,8 +305,8 @@ namespace AccessibleGuitarTabReader
             };
             mainChat.SpeechMuteChanged += value => AnnounceReaderStatus(value ? "ChatGPT speech silenced." : "ChatGPT speech resumed.");
             chatWindow = new Form {
-                Text = "SpeakTab - Written ChatGPT questions",
-                AccessibleName = "Written ChatGPT questions",
+                Text = "SpeakTab - Written " + mainChat.WrittenServiceName + " questions",
+                AccessibleName = "Written " + mainChat.WrittenServiceName + " questions",
                 StartPosition = FormStartPosition.CenterParent,
                 ClientSize = new Size(800, 660),
                 MinimumSize = new Size(480, 420),
@@ -314,7 +315,7 @@ namespace AccessibleGuitarTabReader
             };
             chatWindow.Controls.Add(mainChat);
             mainChat.ConversationTabChanged += written => {
-                string title = written ? "Written ChatGPT questions" : "AI teacher";
+                string title = written ? "Written " + mainChat.WrittenServiceName + " questions" : "AI teacher";
                 chatWindow.Text = "SpeakTab - " + title;
                 chatWindow.AccessibleName = title;
                 if (written && !mainChat.FocusingWrittenQuestion)
@@ -324,7 +325,7 @@ namespace AccessibleGuitarTabReader
             {
                 if (args.CloseReason != CloseReason.UserClosing) return;
                 args.Cancel = true;
-                mainChat.StopConversation();
+                mainChat.CloseChat();
                 ReturnToReading();
             };
             chatWindow.KeyDown += async delegate(object sender, KeyEventArgs args)
@@ -483,6 +484,7 @@ namespace AccessibleGuitarTabReader
             mainChat.StatusChanged+=text=>{if(!IsDisposed){AnnounceReaderStatus(text);}};
             FormClosing += OnFormClosing;
             LoadPracticePreferences();
+            InitializeMidiFootPedalControl();
         }
 
         private static Label NewLabel(string text)
@@ -700,6 +702,7 @@ namespace AccessibleGuitarTabReader
             var practice = AddPracticeMenu(menu);
             var chat=new ToolStripMenuItem("&ChatGPT");
             chat.DropDownItems.Add(NewMenuItem("&Open or hide written ChatGPT questions",Keys.Control|Keys.Shift|Keys.C,async delegate{await HandleChatShortcut(Keys.Control|Keys.Shift|Keys.C);}));
+            chat.DropDownItems.Add(NewMenuItem("Choose answer service (&J)",Keys.Control|Keys.Alt|Keys.J,async delegate{await HandleChatShortcut(Keys.Control|Keys.Alt|Keys.J);}));
             chat.DropDownItems.Add(NewMenuItem("&Connect ChatGPT",Keys.F4,async delegate{await HandleChatShortcut(Keys.F4);}));
             chat.DropDownItems.Add(NewMenuItem("&Refresh models",Keys.None,async delegate{ShowChatWindow();await mainChat.RefreshModelsAsync();}));
             chat.DropDownItems.Add(NewMenuItem("&Focus ChatGPT question",Keys.F5,async delegate{await HandleChatShortcut(Keys.F5);}));
@@ -761,6 +764,9 @@ namespace AccessibleGuitarTabReader
             playback.DropDownItems.Add(NewMenuItem("Choose instrument sound...",Keys.None,delegate{ShowPlaybackSettings(true);}));
             playback.DropDownItems.Add(NewMenuItem("Play&back parts...",Keys.None,delegate{ChoosePlaybackParts();}));
             playback.DropDownItems.Add(NewMenuItem("Play checked parts (&M)",Keys.None,delegate{PlayCheckedParts(false);}));
+            var midiFootPedal = NewMenuItem("&MIDI foot pedal control...", Keys.Control | Keys.Alt | Keys.F7,
+                delegate { ShowMidiFootPedalSettings(); });
+            playback.DropDownItems.Add(midiFootPedal);
             AddNavigationSoundOptions(playback);
             menu.Items.Add(chat);menu.Items.Add(voiceMenu);menu.Items.Add(help);
             var scoreInformationMenu = NewMenuItem("Score information", Keys.Control | Keys.Shift | Keys.I, delegate { ShowScoreInformation(); });
@@ -800,6 +806,8 @@ namespace AccessibleGuitarTabReader
             ShortcutAccess.Menus(menu.Items,"");
             OrganizeFileMenu(file, navigate);
             AddReaderSettingsMenu(menu, navigate, playback, practice, voiceMenu, chat, help);
+            readerShortcutActions.Single(a => Object.ReferenceEquals(a.Item, midiFootPedal)).Id =
+                "Settings > Playback and practice > MIDI foot pedal control...";
             var referenceSettings = FindSettingCommand(
                 FindSettingCommand(menu.Items.OfType<ToolStripMenuItem>().Single(item => item.Text.Replace("&", "") == "Settings"), "AI teacher"),
                 "Add lesson reference file...");
@@ -868,6 +876,8 @@ namespace AccessibleGuitarTabReader
             scoreInformationMenu.Text = "Score information (&K)";
             ShortcutAccess.Menus(menu.Items, "");
             ExplainReaderMenus(menu.Items, "");
+            chat.Text = "&ChatGPT, Claude and Gemini";
+            chat.AccessibleDescription = "Written questions and score repair with ChatGPT, Claude or Gemini. Alt+C opens this menu. Ctrl+Alt+J opens the question window and chooses the answer service. F5 focuses the question and F6 reads the answer.";
             foreach (var action in readerShortcutActions.Where(a => keyboard.DropDownItems.Contains(a.Item)))
                 action.Id = "Help > Keyboard > " + VoiceControlNames.Legacy(action.Item.Text.Replace("&", ""));
             readerShortcutActions.Single(a => Object.ReferenceEquals(a.Item, customizeKeys)).Id =
@@ -969,11 +979,11 @@ namespace AccessibleGuitarTabReader
                 { "Practice > Save current practice position", "Remember the current musical place in the saved reading." },
                 { "Practice > Automatic speed-increase status", "Report the current automatic loop speed and progression without changing it." },
                 { "Practice > Stop automatic playback speed increases", "Stop future automatic speed increases while the current loop and playback keep running at the present speed. Default shortcut: Ctrl+Shift+8; if customized, use the shortcut shown with this action." },
-                { "ChatGPT", "Open written questions, read answers and control their audio. Account and model settings are under Settings > ChatGPT." },
+                { "ChatGPT", "Open written questions with ChatGPT, Claude or Gemini, read answers and control their audio. Account and model settings are under Settings > ChatGPT, Claude and Gemini." },
                 { "ChatGPT > Open or hide written ChatGPT questions", "Open the typed question and written answer tab. If that tab is already open, return to the score. Ctrl+Shift+C does the same." },
                 { "ChatGPT > Focus written question", "Focus the typed question. Press Enter from that field to send it. F5 does the same." },
                 { "ChatGPT > Read full written answer", "Focus the full written answer after it arrives. F6 does the same." },
-                { "ChatGPT > ChatGPT connection status", "Read the current ChatGPT account connection for written questions. Ctrl+Alt+C does the same." },
+                { "ChatGPT > Answer service status", "Read the current selected answer service status. Ctrl+Alt+C does the same." },
                 { "ChatGPT > Temporarily silence ChatGPT speech", "Stop written ChatGPT answer audio temporarily without changing the saved read-aloud choice." },
                 { "ChatGPT > Resume ChatGPT speech", "Allow written ChatGPT answer audio again when read-aloud is enabled." },
                 { "ChatGPT > Replay written answer", "Replay the last written ChatGPT answer when one is available. F7 replays the answer in the selected conversation." },
@@ -987,7 +997,7 @@ namespace AccessibleGuitarTabReader
                 { "Voice control > Voice control window", "Open local spoken-command controls and microphone status without starting listening." },
                 { "Playback > Silence or resume playback announcements", "Quiet or restore automatic music playback announcements without changing music, ChatGPT or the AI teacher. F12 does the same." },
                 { "Settings", "Choose reading, playback, ChatGPT, AI teacher, local Voice control and keyboard settings in separate groups." },
-                { "Settings > ChatGPT", "Connect the account, choose a written-answer model and set written ChatGPT speech or dictation preferences." },
+                { "Settings > ChatGPT, Claude and Gemini", "Connect ChatGPT or choose Claude or Gemini in the question window, choose a written-answer model, and set written-answer speech or dictation preferences." },
                 { "Settings > AI teacher", "Set the live teacher key, Remember choice, voice and microphone in one Save or Cancel dialog; manage its profile and lesson reference." },
                 { "Settings > AI teacher > Add reference file...", "Ctrl+Alt+F opens the same Add reference file picker as File > Manage reference file. It accepts a separate tab, score, chord or lyric file for comparison." },
                 { "Settings > Voice control", "Configure the local spoken-command microphone and wake phrase." },
@@ -1133,6 +1143,7 @@ namespace AccessibleGuitarTabReader
                 case Keys.F7:
                 case Keys.F8:
                 case Keys.Control | Keys.Alt | Keys.M:
+                case Keys.Control | Keys.Alt | Keys.J:
                 case Keys.Control | Keys.Alt | Keys.C:
                 case Keys.Control | Keys.Alt | Keys.I:
                 case Keys.Control | Keys.Alt | Keys.T:
@@ -1160,7 +1171,7 @@ namespace AccessibleGuitarTabReader
             { if(await HandleChatShortcut(e.KeyData)){e.SuppressKeyPress=true;return;} }
             if (e.KeyCode == Keys.Escape)
             {
-                if(chatWindow.Visible){mainChat.StopConversation();ReturnToReading();e.SuppressKeyPress=true;return;}
+                if(chatWindow.Visible){mainChat.CloseChat();ReturnToReading();e.SuppressKeyPress=true;return;}
                 StopPlayback();
                 e.Handled = true;
                 return;
@@ -1335,6 +1346,7 @@ namespace AccessibleGuitarTabReader
         private string ShortPositionForDisplay(int globalIndex)
         {
             string description=CurrentReaderPosition(globalIndex);
+            if(AppLocale.Language=="it-IT")return CompactPairsActive?description.Replace("\r\n","; "):description;
             if(beatChart!=null&&!String.IsNullOrWhiteSpace(beatChart.Beats[globalIndex].LyricText)){
                 var step=beatChart.Beats[globalIndex];string lyric=step.LyricText;
                 string navigation=NavigationLyric(step);
@@ -2108,14 +2120,21 @@ namespace AccessibleGuitarTabReader
             customTuningBox.Enabled = false;
             sourceBox.ReadOnly = true;
             sourceBox.AccessibleName = displayName +
-                (structuredScore ? " score summary, read only" :
-                chart.SourceInstrumentName == "Harmonica" ? " harmonica tab text, read only" : " chord chart text, read only");
-            sourceBox.AccessibleDescription = "Read this source text or score summary with a screen reader such as JAWS or NVDA, or a Braille display. Press Control N to paste another tab.";
+                (AppLocale.Language == "it-IT"
+                    ? structuredScore ? " riepilogo dello spartito, sola lettura" :
+                        chart.SourceInstrumentName == "Harmonica" ? " tablatura per armonica, sola lettura" :
+                            " tabella degli accordi, sola lettura"
+                    : structuredScore ? " score summary, read only" :
+                        chart.SourceInstrumentName == "Harmonica" ? " harmonica tab text, read only" : " chord chart text, read only");
+            sourceBox.AccessibleDescription = AppLocale.Language == "it-IT"
+                ? "Leggi il testo della fonte o il riepilogo con JAWS, NVDA o un display Braille. Ctrl+N prepara una nuova tablatura."
+                : "Read this source text or score summary with a screen reader such as JAWS or NVDA, or a Braille display. Press Control N to paste another tab.";
             sourceBox.Text = NormalizeNewlines(InAppRemediation.ScoreSummaryWithoutRepairNotes(beatChart));
             sourceBox.Modified = false;
             RebuildMeasureChoices(0);
-            Text = displayName + " - " + ReaderTitle;
-            if (!String.IsNullOrWhiteSpace(chart.SelectedPartName)) Text = displayName + " - " + chart.SelectedPartName + " - " + ReaderTitle;
+            Text = displayName + " - " + (AppLocale.Language == "it-IT" ? "Lettore SpeakTab" : ReaderTitle);
+            if (!String.IsNullOrWhiteSpace(chart.SelectedPartName)) Text = displayName + " - " + chart.SelectedPartName + " - " +
+                (AppLocale.Language == "it-IT" ? "Lettore SpeakTab" : ReaderTitle);
             introLabel.Text = builtInDreams
                 ? "Practice demo is ready. Use Left and Right Arrow for beats across all measures; Ctrl+Right jumps to the next measure."
                 : structuredScore
@@ -2130,13 +2149,31 @@ namespace AccessibleGuitarTabReader
                 (eventList.Items.Count > 0 ? eventList.Items[0].ToString() : "No positions found.") +
                 " Ctrl+3 opens the explanation. Ctrl+PageDown: next measure; Ctrl+PageUp: previous; Ctrl+G: measure number." +
                 (!String.IsNullOrWhiteSpace(InAppRemediation.WithoutReadingNotice(chart.ImportNotice)) ? " Press Ctrl+R to review import coverage." : String.Empty);
+            if (AppLocale.Language == "it-IT")
+            {
+                introLabel.Text = displayName + " pronto. Freccia sinistra e destra scorrono la musica; Ctrl+Freccia destra passa alla battuta successiva." +
+                    (String.IsNullOrWhiteSpace(chart.SelectedPartName) ? "" : " Parte musicale: " + chart.SelectedPartName + ".") +
+                    (chart.AvailablePartNames != null && chart.AvailablePartNames.Count > 1
+                        ? " Ctrl+T sceglie una delle " + chart.AvailablePartNames.Count + " parti leggibili." : "");
+                statusBox.Text = displayName + " pronto. " +
+                    (eventList.Items.Count > 0 ? eventList.Items[0].ToString() : "Nessuna posizione trovata.") +
+                    " Ctrl+3 apre la spiegazione; Ctrl+PageDown passa alla battuta successiva, Ctrl+PageUp alla precedente; Ctrl+G sceglie una battuta." +
+                    (!String.IsNullOrWhiteSpace(InAppRemediation.WithoutReadingNotice(chart.ImportNotice))
+                        ? " Ctrl+R mostra la copertura dell'importazione." : String.Empty);
+            }
             if (chart.SourceInstrumentName == "Harmonica" && chart.TimingIsInferred)
-                statusBox.Text += " Tab timing is inferred: one practice beat per hole symbol.";
+                statusBox.Text += AppLocale.Language == "it-IT"
+                    ? " La scansione della tablatura è stimata: un movimento di prova per simbolo di foro."
+                    : " Tab timing is inferred: one practice beat per hole symbol.";
             if (chart.SourceInstrumentName == "Harmonica" && chart.ImportNotice.IndexOf("Unsupported", StringComparison.OrdinalIgnoreCase) >= 0)
-                statusBox.Text += " Unsupported tab symbols have no assigned sound; Ctrl+R explains.";
+                statusBox.Text += AppLocale.Language == "it-IT"
+                    ? " I simboli di tablatura non supportati non hanno un suono assegnato; Ctrl+R spiega."
+                    : " Unsupported tab symbols have no assigned sound; Ctrl+R explains.";
             if (chart.AvailablePartNames.Count > 1)
-                statusBox.Text += " Reading " + chart.SelectedPartName +
-                    ". Press Ctrl+T to choose which part to read.";
+                statusBox.Text += AppLocale.Language == "it-IT"
+                    ? " Parte letta: " + chart.SelectedPartName + ". Ctrl+T sceglie un'altra parte."
+                    : " Reading " + chart.SelectedPartName +
+                        ". Press Ctrl+T to choose which part to read.";
             if(chart.PdfTotalPages>0 && chart.PdfReadPages<chart.PdfTotalPages){string coverage="PARTIAL PDF IMPORT: Read "+chart.PdfReadPages+" of "+chart.PdfTotalPages+" pages. Review the source summary with Ctrl+1. Ctrl+Shift+B reports missing music.";introLabel.Text=coverage;statusBox.Text=coverage;lastImportProblem=coverage;}
             if (guitarPro || IsGuitarProPath("score" + (savedSourceExtension ?? extension)))
             {
@@ -2828,9 +2865,13 @@ namespace AccessibleGuitarTabReader
                 string tabName = !String.IsNullOrWhiteSpace(currentPath)
                     ? Path.GetFileNameWithoutExtension(currentPath)
                     : document.Title == "Untitled tablature" ? "Pasted tab" : document.Title;
-                Text = tabName + " - " + ReaderTitle;
+                Text = tabName + " - " + (AppLocale.Language == "it-IT" ? "Lettore SpeakTab" : ReaderTitle);
                 lastImportProblem = null;
-                statusBox.Text = tabName + " is ready. " + document.Events.Count + " tab note groups in " + document.MeasureCount + " measures. Use Left and Right Arrow to continue through all measures. Beat labels are estimated from text spacing, not written timing.";
+                statusBox.Text = AppLocale.Language == "it-IT"
+                    ? tabName + " pronto. " + document.Events.Count + " gruppi di note in tablatura in " +
+                        document.MeasureCount + " battute. Freccia sinistra e destra scorrono le battute. " +
+                        "Le etichette dei movimenti sono stimate dalla spaziatura del testo, non dal ritmo scritto."
+                    : tabName + " is ready. " + document.Events.Count + " tab note groups in " + document.MeasureCount + " measures. Use Left and Right Arrow to continue through all measures. Beat labels are estimated from text spacing, not written timing.";
                 if (textTuningNotice.Length > 0) statusBox.Text += " " + textTuningNotice;
                 if (!String.IsNullOrWhiteSpace(correctionNotice))
                     statusBox.Text += " " + correctionNotice;
@@ -3451,7 +3492,7 @@ namespace AccessibleGuitarTabReader
             {
                 result.AppendLine("# " + beatChart.Title);
                 if (!String.IsNullOrWhiteSpace(beatChart.SelectedPartName))
-                    result.AppendLine("Part: " + beatChart.SelectedPartName + ".");
+                    result.AppendLine((AppLocale.Language == "it-IT" ? "Parte: " : "Part: ") + beatChart.SelectedPartName + ".");
                 bool hasNamedChords = false;
                 bool hasStringFrets = false;
                 foreach (BeatStep step in beatChart.Beats)
@@ -3469,7 +3510,8 @@ namespace AccessibleGuitarTabReader
                 }
                 else
                 {
-                    AppendReadingOpening(result,false);
+                    if (AppLocale.Language == "it-IT") result.AppendLine(ItalianOpeningScoreSignatures(false));
+                    else AppendReadingOpening(result,false);
                     result.AppendLine();
                     AppendShortScoreReading(result);
                 }
@@ -3477,9 +3519,14 @@ namespace AccessibleGuitarTabReader
             else
             {
                 result.AppendLine("# " + document.Title);
-                result.AppendLine("Sounding open-string pitches, high to low: " + TuningText(openMidiNotes));
+                result.AppendLine(AppLocale.Language == "it-IT"
+                    ? "Corde a vuoto, dalla più acuta alla più grave: " +
+                        String.Join(", ", openMidiNotes.Select(ItalianMusicReadout.NoteName).ToArray())
+                    : "Sounding open-string pitches, high to low: " + TuningText(openMidiNotes));
                 if (textTuningNotice.Length > 0) result.AppendLine(textTuningNotice);
-                result.AppendLine(document.Events.Count + " tab note groups, " + document.MeasureCount + " measures");
+                result.AppendLine(AppLocale.Language == "it-IT"
+                    ? document.Events.Count + " gruppi di note in tablatura, " + document.MeasureCount + " battute"
+                    : document.Events.Count + " tab note groups, " + document.MeasureCount + " measures");
                 result.AppendLine();
                 int precedingMeasure = -1;
                 foreach (TabEvent tabEvent in document.Events)
@@ -3487,7 +3534,7 @@ namespace AccessibleGuitarTabReader
                     string description=FormatPracticePosition(document.Events.IndexOf(tabEvent));
                     if(tabEvent.Measure!=precedingMeasure){
                         precedingMeasure=tabEvent.Measure;
-                        result.AppendLine().AppendLine("## Measure " + precedingMeasure);
+                        result.AppendLine().AppendLine((AppLocale.Language == "it-IT" ? "## Battuta " : "## Measure ") + precedingMeasure);
                     }
                     description=System.Text.RegularExpressions.Regex.Replace(description,@"^Measure \d+, ","");
                     description=System.Text.RegularExpressions.Regex.Replace(description,@"^beat ([0-9.]+)\.","Beat $1");
@@ -3745,7 +3792,9 @@ namespace AccessibleGuitarTabReader
                 }
                 customTuningBox.Text = String.Join(" ", values);
                 tuningBox.SelectedIndex = 3;
-                textTuningNotice = "Tuning follows the printed string labels. Octaves are inferred near standard guitar tuning; Ctrl+4 opens Tuning and offers a separate playback setting.";
+                textTuningNotice = AppLocale.Language == "it-IT"
+                    ? "L'accordatura segue le etichette stampate delle corde. Le ottave sono stimate vicino all'accordatura standard della chitarra; Ctrl+4 apre l'accordatura per la riproduzione."
+                    : "Tuning follows the printed string labels. Octaves are inferred near standard guitar tuning; Ctrl+4 opens Tuning and offers a separate playback setting.";
             }
             else
             {
@@ -3755,12 +3804,23 @@ namespace AccessibleGuitarTabReader
                 if(writtenTuning!=null)
                 {
                     customTuningBox.Text=String.Join(" ",writtenTuning.Select(note=>NoteName(note).Replace(" sharp ","#").Replace(" ","")).ToArray());
-                    tuningBox.SelectedIndex=3; textTuningNotice=writtenNotice+" Ctrl+4 opens Tuning and offers a separate playback setting.";
+                    tuningBox.SelectedIndex=3;
+                    textTuningNotice=(AppLocale.Language=="it-IT"
+                        ? writtenNotice.StartsWith("Written string pitch names were retained.",StringComparison.Ordinal)
+                            ? "I nomi scritti delle corde sono stati conservati. Le ottave mancanti sono stimate vicino all'accordatura standard della chitarra a sei corde, dalla corda 1 alla 6; verifica il registro."
+                            : "Le altezze scritte delle corde e le ottave esplicite sono state conservate, dalla corda 1 alla " + writtenTuning.Length + "."
+                        : writtenNotice) +
+                        (AppLocale.Language=="it-IT" ? " Ctrl+4 apre l'accordatura per la riproduzione."
+                            : " Ctrl+4 opens Tuning and offers a separate playback setting.");
                 }
                 else if(parsed.HasPrintedStringNumbers)
-                    textTuningNotice = "Printed string numbers identify strings, not their tuning. Preview currently uses standard guitar tuning; Ctrl+4 opens Tuning so you can enter a user-provided tuning for playback.";
+                    textTuningNotice = AppLocale.Language == "it-IT"
+                        ? "I numeri stampati identificano le corde, non la loro accordatura. L'anteprima usa l'accordatura standard; Ctrl+4 permette di inserire un'accordatura fornita dall'utente per la riproduzione."
+                        : "Printed string numbers identify strings, not their tuning. Preview currently uses standard guitar tuning; Ctrl+4 opens Tuning so you can enter a user-provided tuning for playback.";
             }
-            if (textCapo > 0) textTuningNotice += " Printed capo: fret " + textCapo + ". Fret numbers are read relative to the capo; preview pitches include it.";
+            if (textCapo > 0) textTuningNotice += AppLocale.Language == "it-IT"
+                ? " Capotasto stampato al tasto " + textCapo + ". I numeri dei tasti sono relativi al capotasto; le altezze dell'anteprima lo includono."
+                : " Printed capo: fret " + textCapo + ". Fret numbers are read relative to the capo; preview pitches include it.";
         }
 
         private bool TryGetTuning(out int[] notes, out string error)

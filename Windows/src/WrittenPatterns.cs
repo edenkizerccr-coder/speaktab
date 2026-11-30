@@ -21,6 +21,39 @@ namespace AccessibleGuitarTabReader {
   }
  }
  public static class WrittenPatterns {
+  internal static string ItalianPatternName(string value) {
+   return Regex.Replace(value??String.Empty,@"^Written strumming pattern (\d+)$","Schema di pennate $1",RegexOptions.IgnoreCase);
+  }
+  internal static string DescribeItalian(WrittenPattern pattern) {
+   var result=new StringBuilder(ItalianPatternName(pattern.Name)); // Preserve source headings; translate only the generated default.
+   result.Append("\r\nGriglia dei conteggi scritta: ").Append(pattern.CountGrid);
+   bool aligned=pattern.Counts.Length==pattern.Directions.Length;
+   result.Append(aligned
+    ?"\r\nOgni pennata scritta corrisponde, in ordine, alla griglia dei conteggi."
+    :"\r\nIl testo non stabilisce il tempo di ogni pennata. L'ordine qui sotto è quello stampato; non si inventano pennate o pause mancanti.");
+   for(int i=0;i<pattern.Directions.Length;i++)
+    result.Append("\r\n").Append(aligned?"Conteggio "+(pattern.Counts[i]=="and"?"e":pattern.Counts[i]):"Pennata "+(i+1))
+     .Append(": pennata verso ").Append(pattern.Directions[i]=='D'?"il basso":"l'alto").Append(".");
+   result.Append("\r\nQuesto è uno schema scritto nella fonte, non un conteggio di pratica in quattro tempi. Segui la posizione indicata dalla fonte; SpeakTab non lo assegna a un singolo movimento.");
+   return result.ToString();
+  }
+  internal static string DescribePickingItalian(string value) {
+   string result=value;
+   var terms=new[]{
+    new[]{"Written bridge picking pattern","Schema di pizzicato vicino al ponticello scritto nella fonte"},
+    new[]{"Written picking pattern","Schema di pizzicato scritto nella fonte"},
+    new[]{"Source says 6/8. Printed order below; exact note lengths and right-hand fingers are not supplied by this instruction.","La fonte indica 6/8. Segue l'ordine stampato; questa istruzione non specifica la durata esatta delle note né le dita della mano destra."},
+    new[]{"Step 1: Bass note. The bass string depends on the chord; this instruction does not name it.","Passo 1: nota di basso. La corda dipende dall'accordo; questa istruzione non la nomina."},
+    new[]{"Use only where the source assigns this pattern. This does not add notes or exact playback timing to the chord chart.","Usa lo schema solo dove lo indica la fonte. Questo non aggiunge note né una scansione esatta alla tabella degli accordi."}
+   };
+   foreach(var term in terms)result=result.Replace(term[0],term[1]);
+   return Regex.Replace(result,@"Step (\d+): String (\d+)\.","Passo $1: corda $2.",RegexOptions.IgnoreCase);
+  }
+  internal static string ItalianStrokeCue(string cue) {
+   if(cue=="Downstrum")return "pennata verso il basso";
+   if(cue=="Upstrum")return "pennata verso l'alto";
+   return cue; // Unknown marks are source data.
+  }
   internal static IEnumerable<string> StrokeCues(string marks) {
    foreach(string mark in (marks??String.Empty).Split(';')) {
     switch(mark.Trim()) {
@@ -71,28 +104,38 @@ namespace AccessibleGuitarTabReader {
  public sealed class WrittenPatternsForm:EscapeDialog {
   public WrittenPatternsForm(string source):this(source,null) {}
   public WrittenPatternsForm(string source,BeatChart chart) {
-   Text="Written guitar patterns";AccessibleName=Text;Size=new Size(850,650);MinimumSize=new Size(600,400);StartPosition=FormStartPosition.CenterParent;Font=new Font("Segoe UI",11);
+   bool italian=AppLocale.Language=="it-IT";
+   Text=italian?"Schemi per chitarra scritti nella fonte":"Written guitar patterns";AccessibleName=Text;Size=new Size(850,650);MinimumSize=new Size(600,400);StartPosition=FormStartPosition.CenterParent;Font=new Font("Segoe UI",11);
    var layout=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(12),ColumnCount=1,RowCount=4};layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,140));layout.RowStyles.Add(new RowStyle(SizeType.Percent,100));layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));Controls.Add(layout);
-   layout.Controls.Add(new Label{Text="Choose a written picking or strumming pattern, or a fret-tab position. Chord names alone are not a pattern.",AutoSize=true},0,0);
-   var list=new ListBox{Dock=DockStyle.Fill,AccessibleName="Written patterns and picked tab positions",HorizontalScrollbar=true};layout.Controls.Add(list,0,1);
-   var detail=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,AccessibleName="Written pattern explanation",AccessibleRole=AccessibleRole.Text};layout.Controls.Add(detail,0,2);
+   layout.Controls.Add(new Label{Text=italian?"Scegli uno schema di pizzicato o pennate scritto nella fonte, oppure una posizione di tablatura. I nomi degli accordi da soli non indicano uno schema.":"Choose a written picking or strumming pattern, or a fret-tab position. Chord names alone are not a pattern.",AutoSize=true},0,0);
+   var list=new ListBox{Dock=DockStyle.Fill,AccessibleName=italian?"Schemi scritti e posizioni della tablatura":"Written patterns and picked tab positions",HorizontalScrollbar=true};layout.Controls.Add(list,0,1);
+   var detail=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,AccessibleName=italian?"Spiegazione dello schema scritto":"Written pattern explanation",AccessibleRole=AccessibleRole.Text};layout.Controls.Add(detail,0,2);
    var answers=new List<string>();
    if(chart!=null)foreach(var beat in chart.Beats) {
     if(String.IsNullOrWhiteSpace(beat.WrittenStroke))continue;
     var time=Regex.Match(beat.SpokenText??"",@"\bbeat\s+\d+(?:\.\d+)?(?:\s+(?:and|e|a))?\b",RegexOptions.IgnoreCase);
-    string location="Measure "+beat.Bar+", "+(time.Success?time.Value:"beat "+beat.Beat);
-    string cue=String.Join("; ",WrittenPatterns.StrokeCues(beat.WrittenStroke).Distinct());
+    string location=italian?"Battuta "+beat.Bar+", movimento "+(time.Success?StaffNotation.NumericBeatLabel(time.Value).Substring(5):beat.Beat.ToString()):"Measure "+beat.Bar+", "+(time.Success?time.Value:"beat "+beat.Beat);
+    string cue=String.Join("; ",(italian?WrittenPatterns.StrokeCues(beat.WrittenStroke).Select(WrittenPatterns.ItalianStrokeCue):WrittenPatterns.StrokeCues(beat.WrittenStroke)).Distinct());
     list.Items.Add(location+" — "+cue);
     answers.Add(location+"\r\n"+cue+".");
    }
-   foreach(var p in WrittenPatterns.Read(source)){list.Items.Add("Strumming: "+p.Name);answers.Add(p.Describe());}
-   foreach(string picking in WrittenPatterns.ReadPicking(source)){list.Items.Add(picking.Split(new[]{'\r','\n'})[0]);answers.Add(picking);}
+   foreach(var p in WrittenPatterns.Read(source)){list.Items.Add((italian?"Pennate: "+WrittenPatterns.ItalianPatternName(p.Name):"Strumming: "+p.Name));answers.Add(italian?WrittenPatterns.DescribeItalian(p):p.Describe());}
+   foreach(string picking in WrittenPatterns.ReadPicking(source)){string answer=italian?WrittenPatterns.DescribePickingItalian(picking):picking;list.Items.Add(answer.Split(new[]{'\r','\n'})[0]);answers.Add(answer);}
    TabDocument tab=TabParser.Parse(source);
-   foreach(var e in tab.Events){list.Items.Add("Picking tab, measure "+e.Measure+", position "+e.Number);answers.Add(e.SpokenText+"\r\n"+e.Detail+"\r\nPrinted string/fret order. Text spacing alone does not establish exact rhythm or right-hand fingers.");}
+   foreach(var e in tab.Events){
+    if(!italian){list.Items.Add("Picking tab, measure "+e.Measure+", position "+e.Number);answers.Add(e.SpokenText+"\r\n"+e.Detail+"\r\nPrinted string/fret order. Text spacing alone does not establish exact rhythm or right-hand fingers.");continue;}
+    string location="Tablatura, battuta "+e.Measure+", posizione "+e.Number;
+    list.Items.Add(location);
+    var description=new StringBuilder(location+" (ritmo stimato).");
+    if(e.IsRest)description.Append("\r\nPausa.");
+    else if(e.Frets!=null)for(int s=0;s<e.Frets.Length;s++)if(e.Frets[s]>=0)description.Append("\r\nCorda ").Append(s+1).Append(", tasto ").Append(e.Frets[s]).Append(".");
+    description.Append("\r\nL'ordine di corde e tasti è quello stampato. La spaziatura del testo, da sola, non stabilisce il ritmo esatto né le dita della mano destra.");
+    answers.Add(description.ToString());
+   }
    list.SelectedIndexChanged+=delegate {if(list.SelectedIndex>=0)detail.Text=answers[list.SelectedIndex];};
    list.KeyDown+=delegate(object sender,KeyEventArgs e){if(e.KeyCode==Keys.Enter){detail.Focus();detail.Select(0,0);e.SuppressKeyPress=true;}};
-   if(list.Items.Count>0)list.SelectedIndex=0;else{list.Enabled=false;detail.Text="No explicit bass/string picking instruction, written stroke, count-and-D/U pattern or six-line fret tab was found in this source. A chord chart is not a pattern. For a copied webpage, save/copy the lesson's pattern as well as its chord chart. Images and video-only patterns are not read by this text-pattern view.";}
-   var close=new Button{Text="&Close",AutoSize=true,DialogResult=DialogResult.Cancel,AccessibleName="Close written patterns"};layout.Controls.Add(close,0,3);CancelButton=close;Shown+=delegate{if(list.Enabled)list.Focus();else detail.Focus();};
+   if(list.Items.Count>0)list.SelectedIndex=0;else{list.Enabled=false;detail.Text=italian?"La fonte non contiene istruzioni esplicite di pizzicato sulle corde, pennate scritte, uno schema di conteggi e pennate o una tablatura a sei righe. Una tabella di accordi non è uno schema. Per una pagina web copiata, salva anche lo schema della lezione. Questa vista testuale non legge schemi presenti solo in immagini o video.":"No explicit bass/string picking instruction, written stroke, count-and-D/U pattern or six-line fret tab was found in this source. A chord chart is not a pattern. For a copied webpage, save/copy the lesson's pattern as well as its chord chart. Images and video-only patterns are not read by this text-pattern view.";}
+   var close=new Button{Text=italian?"&Chiudi":"&Close",AutoSize=true,DialogResult=DialogResult.Cancel,AccessibleName=italian?"Chiudi gli schemi scritti":"Close written patterns"};layout.Controls.Add(close,0,3);CancelButton=close;Shown+=delegate{if(list.Enabled)list.Focus();else detail.Focus();};
   }
  }
 }

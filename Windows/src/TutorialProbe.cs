@@ -32,7 +32,7 @@ class TutorialProbe
                 TutorialsForm.Lessons[40].Contains("Ctrl+N") &&
                 TutorialsForm.Lessons[40].Contains("Ctrl+Enter"),
                 "Harmonica reading topic names its import shortcuts");
-            Check(TutorialsForm.Lessons[9].Contains("Markdown")&&TutorialsForm.Lessons[10].Contains("provisional reading")&&TutorialsForm.Lessons[11].Contains("ChatGPT repair inside SpeakTab")&&TutorialsForm.Lessons[11].Contains("Correct previous ChatGPT result")&&TutorialsForm.Lessons[12].Contains("Ctrl+Shift+C")&&!TutorialsForm.Lessons[12].Contains("Convert original file"),"Guided lessons keep PDF repair together and written questions focused on text answers");
+            Check(TutorialsForm.Lessons[9].Contains("Markdown")&&TutorialsForm.Lessons[10].Contains("provisional reading")&&TutorialsForm.Lessons[11].Contains("ChatGPT saved connection, Claude API key or Gemini API key in Repair assistant")&&TutorialsForm.Lessons[11].Contains("Correct previous ChatGPT result")&&TutorialsForm.Lessons[12].Contains("Ctrl+Shift+C")&&TutorialsForm.Lessons[12].Contains("Ctrl+Alt+J")&&!TutorialsForm.Lessons[12].Contains("Convert original file"),"Guided lessons keep PDF repair together and written questions focused on text answers");
             Check(TutorialsForm.Lessons.All(s => s.Length > 350 && s.Contains("What to do")), "All guided lessons include full task instructions");
             Check(TutorialsForm.Lessons[1].Contains("Alt+R") && TutorialsForm.Lessons[1].Contains("Practice"), "Practice lesson names its menu access");
             Check(TutorialsForm.Lessons[3].Contains("estimated positions") && TutorialsForm.Lessons[3].Contains("1.25"), "Timing lesson explains inferred beat positions");
@@ -50,7 +50,7 @@ class TutorialProbe
                 !TutorialsForm.Lessons[11].Contains("Alt+X") &&
                 TutorialsForm.Lessons[11].Contains("Ctrl+O") &&
                 TutorialsForm.Lessons[11].Contains("Alt+T: Read available PDF text") &&
-                TutorialsForm.Lessons[11].Contains("Alt+A: Open ChatGPT repair") &&
+                TutorialsForm.Lessons[11].Contains("Alt+A: Open in-app AI repair") &&
                 TutorialsForm.Lessons[11].Contains("Alt+W: Prepare ChatGPT website") &&
                 TutorialsForm.Lessons[11].Contains("F2") &&
                 TutorialsForm.Lessons[11].Contains("Read downloaded sheet music") &&

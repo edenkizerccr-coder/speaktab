@@ -157,6 +157,18 @@ public sealed class ComposerEntrySession {
     }
     public static string Position(ComposerDocument score, ComposerContext context) {
         var part = score.Parts.First(p => p.Id == context.PartId);
+        if (AppLocale.Language == "it-IT") {
+            string staffName = !ComposerInstruments.GrandStaff(part)
+                ? AppLocale.Text("composer.staff.single.choice", "Single staff (staff 1)")
+                : part.Kind == "Harp"
+                    ? AppLocale.Text(context.Staff == 2 ? "composer.staff.lower.harp" : "composer.staff.upper.harp",
+                        context.Staff == 2 ? "Lower harp staff (staff 2)" : "Upper harp staff (staff 1)")
+                    : AppLocale.Text(context.Staff == 2 ? "composer.staff.lower.piano" : "composer.staff.upper.piano",
+                        context.Staff == 2 ? "Lower piano staff (staff 2)" : "Upper piano staff (staff 1)");
+            return String.Format(CultureInfo.InvariantCulture,
+                AppLocale.Text("composer.entry.position", "{0}, measure {1}, beat {2}, {3}, rhythm line {4}"),
+                part.Name, context.Measure, context.Beat.ToString("0.########", CultureInfo.InvariantCulture), staffName, context.Voice);
+        }
         return part.Name + ", measure " + context.Measure + ", beat " + context.Beat.ToString("0.########", CultureInfo.InvariantCulture) +
             ", " + ComposerInstruments.StaffNames(part)[Math.Min(context.Staff-1,ComposerInstruments.StaffNames(part).Length-1)] +
             ", rhythm line " + context.Voice;

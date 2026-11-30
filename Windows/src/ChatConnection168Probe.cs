@@ -49,22 +49,31 @@ internal static class ChatConnection168Probe
                 var chat = Child(menu, "ChatGPT");
                 var items = chat.DropDownItems.OfType<ToolStripMenuItem>().ToArray();
                 string[] labels = {
-                    "Open or hide written ChatGPT questions", "Focus written question",
-                    "Read full written answer", "ChatGPT connection status",
-                    "Temporarily silence ChatGPT speech", "Resume ChatGPT speech",
+                    "Open or hide written AI questions", "Focus written question",
+                    "Read full written answer", "Answer service status",
+                    "Temporarily silence written answer speech", "Resume written answer speech",
                     "Replay written answer"
                 };
                 char[] letters = { 'O', 'F', 'E', 'N', 'L', 'U', 'Y' };
-                Check(items.Length == labels.Length && Mnemonic(chat) == 'C',
-                    "ChatGPT menu has seven written-question actions under Alt+C");
+                Check(Plain(chat) == "ChatGPT, Claude and Gemini" && items.Length >= labels.Length && Mnemonic(chat) == 'C',
+                    "ChatGPT, Claude and Gemini menu preserves Alt+C and written-question actions");
                 for (int i = 0; i < labels.Length; i++)
-                    Check(Plain(items[i]).StartsWith(labels[i], StringComparison.Ordinal) &&
-                        Mnemonic(items[i]) == letters[i] &&
-                        (items[i].AccessibleDescription ?? "").Contains("Menu keys Alt C, then " + letters[i]),
+                {
+                    var action = items.Single(item => Plain(item).StartsWith(labels[i], StringComparison.Ordinal));
+                    Check(Mnemonic(action) == letters[i] &&
+                        (action.AccessibleDescription ?? "").Contains("Menu keys Alt C, then " + letters[i]),
                         "Written ChatGPT action and menu route: " + labels[i]);
-                Check(ShowsKey(items[0], "Ctrl+Shift+C") && ShowsKey(items[1], "F5") &&
-                    ShowsKey(items[2], "F6") && ShowsKey(items[3], "Ctrl+Alt+C") &&
-                    ShowsKey(items[6], "F7"), "Written ChatGPT shortcuts remain visible");
+                }
+                Check(ShowsKey(items.Single(item => Plain(item).StartsWith(labels[0], StringComparison.Ordinal)), "Ctrl+Shift+C") &&
+                    ShowsKey(items.Single(item => Plain(item).StartsWith(labels[1], StringComparison.Ordinal)), "F5") &&
+                    ShowsKey(items.Single(item => Plain(item).StartsWith(labels[2], StringComparison.Ordinal)), "F6") &&
+                    ShowsKey(items.Single(item => Plain(item).StartsWith(labels[3], StringComparison.Ordinal)), "Ctrl+Alt+C") &&
+                    ShowsKey(items.Single(item => Plain(item).StartsWith(labels[6], StringComparison.Ordinal)), "F7"),
+                    "Written ChatGPT shortcuts remain visible");
+                var chooseService = items.Single(item => Plain(item).StartsWith("Choose answer service", StringComparison.Ordinal));
+                Check(Mnemonic(chooseService) == 'J' && ShowsKey(chooseService, "Ctrl+Alt+J") &&
+                    (chooseService.AccessibleDescription ?? "").Contains("Menu keys Alt C, then J"),
+                    "ChatGPT, Claude and Gemini have a direct, discoverable service choice");
 
                 var teacherMenu = Child(menu, "AI teacher");
                 var teacherItems = teacherMenu.DropDownItems.OfType<ToolStripMenuItem>().ToArray();
@@ -105,7 +114,7 @@ internal static class ChatConnection168Probe
                 Check(Mnemonic(settings) == 'S' && Mnemonic(chatSettings) == 'C' &&
                     Mnemonic(teacherSettings) == 'A' && Mnemonic(voiceSettings) == 'V',
                     "Settings has separate ChatGPT, AI teacher and Voice control groups");
-                var chooseSetting = Child(chatSettings.DropDownItems, "Choose ChatGPT model");
+                var chooseSetting = Child(chatSettings.DropDownItems, "Choose written answer model");
                 var connectSetting = Child(chatSettings.DropDownItems, "Connect ChatGPT for questions and repair");
                 var setupSetting = Child(teacherSettings.DropDownItems, "AI teacher voice and key setup");
                 Check(Mnemonic(chooseSetting) == 'H' && Mnemonic(connectSetting) == 'N' &&

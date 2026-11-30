@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text.RegularExpressions;
 namespace AccessibleGuitarTabReader {
  public sealed partial class ReaderForm {
   private bool explicitFullBeatDetails;
@@ -15,43 +16,51 @@ namespace AccessibleGuitarTabReader {
    // deliberately enters this same control with the person's chosen style.
    if(!selectedStyleExplanationFocus)explicitFullBeatDetails=true;
    bool full=explicitFullBeatDetails||(!conciseReading&&!CompactPairsActive);
-   detailBox.AccessibleName=explicitFullBeatDetails?"Beat attributes":full?"Full description of current beat":CompactPairsActive?"Compact string-fret explanation":"Concise explanation of current notes";
+   detailBox.AccessibleName=AppLocale.Language=="it-IT"
+    ?explicitFullBeatDetails?"Dettagli del movimento":full?"Descrizione completa del movimento corrente":CompactPairsActive?"Spiegazione compatta di corde e tasti":"Spiegazione concisa delle note correnti"
+    :explicitFullBeatDetails?"Beat attributes":full?"Full description of current beat":CompactPairsActive?"Compact string-fret explanation":"Concise explanation of current notes";
    if(full){string text=FullBeatDescription(SelectedGlobalIndex());if(detailBox.Text!=text)detailBox.Text=text;}
   }
   private string FullBeatDescription(int index) {
    if(index<0||index>=PositionCount())return String.Empty;
+   bool italian=AppLocale.Language=="it-IT";
    bool concise=conciseReading,compact=compactReading;
    var lines=new List<string>();
    try {
     conciseReading=false;compactReading=false;
     for(int i=TimeStart(index);i<=TimeEnd(index);i++){
-     foreach(string line in FormatPracticePosition(i).Split(new[]{"\r\n","\n"},StringSplitOptions.RemoveEmptyEntries))
+     foreach(string line in (italian?FormatItalianPracticePosition(i):FormatPracticePosition(i)).Split(new[]{"\r\n","\n"},StringSplitOptions.RemoveEmptyEntries))
       if(!lines.Contains(line))lines.Add(line);
      if(beatChart!=null && String.IsNullOrEmpty(beatChart.Beats[i].LyricWordContext) &&
         (IsGuitarProPath(currentPath??"") || IsGuitarProPath("score"+savedSourceExtension))){
       string word=GuitarProLyricWords.Infer(beatChart,i);
-      if(word!=null && !lines.Contains("Likely word: "+word+"."))lines.Add("Likely word: "+word+".");
+      string probable=(italian?"Parola probabile: ":"Likely word: ")+word+".";
+      if(word!=null && !lines.Contains(probable))lines.Add(probable);
      }
      if(beatChart!=null&&!String.IsNullOrWhiteSpace(beatChart.Beats[i].LyricWordContext))
       foreach(string line in beatChart.Beats[i].LyricWordContext.Split(new[]{"\r\n","\n"},StringSplitOptions.RemoveEmptyEntries))
-       if(!lines.Contains(line))lines.Add(line);
+       if(!lines.Contains(italian?ItalianLyricContext(line):line))lines.Add(italian?ItalianLyricContext(line):line);
     }
    } finally {conciseReading=concise;compactReading=compact;}
    var text=new StringBuilder();
-   if(TimeStart(index)==0) {
+   if(italian&&TimeStart(index)==0) {
+    string opening=ItalianOpeningScoreSignatures();
+    if(opening.Length>0)text.Append(opening).Append(".\r\n");
+   }
+   else if(TimeStart(index)==0) {
     string opening=OpeningScoreSignatures();
     if(opening.Length>0)text.Append(opening).Append(".\r\n");
    }
-   text.Append(ReaderBeatText(String.Join("\r\n", lines)));
+   text.Append(italian?String.Join("\r\n",lines):ReaderBeatText(String.Join("\r\n", lines)));
    if(beatChart==null){AppendOpeningSourcePatterns(text,index);return text.ToString();}
    var current=beatChart.Beats[index];double now=current.PlaybackQuarter;
    var through=beatChart.Beats.Take(TimeEnd(index)+1).ToList();
    var pedal=through.LastOrDefault(b=>!String.IsNullOrWhiteSpace(b.PedalState));
-   if(pedal!=null)text.Append("\r\nCurrent pedal: ").Append(ReaderNotation(pedal.PedalState)).Append(".");
+   if(pedal!=null)text.Append(italian?"\r\nPedale corrente: ":"\r\nCurrent pedal: ").Append(italian?ItalianPedalState(ReaderNotation(pedal.PedalState)):ReaderNotation(pedal.PedalState)).Append(".");
    var notation=beatChart.Beats.Skip(TimeStart(index)).Take(TimeEnd(index)-TimeStart(index)+1)
-    .Select(b => ReaderNotation(b.NotationContext))
+    .Select(b => italian?ItalianNotationContext(ReaderNotation(b.NotationContext),b.CurrentWrittenKeySignature):ReaderNotation(b.NotationContext))
     .Where(s=>!String.IsNullOrWhiteSpace(s)).Distinct().ToArray();
-   if(notation.Length>0)text.Append("\r\nWritten context: ").Append(String.Join("; ",notation)).Append(".");
+   if(notation.Length>0)text.Append(italian?"\r\nContesto scritto: ":"\r\nWritten context: ").Append(String.Join("; ",notation)).Append(".");
    var tuplets=beatChart.Beats.Skip(TimeStart(index)).Take(TimeEnd(index)-TimeStart(index)+1)
     .SelectMany(b=>b.PlaybackNotes.Where(n=>n.TupletActual>0&&n.TupletNormal>0&&n.TupletActual!=n.TupletNormal)
      .Select(n=>n.TupletActual+":"+n.TupletNormal)
@@ -59,10 +68,10 @@ namespace AccessibleGuitarTabReader {
       .Select(r=>r.TupletActual+":"+r.TupletNormal)))
     .Distinct().ToArray();
    foreach(string ratio in tuplets)
-    if(!lines.Any(line=>line.IndexOf("tuplet "+ratio,StringComparison.OrdinalIgnoreCase)>=0))
-     text.Append("\r\nTuplet context: ").Append(ratio).Append(".");
+    if(!lines.Any(line=>line.IndexOf(italian?"gruppo irregolare "+ratio:"tuplet "+ratio,StringComparison.OrdinalIgnoreCase)>=0))
+     text.Append(italian?"\r\nGruppo irregolare: ":"\r\nTuplet context: ").Append(ratio).Append(".");
    if(beatChart.TimingIsInferred||now<0) {
-    text.Append("\r\nTiming is unverified; continuing notes and rests are not inferred.");
+    text.Append(italian?"\r\nLa scansione ritmica non è verificata; non si deducono note o pause prolungate.":"\r\nTiming is unverified; continuing notes and rests are not inferred.");
     AppendBeatPerformance(text,index);
     AppendOpeningSourcePatterns(text,index);
     return text.ToString();
@@ -78,30 +87,34 @@ namespace AccessibleGuitarTabReader {
      if(beatChart.Beats.Any(b=>b.PlaybackQuarter>earlier.PlaybackQuarter+0.000001&&b.PlaybackQuarter<=now+0.000001&&b.PlaybackNotes.Any(n=>!n.Tie&&SameContextNote(n,note))))continue;
      string key=note.Midi+"|"+note.SourceStaff+"|"+note.SourceVoice+"|"+note.StringIndex;
      if(!seen.Add(key))continue;
-     string label=note.StringIndex>=0?"String "+(note.StringIndex+1)+": ":StaffNotation.Label(beatChart,current.Bar,note.SourceStaff,note.SourceVoice);
+     string label=note.StringIndex>=0?(italian?"Corda ":"String ")+(note.StringIndex+1)+": ":italian?ItalianContextStaffLabel(note.SourceStaff,note.SourceVoice):StaffNotation.Label(beatChart,current.Bar,note.SourceStaff,note.SourceVoice);
      string fingering="";
      if(note.StringIndex>=0&&earlier.Frets!=null&&note.StringIndex<earlier.Frets.Length&&earlier.Frets[note.StringIndex]>=0)
-      fingering=earlier.Frets[note.StringIndex]==0?", open":", fret "+earlier.Frets[note.StringIndex];
+      fingering=earlier.Frets[note.StringIndex]==0?(italian?", a vuoto":", open"):(italian?", tasto ":", fret ")+earlier.Frets[note.StringIndex];
      bool writtenTie=beatChart.Beats.Skip(TimeStart(index)).Take(TimeEnd(index)-TimeStart(index)+1).Any(b=>b.PlaybackNotes.Any(n=>n.Tie&&SameContextNote(n,note)));
-     continuing.Add(label+ReadingPitch(note,true)+fingering+", held from measure "+earlier.Bar+", "+duration.ToString("0.###",CultureInfo.InvariantCulture)+" beats total"+(writtenTie?", tied":"")+".");
+     continuing.Add(italian
+      ?label+ItalianMusicReadout.PitchLabel(ReadingPitch(note))+", "+ItalianMusicReadout.Duration(note)+fingering+", tenuta dalla battuta "+earlier.Bar+", durata sonora totale "+ItalianQuarterUnits(duration)+(writtenTie?", con legatura di valore":"")+"."
+      :label+ReadingPitch(note,true)+fingering+", held from measure "+earlier.Bar+", "+duration.ToString("0.###",CultureInfo.InvariantCulture)+" beats total"+(writtenTie?", tied":"")+".");
     }
     foreach(var rest in earlier.PlaybackRests) {
      if(rest.Duration<=0||earlier.PlaybackQuarter+rest.Duration<=now+0.000001)continue;
      string key="rest|"+rest.SourceStaff+"|"+rest.SourceVoice;
-     if(seen.Add(key))continuing.Add(StaffNotation.Label(beatChart,current.Bar,rest.SourceStaff,rest.SourceVoice)+"written rest continuing from measure "+earlier.Bar+"; total "+rest.Duration.ToString("0.###",CultureInfo.InvariantCulture)+" quarter-note beats.");
+     if(seen.Add(key))continuing.Add(italian
+      ?ItalianContextStaffLabel(rest.SourceStaff,rest.SourceVoice)+ItalianMusicReadout.Duration(rest)+" che continua dalla battuta "+earlier.Bar+"; durata totale "+ItalianQuarterUnits(rest.Duration)+"."
+      :StaffNotation.Label(beatChart,current.Bar,rest.SourceStaff,rest.SourceVoice)+"written rest continuing from measure "+earlier.Bar+"; total "+rest.Duration.ToString("0.###",CultureInfo.InvariantCulture)+" quarter-note beats.");
     }
    }
    if(continuing.Count>0) {
     string heldText=String.Join("\r\n",continuing.ToArray());
-    text.Append("\r\nStill in progress at this position:\r\n")
-     .Append(ReaderBeatText(heldText));
+    text.Append(italian?"\r\nAncora in corso in questa posizione:\r\n":"\r\nStill in progress at this position:\r\n")
+     .Append(italian?heldText:ReaderBeatText(heldText));
    }
    bool currentChord=beatChart.Beats.Skip(TimeStart(index)).Take(TimeEnd(index)-TimeStart(index)+1).Any(b=>!String.IsNullOrWhiteSpace(b.ChordName));
    if(!currentChord) {
     var chord=beatChart.Beats.Take(TimeStart(index)).LastOrDefault(b=>!String.IsNullOrWhiteSpace(b.ChordName));
-    if(chord!=null)text.Append("\r\nLast written chord: ").Append(chord.ChordName)
+    if(chord!=null)text.Append(italian?"\r\nUltimo accordo scritto: ":"\r\nLast written chord: ").Append(chord.ChordName)
      .Append(NashvilleForChord(beatChart.Beats.IndexOf(chord),chord.ChordName))
-     .Append(" (measure ").Append(chord.Bar).Append(").");
+     .Append(italian?" (battuta ":" (measure ").Append(chord.Bar).Append(").");
    }
    AppendBeatPerformance(text,index);
    AppendOpeningSourcePatterns(text,index);
@@ -118,15 +131,18 @@ namespace AccessibleGuitarTabReader {
    if(sourcePatternChart!=beatChart || !String.Equals(sourcePatternText,source,StringComparison.Ordinal)) {
     sourcePatternChart=beatChart;sourcePatternText=source;
     var patterns=new List<string>();
-    foreach(var pattern in WrittenPatterns.Read(source))patterns.Add(pattern.Describe().Trim());
-    foreach(var picking in WrittenPatterns.ReadPicking(source))patterns.Add(picking.Trim());
+    foreach(var pattern in WrittenPatterns.Read(source))patterns.Add(AppLocale.Language=="it-IT"?WrittenPatterns.DescribeItalian(pattern):pattern.Describe().Trim());
+    foreach(var picking in WrittenPatterns.ReadPicking(source))patterns.Add(AppLocale.Language=="it-IT"?WrittenPatterns.DescribePickingItalian(picking.Trim()):picking.Trim());
     sourcePatternSummary=String.Join("\r\n\r\n",patterns.Distinct(StringComparer.OrdinalIgnoreCase));
    }
    if(!String.IsNullOrWhiteSpace(sourcePatternSummary))
-    text.Append("\r\nWritten source pattern, shown at the opening position: The source has not assigned this guidance to the selected beat or part.\r\n")
+    text.Append(AppLocale.Language=="it-IT"
+      ?"\r\nSchema scritto nella fonte, mostrato all'inizio: la fonte non assegna questa indicazione al battito o alla parte selezionati.\r\n"
+      :"\r\nWritten source pattern, shown at the opening position: The source has not assigned this guidance to the selected beat or part.\r\n")
      .Append(sourcePatternSummary);
   }
   private void AppendBeatPerformance(StringBuilder text,int index) {
+   if(AppLocale.Language=="it-IT"){AppendItalianBeatPerformance(text,index);return;}
    var step=beatChart.Beats[index];
    var performance=new List<string>();
    string existing=text.ToString();
@@ -177,6 +193,88 @@ namespace AccessibleGuitarTabReader {
    }
    if(performance.Count>0)
     text.Append("\r\nPerformance information:\r\n").Append(String.Join("\r\n",performance));
+  }
+  private string ItalianContextStaffLabel(string staff,string voice) {
+   if(!showStaffAndVoiceLabels)return String.Empty;
+   if(String.IsNullOrWhiteSpace(staff))return String.IsNullOrWhiteSpace(voice)?String.Empty:"Voce "+voice+": ";
+   return "Pentagramma "+staff+(String.IsNullOrWhiteSpace(voice)?": ":", voce "+voice+": ");
+  }
+  private static string ItalianQuarterUnits(double value) {
+   return value.ToString("0.###",CultureInfo.InvariantCulture)+(Math.Abs(value-1)<0.000001?" semiminima":" semiminime");
+  }
+  private static string ItalianLyricContext(string line) {
+   string result=Regex.Replace(line,@"^Verse ([^:]+): ","Strofa $1: ",RegexOptions.IgnoreCase);
+   result=Regex.Replace(result,@"^Text line ([^:]+): ","Riga di testo $1: ",RegexOptions.IgnoreCase);
+   result=Regex.Replace(result,@"Complete word: ","Parola completa: ",RegexOptions.IgnoreCase);
+   return Regex.Replace(result,@"\(printed syllable here: (.*?)\)","(sillaba stampata qui: $1)",RegexOptions.IgnoreCase);
+  }
+  private static string ItalianPedalState(string value) {
+   if(String.Equals(value,"pedal released",StringComparison.OrdinalIgnoreCase))return "rilasciato";
+   if(String.Equals(value,"sustain pedal held",StringComparison.OrdinalIgnoreCase))return "pedale di risonanza abbassato";
+   if(String.Equals(value,"Pedal continuing",StringComparison.OrdinalIgnoreCase))return "pedale ancora abbassato";
+   var match=Regex.Match(value??String.Empty,@"^Pedal continuing on staff (.+)$",RegexOptions.IgnoreCase);
+   return match.Success?"pedale ancora abbassato sul rigo "+match.Groups[1].Value:ItalianNotationContext(value);
+  }
+  private static string ItalianNotationContext(string value,string keySignature=null) {
+   if(String.IsNullOrWhiteSpace(value))return value;
+   string result=value;
+   var terms=new[]{
+    new[]{@"\bContinuing dynamic on staff (\d+)","Dinamica ancora in corso sul rigo $1"},
+    new[]{@"\bContinuing trill on staff (\d+)","Trillo ancora in corso sul rigo $1"},
+    new[]{@"\bContinuing (crescendo|diminuendo) on staff (\d+)","$1 ancora in corso sul rigo $2"},
+    new[]{@"\bkey signature\b","armatura di chiave"},
+    new[]{@"\blast written dynamic\b","ultima dinamica scritta"},
+    new[]{@"\bprinted octave shift up, size (\d+) on staff (\d+)","spostamento d'ottava scritto verso l'alto, ampiezza $1 sul rigo $2"},
+    new[]{@"\bprinted octave shift down, size (\d+) on staff (\d+)","spostamento d'ottava scritto verso il basso, ampiezza $1 sul rigo $2"},
+    new[]{@"\bhairpin in progress\b","forcella in corso"},
+    new[]{@"\bStaff (\d+)\b","Rigo $1"},
+    new[]{@"\bstaff (\d+)\b","rigo $1"},
+    new[]{@"\bvoice (\d+)\b","voce $1"},
+    new[]{@"\bdynamic\b","dinamica"},
+    new[]{@"\btrill begins\b","inizio del trillo"},
+    new[]{@"\btrill ends\b","fine del trillo"},
+    new[]{@"\bornament notes are not synthesized\b","le note dell'ornamento non vengono sintetizzate"},
+    new[]{@"\bin progress\b","in corso"},
+    new[]{@"\bbegins\b","inizia"},
+    new[]{@"\bends\b","termina"},
+    new[]{@"\binstrument transposition\b","trasposizione dello strumento"},
+    new[]{@"\binstrument\b","strumento"}
+   };
+   foreach(var term in terms)result=Regex.Replace(result,term[0],term[1],RegexOptions.IgnoreCase);
+   if(!String.IsNullOrWhiteSpace(keySignature))result=result.Replace(keySignature,ItalianMusicReadout.KeySignature(keySignature));
+   return result;
+  }
+  private void AppendItalianBeatPerformance(StringBuilder text,int index) {
+   var step=beatChart.Beats[index];var performance=new List<string>();string existing=text.ToString();
+   if(!String.IsNullOrWhiteSpace(step.CurrentWrittenKeySignature)&&existing.IndexOf("armatura di chiave",StringComparison.OrdinalIgnoreCase)<0&&existing.IndexOf("Tonalità scritta",StringComparison.OrdinalIgnoreCase)<0)
+    performance.Add("Armatura di chiave: "+ItalianMusicReadout.KeySignature(step.CurrentWrittenKeySignature)+".");
+   if(step.WrittenMeterNumerator>0&&step.WrittenMeterDenominator>0) {
+    string meter=step.WrittenMeterNumerator+"/"+step.WrittenMeterDenominator;
+    if(existing.IndexOf("indicazione di tempo: "+meter,StringComparison.OrdinalIgnoreCase)<0)
+     performance.Add("Indicazione di tempo: "+meter+".");
+   }
+   if(!beatChart.TimingIsInferred&&step.PlaybackQuarter>=0) {
+    var tempo=beatChart.PlaybackTempos.Where(t=>t.Bpm>0&&t.Quarter>=0&&t.Quarter<=step.PlaybackQuarter+0.000001)
+     .OrderBy(t=>t.Quarter).LastOrDefault();
+    if(tempo!=null)performance.Add("Tempo della partitura qui: "+tempo.Bpm.ToString("0.##",CultureInfo.InvariantCulture)+" BPM.");
+   }
+   var measure=beatChart.PlaybackMeasures.FirstOrDefault(m=>m.FirstStep<=index&&index<m.AfterStep);
+   if(measure!=null) {
+    if(measure.RepeatStart)performance.Add("La ripetizione inizia in questa battuta.");
+    if(measure.RepeatEnd)performance.Add("La ripetizione termina dopo questa battuta. Suona la sezione ripetuta "+measure.RepeatCount+" volte.");
+    if(measure.EndingPasses.Count>0)performance.Add("Finale alternativo per il passaggio "+String.Join(", ",measure.EndingPasses)+".");
+    var form=measure.Form;
+    if(form!=null) {
+     if(form.Segno!=null)performance.Add("Segno in questa battuta.");
+     if(form.Coda!=null)performance.Add("Coda in questa battuta.");
+     if(form.DaCapo)performance.Add("Da Capo in questa battuta.");
+     if(form.DalSegno!=null)performance.Add("Dal Segno in questa battuta.");
+     if(form.ToCoda!=null)performance.Add("Al Coda in questa battuta.");
+     if(form.Fine)performance.Add("Fine in questa battuta.");
+     if(form.Unresolved)performance.Add("Il salto scritto richiede un'interpretazione manuale.");
+    }
+   }
+   if(performance.Count>0)text.Append("\r\nInformazioni sull'esecuzione:\r\n").Append(String.Join("\r\n",performance));
   }
   private static bool SameContextNote(PlaybackNote a,PlaybackNote b) {
    return a.Midi==b.Midi&&a.SourceStaff==b.SourceStaff&&a.SourceVoice==b.SourceVoice&&a.StringIndex==b.StringIndex;

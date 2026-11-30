@@ -167,7 +167,8 @@ namespace AccessibleGuitarTabReader
                 string direct = (item.ShortcutKeys == System.Windows.Forms.Keys.None ?
                     item.ShortcutKeyDisplayString : new KeysConverter().ConvertToString(item.ShortcutKeys)) ?? "";
                 string description = item.AccessibleDescription ?? "";
-                const string routePrefix = "Menu keys ";
+                string routePrefix = description.IndexOf("Tasti del menu ", StringComparison.OrdinalIgnoreCase) >= 0
+                    ? "Tasti del menu " : "Menu keys ";
                 int mark = description.IndexOf(routePrefix, StringComparison.OrdinalIgnoreCase);
                 string menuKeys = "";
                 if (mark >= 0)
@@ -175,7 +176,7 @@ namespace AccessibleGuitarTabReader
                     string route = description.Substring(mark + routePrefix.Length);
                     int end = route.IndexOf(". ", StringComparison.Ordinal);
                     if (end >= 0) route = route.Substring(0, end);
-                    menuKeys = route.Replace("Alt ", "Alt+").Replace(", then ", ",").TrimEnd('.');
+                    menuKeys = route.Replace("Alt ", "Alt+").Replace(", then ", ",").Replace(", poi ", ",").TrimEnd('.');
                 }
                 string keys = direct;
                 if (!String.IsNullOrWhiteSpace(menuKeys) &&

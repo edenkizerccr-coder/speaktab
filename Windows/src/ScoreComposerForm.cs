@@ -18,7 +18,7 @@ internal sealed class ComposerAppliedScoreList : ListBox {
     public Action<string> Announce;
     public int ReadingMeasure { get { return readingMeasure; } }
     public ComposerEvent ReadingEvent { get { return SelectedIndex>=0&&SelectedIndex<rows.Count?rows[SelectedIndex]:null; } }
-    public ComposerAppliedScoreList(){AccessibleName="Applied score reading";AccessibleDescription="Music already added. Left and Right Arrow move between written positions. Up and Down Arrow move between simultaneous notes or staves. Ctrl+Page Down and Ctrl+Page Up move by measure. Ctrl+P plays the applied score.";HorizontalScrollbar=true;IntegralHeight=false;}
+    public ComposerAppliedScoreList(){AccessibleName=AppLocale.Text("composer.applied.name","Applied score reading");AccessibleDescription=AppLocale.Text("composer.applied.description","Music already added. Left and Right Arrow move between written positions. Up and Down Arrow move between simultaneous notes or staves. Ctrl+Page Down and Ctrl+Page Up move by measure. Ctrl+P plays the applied score.");HorizontalScrollbar=true;IntegralHeight=false;}
     public void LoadScore(ComposerDocument next,IEnumerable<ComposerEvent> ordered=null){
         string selectedId=ReadingEvent!=null?ReadingEvent.Id:null;
         int previousMeasure=readingMeasure;
@@ -30,39 +30,39 @@ internal sealed class ComposerAppliedScoreList : ListBox {
         SelectedIndex=index;EndUpdate();reloading=false;
         if(ReadingEvent!=null){readingMeasure=ReadingEvent.Measure;readingBeat=ReadingEvent.Beat;}
         else {readingMeasure=Math.Max(1,Math.Min(next.Settings.Measures,previousMeasure));readingBeat=1;}
-        if(rows.Count==0)AccessibleName="Applied score reading. No notes added yet.";
-        else AccessibleName="Applied score reading";
+        if(rows.Count==0)AccessibleName=AppLocale.Text("composer.applied.empty","Applied score reading. No notes added yet.");
+        else AccessibleName=AppLocale.Text("composer.applied.name","Applied score reading");
     }
     protected override void OnSelectedIndexChanged(EventArgs e){
-        if(!reloading&&ReadingEvent!=null){readingMeasure=ReadingEvent.Measure;readingBeat=ReadingEvent.Beat;AccessibleName="Applied score reading";if(chosenStaff&&(ReadingEvent.PartId!=chosenPartId||ReadingEvent.Staff!=chosenStaffNumber))chosenStaff=false;}
+        if(!reloading&&ReadingEvent!=null){readingMeasure=ReadingEvent.Measure;readingBeat=ReadingEvent.Beat;AccessibleName=AppLocale.Text("composer.applied.name","Applied score reading");if(chosenStaff&&(ReadingEvent.PartId!=chosenPartId||ReadingEvent.Staff!=chosenStaffNumber))chosenStaff=false;}
         base.OnSelectedIndexChanged(e);
     }
-    protected override void OnEnter(EventArgs e){base.OnEnter(e);if(rows.Count==0)Report("No notes have been added to the score yet.");}
-    void Report(string message){AccessibleName="Applied score reading. "+message;AccessibilityNotifyClients(AccessibleEvents.NameChange,-1);AccessibilityNotifyClients(AccessibleEvents.SystemAlert,-1);if(Announce!=null)Announce(message);}
+    protected override void OnEnter(EventArgs e){base.OnEnter(e);if(rows.Count==0)Report(AppLocale.Text("composer.applied.no.notes","No notes have been added to the score yet."));}
+    void Report(string message){AccessibleName=AppLocale.Text("composer.applied.name","Applied score reading")+". "+message;AccessibilityNotifyClients(AccessibleEvents.NameChange,-1);AccessibilityNotifyClients(AccessibleEvents.SystemAlert,-1);if(Announce!=null)Announce(message);}
     static int CompareTime(ComposerEvent e,int measure,decimal beat){int byMeasure=e.Measure.CompareTo(measure);return byMeasure!=0?byMeasure:e.Beat.CompareTo(beat);}
     void MovePosition(int direction){
-        if(rows.Count==0){Report("No notes have been added to the score yet.");return;}
+        if(rows.Count==0){Report(AppLocale.Text("composer.applied.no.notes","No notes have been added to the score yet."));return;}
         var selected=ReadingEvent;
         var candidates=Enumerable.Range(0,rows.Count).Where(i=>direction*CompareTime(rows[i],readingMeasure,readingBeat)>0&&(!chosenStaff||rows[i].PartId==chosenPartId&&rows[i].Staff==chosenStaffNumber)).ToList();
-        if(candidates.Count==0){Report(direction>0?"No later written note on this staff.":"No earlier written note on this staff.");return;}
+        if(candidates.Count==0){Report(direction>0?AppLocale.Text("composer.applied.no.later","No later written note on this staff."):AppLocale.Text("composer.applied.no.earlier","No earlier written note on this staff."));return;}
         int index=direction>0?candidates.First():candidates.Last();
         if(!chosenStaff&&selected!=null){int same=rows.FindIndex(index,item=>item.Measure==rows[index].Measure&&item.Beat==rows[index].Beat&&item.PartId==selected.PartId&&item.Staff==selected.Staff);if(same>=0)index=same;}
         SelectedIndex=index;
     }
     void MoveStaff(int direction){
         var selected=ReadingEvent;
-        if(selected==null){Report("This measure has no applied note at the current position.");return;}
+        if(selected==null){Report(AppLocale.Text("composer.applied.no.at.position","This measure has no applied note at the current position."));return;}
         int index=SelectedIndex+direction;
-        if(index<0||index>=rows.Count||rows[index].Measure!=selected.Measure||rows[index].Beat!=selected.Beat){Report("No other note or staff at measure "+selected.Measure+", beat "+selected.Beat.ToString("0.########",CultureInfo.InvariantCulture)+".");return;}
+        if(index<0||index>=rows.Count||rows[index].Measure!=selected.Measure||rows[index].Beat!=selected.Beat){Report(String.Format(CultureInfo.InvariantCulture,AppLocale.Text("composer.applied.no.other.staff","No other note or staff at measure {0}, beat {1}."),selected.Measure,selected.Beat.ToString("0.########",CultureInfo.InvariantCulture)));return;}
         chosenStaff=true;chosenPartId=rows[index].PartId;chosenStaffNumber=rows[index].Staff;SelectedIndex=index;
     }
     public void GoToMeasure(int measure){
         if(score==null)return;
-        if(measure<1||measure>score.Settings.Measures){Report(measure<1?"Already at the first measure.":"Already at the last measure.");return;}
+        if(measure<1||measure>score.Settings.Measures){Report(measure<1?AppLocale.Text("composer.applied.first.measure","Already at the first measure."):AppLocale.Text("composer.applied.last.measure","Already at the last measure."));return;}
         int index=rows.FindIndex(item=>item.Measure==measure);
         readingMeasure=measure;readingBeat=1;
         if(index>=0){if(chosenStaff){int same=rows.FindIndex(item=>item.Measure==measure&&item.PartId==chosenPartId&&item.Staff==chosenStaffNumber);if(same>=0)index=same;}SelectedIndex=index;}
-        else {SelectedIndex=-1;Report("Measure "+measure+" has no applied notes. Left or Right Arrow finds the nearest written position; Ctrl+Page Up or Ctrl+Page Down moves by measure.");}
+        else {SelectedIndex=-1;Report(String.Format(CultureInfo.InvariantCulture,AppLocale.Text("composer.applied.empty.measure","Measure {0} has no applied notes. Left or Right Arrow finds the nearest written position; Ctrl+Page Up or Ctrl+Page Down moves by measure."),measure));}
     }
     public bool Navigate(Keys key){
         if(key==Keys.Left){MovePosition(-1);return true;}
@@ -161,6 +161,10 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
                 :fretted
                     ?"Example: m1 b1 1-0 qn then 1-2 qn. Ctrl+Enter previews."
                     :"Example: m1 b1 C4 qn then E4 qn. Ctrl+Enter previews.";
+        if(AppLocale.Language=="it-IT"&&italianControlsShown)
+        {
+            LocalizeComposerChoiceLabels();
+        }
     }
     static Label Label(string text){return new Label{Text=text,AutoSize=true,Margin=new Padding(4,7,3,3)};}
     static FlowLayoutPanel Flow(){return new FlowLayoutPanel{AutoSize=true,Dock=DockStyle.Top,WrapContents=true};}
@@ -212,8 +216,8 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
     }
     void PreviewDirect(){StopDictation();Preview(ComposerLanguage.Local(score,Context(),request.Text));if(candidate!=null)candidateUsesDescription=true;}
     public void Preview(ComposerProposal proposal){if(proposal==null)return;StopDictation();ClearProposal("");if(!String.IsNullOrWhiteSpace(proposal.Clarification)){ShowComposerQuestion(proposal.Clarification);return;}candidate=ScoreComposer.Apply(score,proposal);ComposerMusicXml.Export(candidate);proposalBase=ComposerJson.Write(score);review.Text=Difference(score,candidate,proposal.Explanation);apply.Enabled=discard.Enabled=true;tabs.SelectedIndex=2;review.Focus();review.Select(0,0);status.Text="These changes are proposed, not applied. Review them or hear the proposal, then choose Apply or Discard.";}
-    public static string Difference(ComposerDocument before,ComposerDocument after,string explanation){var text=new StringBuilder();if(!String.IsNullOrWhiteSpace(explanation))text.AppendLine(explanation).AppendLine();if(ComposerJson.Write(before.Settings)!=ComposerJson.Write(after.Settings))text.AppendLine("SCORE SETTINGS: "+after.Settings.Title+", "+after.Settings.Numerator+"/"+after.Settings.Denominator+", key signature "+ComposerDialogs.KeyNames()[after.Settings.KeyFifths+7]+", Nashville major tonic "+(String.IsNullOrEmpty(after.Settings.NashvilleTonic)?"not set":after.Settings.NashvilleTonic+" major")+", "+after.Settings.Tempo+" quarter notes per minute, "+after.Settings.Measures+" measures, "+(after.Settings.PickupTicks==0?"no pickup":(after.Settings.PickupTicks/(decimal)ScoreComposer.Quarter).ToString("0.########",CultureInfo.InvariantCulture)+" quarter notes in the pickup")+".");foreach(var p in after.Parts){var old=before.Parts.FirstOrDefault(x=>x.Id==p.Id);if(old==null||ComposerJson.Write(p)!=ComposerJson.Write(old))text.AppendLine((old==null?"ADD PART: ":"CHANGE PART: ")+p.Name+" — "+p.Kind+", "+(p.Tablature?"TAB":"staff notation")+(ComposerInstruments.Fretted(p)?", capo "+p.Capo+", open strings "+String.Join(" ",p.Tuning):""));}foreach(var p in before.Parts.Where(p=>!after.Parts.Any(x=>x.Id==p.Id)))text.AppendLine("REMOVE PART: "+p.Name);foreach(var bar in after.Bars){var old=before.Bars.FirstOrDefault(b=>b.Number==bar.Number);if(old==null||ComposerJson.Write(old)!=ComposerJson.Write(bar))text.AppendLine("MEASURE "+bar.Number+": "+DescribeBar(bar));}foreach(var bar in before.Bars.Where(b=>!after.Bars.Any(a=>a.Number==b.Number)))text.AppendLine("REMOVE MEASURE SETTINGS: "+bar.Number);foreach(var e in before.Events){var next=after.Events.FirstOrDefault(n=>n.Id==e.Id);if(next==null)text.AppendLine("DELETE: "+ScoreComposer.Describe(before,e));else if(ComposerJson.Write(next)!=ComposerJson.Write(e))text.AppendLine("BEFORE: "+ScoreComposer.Describe(before,e)+"\r\nAFTER: "+ScoreComposer.Describe(after,next));}foreach(var e in after.Events.Where(e=>!before.Events.Any(n=>n.Id==e.Id)))text.AppendLine("ADD: "+ScoreComposer.Describe(after,e));foreach(var span in before.Spans){var next=after.Spans.FirstOrDefault(x=>x.Id==span.Id);if(next==null)text.AppendLine("REMOVE EXPRESSION: "+ComposerExpression.Describe(before,span));else if(ComposerJson.Write(span)!=ComposerJson.Write(next))text.AppendLine("EXPRESSION BEFORE: "+ComposerExpression.Describe(before,span)+"\r\nAFTER: "+ComposerExpression.Describe(after,next));}foreach(var span in after.Spans.Where(x=>!before.Spans.Any(y=>y.Id==x.Id)))text.AppendLine("ADD EXPRESSION: "+ComposerExpression.Describe(after,span));foreach(string warning in ScoreComposer.Validate(after))text.AppendLine(warning);return text.ToString();}
-    static string DescribeBar(ComposerBar b){return "meter "+(b.Numerator==0?"inherited":b.Numerator.ToString())+"/"+(b.Denominator==0?"inherited":b.Denominator.ToString())+", tempo "+(b.Tempo==0?"inherited":b.Tempo.ToString())+", key signature "+(b.KeyFifths.HasValue?ComposerDialogs.KeyNames()[b.KeyFifths.Value+7]:"inherited")+(b.RepeatStart?", start repeat":"")+(b.RepeatEnd?", end repeat, "+b.RepeatCount+" plays":"")+(String.IsNullOrEmpty(b.Words)?"":"; "+b.Words);}
+    public static string Difference(ComposerDocument before,ComposerDocument after,string explanation){if(AppLocale.Language=="it-IT")return ItalianComposerReadout.Difference(before,after,explanation);var text=new StringBuilder();if(!String.IsNullOrWhiteSpace(explanation))text.AppendLine(explanation).AppendLine();if(ComposerJson.Write(before.Settings)!=ComposerJson.Write(after.Settings))text.AppendLine("SCORE SETTINGS: "+after.Settings.Title+", "+after.Settings.Numerator+"/"+after.Settings.Denominator+", key signature "+ComposerDialogs.KeyNames()[after.Settings.KeyFifths+7]+", Nashville major tonic "+(String.IsNullOrEmpty(after.Settings.NashvilleTonic)?"not set":after.Settings.NashvilleTonic+" major")+", "+after.Settings.Tempo+" quarter notes per minute, "+after.Settings.Measures+" measures, "+(after.Settings.PickupTicks==0?"no pickup":(after.Settings.PickupTicks/(decimal)ScoreComposer.Quarter).ToString("0.########",CultureInfo.InvariantCulture)+" quarter notes in the pickup")+".");foreach(var p in after.Parts){var old=before.Parts.FirstOrDefault(x=>x.Id==p.Id);if(old==null||ComposerJson.Write(p)!=ComposerJson.Write(old))text.AppendLine((old==null?"ADD PART: ":"CHANGE PART: ")+p.Name+" — "+p.Kind+", "+(p.Tablature?"TAB":"staff notation")+(ComposerInstruments.Fretted(p)?", capo "+p.Capo+", open strings "+String.Join(" ",p.Tuning):""));}foreach(var p in before.Parts.Where(p=>!after.Parts.Any(x=>x.Id==p.Id)))text.AppendLine("REMOVE PART: "+p.Name);foreach(var bar in after.Bars){var old=before.Bars.FirstOrDefault(b=>b.Number==bar.Number);if(old==null||ComposerJson.Write(old)!=ComposerJson.Write(bar))text.AppendLine("MEASURE "+bar.Number+": "+DescribeBar(bar));}foreach(var bar in before.Bars.Where(b=>!after.Bars.Any(a=>a.Number==b.Number)))text.AppendLine("REMOVE MEASURE SETTINGS: "+bar.Number);foreach(var e in before.Events){var next=after.Events.FirstOrDefault(n=>n.Id==e.Id);if(next==null)text.AppendLine("DELETE: "+ScoreComposer.Describe(before,e));else if(ComposerJson.Write(next)!=ComposerJson.Write(e))text.AppendLine("BEFORE: "+ScoreComposer.Describe(before,e)+"\r\nAFTER: "+ScoreComposer.Describe(after,next));}foreach(var e in after.Events.Where(e=>!before.Events.Any(n=>n.Id==e.Id)))text.AppendLine("ADD: "+ScoreComposer.Describe(after,e));foreach(var span in before.Spans){var next=after.Spans.FirstOrDefault(x=>x.Id==span.Id);if(next==null)text.AppendLine("REMOVE EXPRESSION: "+ComposerExpression.Describe(before,span));else if(ComposerJson.Write(span)!=ComposerJson.Write(next))text.AppendLine("EXPRESSION BEFORE: "+ComposerExpression.Describe(before,span)+"\r\nAFTER: "+ComposerExpression.Describe(after,next));}foreach(var span in after.Spans.Where(x=>!before.Spans.Any(y=>y.Id==x.Id)))text.AppendLine("ADD EXPRESSION: "+ComposerExpression.Describe(after,span));foreach(string warning in ScoreComposer.Validate(after))text.AppendLine(warning);return text.ToString();}
+    static string DescribeBar(ComposerBar b){if(AppLocale.Language=="it-IT")return ItalianComposerReadout.DescribeBar(b);return "meter "+(b.Numerator==0?"inherited":b.Numerator.ToString())+"/"+(b.Denominator==0?"inherited":b.Denominator.ToString())+", tempo "+(b.Tempo==0?"inherited":b.Tempo.ToString())+", key signature "+(b.KeyFifths.HasValue?ComposerDialogs.KeyNames()[b.KeyFifths.Value+7]:"inherited")+(b.RepeatStart?", start repeat":"")+(b.RepeatEnd?", end repeat, "+b.RepeatCount+" plays":"")+(String.IsNullOrEmpty(b.Words)?"":"; "+b.Words);}
     static ComposerEvent AfterLastAdded(ComposerDocument before,ComposerDocument after){var last=after.Events.LastOrDefault(e=>!before.Events.Any(old=>old.Id==e.Id));if(last==null)return null;var next=ComposerJson.Clone(last);long end=ScoreComposer.Start(after,last,ScoreComposer.Starts(after))+ScoreComposer.Duration(last.Duration,last.TupletActual,last.TupletNormal);if(end==ScoreComposer.Starts(after).Last()){next.Measure=after.Settings.Measures+1;next.Beat=1;}else{int m;decimal b;ScoreComposer.Locate(after,end,out m,out b);next.Measure=m;next.Beat=b;}return next;}
     void RebasePianoEntryDraft(){
         if(EntryDraft==null)return;
@@ -309,11 +313,14 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
     void Export(){if(!ConfirmAppliedExport("Export MusicXML"))return;using(var d=new SaveFileDialog{Title="Export all parts as MusicXML",Filter="MusicXML score|*.musicxml",DefaultExt="musicxml",FileName=SafeName(score.Settings.Title)+".musicxml",OverwritePrompt=true}){if(d.ShowDialog(this)!=DialogResult.OK)return;ExportMusicXmlTo(d.FileName);}}
     static string SafeName(string name){foreach(char c in Path.GetInvalidFileNameChars())name=name.Replace(c,'_');return name.Trim().Length==0?"New score":name.Trim();}
     void RefreshWrittenText(){
-        var text=new StringBuilder();text.AppendLine(score.Settings.Title);text.AppendLine("Added music. Proposed changes appear separately until you choose Apply.");
-        foreach(var part in score.Parts){text.AppendLine("\r\nPart: "+part.Name+" — "+part.Kind);foreach(var ev in score.Events.Where(x=>x.PartId==part.Id).OrderBy(x=>x.Measure).ThenBy(x=>x.Beat))text.AppendLine(ScoreComposer.Describe(score,ev));}
-        foreach(var bar in score.Bars.OrderBy(b=>b.Number))text.AppendLine("Measure "+bar.Number+": "+DescribeBar(bar));
+        var text=new StringBuilder();text.AppendLine(score.Settings.Title);text.AppendLine(AppLocale.Language=="it-IT"
+            ?"Musica inserita. Le modifiche proposte restano separate finché non scegli Applica."
+            :"Added music. Proposed changes appear separately until you choose Apply.");
+        foreach(var part in score.Parts){text.AppendLine("\r\n"+(AppLocale.Language=="it-IT"?"Parte: ":"Part: ")+part.Name+" — "+(AppLocale.Language=="it-IT"?ItalianComposerReadout.PartKind(part.Kind):part.Kind));foreach(var ev in score.Events.Where(x=>x.PartId==part.Id).OrderBy(x=>x.Measure).ThenBy(x=>x.Beat))text.AppendLine(ScoreComposer.Describe(score,ev));}
+        foreach(var bar in score.Bars.OrderBy(b=>b.Number))text.AppendLine((AppLocale.Language=="it-IT"?"Battuta ":"Measure ")+bar.Number+": "+DescribeBar(bar));
         foreach(var span in score.Spans)text.AppendLine(ComposerExpression.Describe(score,span));
-        if(score.Events.Count==0)text.AppendLine("No notes or rests have been added yet.");
+        if(score.Events.Count==0)text.AppendLine(AppLocale.Language=="it-IT"
+            ?"Non sono state ancora aggiunte note o pause.":"No notes or rests have been added yet.");
         int position=writtenMusic.SelectionStart;writtenMusic.Text=text.ToString();writtenMusic.Select(Math.Min(position,writtenMusic.TextLength),0);
     }
     private bool practiceReaderOpened;

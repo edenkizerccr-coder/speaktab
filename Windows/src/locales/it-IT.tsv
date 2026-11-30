@@ -1,0 +1,241 @@
+# SpeakTab Italian catalog. Keys are stable; values are UTF-8 Italian text.
+# Menu values omit ampersands. AppLocale.MenuText preserves existing access letters.
+common.cancel	Annulla
+common.close	Chiudi
+common.help	Aiuto
+reader.menu.file	File
+reader.menu.navigate	Naviga
+reader.menu.playback	Riproduzione
+reader.menu.practice	Esercitazione
+reader.menu.settings	Impostazioni
+reader.settings.reading	Lettura
+reader.settings.playback	Riproduzione ed esercitazione
+reader.settings.chat	ChatGPT, Claude e Gemini
+reader.chat.open	Apri o nascondi le domande scritte
+reader.chat.service	Scegli il servizio di risposta
+reader.chat.connect	Collega ChatGPT
+reader.chat.refresh	Aggiorna i modelli
+reader.chat.question	Vai alla domanda scritta
+reader.chat.answer	Leggi la risposta completa
+reader.chat.model	Scegli il modello
+reader.chat.connection	Stato della connessione
+reader.chat.speech	Risposte scritte ad alta voce, attiva o disattiva...
+reader.chat.dictation	Riavvia la dettatura delle domande dopo le risposte...
+reader.chat.written.model	Scegli il modello della risposta scritta...
+reader.chat.settings.connect	Collega ChatGPT per domande e riparazione...
+reader.chat.settings.refresh	Aggiorna i modelli del servizio scelto...
+reader.settings.teacher	Insegnante IA
+reader.settings.voice	Controllo vocale
+reader.settings.keyboard	Tastiera
+reader.settings.saved	Letture salvate
+reader.menu.help	Aiuto
+reader.menu.voice	Voce
+reader.language.menu	Lingua dell'interfaccia... — Alt+S, poi L
+reader.language.description	Tasti del menu Alt+S, poi L. Scegli Inglese o Italiano per i controlli e la lettura musicale. La guida e i tutorial restano in inglese in questa anteprima. La nuova lingua avrà effetto al prossimo avvio di SpeakTab.
+reader.tab	Lettore
+reader.tab.accessible	Scheda Lettore
+reader.tabs.accessible	Finestre SpeakTab aperte
+reader.open.file	Apri file...
+reader.find.music	Trova musica...
+reader.save.reading	Salva lettura...
+reader.my.readings	Le mie letture...
+reader.return.score	Note e accordi: torna allo spartito
+reader.explanation.current	Spiegazione del movimento corrente
+reader.previous.measure	Battuta precedente
+reader.next.measure	Battuta successiva
+reader.jump.measure	Vai alla battuta
+reader.move.beat	Spostati per movimento su tutti i pentagrammi
+reader.previous.beat	Movimento precedente
+reader.next.beat	Movimento successivo
+reader.play.pause	Riproduci o metti in pausa
+common.stop	Interrompi
+reader.guided.tutorials	Tutorial guidati...
+reader.user.guide	Manuale utente
+reader.keyboard.reference	Riferimento completo della tastiera
+reader.find.command	Trova un comando...
+reader.source.label	Testo sorgente o riepilogo dello spartito (Ctrl+1):
+reader.source.accessible	Testo sorgente o riepilogo dello spartito
+reader.current.beat.label	Movimento corrente (Ctrl+2; Freccia sinistra e destra continuano tra le battute):
+reader.notes.chords	Note e accordi
+reader.attributes.label	Dettagli del movimento (Tab dallo spartito):
+reader.full.description	Descrizione completa del movimento corrente
+reader.tuning.label	Accordatura per la riproduzione (apri Accordatura con Ctrl+4):
+reader.tuning.selector	Scelta dell'accordatura per la riproduzione
+reader.tuning.custom.label	Personalizzata, dall'acuto al grave:
+reader.tuning.custom.accessible	Note delle corde a vuoto personalizzate, dall'acuto al grave
+reader.status	Stato
+reader.status.accessible	Stato corrente dell'app
+reader.saved.path.label	Percorso del file di testo salvato (Ctrl+5):
+reader.saved.path.accessible	Percorso del file di testo della lettura salvata
+reader.intro	Ctrl+O: apri musica.\r\nAlt+F, poi F: trova musica.
+reader.initial.status	Anteprima in italiano dei controlli e della lettura musicale. Guida e tutorial restano in inglese. Ctrl+O apre un file.
+reader.notes.description	In uno spartito con più pentagrammi, Freccia su e giù scorrono gli elementi del movimento corrente. Freccia sinistra e destra seguono il pentagramma selezionato fino alla nota precedente o successiva. Senza una scelta del pentagramma, si spostano nel tempo dello spartito. Ctrl+Freccia sinistra e Ctrl+Freccia destra cambiano battuta. Alt+Freccia sinistra e Alt+Freccia destra passano agli accordi.
+reader.details.description	Dettagli completi del movimento selezionato. F1 spiega gli stili di lettura. Leggi il testo con NVDA, JAWS o un altro lettore di schermo.
+composer.window.new	Nuovo spartito — Compositore SpeakTab
+composer.window.accessible	Compositore di spartiti SpeakTab
+composer.new.score	Nuovo spartito (Ctrl+Shift+N)
+composer.open	Apri... (Ctrl+O)
+composer.save.project	Salva progetto (Ctrl+S)
+composer.read.score	Leggi lo spartito in SpeakTab (Ctrl+Alt+Enter)
+composer.return.reader	Torna al Lettore (Ctrl+2)
+composer.commands	Comandi del Compositore (Ctrl+K)
+composer.tab.score	Spartito
+composer.tab.enter	Inserisci musica
+composer.tab.review	Rivedi modifiche
+composer.tab.written	Musica in testo
+composer.tab.chat	Conversazione ChatGPT
+composer.time.key	Indicazione di tempo e tonalità (Ctrl+Shift+T)
+composer.score.tools	Strumenti dello spartito
+composer.score.settings	Impostazioni dello spartito
+composer.add.part	Aggiungi parte
+composer.part.settings	Impostazioni della parte
+composer.remove.part	Rimuovi parte
+composer.measure.tools	Strumenti per le battute
+composer.expression	Espressione nel passaggio
+composer.guitar.harmonic	Aggiungi armonico di chitarra
+composer.fretted.pattern	Schema per chitarra o ukulele
+composer.string.markings	Indicazioni per corde o arpa
+composer.applied.from.description	Lettura dello spartito inserito — Tab da Descrivi musica
+composer.add.notes	Aggiungi note o pausa (Ctrl+E)
+composer.edit.selected	Modifica l'evento selezionato (Enter nell'elenco)
+composer.delete.selected	Elimina l'evento selezionato
+composer.lyrics.selected	Parole della nota selezionata
+composer.lyrics.copy	Copia le parole nelle voci allineate
+composer.playback.part	Parte da riprodurre
+composer.play.measures	Riproduci le battute
+composer.through	fino a
+composer.playback.first	Prima battuta da riprodurre
+composer.playback.last	Ultima battuta da riprodurre
+composer.play.score	Riproduci lo spartito (Ctrl+P)
+composer.part	Parte
+composer.entry.part	Parte di inserimento
+composer.start.options	Posizione iniziale e opzioni
+composer.measure	Battuta
+composer.entry.measure	Battuta di inserimento
+composer.beat	Movimento
+composer.entry.beat	Movimento di inserimento
+composer.staff	Pentagramma
+composer.entry.staff	Pentagramma di inserimento
+composer.rhythm.line	Voce ritmica
+composer.rhythm.line.one	Voce ritmica — di norma 1
+composer.duration	Durata
+composer.duration.default	Durata predefinita della nota
+composer.describe	Descrivi la musica da aggiungere o modificare
+composer.choose.notes	Scegli note e ritmo (Ctrl+E)
+composer.preview.description	Anteprima della musica descritta (Ctrl+Enter)
+composer.dictation.start	Avvia dettatura
+composer.dictation.accessible	Avvia o interrompi la dettatura locale
+composer.interpret.chat	Interpreta con ChatGPT (facoltativo, Alt+I)
+composer.proposal.exact	Modifiche esatte proposte per lo spartito
+composer.apply.reviewed	Applica le modifiche esaminate (Ctrl+Shift+Enter)
+composer.discard	Scarta la proposta
+composer.hear.proposal	Ascolta lo spartito proposto
+composer.status	Stato del Compositore
+composer.written.accessible	Note già aggiunte, vista testuale normale, Ctrl+Alt+R
+composer.entry.intro	Usa Scegli note e ritmo (Ctrl+E) per inserire note direttamente. Oppure descrivi la musica qui e premi Ctrl+Enter per vedere l'anteprima.
+composer.initial.status	Anteprima in italiano dei controlli e della lettura musicale. Guida e tutorial restano in inglese. Nuovo spartito per pianoforte: 4/4, nessun diesis o bemolle, 88 semiminime al minuto, quattro battute. Usa Nuovo spartito per scegliere parti, tempo e tonalità. Ctrl+Shift+T cambia tempo e tonalità. Ctrl+K apre i comandi.
+composer.staff.single.choice	Pentagramma unico (pentagramma 1)
+composer.staff.upper.piano	Pentagramma superiore del pianoforte (pentagramma 1)
+composer.staff.lower.piano	Pentagramma inferiore del pianoforte (pentagramma 2)
+composer.staff.upper.harp	Pentagramma superiore dell'arpa (pentagramma 1)
+composer.staff.lower.harp	Pentagramma inferiore dell'arpa (pentagramma 2)
+composer.voice.normal	{0} — inserimento normale
+composer.voice.other	{0} — un'altra voce ritmica su questo pentagramma
+composer.entry.position	{0}, battuta {1}, movimento {2}, {3}, voce ritmica {4}
+composer.example.exercise	Usa le note dell'esercizio. Puoi scrivere parole complete o abbreviazioni. Ctrl+Enter mostra l'anteprima.
+composer.example.percussion	Esempio: battuta 1, movimento 1, Acoustic Snare quarter. Ctrl+Enter mostra l'anteprima. Il testo di inserimento resta in inglese.
+composer.example.fretted	Esempio: m1 b1 1-0 qn then 1-2 qn. Ctrl+Enter mostra l'anteprima. Il testo di inserimento resta in inglese.
+composer.example.pitch	Esempio: m1 b1 C4 qn then E4 qn. Ctrl+Enter mostra l'anteprima. Il testo di inserimento resta in inglese.
+composer.applied.name	Lettura dello spartito inserito
+composer.applied.description	Musica già inserita. Freccia sinistra e destra si spostano tra le posizioni scritte. Freccia su e giù scelgono note o pentagrammi simultanei. Ctrl+Page Down e Ctrl+Page Up si spostano tra le battute. Ctrl+P riproduce lo spartito.
+composer.applied.empty	Lettura dello spartito inserito. Non ci sono ancora note.
+composer.applied.no.notes	Non sono ancora state aggiunte note allo spartito.
+composer.applied.no.later	Non ci sono note scritte successive su questo pentagramma.
+composer.applied.no.earlier	Non ci sono note scritte precedenti su questo pentagramma.
+composer.applied.no.at.position	Questa battuta non contiene note inserite nella posizione corrente.
+composer.applied.no.other.staff	Nessun'altra nota o pentagramma alla battuta {0}, movimento {1}.
+composer.applied.first.measure	Sei già alla prima battuta.
+composer.applied.last.measure	Sei già all'ultima battuta.
+composer.applied.empty.measure	La battuta {0} non contiene note inserite. Freccia sinistra o destra trova la posizione scritta più vicina; Ctrl+Page Up o Ctrl+Page Down si sposta tra le battute.
+music.info.dialog.accessible	Informazioni sulla partitura
+music.info.dialog.title	SpeakTab - Informazioni sulla partitura
+music.info.facts.limit	Sono mostrati solo i dati disponibili nella fonte. Per recuperare informazioni mancanti nelle letture salvate con versioni precedenti, potrebbe servire riaprire la partitura originale. Esc torna alla posizione nella partitura senza cambiarla; Ctrl+2 porta alla partitura.
+music.info.heading	Informazioni sulla partitura, sola lettura.\r\n\r\n
+music.info.key.not.supplied	Armatura di chiave: non indicata in questa lettura.
+music.info.not.supplied	Non indicata
+music.info.open.first	Apri prima una lettura. Esc chiude questa finestra.
+music.info.open.strings	Corde a vuoto, dalla più acuta alla più grave: 
+music.info.opening.key	Armatura iniziale: 
+music.info.reader.tuning	Accordatura impostata nel lettore (non dimostra l'accordatura della fonte): 
+music.info.selected.part	Parte selezionata: 
+music.info.source.capo	Informazioni sul capotasto dalla fonte: 
+music.info.tempo.effective	Tempo effettivo con velocità di riproduzione al 
+music.info.tempo.estimated	Il tempo è una stima per l'esercizio, non un ritmo verificato del brano.
+music.info.tempo.percent	 per cento: 
+music.info.tempo.practice	Tempo di esercizio alla posizione selezionata: 
+music.info.tempo.practice.explain	 BPM. Qui non si applica un tempo scritto. 
+music.info.tempo.timed	La durata scritta delle note e delle pause è conservata.
+music.info.tempo.written	Tempo scritto alla posizione selezionata: 
+music.info.tempo.written.explain	 BPM. Il tempo di esercizio non sostituisce quello della partitura. Usa Velocità di riproduzione per rallentare o accelerare; i cambi di tempo scritti successivi restano validi. 
+music.info.text.metadata	Tonalità e indicazione di tempo non sono definite come metadati strutturati in questa lettura testuale. Controlla il testo originale con Ctrl+1.
+music.info.time.not.supplied	Indicazione di tempo: non indicata in questa lettura.
+music.info.time.signature	Indicazione di tempo alla posizione selezionata: 
+music.info.title	Titolo: 
+music.info.tuning.before.capo	Accordatura prima del capotasto, corde da 1 a 
+music.info.tuning.estimated	Le corde e i tasti suggeriti sono stimati dalle altezze delle note.
+music.info.tuning.not.applicable	L'accordatura delle corde della fonte non si applica a questa parte.
+music.info.tuning.open	Accordatura delle corde a vuoto, da 1 a 
+music.info.tuning.stored	Altezze memorizzate delle corde a vuoto, da 1 a 
+music.info.tuning.unknown	La partitura non indica l'accordatura delle corde.
+music.info.tuning.user.note	Nota sull'accordatura fornita dall'utente, non dalla partitura: 
+music.info.written.key	Armatura scritta alla posizione selezionata: 
+music.nashville.another.source.line	\r\n\r\nPer esaminare un'altra riga della fonte, premi Ctrl+1, usa Freccia su o Freccia giù, poi premi di nuovo Ctrl+Alt+Y.
+music.nashville.beat	battito
+music.nashville.chosen	 scelta per questa lettura
+music.nashville.close	Chiudi
+music.nashville.dialog.line.accessible	Numeri Nashville stampati e testo fornito per la riga selezionata
+music.nashville.dialog.line.title	Accordi e testo della riga del prospetto
+music.nashville.dialog.measure.accessible	Accordi stampati e testo fornito per la battuta selezionata
+music.nashville.dialog.measure.title	Accordi e testo della battuta
+music.nashville.from.key	 dalla tonalità scritta
+music.nashville.in.measure	 nella battuta 
+music.nashville.inferred	Battuta di esercizio stimata; la fonte non stabilisce con precisione le battute né la posizione delle parole.\r\n
+music.nashville.line.lyrics	. Testo fornito: 
+music.nashville.line.timing	. Questa riga non è una battuta musicale verificata; la fonte non indica battute né movimenti.
+music.nashville.major	 maggiore
+music.nashville.measure	Battuta 
+music.nashville.no.chords	Nessun nome di accordo stampato in questa battuta.\r\n
+music.nashville.no.lines	Non sono state individuate righe con numeri Nashville e testo forniti. Ctrl+1 legge il testo completo.
+music.nashville.no.lyrics	Nessun testo fornito in questa battuta.\r\n
+music.nashville.no.source.line	Non è stata trovata una riga con numeri Nashville e testo forniti.
+music.nashville.not.repeated	. La fonte non lo ripete qui.\r\n
+music.nashville.not.supplied	non indicata
+music.nashville.number	 (Nashville {0})
+music.nashville.number.unavailable.spelling	 (numero Nashville non disponibile per questa scrittura dell'accordo)
+music.nashville.number.unavailable.tonic	 (numero Nashville non disponibile: scegli una tonica maggiore)
+music.nashville.off	Numeri Nashville: disattivati.\r\n
+music.nashville.open.first	Apri prima un prospetto di accordi o una partitura.
+music.nashville.previous.chord	Ultimo accordo fornito prima di questa battuta: 
+music.nashville.printed.chord	Accordo stampato: 
+music.nashville.printed.numbers	. Numeri Nashville stampati: 
+music.nashville.select.measure	Apri un prospetto di accordi o una partitura e seleziona una battuta.
+music.nashville.source.line	Riga del testo di origine 
+music.nashville.supplied.lyrics	Testo fornito: 
+music.nashville.tonic	Tonica Nashville: 
+music.nashville.tonic.unavailable	Tonica Nashville: non disponibile; scegli una tonica maggiore in Impostazioni, Lettura, Numeri Nashville.\r\n
+music.nashville.written.key	Armatura scritta: 
+music.info.percussion.sticking.possible	Sono presenti possibili indicazioni di mano destra/sinistra o di bacchettatura nei campi MusicXML leggibili; controlla i movimenti interessati e il testo originale.
+music.info.percussion.sticking.none	Non sono state trovate indicazioni di mano destra/sinistra nei campi leggibili delle note o del testo MusicXML.
+music.info.percussion.inventory	Inventario delle percussioni scritte: 
+music.info.percussion.played.labels	Etichette dei suoni eseguiti: 
+music.info.percussion.source.hit	 (etichetta originale Hit)
+music.info.percussion.and.more	, e altri {0}
+music.info.percussion.tuplets	Gruppi irregolari: 
+music.info.percussion.tuplet.ratio	{0} note nel tempo di {1}
+music.info.percussion.markings	Segni: 
+music.info.percussion.mark.accents	accenti
+music.info.percussion.mark.strong.accents	accenti marcati
+music.info.percussion.mark.tenutos	tenuti
+music.info.percussion.mark.tremolos	tremoli
+music.info.percussion.repeats	stanghette di ritornello scritte
+music.info.percussion.endings	finali alternativi per i passaggi {0}

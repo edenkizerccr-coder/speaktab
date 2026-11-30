@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -590,13 +590,14 @@ namespace AccessibleGuitarTabReader
             modeBox = new ComboBox();
             modeBox.DropDownStyle = ComboBoxStyle.DropDownList;
             modeBox.Width = 260;
-            modeBox.AccessibleName = "Answer provider: offline, ChatGPT, OpenAI API, or Claude API";
+            modeBox.AccessibleName = "Answer provider: offline, ChatGPT, OpenAI API, Claude API, or Gemini API";
             modeBox.AccessibleRole = AccessibleRole.ComboBox;
             modeBox.Items.AddRange(new object[] {
                 "Offline built-in answers",
                 "ChatGPT paid plan",
                 "My OpenAI API key",
-                "Claude - Anthropic API key"
+                "Claude - Anthropic API key",
+                "Gemini - Google AI Studio API key"
             });
             modeBox.SelectedIndex = 0;
             aiRow.Controls.Add(modeBox);
@@ -625,7 +626,7 @@ namespace AccessibleGuitarTabReader
             modelBox.AccessibleRole = AccessibleRole.ComboBox;
             modelRow.Controls.Add(modelBox);
             var loadModels = Button("Load models", "Load models for the selected AI provider");
-            loadModels.Click += async delegate { if (modeBox.SelectedIndex == 1) await LoadPlanModelsAsync(); else if (modeBox.SelectedIndex == 3) await LoadClaudeModelsAsync(); else answerBox.Text = "Enter the OpenAI model ID for your API account."; };
+            loadModels.Click += async delegate { if (modeBox.SelectedIndex == 1) await LoadPlanModelsAsync(); else if (modeBox.SelectedIndex == 3) await LoadClaudeModelsAsync(); else if (modeBox.SelectedIndex == 4) await LoadGeminiModelsAsync(); else answerBox.Text = "Enter the OpenAI model ID for your API account."; };
             modelRow.Controls.Add(loadModels);
             inferChords = new CheckBox { Text = "Allow labelled chord suggestions", Checked = true, AutoSize = true, AccessibleName = "Allow AI chord guesses and alternative fingerings, clearly labelled" }; modelRow.Controls.Add(inferChords);
             var voiceGuide = Button("Voice and chord guide", "Open microphone questions, natural spoken answers, and chord suggestions");
@@ -749,11 +750,11 @@ namespace AccessibleGuitarTabReader
                 {
                     if (previousProvider >= 2) providerKeys[previousProvider] = apiKeyBox.Text;
                     string key; apiKeyBox.Text = providerKeys.TryGetValue(modeBox.SelectedIndex, out key) ? key : "";
-                    if (modelBox != null) { modelBox.Items.Clear(); modelBox.Text = modeBox.SelectedIndex == 2 ? "gpt-6-luna" : ""; }
+                    if (modelBox != null) { modelBox.Items.Clear(); modelBox.Text = modeBox.SelectedIndex == 2 ? "gpt-6-luna" : modeBox.SelectedIndex == 4 ? GeminiAiClient.SuggestedModel : ""; }
                     previousProvider = modeBox.SelectedIndex;
                 }
                 apiKeyBox.Enabled = modeBox.SelectedIndex >= 2;
-                apiKeyBox.AccessibleName = modeBox.SelectedIndex == 3 ? "Anthropic API key for Claude, this session only" : "OpenAI API key, this session only";
+                apiKeyBox.AccessibleName = modeBox.SelectedIndex == 3 ? "Anthropic API key for Claude, this session only" : modeBox.SelectedIndex == 4 ? "Google AI Studio API key for Gemini, this session only" : "OpenAI API key, this session only";
             }
             if (modelBox != null)
             {
@@ -770,6 +771,29 @@ namespace AccessibleGuitarTabReader
             try { answerBox.Text = "Loading models from Anthropic."; var models = await ClaudeAiClient.ListModelsAsync(apiKeyBox.Text, pending.Token); if (IsDisposed || modeBox.SelectedIndex != 3) return; modelBox.Items.Clear(); foreach (string model in models) modelBox.Items.Add(model); if (models.Count > 0) modelBox.SelectedIndex = 0; if (generation == answerGeneration) answerBox.Text = models.Count > 0 ? "Claude models loaded. Choose one, then Ask or open Voice and chord guide." : "No Claude models were returned for this key."; }
             catch (OperationCanceledException) { }
             catch (Exception ex) { if (!IsDisposed && modeBox.SelectedIndex == 3 && generation == answerGeneration) answerBox.Text = ex.Message; }
+        }
+
+        private async Task LoadGeminiModelsAsync()
+        {
+            int generation = answerGeneration;
+            try
+            {
+                answerBox.Text = "Loading Gemini models from Google AI Studio.";
+                var models = await GeminiAiClient.ListModelsAsync(apiKeyBox.Text, pending.Token);
+                if (IsDisposed || modeBox.SelectedIndex != 4) return;
+                modelBox.Items.Clear();
+                foreach (string model in models) modelBox.Items.Add(model);
+                if (models.Count > 0) modelBox.SelectedIndex = 0;
+                if (generation == answerGeneration) answerBox.Text = models.Count > 0
+                    ? "Gemini models loaded. Choose one, then Ask."
+                    : "No Gemini text models were returned for this key.";
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex)
+            {
+                if (!IsDisposed && modeBox.SelectedIndex == 4 && generation == answerGeneration)
+                    answerBox.Text = ex.Message;
+            }
         }
 
         private async Task<string> GetGuideAnswerAsync(string question, bool suggestions, string history, CancellationToken token)
@@ -792,7 +816,7 @@ namespace AccessibleGuitarTabReader
             string prompt = BuildGuidePrompt(question, suggestions);
             if (!String.IsNullOrWhiteSpace(history)) prompt += "\nEarlier conversation for follow-up context, not source notation:\n" + history;
             string model = modeBox.SelectedIndex == 1 && modelBox.SelectedItem is ChatGptPlanModel ? ((ChatGptPlanModel)modelBox.SelectedItem).Slug : modelBox.Text;
-            return modeBox.SelectedIndex == 1 ? await planClient.AskWrittenQuestionAsync(model, prompt, token) : modeBox.SelectedIndex == 3 ? await ClaudeAiClient.AskAsync(apiKeyBox.Text, model, prompt, token) : await ApiKeyAiClient.AskAsync(apiKeyBox.Text, model, prompt, token);
+            return modeBox.SelectedIndex == 1 ? await planClient.AskWrittenQuestionAsync(model, prompt, token) : modeBox.SelectedIndex == 3 ? await ClaudeAiClient.AskAsync(apiKeyBox.Text, model, prompt, token) : modeBox.SelectedIndex == 4 ? await GeminiAiClient.AskAsync(apiKeyBox.Text, model, prompt, token) : await ApiKeyAiClient.AskAsync(apiKeyBox.Text, model, prompt, token);
         }
 
         public async Task OpenVoiceGuideAsync()
@@ -878,7 +902,7 @@ namespace AccessibleGuitarTabReader
             }
             if (modeBox.SelectedIndex >= 2 && String.IsNullOrWhiteSpace(apiKeyBox.Text))
             {
-                answerBox.Text = "Enter your " + (modeBox.SelectedIndex == 3 ? "Anthropic" : "OpenAI") + " API key for this session, or choose ChatGPT and sign in.";
+                answerBox.Text = "Enter your " + (modeBox.SelectedIndex == 3 ? "Anthropic" : modeBox.SelectedIndex == 4 ? "Google AI Studio" : "OpenAI") + " API key for this session, or choose ChatGPT and sign in.";
                 apiKeyBox.Focus();
                 return;
             }
@@ -899,6 +923,7 @@ namespace AccessibleGuitarTabReader
                 string response = modeBox.SelectedIndex == 1
                     ? await planClient.AskWrittenQuestionAsync(model, prompt, pending.Token)
                     : modeBox.SelectedIndex == 3 ? await ClaudeAiClient.AskAsync(apiKeyBox.Text, model, prompt, pending.Token)
+                    : modeBox.SelectedIndex == 4 ? await GeminiAiClient.AskAsync(apiKeyBox.Text, model, prompt, pending.Token)
                     : await ApiKeyAiClient.AskAsync(apiKeyBox.Text, model, prompt, pending.Token);
                 if (IsDisposed) return;
                 typedHistory.Add("User: " + question + "\nAssistant: " + response);

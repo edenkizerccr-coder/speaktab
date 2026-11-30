@@ -68,6 +68,32 @@ class PianoStaffNavigationProbe
   Check(Position(r)==2&&((TextBox)Get(r,"statusBox")).Text.Contains("written rest"),
     "Previous beat on selected staff returns to the rest");
  }
+ var locale=typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale",true);
+ var staticFlags=BindingFlags.Static|BindingFlags.NonPublic;
+ locale.GetMethod("LoadPitchPreference",staticFlags).Invoke(null,new object[]{Path.Combine(folder,"unset-note-names.txt")});
+ locale.GetMethod("Select",staticFlags).Invoke(null,new object[]{"it-IT"});
+ try{
+  using(var r=ReaderProbeSetup.Create()){
+   Set(r,"practiceStorageOverride",folder);Open(r,path);r.Show();Application.DoEvents();
+   var supplied=new List<string>{"1","2"};
+   string row=(string)Call(r,"ScoreStaffRowDescription",0,"1",supplied);
+   Check(row.Contains("Pentagramma 1")&&row.Contains("Do5")&&!row.Contains("written rest"),
+       "Italian staff rows use Do pitch names and Italian score labels");
+   string state=(string)Call(r,"PianoStaffState");
+   Check(state.Contains("Pentagramma selezionato"),"Italian staff selection is announced in Italian");
+   string read=(string)Call(r,"ReadPianoStaffMeasure","2");
+   Check(read.Contains("Pentagramma 2")&&read.Contains("Do3")&&read.Contains("pausa"),
+       "Italian staff measure reading retains the lower-staff note and written rest");
+   string italianTab=Path.Combine(folder,"italian-tab.txt");
+   File.WriteAllText(italianTab,"Original tab\ne|--0--2--|\nB|--0--2--|\nG|--------|\nD|--------|\nA|--------|\nE|--------|");
+   Open(r,italianTab);
+   object[] stringArgs={0,0,false,false};
+   string stringRow=(string)r.GetType().GetMethod("StringAtTime",F).Invoke(r,stringArgs);
+   Check(stringRow.Contains("Corda 1")&&stringRow.Contains("a vuoto")&&
+       !stringRow.Contains("String 1")&&((bool)stringArgs[3])==false,
+       "Italian guitar row describes its string and open fret without inventing duration");
+  }
+ }finally{locale.GetMethod("Select",staticFlags).Invoke(null,new object[]{"en-US"});}
  Console.WriteLine("Piano staff navigation checks passed. Real microphone/JAWS/live API remain separate.");return 0;}catch(Exception ex){Console.Error.WriteLine(ex);return 1;}}
 }
 

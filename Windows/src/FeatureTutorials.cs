@@ -24,14 +24,14 @@ public static class FeatureTutorials {
  if(s.StartsWith("navigate > ")){if(s.Contains("piano staff")||s.Contains("score information")||s.Contains("tuning"))return 22;if(s.Contains("describe current music")||s.Contains("move through sections"))return 3;return 2;}
  if(s.StartsWith("playback > "))return s.Contains("settings")||s.Contains("instrument sound")?25:5;
  if(s.StartsWith("practice > ")){if(s.Contains("drums"))return 25;if(s.Contains("concise")||s.Contains("compact"))return 8;if(s.Contains("import summary"))return 10;if(s.Contains("skip empty"))return 2;if(s.Contains("loop")||s.Contains("count-in")||s.Contains("automatic playback speed")||s.Contains("speed-increase status"))return 6;if(s.Contains("playback speed"))return 5;if(s.Contains("bookmark")||s.Contains("write or edit a note")||s.Contains("practice reminder")||s.Contains("practice note")||s.Contains("practice position"))return 23;return -1;}
- if(s.StartsWith("chatgpt > "))return 12;
+ if(s.StartsWith("chatgpt > ")||s.StartsWith("chatgpt and claude > ")||s.StartsWith("chatgpt, claude and gemini > "))return 12;
  if(s.StartsWith("ai teacher > "))return 26;
  if(s.StartsWith("voice control > "))return 7;
  if(s.StartsWith("voice > "))return s.Contains("free reader")||s.Contains("voice control")||s.Contains("navigation voice")||s.Contains("exact microphone")||s.Contains("spoken reader")||s.Contains("which voice mode")?7:26;
  if(s.StartsWith("settings > reading > "))return 2;
  if(s.StartsWith("settings > saved readings > "))return 9;
  if(s.StartsWith("settings > playback and practice > "))return 25;
- if(s.StartsWith("settings > chatgpt > "))return 12;
+ if(s.StartsWith("settings > chatgpt > ")||s.StartsWith("settings > chatgpt and claude > ")||s.StartsWith("settings > chatgpt, claude and gemini > "))return 12;
  if(s.StartsWith("settings > ai teacher > "))return s.Contains("reference file")?24:26;
  if(s.StartsWith("settings > voice control > "))return 7;
  if(s.StartsWith("settings > keyboard > "))return 13;
