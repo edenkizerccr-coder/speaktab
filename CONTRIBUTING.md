@@ -1,6 +1,12 @@
 # Contributing to SpeakTab
 
-You can read this public code and propose a change without being invited. Use a [GitHub issue](https://github.com/edenkizerccr-coder/speaktab/issues) for a problem or request. To propose code, fork the repository, make a branch, and open a [pull request](https://github.com/edenkizerccr-coder/speaktab/pulls).
+You can read the public code. Use a [GitHub issue](https://github.com/edenkizerccr-coder/speaktab/issues) for a problem or suggestion about either app.
+
+Windows code changes are welcome for review. To propose one, fork the repository, make a branch, and open a [pull request](https://github.com/edenkizerccr-coder/speaktab/pulls). You do not need a collaborator invitation to propose a pull request. The maintainers decide whether to merge it.
+
+Android code submissions are not being accepted. Please use an issue to suggest an Android change or report a problem instead of sending an Android code pull request.
+
+Original SpeakTab code is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). By submitting Windows code, you agree to license your contribution under that license and to grant the separate permission for people to run official SpeakTab releases in paid musical work described in [LICENSING.md](LICENSING.md). Only submit code you have the right to license on both terms. Third-party materials retain their own licenses.
 
 The repository owner can invite a collaborator who needs to push directly: open the repository's **Settings**, choose **Collaborators** under **Access**, select **Add people**, enter the person's GitHub username, and send the invitation. On a personal repository, collaborators can push changes. Pull requests are recommended for review even when a person has push access.
 
