@@ -42,14 +42,14 @@ namespace AccessibleGuitarTabReader
 
             public override string ToString()
             {
-                if (Domain == "ultimate-guitar.com") return Name + " — website search; tab and chord pages";
-                if (Domain == "guitar-pro.com") return Name + " — website catalog; protected scores";
-                if (Domain == "musicnotes.com") return Name + " — paid arrangements; check PDF access";
-                if (TabSearchForm.IsBrowserOnly(this)) return Name + " — website or member library";
-                if (Domain == "gtptabs.com" || Domain == "guitarprotabs.org") return Name + " — Guitar Pro files";
-                if (Domain == "tabfan.com" || Domain == "chordlines.com") return Name + " — chord charts";
-                if (Domain == "guitaralliance.net" || Domain == "classicalguitarshed.com" || Domain == "sixstringfingerpicking.com") return Name + " — PDF tabs";
-                return Name + " — text tabs or chords";
+                if (Domain == "ultimate-guitar.com") return Name + Loc.T(" — website search; tab and chord pages");
+                if (Domain == "guitar-pro.com") return Name + Loc.T(" — website catalog; protected scores");
+                if (Domain == "musicnotes.com") return Name + Loc.T(" — paid arrangements; check PDF access");
+                if (TabSearchForm.IsBrowserOnly(this)) return Name + Loc.T(" — website or member library");
+                if (Domain == "gtptabs.com" || Domain == "guitarprotabs.org") return Name + Loc.T(" — Guitar Pro files");
+                if (Domain == "tabfan.com" || Domain == "chordlines.com") return Name + Loc.T(" — chord charts");
+                if (Domain == "guitaralliance.net" || Domain == "classicalguitarshed.com" || Domain == "sixstringfingerpicking.com") return Name + Loc.T(" — PDF tabs");
+                return Name + Loc.T(" — text tabs or chords");
             }
         }
 
@@ -71,9 +71,9 @@ namespace AccessibleGuitarTabReader
 
             public override string ToString()
             {
-                if (BrowserOnly) return "Website page, no imported score — " + Title + " — " + Source.Name + ". Enter opens browser.";
-                return (ImportVerified?"Checked music - "+SongDownloads.MusicFormatLabel(CheckedExtension)+" - ":"") + (String.IsNullOrEmpty(DownloadFailure) ? "" : "Download failed — ") + ContentType + (TypeFromListing && ContentType != "Type unconfirmed" ? " (source listing)" : "") + ": " + Title + " — " + AccessType + " — " + Source.Name +
-                    (SongDownloads.IsFileAddress(Url) ? " — file link" : " — page; check download or text");
+                if (BrowserOnly) return Loc.T("Website page, no imported score — ") + Title + " — " + Source.Name + Loc.T(". Enter opens browser.");
+                return (ImportVerified?Loc.T("Checked music - ")+Loc.T(SongDownloads.MusicFormatLabel(CheckedExtension))+" - ":"") + (String.IsNullOrEmpty(DownloadFailure) ? "" : Loc.T("Download failed — ")) + Loc.T(ContentType) + (TypeFromListing && ContentType != "Type unconfirmed" ? Loc.T(" (source listing)") : "") + ": " + Title + " — " + Loc.T(AccessType) + " — " + Source.Name +
+                    (SongDownloads.IsFileAddress(Url) ? Loc.T(" — file link") : Loc.T(" — page; check download or text"));
             }
         }
 
@@ -204,11 +204,11 @@ namespace AccessibleGuitarTabReader
         {
             connectedPlan=connection??new ChatGptPlanClient();preferredSearchModel=preferredModel;
             allMusicMode=allMusic;
-            Text = allMusic ? "Find music" : "Find song tabs and chord charts";
+            Text = Loc.T(allMusic ? "Find music" : "Find song tabs and chord charts");
             AccessibleName = Text;
-            AccessibleDescription = allMusic
+            AccessibleDescription = Loc.T(allMusic
                 ? "Search tabs, chord charts and notation scores by artist or title. Checked music opens in SpeakTab; labeled website results open in your browser."
-                : "Find guitar tabs and chord charts. Checked files and selectable chart text open in SpeakTab; website-only results open in your browser.";
+                : "Find guitar tabs and chord charts. Checked files and selectable chart text open in SpeakTab; website-only results open in your browser.");
             StartPosition = FormStartPosition.CenterParent;
             MinimumSize = new Size(880, 680);
             Size = new Size(1020, 850);
@@ -235,9 +235,9 @@ namespace AccessibleGuitarTabReader
             Label intro = new Label();
             intro.AutoSize = true;
             intro.MaximumSize = new Size(900, 0);
-            intro.Text = allMusic
+            intro.Text = Loc.T(allMusic
                 ? "Enter an artist or composer, a title, or both, then choose Search now. Source filter can narrow the search. Checked music can open in SpeakTab; a Website page opens only in your browser and has not been downloaded."
-                : "Enter a song title or artist, choose a Source when useful, then choose Search now. This search focuses on tabs and chord charts. Checked music can open in SpeakTab; a Website page opens only in your browser. Copy selectable tab or chord text and use Paste page text (Ctrl+Shift+V) if no file is offered.";
+                : "Enter a song title or artist, choose a Source when useful, then choose Search now. This search focuses on tabs and chord charts. Checked music can open in SpeakTab; a Website page opens only in your browser. Copy selectable tab or chord text and use Paste page text (Ctrl+Shift+V) if no file is offered.");
             outer.Controls.Add(intro, 0, 0);
 
             TableLayoutPanel fields = new TableLayoutPanel();
@@ -262,10 +262,10 @@ namespace AccessibleGuitarTabReader
             sourceBox = new ComboBox();
             sourceBox.Dock = DockStyle.Fill;
             sourceBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            sourceBox.AccessibleName = "Source filter";
-            sourceBox.AccessibleDescription = allMusic
+            sourceBox.AccessibleName = Loc.T("Source filter");
+            sourceBox.AccessibleDescription = Loc.T(allMusic
                 ? "All music sources is selected. Search now checks tab sources and OpenScore notation collections together. Choose a named source later to narrow a search."
-                : "Choose a source. Each name says whether it offers Guitar Pro files, PDF tabs, text charts, or website pages. GTPtabs is the default for Guitar Pro files.";
+                : "Choose a source. Each name says whether it offers Guitar Pro files, PDF tabs, text charts, or website pages. GTPtabs is the default for Guitar Pro files.");
             if(allMusic)sourceBox.Items.Add("All music sources");
             sourceBox.Items.Add(Source("GTPtabs downloads"));
             foreach (TabSource source in Sources) if (source.Domain!="gtptabs.com" && (SupportsImport(source) || IsBrowserOnly(source))) sourceBox.Items.Add(source);
@@ -277,9 +277,9 @@ namespace AccessibleGuitarTabReader
             formatBox = new ComboBox();
             formatBox.Dock = DockStyle.Fill;
             formatBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            formatBox.AccessibleName = "Material to find";
-            formatBox.AccessibleDescription = "All music includes tabs, chord charts and notation scores. Other choices narrow the material after the first search.";
-            formatBox.Items.AddRange(new object[] { "Tabs and chord charts", "Tabs only", "Chord charts only", "All music, including notation scores" });
+            formatBox.AccessibleName = Loc.T("Material to find");
+            formatBox.AccessibleDescription = Loc.T("All music includes tabs, chord charts and notation scores. Other choices narrow the material after the first search.");
+            formatBox.Items.AddRange(new object[] { Loc.T("Tabs and chord charts"), Loc.T("Tabs only"), Loc.T("Chord charts only"), Loc.T("All music, including notation scores") });
             formatBox.SelectedIndex = allMusic ? 3 : 0;
             fields.Controls.Add(formatBox, 1, 3);
             includeUnverified=new CheckBox{Text="Only checked importable music",Checked=false,Enabled=false,Visible=false};
@@ -296,7 +296,7 @@ namespace AccessibleGuitarTabReader
             searchActions.Controls.Add(ActionButton("&Ultimate Guitar in browser", "Ultimate Guitar in browser", delegate {
                 string artist = artistBox.Text.Trim(), song = songBox.Text.Trim(); SplitNaturalSearch(ref artist, ref song);
                 string query = (artist + " " + song).Trim();
-                if (query.Length == 0) { statusBox.Text = "Enter an artist or song first."; artistBox.Focus(); return; }
+                if (query.Length == 0) { Loc.SetText(statusBox,"Enter an artist or song first."); artistBox.Focus(); return; }
                 OpenUltimateGuitarDownload(UltimateGuitarSearchUrl(query));
             }));
             searchActions.Controls.Add(browseSource);
@@ -312,8 +312,8 @@ namespace AccessibleGuitarTabReader
             linksBox.Dock = DockStyle.Fill;
             linksBox.IntegralHeight = false;
             linksBox.HorizontalScrollbar = true;
-            linksBox.AccessibleName = allMusic ? "Music results with material type and file or page access" : "Song results with material type and file or page access";
-            linksBox.AccessibleDescription = "Each row names its material and access. Enter downloads and opens checked music in SpeakTab. A row marked Website page opens only in your browser and saves no score.";
+            linksBox.AccessibleName = Loc.T(allMusic ? "Music results with material type and file or page access" : "Song results with material type and file or page access");
+            linksBox.AccessibleDescription = Loc.T("Each row names its material and access. Enter downloads and opens checked music in SpeakTab. A row marked Website page opens only in your browser and saves no score.");
             linksBox.SelectedIndexChanged += OnLinkSelected;
             linksBox.DoubleClick += async delegate { await DownloadSelectedAsync(); };
             linksBox.KeyDown += OnResultsKeyDown;
@@ -325,7 +325,7 @@ namespace AccessibleGuitarTabReader
             detailsBox.Multiline = true;
             detailsBox.ReadOnly = true;
             detailsBox.ScrollBars = ScrollBars.Vertical;
-            detailsBox.AccessibleName = "Selected page details";
+            detailsBox.AccessibleName = Loc.T("Selected page details");
             outer.Controls.Add(detailsBox, 0, 6);
 
             TableLayoutPanel bottom = new TableLayoutPanel();
@@ -350,7 +350,7 @@ namespace AccessibleGuitarTabReader
             bottomActions.Controls.Add(ActionButton("Search and import guide", "Read the steps for free files, paid charts, and website text", delegate { ShowImportGuide(); }));
             bottomActions.Controls.Add(ActionButton("Open Songs &folder", "Open the folder containing downloaded individual music files", delegate {
                 try { Directory.CreateDirectory(SongDownloads.LibraryFolder); Process.Start(new ProcessStartInfo(SongDownloads.LibraryFolder) { UseShellExecute = true }); statusBox.Text = "Songs folder: " + SongDownloads.LibraryFolder; }
-                catch (Exception ex) { statusBox.Text = "Could not open Songs folder: " + ex.Message; statusBox.Focus(); }
+                catch (Exception ex) { statusBox.Text = Loc.T("Could not open Songs folder: ") + ex.Message; statusBox.Focus(); }
             }));
             cancelDownloadButton = ActionButton("Cancel download", "Cancel the current download", delegate { if (downloadPending != null) downloadPending.Cancel(); });
             cancelDownloadButton.Enabled = false; bottomActions.Controls.Add(cancelDownloadButton);
@@ -370,16 +370,16 @@ namespace AccessibleGuitarTabReader
             statusBox.ScrollBars = ScrollBars.Vertical;
             statusBox.Height = 70;
             statusBox.Dock = DockStyle.Fill;
-            statusBox.AccessibleName = allMusic ? "Music search status" : "Tab search status";
+            statusBox.AccessibleName = Loc.T(allMusic ? "Music search status" : "Tab search status");
             bottom.Controls.Add(statusBox, 0, 1);
             outer.Controls.Add(bottom, 0, 7);
 
             sourceBox.SelectedIndexChanged += OnSourceFilterChanged;
             foreach(var failure in SearchFailureCache.Load())failedDownloads[failure.Key]=failure.Value;
             OnLinkSelected(this,System.EventArgs.Empty);
-            statusBox.Text=allMusic
+            statusBox.Text=Loc.T(allMusic
                 ? "Enter an artist or composer, a title, or both, then Search now. The first search checks tabs, chord charts and notation scores. Ctrl+L moves to results."
-                : "GTPtabs Guitar Pro files selected. Enter the song and artist, then Search now. Choose another source for PDF tabs, text charts, or website pages. Ctrl+Shift+V opens Paste page text.";
+                : "GTPtabs Guitar Pro files selected. Enter the song and artist, then Search now. Choose another source for PDF tabs, text charts, or website pages. Ctrl+Shift+V opens Paste page text.");
             Shown += delegate {
                 artistBox.Focus();
                 if (searchOnShow)
@@ -419,17 +419,15 @@ namespace AccessibleGuitarTabReader
             searchNotes.Clear(); resultUrls.Clear(); linksBox.Items.Clear();
             OnLinkSelected(this, EventArgs.Empty);
             TabSource selected = sourceBox.SelectedItem as TabSource;
-            statusBox.Text = selected == null
-                ? "All music sources selected. Enter an artist or composer, a title, or both, then press Search now."
-                : selected.Domain == "guitar-pro.com"
-                    ? "Guitar Pro mySongBook website selected. Search now opens its song catalog in your browser. Protected catalog scores are not imported directly."
-                    : "Source selected: " + selected + ". " + selected.SearchExplanation + " Enter a song or artist and press Search now.";
+            if (selected == null) Loc.SetText(statusBox, Loc.T("All music sources selected. Enter an artist or composer, a title, or both, then press Search now."));
+            else if (selected.Domain == "guitar-pro.com") Loc.SetText(statusBox, "Guitar Pro mySongBook website selected. Search now opens its song catalog in your browser. Protected catalog scores are not imported directly.");
+            else statusBox.Text = Loc.T("Source selected: ") + selected + Loc.T(". ") + Loc.T(selected.SearchExplanation) + Loc.T(" Enter a song or artist and press Search now.");
         }
 
         private static Label FieldLabel(string value)
         {
             Label label = new Label();
-            label.Text = value;
+            label.Text = Loc.T(value);
             label.AutoSize = true;
             label.Margin = new Padding(3, 7, 3, 4);
             return label;
@@ -439,7 +437,7 @@ namespace AccessibleGuitarTabReader
         {
             TextBox box = new TextBox();
             box.Dock = DockStyle.Fill;
-            box.AccessibleName = accessibleName;
+            box.AccessibleName = Loc.T(accessibleName);
             box.Margin = new Padding(3, 0, 8, 6);
             return box;
         }
@@ -447,10 +445,10 @@ namespace AccessibleGuitarTabReader
         private static Button ActionButton(string text, string accessibleName, EventHandler click)
         {
             Button button = new Button();
-            button.Text = text;
+            button.Text = Loc.T(text);
             button.AutoSize = true;
             button.MinimumSize = new Size(135, 34);
-            button.AccessibleName = accessibleName;
+            button.AccessibleName = Loc.T(accessibleName);
             button.Click += click;
             return button;
         }
@@ -467,7 +465,7 @@ namespace AccessibleGuitarTabReader
             TabSource source = sourceBox.SelectedItem as TabSource;
             if (source == null)
             {
-                statusBox.Text = "Choose a website in Source filter, then choose Browse selected website.";
+                Loc.SetText(statusBox, Loc.T("Choose a website in Source filter, then choose Browse selected website."));
                 sourceBox.Focus();
                 return;
             }
@@ -566,7 +564,7 @@ namespace AccessibleGuitarTabReader
             if (searchPending != null && searchPending.IsCancellationRequested && !searchDeadlineNoted)
             {
                 searchDeadlineNoted = true;
-                searchNotes.Add("Public lookup stopped after "+(allMusicMode?"45":"30")+" seconds. Browser search and any already found results remain available.");
+                searchNotes.Add(Loc.T("Public lookup stopped after ")+(allMusicMode?"45":"30")+Loc.T(" seconds. Browser search and any already found results remain available."));
             }
             int browserRows = 0;
             foreach (object row in linksBox.Items)
@@ -581,16 +579,17 @@ namespace AccessibleGuitarTabReader
         private string SearchStatus(int saved, int live, int failed, int remaining, int hidden,
             int browserRows)
         {
-            string text = (saved + live) + " import-checked music result" + (saved + live == 1 ? "" : "s") + ".";
-            if (browserRows > 0) text += " " + browserRows + " browser search option" + (browserRows == 1 ? "" : "s") + " ready now.";
-            if (remaining > 0) text += " Still checking " + remaining + " search sources.";
-            if (failed > 0) text += " " + failed + " lookups were incomplete or unavailable; details follow.";
-            if (remaining == 0 && saved + live == 0)
-                text += allMusicMode
-                    ? " No importable music was confirmed. Nothing was downloaded and no website was opened. Check the spelling or choose a labeled Website page result. A failed lookup does not mean the music is unavailable; details follow."
-                    : " No importable music was confirmed. Nothing was downloaded and no website was opened. Check the artist and title spelling, try Guided search with AI, or explicitly choose Ultimate Guitar in browser. A failed lookup does not mean the song is unavailable; details follow.";
-            if (hidden > 0) text += " " + hidden + " candidate pages were excluded by the song match, material, access, incomplete coverage or import checks.";
-            text += " Guided search with AI is available by button. General web search is available only through AI search the web. Verified music counts are arrangements, including alternate versions.";
+            int total = saved + live;
+            string text = String.Format(Loc.T(total == 1 ? "{0} import-checked music result." : "{0} import-checked music results."), total);
+            if (browserRows > 0) text += " " + String.Format(Loc.T(browserRows == 1 ? "{0} browser search option ready now." : "{0} browser search options ready now."), browserRows);
+            if (remaining > 0) text += " " + String.Format(Loc.T(remaining == 1 ? "Still checking {0} search source." : "Still checking {0} search sources."), remaining);
+            if (failed > 0) text += " " + String.Format(Loc.T("{0} lookups were incomplete or unavailable; details follow."), failed);
+            if (remaining == 0 && total == 0)
+                text += " " + Loc.T(allMusicMode
+                    ? "No importable music was confirmed. Nothing was downloaded and no website was opened. Check the spelling or choose a labeled Website page result. A failed lookup does not mean the music is unavailable; details follow."
+                    : "No importable music was confirmed. Nothing was downloaded and no website was opened. Check the artist and title spelling, try Guided search with AI, or explicitly choose Ultimate Guitar in browser. A failed lookup does not mean the song is unavailable; details follow.");
+            if (hidden > 0) text += " " + String.Format(Loc.T("{0} candidate pages were excluded by the song match, material, access, incomplete coverage or import checks."), hidden);
+            text += " " + Loc.T("Guided search with AI is available by button. General web search is available only through AI search the web. Verified music counts are arrangements, including alternate versions.");
             return text;
         }
 
@@ -624,37 +623,36 @@ namespace AccessibleGuitarTabReader
             if (link == null)
             {
                 TabSource selectedSource = sourceBox.SelectedItem as TabSource;
-                detailsBox.Text = selectedSource==null
-                    ? "All music sources. Search now checks tabs, chord charts and OpenScore notation files. Other notation websites appear as labeled website rows."
-                    : selectedSource.SearchExplanation+"\r\n\r\n"+SourceDownloadHelp(selectedSource);
+                if (selectedSource==null) Loc.SetText(detailsBox, "All music sources. Search now checks tabs, chord charts and OpenScore notation files. Other notation websites appear as labeled website rows.");
+                else detailsBox.Text = Loc.T(selectedSource.SearchExplanation)+"\r\n\r\n"+SourceDownloadHelp(selectedSource);
                 signInButton.Enabled = selectedSource != null && !String.IsNullOrEmpty(selectedSource.SignInUrl);
                 downloadButton.Enabled = aiSelectedButton.Enabled = false;
                 return;
             }
             if (link.BrowserOnly)
             {
-                detailsBox.Text = link.Title + "\r\n" + link.Reading + "\r\n" +
-                    "Address: " + link.Url + "\r\nPress Enter or Alt+D to open this website page in your browser. No score or tab is opened or saved in SpeakTab.";
+                detailsBox.Text = link.Title + "\r\n" + Loc.T(link.Reading) + "\r\n" +
+                    Loc.T("Address: ") + link.Url + Loc.T("\r\nPress Enter or Alt+D to open this website page in your browser. No score or tab is opened or saved in SpeakTab.");
                 signInButton.Enabled = !String.IsNullOrEmpty(link.Source.SignInUrl);
                 downloadButton.Enabled = true;
-                downloadButton.Text = "Open source in browser (&D)";
+                Loc.SetText(downloadButton, "Open source in browser (&D)");
                 aiSelectedButton.Enabled = true;
                 return;
             }
-            detailsBox.Text = (String.IsNullOrEmpty(link.DownloadFailure) ? "" : "Last download failed: " + link.DownloadFailure + "\r\nChoose another result or AI: find this file for different links.\r\n\r\n") + link.Title + "\r\n" +
-                "Source: " + link.Source.Name + ".\r\n" +
-                "Link type: " + link.Kind + ".\r\n" +
-                "Material: " + link.ContentType + (link.TypeFromListing ? ". Based on the site's title or address; page contents have not been verified." : ".") + "\r\n" +
-                "Access: " + link.Access + "\r\n" +
-                "Access label: " + link.AccessType + ". For AI and live listings, verify current terms on the source page.\r\n" +
-                "Reading: " + link.Reading + "\r\n" +
-                "Source guidance: " + link.Source.SearchExplanation + "\r\n" + SourceDownloadHelp(link.Source)+"\r\n" +
-                "Address: " + link.Url + "\r\n" +
-                "Download and open checks the file or looks for download links and selectable notation on the page. AI: find this file can find alternatives. " +
-                "Files are saved individually in: " + SongDownloads.LibraryFolder;
+            detailsBox.Text = (String.IsNullOrEmpty(link.DownloadFailure) ? "" : Loc.T("Last download failed: ") + Loc.T(link.DownloadFailure) + Loc.T("\r\nChoose another result or AI: find this file for different links.\r\n\r\n")) + link.Title + "\r\n" +
+                Loc.T("Source: ") + link.Source.Name + ".\r\n" +
+                Loc.T("Link type: ") + Loc.T(link.Kind) + ".\r\n" +
+                Loc.T("Material: ") + Loc.T(link.ContentType) + (link.TypeFromListing ? Loc.T(". Based on the site's title or address; page contents have not been verified.") : Loc.T(".")) + "\r\n" +
+                Loc.T("Access: ") + Loc.T(link.Access) + "\r\n" +
+                Loc.T("Access label: ") + Loc.T(link.AccessType) + Loc.T(". For AI and live listings, verify current terms on the source page.\r\n") +
+                Loc.T("Reading: ") + Loc.T(link.Reading) + "\r\n" +
+                Loc.T("Source guidance: ") + Loc.T(link.Source.SearchExplanation) + "\r\n" + SourceDownloadHelp(link.Source)+"\r\n" +
+                Loc.T("Address: ") + link.Url + "\r\n" +
+                Loc.T("Download and open checks the file or looks for download links and selectable notation on the page. AI: find this file can find alternatives. ") +
+                Loc.T("Files are saved individually in: ") + SongDownloads.LibraryFolder;
             signInButton.Enabled = !String.IsNullOrEmpty(link.Source.SignInUrl);
             downloadButton.Enabled = downloadPending == null;
-            downloadButton.Text = link.AccessType == "Paid" || link.AccessType == "Account required" ? "View access or purchase page (&D)" : String.IsNullOrEmpty(link.DownloadFailure) ? "&Download and open" : "Retry this &download";
+            Loc.SetText(downloadButton, link.AccessType == "Paid" || link.AccessType == "Account required" ? "View access or purchase page (&D)" : String.IsNullOrEmpty(link.DownloadFailure) ? "&Download and open" : "Retry this &download");
             aiSelectedButton.Enabled = downloadPending == null;
         }
 
@@ -666,7 +664,7 @@ namespace AccessibleGuitarTabReader
             if (downloadPending != null) return;
             TabLink selected = selectedPage ? linksBox.SelectedItem as TabLink : null;
             string query = selected == null ? CurrentQuery() : selected.Title;
-            if (query.Length == 0) { statusBox.Text = "Enter an artist or song, or select a page first."; artistBox.Focus(); return; }
+            if (query.Length == 0) { Loc.SetText(statusBox, Loc.T("Enter an artist or song, or select a page first.")); artistBox.Focus(); return; }
             // Old feed callbacks must not overwrite the AI's results or status.
             StopSiteSearch(); searchGeneration++; searchesRemaining = 0;
             int verificationGeneration=searchGeneration;
@@ -692,20 +690,20 @@ namespace AccessibleGuitarTabReader
                     var link = new TabLink { Source = source, Url = hit.Url, Title = String.IsNullOrWhiteSpace(hit.Title) ? host : hit.Title,
                         Kind = "AI web search source", ContentType = hit.Material, TypeFromListing = true,
                         AccessType = hit.AccessType ?? "Access unconfirmed",
-                        Access = "AI description, not a completed download: " + hit.Access,
-                        Reading = "Download and open checks the response before saving. A tab listing does not establish a complete picking arrangement or exact strumming rhythm." };
+                        Access = Loc.T("AI description, not a completed download: ") + hit.Access,
+                        Reading = Loc.T("Download and open checks the response before saving. A tab listing does not establish a complete picking arrangement or exact strumming rhythm.") };
                     candidates.Add(link);
                 }
-                statusBox.Text="Checking actual files and chart text. Unusable, paid and blocked results are hidden by default.";
+                Loc.SetText(statusBox,"Checking actual files and chart text. Unusable, paid and blocked results are hidden by default.");
                 searchPending=new CancellationTokenSource();
                 foreach(var item in await CheckCandidatesAsync(candidates,searchPending.Token)){if(IsDisposed || verificationGeneration!=searchGeneration)return;if(AddResult(item)){foundCount++;added++;}}
                 filtered+=candidates.Count-added;
                 if(IsDisposed || verificationGeneration!=searchGeneration)return;
-                statusBox.Text = "AI returned " + ai.Results.Count + " sourced pages; " + added + " passed the current usability filter and were added. " +
-                    (filtered > 0 ? filtered + " were excluded because they already failed, did not match the material filter, or came from an unavailable import source. " : "") +
-                    "Rejected before import: " + rejectedAccess + " access/source or prior failures, " + rejectedMaterial + " material filter, " + rejectedSong + " artist/title mismatch. " +
-                    (candidates.Count - added) + " candidate pages failed actual import checks. " +
-                    (added==0?"No usable result passed these checks; that is not proof the song is unavailable. Try Search now for direct public-source checks, review spelling, or paste readable page text with Ctrl+Shift+V.":"Select checked music and press Enter or Alt+D to download and open.")+" No music has been saved yet.";
+                statusBox.Text = Loc.T("AI returned ") + ai.Results.Count + Loc.T(" sourced pages; ") + added + Loc.T(" passed the current usability filter and were added. ") +
+                    (filtered > 0 ? filtered + Loc.T(" were excluded because they already failed, did not match the material filter, or came from an unavailable import source. ") : "") +
+                    Loc.T("Rejected before import: ") + rejectedAccess + Loc.T(" access/source or prior failures, ") + rejectedMaterial + Loc.T(" material filter, ") + rejectedSong + Loc.T(" artist/title mismatch. ") +
+                    (candidates.Count - added) + Loc.T(" candidate pages failed actual import checks. ") +
+                    (added==0?Loc.T("No usable result passed these checks; that is not proof the song is unavailable. Try Search now for direct public-source checks, review spelling, or paste readable page text with Ctrl+Shift+V."):Loc.T("Select checked music and press Enter or Alt+D to download and open."))+Loc.T(" No music has been saved yet.");
                 if (added > 0) linksBox.SelectedIndex = linksBox.Items.Count - added;
                 linksBox.Focus();
             }
@@ -722,14 +720,14 @@ namespace AccessibleGuitarTabReader
                 var add = new Button { Text = "Add to results", AutoSize = true, DialogResult = DialogResult.OK }; panel.Controls.Add(add); dialog.AcceptButton = add;
                 if (dialog.ShowDialog(this) != DialogResult.OK) return;
                 string url = SongSearchAi.NormalizeUrl(box.Text.Trim());
-                if (url == null) { statusBox.Text = "Enter a public HTTPS music-page or file address."; statusBox.Focus(); return; }
-                if (IsKnownIncompleteSource(url)) { statusBox.Text = "That page is marked as an excerpt or preview. Nothing was downloaded. Open its source in your browser if you want to inspect it."; statusBox.Focus(); return; }
+                if (url == null) { Loc.SetText(statusBox, Loc.T("Enter a public HTTPS music-page or file address.")); statusBox.Focus(); return; }
+                if (IsKnownIncompleteSource(url)) { Loc.SetText(statusBox, Loc.T("That page is marked as an excerpt or preview. Nothing was downloaded. Open its source in your browser if you want to inspect it.")); statusBox.Focus(); return; }
                 string title = CurrentQuery(); if (title.Length == 0) title = new Uri(url).Host + new Uri(url).AbsolutePath;
-                var supplied=new TabLink { Source=WebSource,Title=title,Url=url,Kind="Page address supplied",ContentType="Type unconfirmed",Access="Checking source",Reading="Paste page text is available if the browser has a readable chart." };
-                using(var check=new CancellationTokenSource(TimeSpan.FromSeconds(30))){statusBox.Text="Checking the supplied address for usable music.";if(!await VerifyCandidateAsync(supplied,check.Token)){statusBox.Text="This address did not provide importable music. Open its source page and use Paste page text (Ctrl+Shift+V) if it has selectable notation.";return;}}
+                var supplied=new TabLink { Source=WebSource,Title=title,Url=url,Kind="Page address supplied",ContentType="Type unconfirmed",Access=Loc.T("Checking source"),Reading=Loc.T("Paste page text is available if the browser has a readable chart.") };
+                using(var check=new CancellationTokenSource(TimeSpan.FromSeconds(30))){Loc.SetText(statusBox,"Checking the supplied address for usable music.");if(!await VerifyCandidateAsync(supplied,check.Token)){Loc.SetText(statusBox,"This address did not provide importable music. Open its source page and use Paste page text (Ctrl+Shift+V) if it has selectable notation.");return;}}
                 if(IsDisposed)return;if(AddResult(supplied))foundCount++;
                 for (int index = 0; index < linksBox.Items.Count; index++) if (((TabLink)linksBox.Items[index]).Url == url) { linksBox.SelectedIndex = index; break; }
-                statusBox.Text = "Address added. Choose Download and open to check it."; linksBox.Focus();
+                Loc.SetText(statusBox, Loc.T("Address added. Choose Download and open to check it.")); linksBox.Focus();
             }
         }
 
@@ -741,15 +739,15 @@ namespace AccessibleGuitarTabReader
             {
                 if (OpenBrowser(link.Url, link.Source.Name))
                     statusBox.Text += link.Source.Domain == "ultimate-guitar.com"
-                        ? " Sign in on Ultimate Guitar with your membership if needed. No score was saved."
-                        : " This is a site-restricted browser search. No score was saved.";
+                        ? Loc.T(" Sign in on Ultimate Guitar with your membership if needed. No score was saved.")
+                        : Loc.T(" This is a site-restricted browser search. No score was saved.");
                 return;
             }
-            if (IsKnownIncompleteSource(link.Url)) { statusBox.Text = "This source is marked as an excerpt or preview. Nothing was saved. Search for a complete score or open a local structured score instead."; statusBox.Focus(); return; }
+            if (IsKnownIncompleteSource(link.Url)) { Loc.SetText(statusBox, Loc.T("This source is marked as an excerpt or preview. Nothing was saved. Search for a complete score or open a local structured score instead.")); statusBox.Focus(); return; }
             if (link.AccessType == "Paid" || link.AccessType == "Account required")
             {
-                OpenBrowser(link.Url, "access or purchase page");
-                statusBox.Text = "If the browser shows selectable tab or chord text, copy it and use Paste page text (Ctrl+Shift+V). Complete any purchase or sign-in on the source site. Check that it provides a PDF, Guitar Pro, or MusicXML file. Back in this window, Tab to Open downloaded file and press Space to choose the file. To use File, Open (Ctrl+O) in the Reader, close search with Escape.";
+                OpenBrowser(link.Url, Loc.T("access or purchase page"));
+                Loc.SetText(statusBox, Loc.T("If the browser shows selectable tab or chord text, copy it and use Paste page text (Ctrl+Shift+V). Complete any purchase or sign-in on the source site. Check that it provides a PDF, Guitar Pro, or MusicXML file. Back in this window, Tab to Open downloaded file and press Space to choose the file. To use File, Open (Ctrl+O) in the Reader, close search with Escape."));
                 statusBox.Focus(); return;
             }
             StopSiteSearch(); searchGeneration++; searchesRemaining = 0;
@@ -767,7 +765,7 @@ namespace AccessibleGuitarTabReader
                 {
                     if (IsKnownIncompleteSource(url)) throw new IOException("The selected link leads to an excerpt or preview. Nothing was saved.");
                     if (!visited.Add(url)) throw new IOException("The site's download link returned to a page already checked.");
-                    statusBox.Text = "Checking the selected page or file. " + url; statusBox.Focus();
+                    statusBox.Text = Loc.T("Checking the selected page or file. ") + url; statusBox.Focus();
                     SongDownloadPage page;
                     try { if(pageTextOnly || !checkedPages.TryGetValue(url,out page))page = await (InspectPageForTest == null ? SongDownloads.InspectAsync(url, downloadPending.Token) : InspectPageForTest(url, downloadPending.Token)); }
                     catch (Exception ex)
@@ -776,7 +774,7 @@ namespace AccessibleGuitarTabReader
                         // A broken linked download must not hide the readable chart
                         // already obtained from its source page.
                         page = chartFallback; page.Links.Clear();
-                        statusBox.Text = "The linked file could not be read. The source page has chart text you can save instead.";
+                        Loc.SetText(statusBox, Loc.T("The linked file could not be read. The source page has chart text you can save instead."));
                     }
                     if (IsKnownIncompleteSource(page.Url)) throw new IOException("The selected page is an excerpt or preview. Nothing was saved.");
                     if (!String.IsNullOrWhiteSpace(page.ChartText)) chartFallback = page;
@@ -790,7 +788,7 @@ namespace AccessibleGuitarTabReader
                         if((pageTextOnly || page.Links.Count == 0) && !String.IsNullOrWhiteSpace(page.ChartText)){saveText=true;}
                         else using (var choice = new SongDownloadChoiceForm(page))
                         {
-                            if (choice.ShowDialog(this) != DialogResult.OK) { statusBox.Text = "Download cancelled. No file was saved."; return; }
+                            if (choice.ShowDialog(this) != DialogResult.OK) { Loc.SetText(statusBox, Loc.T("Download cancelled. No file was saved.")); return; }
                             saveText = choice.SavePageText;
                             if (!saveText) { url = choice.SelectedLink.Url; if (IsKnownIncompleteSource(url)) throw new IOException("The linked page is an excerpt or preview. Nothing was saved."); continue; }
                         }
@@ -802,7 +800,7 @@ namespace AccessibleGuitarTabReader
                     string path = SavePageForTest == null ? SongDownloads.Save(page, link.Title, SongDownloads.LibraryFolder, saveText) : SavePageForTest(page, link.Title, saveText);
                     failedDownloads.Remove(DownloadKey(link.Url)); link.DownloadFailure = null;
                     DownloadedFilePath = path;
-                    statusBox.Text = "Saved " + page.Material + ": " + path;
+                    statusBox.Text = Loc.T("Saved ") + page.Material + ": " + path;
                     DialogResult = DialogResult.OK; Close(); return;
                 }
                 throw new IOException("The selected source led through too many pages without a music file.");
@@ -811,11 +809,11 @@ namespace AccessibleGuitarTabReader
             {
                 if (!IsDisposed)
                 {
-                    statusBox.Text = "Download cancelled or timed out. No completed music file was saved. You can select another result.";
+                    Loc.SetText(statusBox, Loc.T("Download cancelled or timed out. No completed music file was saved. You can select another result."));
                     if (!downloadPending.IsCancellationRequested) failureReason = "The site did not finish responding within 45 seconds. Try another result or open its page.";
                 }
             }
-            catch (Exception ex) { if (!IsDisposed) { bool incomplete = ex.Message.Contains("excerpt or preview"); failureReason = incomplete ? null : ex.Message; statusBox.Text = incomplete ? ex.Message : "Could not save this selection. " + failureReason; statusBox.Focus(); } }
+            catch (Exception ex) { if (!IsDisposed) { bool incomplete = ex.Message.Contains("excerpt or preview"); failureReason = incomplete ? null : ex.Message; statusBox.Text = incomplete ? Loc.T(ex.Message) : Loc.T("Could not save this selection. ") + Loc.T(failureReason); statusBox.Focus(); } }
             finally
             {
                 if (failureReason != null)
@@ -837,7 +835,7 @@ namespace AccessibleGuitarTabReader
                     else if (recovery.SelectedAction == "next")
                     {
                         int next = NextDownloadResult(); if (next >= 0) linksBox.SelectedIndex = next;
-                        statusBox.Text = "Another result is selected. Check its details, then choose Download and open.";
+                        Loc.SetText(statusBox, Loc.T("Another result is selected. Check its details, then choose Download and open."));
                     }
                 }
                 linksBox.Focus();
@@ -849,12 +847,12 @@ namespace AccessibleGuitarTabReader
             using (var guide = new EscapeDialog { Text = "Guided search and import", AccessibleName = "Guided search and import", Size = new Size(830, 620), StartPosition = FormStartPosition.CenterParent, Font = Font })
             {
                 var text = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, AccessibleName = "Search and import steps" };
-                text.Text = "Have a music file already? Close search with Escape. In the Reader press Ctrl+O and open it from wherever you saved it.\r\n\r\n" +
-                    "To search, enter an artist or composer, a title, or both, then choose Search now. Ctrl+L focuses the results. Read Selected page details when a result's material or access is unclear.\r\n\r\n" +
-                    "Checked music passed an import check. Select it and press Enter, or choose Download and open. A Website page result opens only in your browser; it does not save or open a score in SpeakTab. If that site offers a supported file, download it there and choose Open downloaded file here. Check the selected part and first measures against the source.\r\n\r\n" +
-                    "If a website shows selectable tab or chord text, press Ctrl+A then Ctrl+C when the page contains only the music; on a mixed page, select just the music text and press Ctrl+C. In the Reader, press Ctrl+2 to focus Notes and chords, then Ctrl+V to import the copied text. Chord names alone do not supply a melody or a picking pattern, and text spacing may not give exact rhythm.\r\n\r\n" +
-                    "Ultimate Guitar's community text may be selectable. Its Pro or Official interactive scores may require access and may not offer an exportable file. Sign in and check download options on the source website. SpeakTab does not purchase music or search your private account library.\r\n\r\n" +
-                    "Downloaded music folder: " + SongDownloads.LibraryFolder;
+                text.Text = Loc.T("Have a music file already? Close search with Escape. In the Reader press Ctrl+O and open it from wherever you saved it.\r\n\r\n") +
+                    Loc.T("To search, enter an artist or composer, a title, or both, then choose Search now. Ctrl+L focuses the results. Read Selected page details when a result's material or access is unclear.\r\n\r\n") +
+                    Loc.T("Checked music passed an import check. Select it and press Enter, or choose Download and open. A Website page result opens only in your browser; it does not save or open a score in SpeakTab. If that site offers a supported file, download it there and choose Open downloaded file here. Check the selected part and first measures against the source.\r\n\r\n") +
+                    Loc.T("If a website shows selectable tab or chord text, press Ctrl+A then Ctrl+C when the page contains only the music; on a mixed page, select just the music text and press Ctrl+C. In the Reader, press Ctrl+2 to focus Notes and chords, then Ctrl+V to import the copied text. Chord names alone do not supply a melody or a picking pattern, and text spacing may not give exact rhythm.\r\n\r\n") +
+                    Loc.T("Ultimate Guitar's community text may be selectable. Its Pro or Official interactive scores may require access and may not offer an exportable file. Sign in and check download options on the source website. SpeakTab does not purchase music or search your private account library.\r\n\r\n") +
+                    Loc.T("Downloaded music folder: ") + SongDownloads.LibraryFolder;
                 var close = new Button { Text = "Return to search", Dock = DockStyle.Bottom, Height = 35, DialogResult = DialogResult.OK };
                 guide.Controls.Add(text); guide.Controls.Add(close); guide.CancelButton = close; guide.ShowDialog(this);
             }
@@ -878,7 +876,7 @@ namespace AccessibleGuitarTabReader
         private void OpenSelectedLink()
         {
             TabLink link = linksBox.SelectedItem as TabLink;
-            if (link == null) { statusBox.Text = "Select a result or example page first."; return; }
+            if (link == null) { Loc.SetText(statusBox, Loc.T("Select a result or example page first.")); return; }
             OpenBrowser(link.Url, link.Source.Name);
         }
 
@@ -889,7 +887,7 @@ namespace AccessibleGuitarTabReader
             if (source == null && link != null) source = link.Source;
             if (source == null || String.IsNullOrEmpty(source.SignInUrl))
             {
-                statusBox.Text = "Choose a source with a sign-in page first.";
+                Loc.SetText(statusBox, Loc.T("Choose a source with a sign-in page first."));
                 return;
             }
             OpenBrowser(source.SignInUrl, source.Name + " sign-in");
@@ -897,15 +895,15 @@ namespace AccessibleGuitarTabReader
 
         private void OpenUltimateGuitarDownload(string address)
         {
-            if(!OpenBrowser(address,"Ultimate Guitar sign-in and download"))return;
+            if(!OpenBrowser(address,Loc.T("Ultimate Guitar sign-in and download")))return;
             using(var handoff=new BrowserMusicDownload(address,async (path,downloadToken)=> {
                 string reason="";
                 bool valid=await Task.Run(()=> {
-                    if(new FileInfo(path).Length>25*1024*1024){reason="Guitar Pro file exceeds the 25 MB limit.";return false;}
+                    if(new FileInfo(path).Length>25*1024*1024){reason=Loc.T("Guitar Pro file exceeds the 25 MB limit.");return false;}
                     return SongImportCheck.CheckFile(new SongDownloadPage { FileBytes=File.ReadAllBytes(path),Extension=Path.GetExtension(path).ToLowerInvariant() },out reason);
                 },downloadToken);
                 downloadToken.ThrowIfCancellationRequested();
-                return valid?"Validated downloaded reading: "+path:"Import failed; reading preserved. "+reason;
+                return valid?Loc.T("Validated downloaded reading: ")+path:Loc.T("Import failed; reading preserved. ")+Loc.T(reason);
             }))
             {
                 handoff.ShowDialog(this);
@@ -926,15 +924,15 @@ namespace AccessibleGuitarTabReader
                         throw new InvalidOperationException("Browser launch failed.");
                 }
                 else Process.Start(new ProcessStartInfo(destination.AbsoluteUri) { UseShellExecute = true });
-                statusBox.Text = "Opened " + label + " as a website page in your browser. No tab or score was opened in SpeakTab. Use Alt+Tab to switch to the browser. " +
-                    "The address is available here to copy if the browser did not open: " + destination.AbsoluteUri;
+                statusBox.Text = Loc.T("Opened ") + label + Loc.T(" as a website page in your browser. No tab or score was opened in SpeakTab. Use Alt+Tab to switch to the browser. ") +
+                    Loc.T("The address is available here to copy if the browser did not open: ") + destination.AbsoluteUri;
                 return true;
             }
             catch (Exception error)
             {
-                statusBox.Text = "Could not open browser: " + error.Message;
-                MessageBox.Show(this, statusBox.Text + "\r\nThe address is in the selected page details.",
-                    "Open music file source", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                statusBox.Text = Loc.T("Could not open browser: ") + error.Message;
+                MessageBox.Show(this, statusBox.Text + Loc.T("\r\nThe address is in the selected page details."),
+                    Loc.T("Open music file source"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
         }

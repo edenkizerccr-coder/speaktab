@@ -10,7 +10,7 @@ namespace AccessibleGuitarTabReader {
   private async Task SearchAutomaticallyWithAiAsync(int generation,string query,int format,CancellationToken token){
    if(IsDisposed||generation!=searchGeneration||automaticAiGeneration==generation||linksBox.Items.Count>0||!connectedPlan.IsConnected)return;
    automaticAiGeneration=generation;
-   statusBox.Text="Normal search found no usable result. Searching with your connected AI automatically, then checking the actual music…";
+   statusBox.Text=Loc.T("Normal search found no usable result. Searching with your connected AI automatically, then checking the actual music…");
    try{
     using(var timeout=CancellationTokenSource.CreateLinkedTokenSource(token)){
      timeout.CancelAfter(TimeSpan.FromMinutes(3));
@@ -25,14 +25,14 @@ namespace AccessibleGuitarTabReader {
       string host=new Uri(hit.Url).Host;if(sourceFilter!=null&&!InDomain(host,sourceFilter.Domain))continue;
       candidates.Add(new TabLink{Source=new TabSource(host,host,hit.Url,null,"Automatic AI source discovery.","Actual source content must pass the reader importer.",false),Title=String.IsNullOrWhiteSpace(hit.Title)?host:hit.Title,Url=hit.Url,Kind="Automatic AI search",ContentType=hit.Material,AccessType=hit.AccessType??"Access unconfirmed",Access=hit.Access,TypeFromListing=true});
      }
-     statusBox.Text="AI found "+candidates.Count+" candidate pages. Checking actual music before listing them…";
+     statusBox.Text=Loc.T("AI found ")+candidates.Count+Loc.T(" candidate pages. Checking actual music before listing them…");
      var passed=await CheckCandidatesAsync(candidates,timeout.Token);if(IsDisposed||generation!=searchGeneration)return;
      foreach(var link in passed)if(MatchesFormat(link.ContentType,format)&&AddResult(link))foundCount++;
      hiddenCount+=candidates.Count-passed.Count;if(linksBox.Items.Count>0)linksBox.SelectedIndex=0;
      searchNotes.Add("Automatic AI fallback completed: "+passed.Count+" candidates passed import checks.");UpdateSearchStatus();
     }
-   }catch(OperationCanceledException){if(!IsDisposed&&generation==searchGeneration){statusBox.Text="Search ended before an importable result was confirmed. No music was saved; this does not mean the song is unavailable.";}}
-   catch(Exception ex){if(!IsDisposed&&generation==searchGeneration)statusBox.Text="Normal search found no usable result and automatic AI search could not complete: "+ex.Message+" No music was saved. Try another query or reconnect ChatGPT if needed.";}
+   }catch(OperationCanceledException){if(!IsDisposed&&generation==searchGeneration){statusBox.Text=Loc.T("Search ended before an importable result was confirmed. No music was saved; this does not mean the song is unavailable.");}}
+   catch(Exception ex){if(!IsDisposed&&generation==searchGeneration)statusBox.Text=Loc.T("Normal search found no usable result and automatic AI search could not complete: ")+ex.Message+Loc.T(" No music was saved. Try another query or reconnect ChatGPT if needed.");}
   }
  }
 }

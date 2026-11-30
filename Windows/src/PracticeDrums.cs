@@ -48,7 +48,7 @@ namespace AccessibleGuitarTabReader {
     p.Controls.Add(new Label{Text="Volume, percent",AutoSize=true});var volume=new NumericUpDown{Minimum=0,Maximum=100,Value=35,AccessibleName="Drum volume percent"};p.Controls.Add(volume);
     var row=new FlowLayoutPanel{AutoSize=true};p.Controls.Add(row);var start=new Button{Text="&Start / apply",AutoSize=true};var stop=new Button{Text="S&top",AutoSize=true};var close=new Button{Text="&Close and stop",AutoSize=true,DialogResult=DialogResult.Cancel};row.Controls.AddRange(new Control[]{start,stop,close});f.CancelButton=close;f.AcceptButton=start;
     var status=new TextBox{ReadOnly=true,Multiline=true,Width=530,Height=52,AccessibleName="Drum playback status",Text=drumStatus};p.Controls.Add(status);
-    start.Click+=delegate{try{status.Text=StartPracticeDrums((string)style.SelectedItem,(int)tempo.Value,(int)volume.Value);}catch(Exception ex){status.Text="Drums could not start: "+ex.Message;}};stop.Click+=delegate{StopPracticeDrums();status.Text=drumStatus;};f.FormClosed+=delegate{StopPracticeDrums();};f.ShowDialog(this);
+    start.Click+=delegate{try{status.Text=StartPracticeDrums((string)style.SelectedItem,(int)tempo.Value,(int)volume.Value);}catch(Exception ex){status.Text=Loc.T("Drums could not start: ")+ex.Message;}};stop.Click+=delegate{StopPracticeDrums();status.Text=drumStatus;};f.FormClosed+=delegate{StopPracticeDrums();};f.ShowDialog(this);
    }
   }
  }

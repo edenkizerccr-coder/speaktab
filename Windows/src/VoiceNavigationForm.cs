@@ -108,7 +108,7 @@ namespace AccessibleGuitarTabReader
             speakResults = new CheckBox { Text = "&Speak command replies with Windows voice (off: screen reader only)", Checked = false, Visible = false, Enabled = false, AutoSize = true, AccessibleName = "Voice control feedback uses the screen reader only" }; buttons.Controls.Add(speakResults);
             speakResults.CheckedChanged += delegate { if(!speakResults.Checked)CancelReply(); };
             wakeWord = new CheckBox { Text = "Require SpeakTab &wake word before reader commands", Checked = ReaderMicrophoneSettings.Load().RequireWakeWord, AutoSize = true, AccessibleName = "Require SpeakTab wake word before reader commands" }; buttons.Controls.Add(wakeWord);
-            wakeWord.CheckedChanged += delegate { try { new ReaderMicrophoneSettings { RequireWakeWord=wakeWord.Checked }.Save(); status.Text = WakeWordStatus; } catch(Exception ex) { status.Text="Wake word changed for this session; could not save: "+ex.Message; } };
+            wakeWord.CheckedChanged += delegate { try { new ReaderMicrophoneSettings { RequireWakeWord=wakeWord.Checked }.Save(); status.Text = WakeWordStatus; } catch(Exception ex) { status.Text=Loc.T("Wake word changed for this session; could not save: ")+ex.Message; } };
             var phrases = new Button { Text = "&Exact phrases", AutoSize = true, AccessibleName = "Exact voice command phrases" }; phrases.Click += delegate { ShowExactPhrases(); }; buttons.Controls.Add(phrases);
             listen = new Button { Text = "&Start listening", AutoSize = true }; listen.Click += delegate { if (engine == null) { Start(); if(IsListening) ReturnToMusic(); } else Stop(); }; buttons.Controls.Add(listen);
             var close = new Button { Text = "&Return to music (keep microphone state)", AutoSize = true }; close.Click += delegate { ReturnToMusic(); }; buttons.Controls.Add(close); close.DialogResult = DialogResult.None;
@@ -142,7 +142,7 @@ namespace AccessibleGuitarTabReader
             base.OnFormClosing(e);
         }
         public bool RequireWakeWord { get { return wakeWord.Checked; } set { wakeWord.Checked=value; } }
-        public string WakeWordStatus { get { return RequireWakeWord ? "Wake word on. Start each Voice control command with SpeakTab, for example SpeakTab next beat." : "Wake word off. Say ordinary reader commands such as next beat; no SpeakTab prefix required."; } }
+        public string WakeWordStatus { get { return RequireWakeWord ? Loc.T("Wake word on. Start each Voice control command with SpeakTab, for example SpeakTab next beat.") : Loc.T("Wake word off. Say ordinary reader commands such as next beat; no SpeakTab prefix required."); } }
         public void FocusMicrophoneSettings() { wakeWord.Focus(); }
         public static string AcceptedCommand(string spoken, bool requireWakeWord)
         {
@@ -157,10 +157,10 @@ namespace AccessibleGuitarTabReader
             string command=AcceptedCommand(spoken,RequireWakeWord);
             if(command==null)return null;
             if(command=="silence speech"||command=="resume speech")return SpeechMute==null?"Speech control unavailable.":SpeechMute(command=="silence speech");
-            if(command=="stop listening") { Stop();return "Voice control off. Use Ctrl+Alt+L or Start listening to turn it on again."; }
+            if(command=="stop listening") { Stop();return Loc.T("Voice control off. Use Ctrl+Alt+L or Start listening to turn it on again."); }
             if(command=="stop speaking") { CancelReply();return "Voice control returns text only. Its listening state is unchanged; use your screen reader controls to stop reading its text."; }
             if(command=="speak replies off") { CancelReply();speakResults.Checked=false;return "Voice control feedback uses your screen reader only. Replies remain as text. Voice control state is unchanged."; }
-            if(command=="speak replies on") { speakResults.Checked=false;return "Command replies use your screen reader."; }
+            if(command=="speak replies on") { speakResults.Checked=false;return Loc.T("Command replies use your screen reader."); }
             if(command=="start teacher"||command=="stop teacher")
             {
                 CancelReply();int request=++teacherCommandVersion;
@@ -199,13 +199,13 @@ namespace AccessibleGuitarTabReader
         public void SetSpeakReplies(bool enabled)
         {
             if(IsDisposed)return;CancelReply();speakResults.Checked=false;
-            status.Text="Command replies use your screen reader.";status.Focus();
+            status.Text=Loc.T("Command replies use your screen reader.");status.Focus();
         }
         public void StopSpokenReply()
         {
             if (IsDisposed) return;
             CancelReply();
-            status.Text = "Voice control feedback is text only; use your screen reader controls to stop reading. Voice control remains " + (IsListening ? "on." : "off.");
+            status.Text = Loc.T("Voice control feedback is text only; use your screen reader controls to stop reading. Voice control remains ") + (IsListening ? Loc.T("on.") : Loc.T("off."));
             status.Focus();
         }
         private void Start()
@@ -213,14 +213,14 @@ namespace AccessibleGuitarTabReader
             try
             {
                 var info = SpeechRecognitionEngine.InstalledRecognizers().FirstOrDefault(r => r.Culture.TwoLetterISOLanguageName == "en");
-                if (info == null) throw new InvalidOperationException("Windows has no English speech recognizer installed. Add English speech recognition in Windows language settings. Typed and keyboard controls still work.");
+                if (info == null) throw new InvalidOperationException(Loc.T("Windows has no English speech recognizer installed. Add English speech recognition in Windows language settings. Typed and keyboard controls still work."));
                 engine = new SpeechRecognitionEngine(info); engine.LoadGrammar(CommandGrammar(info.Culture));
                 var currentEngine=engine;
                 engine.RecognizeCompleted += delegate(object sender, RecognizeCompletedEventArgs e) {
                     if(IsDisposed||!IsHandleCreated)return;
                     try { BeginInvoke((MethodInvoker)delegate {
                         if(!Object.ReferenceEquals(engine,currentEngine))return;
-                        Stop();status.Text="Voice control listening ended. "+(e.Error==null?"Use Start listening or Ctrl+Alt+L to restart.":e.Error.Message);
+                        Stop();status.Text=Loc.T("Voice control listening ended. ")+(e.Error==null?Loc.T("Use Start listening or Ctrl+Alt+L to restart."):e.Error.Message);
                     }); } catch(InvalidOperationException) { }
                 };
                 engine.SpeechRecognized += delegate(object sender, SpeechRecognizedEventArgs e)
@@ -231,14 +231,14 @@ namespace AccessibleGuitarTabReader
                         try {
                             string result = await ProcessSpokenCommandAsync(e.Result.Text);
                             if(IsDisposed||result==null)return;
-                            status.Text = "Heard: " + e.Result.Text + ".\r\n" + result;
+                            status.Text = Loc.T("Heard: ") + e.Result.Text + ".\r\n" + result;
                             if(AnnounceReply!=null && !String.IsNullOrWhiteSpace(result) && !result.StartsWith("Speech silenced.") && !result.StartsWith("Speech resumed"))AnnounceReply(result);
                             // Avoid sending our local spoken confirmation into the live teacher's input.
                             if (speakResults.Checked && !(LiveTeacherActive!=null&&LiveTeacherActive()) && !String.IsNullOrWhiteSpace(result)) await SpeakReplyAsync(result);
-                        } catch (Exception ex) { if(!IsDisposed)status.Text = "Could not perform that command. " + ex.Message; }
+                        } catch (Exception ex) { if(!IsDisposed)status.Text = Loc.T("Could not perform that command. ") + ex.Message; }
                     }); } catch (InvalidOperationException) { }
                 };
-                engine.SetInputToDefaultAudioDevice(); engine.RecognizeAsync(RecognizeMode.Multiple); listen.Text = "S&top listening"; status.Text = "Voice control is listening for supported spoken commands. "+WakeWordStatus+" Say "+(RequireWakeWord?"SpeakTab stop listening":"stop listening")+" or use this button to turn the microphone off.";
+                engine.SetInputToDefaultAudioDevice(); engine.RecognizeAsync(RecognizeMode.Multiple); Loc.SetText(listen,"Stop listening"); status.Text = Loc.T("Voice control is listening for supported spoken commands. ")+WakeWordStatus+Loc.T(" Say ")+(RequireWakeWord?"SpeakTab stop listening":"stop listening")+Loc.T(" or use this button to turn the microphone off.");
             }
             catch (Exception ex) { Stop(); status.Text = ex.Message; }
         }
@@ -247,7 +247,7 @@ namespace AccessibleGuitarTabReader
             CancelReply();
             suggestionPage=-1;
             var old = engine; engine = null; if (old != null) { try { old.RecognizeAsyncCancel(); } catch (InvalidOperationException) { } finally { old.Dispose(); } }
-            if (!IsDisposed) { listen.Text = "&Start listening"; status.Text = "Voice control off."; }
+            if (!IsDisposed) { Loc.SetText(listen,"Start listening"); status.Text = Loc.T("Voice control off."); }
         }
         public bool IsListening { get { return engine != null; } }
         public void StartListening() { if (engine == null) Start(); }
@@ -279,7 +279,7 @@ namespace AccessibleGuitarTabReader
                 }
             }
             catch (OperationCanceledException) { }
-            catch (Exception ex) { if (!IsDisposed) status.Text += "\r\nWindows voice could not speak this reply: " + ex.Message; }
+            catch (Exception ex) { if (!IsDisposed) status.Text += "\r\n" + String.Format(Loc.T("Windows voice could not speak this reply: {0}"), ex.Message); }
             finally { if (Object.ReferenceEquals(replySpeech, current)) { replySpeech = null; replySpeaking = false; } current.Dispose(); }
         }
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 namespace AccessibleGuitarTabReader
 {
@@ -9,7 +10,7 @@ namespace AccessibleGuitarTabReader
         {
             Control focused = Focused(root);
             string controlGuide=ControlGuide.TextFor(root,focused);
-            if(controlGuide!=null)return controlGuide+"\r\n\r\nPress Escape to close help and return to the same control.";
+            if(controlGuide!=null)return controlGuide+"\r\n\r\n"+(Loc.IsChinese?"按 Esc 关闭帮助，返回同一控件。":"Press Escape to close help and return to the same control.");
             string name = focused.AccessibleName ?? "";
             string kind = root.GetType().Name;
             string topic = (name + " " + kind).ToLowerInvariant();
@@ -44,8 +45,66 @@ namespace AccessibleGuitarTabReader
             else if (topic.Contains("tuning")) text = "TUNING\r\nCtrl+4 opens Tuning. First read its source-status text. If the selected fretted part or text tab has no known source tuning, press Tab once to reach User-provided tuning, high to low. For text tab, type Standard, Drop D, DADGAD, half step down, or six high-to-low note names such as E B G D A E; octaves may be omitted and are then inferred near standard guitar tuning. Press Enter to use the entry for text-tab practice playback. For an imported fretted score, type the tuning name or string notes you know and press Enter to keep a user note; score playback pitches do not change. Invalid text-tab entries show a correction message and keep the earlier setting. Escape or Close cancels. To retain the entry after reopening, press Ctrl+S, choose Text in Save as type, and save the reading. The original score stays unchanged. When the source supplies tuning, Ctrl+4 reports it separately from any playback setting. Staff-only piano and vocal parts do not require a guitar tuning.";
             else if (topic.Contains("saved")) text = "SAVE AND REOPEN\r\nCtrl+S opens the standard Save reading dialog. Choose Text (.txt) in Save as type to save a reopenable reading with the chosen part, reading changes and practice state. My readings lists it wherever you saved it. Enter in My readings resumes that saved Text file; Alt+1 opens its linked playable score when available to choose another part. Word, Markdown, HTML and textual Braille make separate readable copies; they do not update the saved Text reading. Opening music does not create a saved reading beside its source. Closing or switching asks Save, Leave without saving or Keep reading open when changes need saving. My readings can show the saved Text file and the linked original in their folders, or copy either recorded path. A saved Text reading reopens even if its original file is unavailable. The File > Export music files chooser is for MusicXML, MIDI and Braille music; it does not save a reading. Do not overwrite the original music when choosing a destination.";
             else text = "GET STARTED\r\nCtrl+O: Open a score or saved reading in the Reader. A SpeakTab project opens in Composer.\r\nAlt: Focus File; Right Arrow moves to the next top-level menu and Down Arrow opens its commands. Press Alt again to close the menu and focus Notes and chords.\r\nCtrl+2: Focus Notes and chords. Left and Right move through musical positions; Up and Down inspect notes sounding together.\r\nTab from Notes and chords: Read full Beat attributes.\r\nCtrl+3: Open the explanation in your chosen reading style.\r\nCtrl+P: Play the reading part or pause or resume.\r\nAlt+S, then P, then L: Choose playback parts and confirm OK.\r\nCtrl+Shift+M: Play checked parts.\r\nCtrl+Shift+P: Stop playback.\r\nCtrl+S: Save a reading.\r\nF2: Find tabs and chord charts.\r\nAlt+F, then F: Find tabs, chord charts and written scores.\r\nF1: Explain the focused control.\r\nCtrl+Shift+H: Open Guided tutorials.\r\nCtrl+Shift+U: Open the User guide.\r\nEscape closes help and dialogs; in chat it stops voice and returns to the score. Native Windows file dialogs provide their own help.";
+            string helpKey = KeyFor(topic);
+            if (Loc.IsChinese && helpKey != null) { string zh = ChineseFor(helpKey); if (zh != null) text = zh; }
             if (root is ReaderForm) text += "\r\n\r\n" + ReaderForm.SettingsHelp;
-            return text + "\r\n\r\nPress Escape to close this help and return to the control you were using.";
+            return text + "\r\n\r\n" + (Loc.IsChinese ? "按 Esc 关闭本帮助，返回你正在使用的控件。" : "Press Escape to close this help and return to the control you were using.");
+        }
+        // Branch key for the topic conditions in TextFor, in the same order.
+        static string KeyFor(string topic)
+        {
+            if(topic.Contains("sheetmusicreader"))return "sheetmusicreader";
+            if(topic.Contains("savedpdfrepairpicker"))return "savedpdfrepairpicker";
+            if(topic.Contains("remediationform"))return "remediationform";
+            if(topic.Contains("updateform"))return "updateform";
+            if(topic.Contains("pastesongtextform"))return "pastesongtextform";
+            if(topic.Contains("tutorial"))return "tutorial";
+            if(topic.Contains("voicenavigation"))return "voicenavigation";
+            if(topic.Contains("shortcutssettings") || topic.Contains("shortcutsettings"))return "shortcutssettings";
+            if(topic.Contains("model"))return "model";
+            if(topic.Contains("voice") || topic.Contains("microphone") || topic.Contains("practiceguide") || topic.Contains("chatgpt") || topic.Contains("conversation"))return "voice";
+            if(topic.Contains("scorelookup"))return "scorelookup";
+            if(topic.Contains("tabsearch") || topic.Contains("songsearch"))return "tabsearch";
+            if(topic.Contains("patterns") || topic.Contains("written picking") || topic.Contains("written strumming"))return "patterns";
+            if(topic.Contains("remediat") || topic.Contains("importrecovery"))return "remediat";
+            if(topic.Contains("readingreview"))return "readingreview";
+            if(topic.Contains("loop"))return "loop";
+            if(topic.Contains("playbacksettings"))return "playbacksettings";
+            if(topic.Contains("trackchoice"))return "trackchoice";
+            if(topic.Contains("source") || topic.Contains("tab text"))return "source";
+            if(topic.Contains("explanation") || topic.Contains("details") || topic.Contains("beat attributes") || topic.Contains("full description of current beat") || topic.Contains("full description of beat"))return "explanation";
+            if((topic.Contains("notes and chords") || topic.Contains("beat") || topic.Contains("measure") || topic.Contains("position")) && !topic.Contains("strings used in this measure") && !topic.Contains("current chord or suggestions"))return "move";
+            if(topic.Contains("strings used in this measure"))return "strings";
+            if(topic.Contains("current chord or suggestions"))return "currentchord";
+            if(topic.Contains("tuning"))return "tuning";
+            if(topic.Contains("saved"))return "saved";
+            return "default";
+        }
+        static Dictionary<string, string> zhHelp;
+        static string ChineseFor(string key)
+        {
+            if (zhHelp == null)
+            {
+                zhHelp = new Dictionary<string, string>();
+                string text = SpeakTabAppGuide.LocalizedResourceText("SpeakTabHelp.context_help");
+                if (text != null)
+                {
+                    string current = null;
+                    var body = new System.Text.StringBuilder();
+                    foreach (string raw in text.Replace("\r", "").Split('\n'))
+                    {
+                        if (raw.StartsWith("@@KEY ", StringComparison.Ordinal))
+                        {
+                            if (current != null) zhHelp[current] = body.ToString().Trim();
+                            current = raw.Substring(6).Trim(); body.Clear();
+                        }
+                        else if (current != null) body.AppendLine(raw);
+                    }
+                    if (current != null) zhHelp[current] = body.ToString().Trim();
+                }
+            }
+            string value;
+            return zhHelp.TryGetValue(key, out value) ? value : null;
         }
         public static void Show(Form owner) { using (var help = new HelpForm(TextFor(owner), "SpeakTab - Help for this screen", "Help for this screen")) help.ShowDialog(owner); }
     }

@@ -98,13 +98,13 @@ namespace AccessibleGuitarTabReader
                 try {
                     string requested = String.IsNullOrWhiteSpace(description.Text) ? "This reading is wrong. Investigate the original file and selected position, identify the cause, and fix the app so it does not recur." : description.Text;
                     string path = ReaderUpdateRequests.Queue(sourcePath, chart, document, selectedIndex, importProblem, requested);
-                    status.Text = "Problem report saved locally at " + path + ". The app has not been repaired yet. The report is available to the local request-folder monitor; receipt and a fix are not confirmed.";
+                    status.Text = Loc.T("Problem report saved locally at ") + path + Loc.T(". The app has not been repaired yet. The report is available to the local request-folder monitor; receipt and a fix are not confirmed.");
                     save.Enabled = false; status.Focus(); status.Select(0,0);
-                } catch (Exception ex) { status.Text = "Could not save the problem report. " + ex.Message; status.Focus(); }
+                } catch (Exception ex) { status.Text = Loc.T("Could not save the problem report. ") + ex.Message; status.Focus(); }
             }; buttons.Controls.Add(save);
             var email = new Button {Text="&Email report to the developer",AutoSize=true,AccessibleName="Open an email bug report draft to the developer for review; Alt E"};
-            email.Click+=delegate{try{status.Text=ReportEmail.OpenDraft(sourcePath,chart,document,importProblem,description.Text);}catch(Exception ex){status.Text="Could not open an email draft: "+ex.Message+" You can email "+ReportEmail.Recipient+" yourself or save the report locally.";}};buttons.Controls.Add(email);
-            var copy = new Button {Text="&Copy email report",AutoSize=true};copy.Click+=delegate{Clipboard.SetText(ReportEmail.BuildBody(description.Text,String.IsNullOrWhiteSpace(sourcePath)?"Pasted reading":Path.GetExtension(sourcePath),chart!=null?chart.Beats.Count:document!=null?document.Events.Count:0,ReaderUpdateRequests.SafeProblemCategory(importProblem)));status.Text="Report copied. Paste it into an email to "+ReportEmail.Recipient+". Nothing was sent.";};buttons.Controls.Add(copy);
+            email.Click+=delegate{try{status.Text=ReportEmail.OpenDraft(sourcePath,chart,document,importProblem,description.Text);}catch(Exception ex){status.Text=Loc.T("Could not open an email draft: ")+ex.Message+Loc.T(" You can email ")+ReportEmail.Recipient+Loc.T(" yourself or save the report locally.");}};buttons.Controls.Add(email);
+            var copy = new Button {Text="&Copy email report",AutoSize=true};copy.Click+=delegate{Clipboard.SetText(ReportEmail.BuildBody(description.Text,String.IsNullOrWhiteSpace(sourcePath)?"Pasted reading":Path.GetExtension(sourcePath),chart!=null?chart.Beats.Count:document!=null?document.Events.Count:0,ReaderUpdateRequests.SafeProblemCategory(importProblem)));status.Text=Loc.T("Report copied. Paste it into an email to ")+ReportEmail.Recipient+Loc.T(". Nothing was sent.");};buttons.Controls.Add(copy);
             var close = new Button { Text = "&Return to song", AutoSize = true, DialogResult = DialogResult.Cancel }; buttons.Controls.Add(close); CancelButton = close; AcceptButton = save;
             Shown += delegate { description.Focus(); };
         }
@@ -452,7 +452,7 @@ namespace AccessibleGuitarTabReader
             Size=new Size(780,570);MinimumSize=new Size(500,350);Font=new Font("Segoe UI",12F);
             var layout=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(14),ColumnCount=1,RowCount=3};
             layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));layout.RowStyles.Add(new RowStyle(SizeType.Percent,100));layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));Controls.Add(layout);
-            heading = new Label{AutoSize=true,MaximumSize=new Size(700,0),Text=title+". Read the text below. Ctrl+A selects it; Ctrl+C copies it. Escape closes this window."};
+            heading = new Label{AutoSize=true,MaximumSize=new Size(700,0),Text=title+Loc.T(". Read the text below. Ctrl+A selects it; Ctrl+C copies it. Escape closes this window.")};
             layout.Controls.Add(heading,0,0);
             var text=new TextBox{Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Dock=DockStyle.Fill,Text=String.IsNullOrWhiteSpace(answer)?"No answer is available yet. Return to the question, type it, then press Ctrl+Enter or Ask.":answer,AccessibleName="Answer text",AccessibleRole=AccessibleRole.Text,WordWrap=true};
             layout.Controls.Add(text,0,1);
@@ -464,7 +464,7 @@ namespace AccessibleGuitarTabReader
         public void UpdateAnswer(string title, string answer)
         {
             Text = AccessibleName = title;
-            heading.Text = title + ". Read the text below. Ctrl+A selects it; Ctrl+C copies it. Escape closes this window.";
+            heading.Text = title + Loc.T(". Read the text below. Ctrl+A selects it; Ctrl+C copies it. Escape closes this window.");
             answerText.Text = answer; answerText.Select(0, 0); answerText.Focus();
         }
     }
@@ -547,7 +547,7 @@ namespace AccessibleGuitarTabReader
             if (document != null && document.Events != null && document.Events.Count > 0)
                 warning += " This is six-string text tablature. It provides fret positions, but its spacing does not reliably specify beats or named chords.";
             if (warning.Trim().Length == 0) warning = chart == null && (document == null || document.Events == null || document.Events.Count == 0)
-                ? "Text-only source is open. Printed Nashville number chords and lyrics remain available when present. No musical bars, beats, note pitches or voicings were imported. Ask about the supplied text or request separately labelled accompaniment suggestions."
+                ? Loc.T("Text-only source is open. Printed Nashville number chords and lyrics remain available when present. No musical bars, beats, note pitches or voicings were imported. Ask about the supplied text or request separately labelled accompaniment suggestions.")
                 : "The reading is ready. Choose a beat and ask a question or correct its wording.";
 
             TableLayoutPanel layout = new TableLayoutPanel();
@@ -626,7 +626,7 @@ namespace AccessibleGuitarTabReader
             modelBox.AccessibleRole = AccessibleRole.ComboBox;
             modelRow.Controls.Add(modelBox);
             var loadModels = Button("Load models", "Load models for the selected AI provider");
-            loadModels.Click += async delegate { if (modeBox.SelectedIndex == 1) await LoadPlanModelsAsync(); else if (modeBox.SelectedIndex == 3) await LoadClaudeModelsAsync(); else if (modeBox.SelectedIndex == 4) await LoadGeminiModelsAsync(); else answerBox.Text = "Enter the OpenAI model ID for your API account."; };
+            loadModels.Click += async delegate { if (modeBox.SelectedIndex == 1) await LoadPlanModelsAsync(); else if (modeBox.SelectedIndex == 3) await LoadClaudeModelsAsync(); else if (modeBox.SelectedIndex == 4) await LoadGeminiModelsAsync(); else Loc.SetText(answerBox,"Enter the OpenAI model ID for your API account."); };
             modelRow.Controls.Add(loadModels);
             inferChords = new CheckBox { Text = "Allow labelled chord suggestions", Checked = true, AutoSize = true, AccessibleName = "Allow AI chord guesses and alternative fingerings, clearly labelled" }; modelRow.Controls.Add(inferChords);
             var voiceGuide = Button("Voice and chord guide", "Open microphone questions, natural spoken answers, and chord suggestions");
@@ -656,7 +656,7 @@ namespace AccessibleGuitarTabReader
             detailBox.Multiline = true;
             detailBox.ScrollBars = ScrollBars.Vertical;
             detailBox.Dock = DockStyle.Fill;
-            detailBox.AccessibleName = "Editable full explanation for this beat";
+            Loc.SetAccessibleName(detailBox, "Editable full explanation for this beat");
             detailBox.AccessibleRole = AccessibleRole.Text;
             detailBox.Text = step == null ? String.Empty : step.Detail;
             detailBox.Enabled = canCorrect;
@@ -689,8 +689,8 @@ namespace AccessibleGuitarTabReader
                 if (!detailBox.Enabled) return;
                 if (answerBox.Text.StartsWith("NEEDS_APP_UPDATE:", StringComparison.OrdinalIgnoreCase))
                 {
-                    MessageBox.Show(this, "That answer describes a missing app feature. It was queued as an update request; it is not a description of this beat.",
-                                    "Use answer", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(this, Loc.T("That answer describes a missing app feature. It was queued as an update request; it is not a description of this beat."),
+                                    Loc.T("Use answer"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
                 detailBox.Text = answerBox.Text;
@@ -754,7 +754,7 @@ namespace AccessibleGuitarTabReader
                     previousProvider = modeBox.SelectedIndex;
                 }
                 apiKeyBox.Enabled = modeBox.SelectedIndex >= 2;
-                apiKeyBox.AccessibleName = modeBox.SelectedIndex == 3 ? "Anthropic API key for Claude, this session only" : modeBox.SelectedIndex == 4 ? "Google AI Studio API key for Gemini, this session only" : "OpenAI API key, this session only";
+                Loc.SetAccessibleName(apiKeyBox,modeBox.SelectedIndex == 3 ? "Anthropic API key for Claude, this session only" : modeBox.SelectedIndex == 4 ? "Google AI Studio API key for Gemini, this session only" : "OpenAI API key, this session only");
             }
             if (modelBox != null)
             {
@@ -768,7 +768,7 @@ namespace AccessibleGuitarTabReader
         private async Task LoadClaudeModelsAsync()
         {
             int generation = answerGeneration;
-            try { answerBox.Text = "Loading models from Anthropic."; var models = await ClaudeAiClient.ListModelsAsync(apiKeyBox.Text, pending.Token); if (IsDisposed || modeBox.SelectedIndex != 3) return; modelBox.Items.Clear(); foreach (string model in models) modelBox.Items.Add(model); if (models.Count > 0) modelBox.SelectedIndex = 0; if (generation == answerGeneration) answerBox.Text = models.Count > 0 ? "Claude models loaded. Choose one, then Ask or open Voice and chord guide." : "No Claude models were returned for this key."; }
+            try { Loc.SetText(answerBox,"Loading models from Anthropic."); var models = await ClaudeAiClient.ListModelsAsync(apiKeyBox.Text, pending.Token); if (IsDisposed || modeBox.SelectedIndex != 3) return; modelBox.Items.Clear(); foreach (string model in models) modelBox.Items.Add(model); if (models.Count > 0) modelBox.SelectedIndex = 0; if (generation == answerGeneration) Loc.SetText(answerBox,models.Count > 0 ? "Claude models loaded. Choose one, then Ask or open Voice and chord guide." : "No Claude models were returned for this key."); }
             catch (OperationCanceledException) { }
             catch (Exception ex) { if (!IsDisposed && modeBox.SelectedIndex == 3 && generation == answerGeneration) answerBox.Text = ex.Message; }
         }
@@ -810,7 +810,7 @@ namespace AccessibleGuitarTabReader
                 if (current != null) return current.Detail + (String.IsNullOrWhiteSpace((String.IsNullOrWhiteSpace(current.LyricText)?current.LyricCue:current.LyricText)) ? "" : (current.LyricIsVocal?" Printed lyrics: ":" Text beneath notes: ") + (String.IsNullOrWhiteSpace(current.LyricText)?current.LyricCue:current.LyricText)) + " " + MusicReadingHelp.Notes(current.Frets, chart.OpenMidiNotes) + ". " + MusicReadingHelp.EasierShape(current.ChordName, chart.OpenMidiNotes) + " Offline reading from the current file. Open-ended AI explanations require a connected answer provider.";
                 if (tabDocument != null) return tabDetail + " Offline reading from the current file.";
                 return !String.IsNullOrWhiteSpace(SourceTextForQuestions)
-                    ? "The opened text is readable with Ctrl+1 in the Reader. No musical bars or beat timing were verified. A connected answer provider can discuss any supplied chord symbols and lyrics or suggest a new accompaniment separately."
+                    ? Loc.T("The opened text is readable with Ctrl+1 in the Reader. No musical bars or beat timing were verified. A connected answer provider can discuss any supplied chord symbols and lyrics or suggest a new accompaniment separately.")
                     : "Open a song first. Offline questions can read the current position or a numbered measure. Open-ended AI explanations need a connected answer provider.";
             }
             string prompt = BuildGuidePrompt(question, suggestions);
@@ -837,7 +837,7 @@ namespace AccessibleGuitarTabReader
         private async Task SignInAsync()
         {
             if (modeBox.SelectedIndex != 1) modeBox.SelectedIndex = 1;
-            answerBox.Text = "Your system browser will ask you to authorize this app. Return here when it says to return to SpeakTab. This may take a few minutes.";
+            Loc.SetText(answerBox,"Your system browser will ask you to authorize this app. Return here when it says to return to SpeakTab. This may take a few minutes.");
             try
             {
                 await planClient.SignInAsync(pending.Token);
@@ -851,8 +851,8 @@ namespace AccessibleGuitarTabReader
             catch (Exception ex)
             {
                 if (IsDisposed) return;
-                answerBox.Text = "ChatGPT plan connection could not be completed. " + ex.Message +
-                    " You can choose Offline built-in answers or your own API key mode.";
+                answerBox.Text = Loc.T("ChatGPT plan connection could not be completed. ") + ex.Message +
+                    Loc.T(" You can choose Offline built-in answers or your own API key mode.");
                 answerBox.Focus();
             }
         }
@@ -880,8 +880,8 @@ namespace AccessibleGuitarTabReader
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                if (!IsDisposed && modeBox.SelectedIndex == 1 && generation == answerGeneration) answerBox.Text = "Could not load ChatGPT models. " + ex.Message +
-                    " You can still use offline answers or sign in again.";
+                if (!IsDisposed && modeBox.SelectedIndex == 1 && generation == answerGeneration) answerBox.Text = Loc.T("Could not load ChatGPT models. ") + ex.Message +
+                    Loc.T(" You can still use offline answers or sign in again.");
             }
         }
 
@@ -893,24 +893,24 @@ namespace AccessibleGuitarTabReader
             if (modeBox.SelectedIndex == 0 && localAnswer != null && !WantsSuggestion(questionBox.Text)) { answerBox.Text = localAnswer; ShowAnswerWindow(); return; }
             if (modeBox.SelectedIndex == 0) { AnswerQuestion(); ShowAnswerWindow(); return; }
             string question = (questionBox.Text ?? String.Empty).Trim();
-            if (question.Length == 0) { answerBox.Text = "Type a question first."; questionBox.Focus(); return; }
+            if (question.Length == 0) { Loc.SetText(answerBox,"Type a question first."); questionBox.Focus(); return; }
             if (modeBox.SelectedIndex == 1 && !planClient.IsConnected)
             {
-                answerBox.Text = "Press Continue with ChatGPT and authorize this app in your system browser first.";
+                Loc.SetText(answerBox,"Press Continue with ChatGPT and authorize this app in your system browser first.");
                 ShowAnswerWindow();
                 return;
             }
             if (modeBox.SelectedIndex >= 2 && String.IsNullOrWhiteSpace(apiKeyBox.Text))
             {
-                answerBox.Text = "Enter your " + (modeBox.SelectedIndex == 3 ? "Anthropic" : modeBox.SelectedIndex == 4 ? "Google AI Studio" : "OpenAI") + " API key for this session, or choose ChatGPT and sign in.";
+                answerBox.Text = Loc.T("Enter your ") + (modeBox.SelectedIndex == 3 ? "Anthropic" : modeBox.SelectedIndex == 4 ? "Google AI Studio" : "OpenAI") + Loc.T(" API key for this session, or choose ChatGPT and sign in.");
                 apiKeyBox.Focus();
                 return;
             }
             askButton.Enabled = false;
-            answerBox.Text = "Asking. Please wait.";
+            Loc.SetText(answerBox,"Asking. Please wait.");
             if (answerWindow != null && !answerWindow.IsDisposed)
-                answerWindow.UpdateAnswer("Waiting for this answer", answerBox.Text);
-            answerBox.AccessibleName = "Waiting for an AI answer. Press F6 to check the answer.";
+                answerWindow.UpdateAnswer(Loc.T("Waiting for this answer"), answerBox.Text);
+            Loc.SetAccessibleName(answerBox,"Waiting for an AI answer. Press F6 to check the answer.");
             Text = "Waiting for answer - Ask or correct this reading";
             answerBox.Focus();
             try
@@ -942,13 +942,13 @@ namespace AccessibleGuitarTabReader
                         answerBox.Text = response + "\r\n\r\nThe update request could not be saved: " + ex.Message;
                     }
                 }
-                else answerBox.Text = response.Length > 0 ? response : "The AI returned no answer.";
+                else answerBox.Text = response.Length > 0 ? response : Loc.T("The AI returned no answer.");
                 ShowAnswerWindow();
             }
             catch (OperationCanceledException)
             {
                 if (!IsDisposed && !pending.IsCancellationRequested)
-                { answerBox.Text = "The AI request timed out. Your chart is still open. Try again or choose another provider."; ShowAnswerWindow(); }
+                { Loc.SetText(answerBox,"The AI request timed out. Your chart is still open. Try again or choose another provider."); ShowAnswerWindow(); }
             }
             catch (Exception ex)
             {
@@ -966,7 +966,7 @@ namespace AccessibleGuitarTabReader
             answerBox.SelectionStart=0;
             answerBox.SelectionLength=0;
             if(!Visible)return;
-            string title=askButton.Enabled || answerBox.Text!="Asking. Please wait." ? "Answer ready" : "Waiting for an answer";
+            string title=askButton.Enabled || Loc.OriginalText(answerBox)!="Asking. Please wait." ? Loc.T("Answer ready") : Loc.T("Waiting for an answer");
             if (answerWindow == null || answerWindow.IsDisposed)
             {
                 var window = new ReadingAnswerForm(title, answerBox.Text);
@@ -1251,12 +1251,12 @@ namespace AccessibleGuitarTabReader
                 : ReadingCorrections.Save(sourcePath, tabDocument, beatIndex, spokenBox.Text, detailBox.Text, out path, out error);
             if (!saved)
             {
-                MessageBox.Show(this, error, "Save correction", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, error, Loc.T("Save correction"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             SavedCorrection = true;
             SavedCorrectionPath = path;
-            answerBox.Text = "Correction saved. This beat will use your wording when you reopen the file. The original score was not changed.";
+            Loc.SetText(answerBox, "Correction saved. This beat will use your wording when you reopen the file. The original score was not changed.");
             answerBox.Focus();
         }
 
@@ -1266,15 +1266,15 @@ namespace AccessibleGuitarTabReader
             {
                 string path = ReaderUpdateRequests.Queue(sourcePath, chart, tabDocument, beatIndex,
                                                           initialProblem, questionBox.Text);
-                answerBox.Text = "Update request saved at " + path +
-                    ". No score or tab text was included. This request is queued locally; delivery to the developer has not been confirmed.";
+                answerBox.Text = Loc.T("Update request saved at ") + path +
+                    Loc.T(". No score or tab text was included. This request is queued locally; delivery to the developer has not been confirmed.");
                 answerBox.Focus();
                 answerBox.SelectionStart = 0;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "Could not save the update request. " + ex.Message,
-                                "Request app update", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, Loc.T("Could not save the update request. ") + ex.Message,
+                                Loc.T("Request app update"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

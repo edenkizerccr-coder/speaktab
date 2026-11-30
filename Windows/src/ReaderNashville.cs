@@ -54,14 +54,14 @@ namespace AccessibleGuitarTabReader
         {
             if (beatChart == null || beatChart.Beats.Count == 0)
             {
-                AnnounceReaderStatus("Open a chord chart or score before choosing Nashville numbers for this reading.");
+                AnnounceReaderStatus(Loc.T("Open a chord chart or score before choosing Nashville numbers for this reading."));
                 return;
             }
-            const string explanation =
-                "Choose Off, Use written major key, or an explicit major tonic for this reading. " +
-                "Written major key follows key changes in a score. If the key is missing, minor, or only a signature without a mode, choose the major tonic yourself. " +
-                "SpeakTab keeps each printed chord name and adds its Nashville number. An unfamiliar chord spelling remains unchanged and is labelled unavailable. " +
-                "This choice belongs to the current file and musical part. Tab to Apply and press Space; Escape cancels.";
+            string explanation =
+                Loc.T("Choose Off, Use written major key, or an explicit major tonic for this reading. ") +
+                Loc.T("Written major key follows key changes in a score. If the key is missing, minor, or only a signature without a mode, choose the major tonic yourself. ") +
+                Loc.T("SpeakTab keeps each printed chord name and adds its Nashville number. An unfamiliar chord spelling remains unchanged and is labelled unavailable. ") +
+                Loc.T("This choice belongs to the current file and musical part. Tab to Apply and press Space; Escape cancels.");
             using (var dialog = new ReaderSettingDialog("Nashville numbers", explanation,
                 choices: NashvilleChoices(), selectedIndex: Math.Max(0, Math.Min(nashvilleChoice, NashvilleChoices().Length - 1))))
             {
@@ -72,12 +72,11 @@ namespace AccessibleGuitarTabReader
             SavePracticePosition();
             RebuildMeasureChoices(position);
             if (nashvilleChoice == 0)
-                AnnounceReaderStatus("Nashville numbers off for this reading. Printed chord names remain unchanged.");
+                AnnounceReaderStatus(Loc.T("Nashville numbers off for this reading. Printed chord names remain unchanged."));
             else if (NashvilleTonicAt(position).Length == 0)
-                AnnounceReaderStatus("Nashville numbers unavailable here: no written major key. Choose a major tonic in Settings, Reading, Nashville numbers. Printed chord names remain unchanged.");
+                AnnounceReaderStatus(Loc.T("Nashville numbers unavailable here: no written major key. Choose a major tonic in Settings, Reading, Nashville numbers. Printed chord names remain unchanged."));
             else
-                AnnounceReaderStatus("Nashville numbers on for this reading in " + NashvilleTonicAt(position) +
-                    " major. Printed chord names remain beside their numbers.");
+                AnnounceReaderStatus(String.Format(Loc.T("Nashville numbers on for this reading in {0} major. Printed chord names remain beside their numbers."), NashvilleTonicAt(position)));
         }
 
         private static string MeasureBeatLabel(BeatStep step)
@@ -187,19 +186,19 @@ namespace AccessibleGuitarTabReader
                 var lines = SuppliedTextChart.Read(sourceBox.Text);
                 if (lines.Count == 0)
                 {
-                    AnnounceReaderStatus(AppLocale.Text("music.nashville.no.lines", "No supplied Nashville number and lyric lines were identified. Ctrl+1 reads the complete text."));
+                    AnnounceReaderStatus(AppLocale.Text("music.nashville.no.lines", Loc.T("No supplied Nashville number and lyric lines were identified. Ctrl+1 reads the complete text.")));
                     return;
                 }
                 int sourceLine = sourceBox.GetLineFromCharIndex(sourceBox.SelectionStart) + 1;
                 var line = SuppliedTextChart.AtOrAfter(lines, sourceLine);
                 content = (AppLocale.Language == "it-IT" ? ItalianSourceLineDescription(line) : SuppliedTextChart.Describe(line)) +
-                    AppLocale.Text("music.nashville.another.source.line", "\r\n\r\nTo inspect another source line, press Ctrl+1, move with Up or Down Arrow, then press Ctrl+Alt+Y again.");
-                title = AppLocale.Text("music.nashville.dialog.line.title", "Chart line chords and lyrics");
-                accessible = AppLocale.Text("music.nashville.dialog.line.accessible", "Printed Nashville numbers and supplied lyrics for the selected source line");
+                    AppLocale.Text("music.nashville.another.source.line", "\r\n\r\n" + Loc.T("To inspect another source line, press Ctrl+1, move with Up or Down Arrow, then press Ctrl+Alt+Y again."));
+                title = AppLocale.Text("music.nashville.dialog.line.title", Loc.T("Chart line chords and lyrics"));
+                accessible = AppLocale.Text("music.nashville.dialog.line.accessible", Loc.T("Printed Nashville numbers and supplied lyrics for the selected source line"));
             }
             else if (position < 0 || beatChart == null)
             {
-                AnnounceReaderStatus(AppLocale.Text("music.nashville.select.measure", "Open a chord chart or score and select a measure first."));
+                AnnounceReaderStatus(AppLocale.Text("music.nashville.select.measure", Loc.T("Open a chord chart or score and select a measure first.")));
                 return;
             }
             else content = MeasureChordsAndLyricsText(position);
@@ -214,6 +213,7 @@ namespace AccessibleGuitarTabReader
                     ReadOnly = true, Multiline = true, ScrollBars = ScrollBars.Both,
                     Dock = DockStyle.Fill, WordWrap = true, TabIndex = 0
                 };
+                Loc.SetAccessibleDescription(reading, "Read the chord and lyric lines with text navigation.");
                 var close = new Button { Text = AppLocale.MenuText("music.nashville.close", "&Close"), DialogResult = DialogResult.OK,
                     Dock = DockStyle.Bottom, TabIndex = 1 };
                 dialog.Controls.Add(reading);

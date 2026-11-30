@@ -7,10 +7,10 @@ namespace AccessibleGuitarTabReader {
    var main=Reader(form);if(main==null||form.Modal||form.MainMenuStrip!=null)return;
    var menu=new MenuStrip();foreach(var item in main.MainMenuStrip.Items.OfType<ToolStripMenuItem>())menu.Items.Add(Copy(item,main));
    form.MainMenuStrip=menu;form.Controls.Add(menu);menu.Dock=DockStyle.Top;form.Controls.SetChildIndex(menu,form.Controls.Count-1);
-   var returnItem=new ToolStripMenuItem("Return to score, keep this window open (Ctrl+2)");returnItem.Click+=delegate{Return(form);};menu.Items.Add(returnItem);
+   var returnItem=new ToolStripMenuItem(Loc.T("Return to score, keep this window open (Ctrl+2)"));Loc.SeedMenuOriginal(returnItem,"Return to score, keep this window open (Ctrl+2)");returnItem.Click+=delegate{Return(form);};menu.Items.Add(returnItem);
   }
   static ToolStripMenuItem Copy(ToolStripMenuItem source,ReaderForm main){
-   var item=new ToolStripMenuItem(source.Text){AccessibleName=source.AccessibleName,Enabled=source.Enabled,Checked=source.Checked};
+   var item=new ToolStripMenuItem(source.Text){AccessibleName=source.AccessibleName,Enabled=source.Enabled,Checked=source.Checked};Loc.SeedMenuItem(item,source);
    item.ShortcutKeyDisplayString=source.ShortcutKeys==Keys.None?source.ShortcutKeyDisplayString:new KeysConverter().ConvertToString(source.ShortcutKeys);
    foreach(ToolStripItem child in source.DropDownItems){var nested=child as ToolStripMenuItem;if(nested!=null)item.DropDownItems.Add(Copy(nested,main));else if(child is ToolStripSeparator)item.DropDownItems.Add(new ToolStripSeparator());}
    if(item.DropDownItems.Count==0)item.Click+=delegate{main.Activate();source.PerformClick();};

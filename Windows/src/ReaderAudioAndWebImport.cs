@@ -71,7 +71,7 @@ namespace AccessibleGuitarTabReader
         {
             string selected;
             using (var dialog = new OpenFileDialog {
-                Title = "Choose a General MIDI SoundFont", Filter = "SoundFont 2 (*.sf2)|*.sf2",
+                Title = Loc.T("Choose a General MIDI SoundFont"), Filter = "SoundFont 2 (*.sf2)|*.sf2",
                 RestoreDirectory = true, CheckFileExists = true
             })
             {
@@ -85,7 +85,7 @@ namespace AccessibleGuitarTabReader
         {
             int choice = ++soundFontChoice;
             StopPlayback();
-            AnnounceReaderStatus("Loading " + Path.GetFileName(selected) + ".");
+            AnnounceReaderStatus(Loc.T("Loading ") + Path.GetFileName(selected) + ".");
             try
             {
                 var bank = await Task.Run(() => MultiInstrumentPlayback.OpenSoundFont(selected));
@@ -93,12 +93,12 @@ namespace AccessibleGuitarTabReader
                 readerSoundFont = bank;
                 ApplyReaderSoundFontPreference(selected);
                 SavePracticePreferences();
-                AnnounceReaderStatus("Reader SoundFont selected. " + Path.GetFileName(selected) + ".");
+                AnnounceReaderStatus(String.Format(Loc.T("Reader SoundFont selected. {0}."), Path.GetFileName(selected)));
             }
             catch (Exception ex)
             {
                 if (ex is OutOfMemoryException) throw;
-                if (!IsDisposed) AnnounceReaderStatus("Could not load SoundFont. " + ex.Message);
+                if (!IsDisposed) AnnounceReaderStatus(String.Format(Loc.T("Could not load SoundFont. {0}"), ex.Message));
             }
         }
 
@@ -110,8 +110,8 @@ namespace AccessibleGuitarTabReader
             ApplyReaderSoundFontPreference(builtIn ? BuiltInSoundFontPreference : String.Empty);
             SavePracticePreferences();
             AnnounceReaderStatus(readerSoundFontPath.Length == 0
-                ? "Using the built-in Reader instrument sounds."
-                : "Using " + Path.GetFileName(readerSoundFontPath) + " for Reader playback.");
+                ? Loc.T("Using the built-in Reader instrument sounds.")
+                : String.Format(Loc.T("Using {0} for Reader playback."), Path.GetFileName(readerSoundFontPath)));
         }
 
         private void SetAcousticGuitarSound(bool original)
@@ -119,7 +119,7 @@ namespace AccessibleGuitarTabReader
             StopPlayback();
             originalAcousticGuitar = original;
             SavePracticePreferences();
-            AnnounceReaderStatus(original ? "Original acoustic guitar selected." : "SoundFont acoustic guitar selected.");
+            AnnounceReaderStatus(original ? Loc.T("Original acoustic guitar selected.") : Loc.T("SoundFont acoustic guitar selected."));
         }
 
         private void AddNavigationSoundOptions(ToolStripMenuItem playback)
@@ -129,7 +129,7 @@ namespace AccessibleGuitarTabReader
                 previewNavigation = preview.Checked;
                 if (!previewNavigation) CancelNavigationPreview(true);
                 SavePracticePreferences();
-                AnnounceReaderStatus("Play notes as you move " + (previewNavigation ? "on." : "off."));
+                AnnounceReaderStatus(Loc.T("Play notes as you move ") + (previewNavigation ? Loc.T("on.") : Loc.T("off.")));
             };
             playback.DropDownOpening += delegate { preview.Checked = previewNavigation; };
             playback.DropDownItems.Add(preview);
@@ -202,7 +202,7 @@ namespace AccessibleGuitarTabReader
             {
                 if (ex is OutOfMemoryException) throw;
                 if (!IsDisposed && ReferenceEquals(navigationPreview, job))
-                    statusBox.Text = "Note preview unavailable. " + ex.Message;
+                    statusBox.Text = Loc.T("Note preview unavailable. ") + ex.Message;
             }
             finally
             {
@@ -257,14 +257,14 @@ namespace AccessibleGuitarTabReader
             using (var cancellation = new CancellationTokenSource())
             {
                 webTabImport = cancellation;
-                AnnounceReaderStatus("Opening the tab page. Press Escape to cancel.");
+                AnnounceReaderStatus(Loc.T("Opening the tab page. Press Escape to cancel."));
                 try
                 {
                     var page = await SongDownloads.InspectTabAddressAsync(address.AbsoluteUri, cancellation.Token);
                     if (IsDisposed || request != openGeneration) return;
                     if (sourceBox.Text != originalText)
                     {
-                        AnnounceReaderStatus("Tab import canceled because the source text changed.");
+                        AnnounceReaderStatus(Loc.T("Tab import canceled because the source text changed."));
                         return;
                     }
                     webTabImport = null;
@@ -273,13 +273,13 @@ namespace AccessibleGuitarTabReader
                 catch (OperationCanceledException)
                 {
                     if (!IsDisposed && request == openGeneration)
-                        AnnounceReaderStatus("Tab import canceled.");
+                        AnnounceReaderStatus(Loc.T("Tab import canceled."));
                 }
                 catch (Exception ex)
                 {
                     if (ex is OutOfMemoryException) throw;
                     if (!IsDisposed && request == openGeneration)
-                        AnnounceReaderStatus("Could not import the link. " + ex.Message);
+                        AnnounceReaderStatus(String.Format(Loc.T("Could not import the link. {0}"), ex.Message));
                 }
                 finally
                 {
@@ -310,8 +310,8 @@ namespace AccessibleGuitarTabReader
             sourceBox.Modified = false;
             ReadTextAndSave();
             if (HasReading())
-                AnnounceReaderStatus("Opened " + (beatChart != null ? beatChart.Title : document.Title) +
-                    ". Use Left and Right Arrow to read the music.");
+                AnnounceReaderStatus(Loc.T("Opened ") + (beatChart != null ? beatChart.Title : document.Title) +
+                    Loc.T(". Use Left and Right Arrow to read the music."));
         }
     }
 }

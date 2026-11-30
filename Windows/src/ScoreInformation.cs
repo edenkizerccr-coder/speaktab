@@ -57,7 +57,7 @@ namespace AccessibleGuitarTabReader
             pitchLabelMode = mode;
             SavePracticePreferences();
             if (HasReading()) RebuildMeasureChoices(selected);
-            AnnounceReaderStatus("Pitch labels. " + PitchLabels[(int)mode] + ".");
+            AnnounceReaderStatus(Loc.T("Pitch labels. ") + PitchLabels[(int)mode] + ".");
         }
 
         private void AddReadingAreaNavigation(ToolStripMenuItem navigate)
@@ -79,7 +79,7 @@ namespace AccessibleGuitarTabReader
                     if (showDetails) FocusFullBeatDescription();
                 }
                 AnnounceReaderStatus(showStaffAndVoiceLabels ?
-                    "Staff and voice labels on." : "Staff and voice labels off.");
+                    Loc.T("Staff and voice labels on.") : Loc.T("Staff and voice labels off."));
             });
             navigate.DropDownOpening += delegate { staffLabels.Checked = showStaffAndVoiceLabels; };
             navigate.DropDownItems.Add(staffLabels);
@@ -113,8 +113,8 @@ namespace AccessibleGuitarTabReader
                 SavePracticePreferences();
                 if (HasReading()) RebuildMeasureChoices(selected);
             }
-            AnnounceReaderStatus(recall ? "Pitch-only reading on. Press Tab for note details." :
-                "Pitch-only reading off. SpeakTab reading restored.");
+            AnnounceReaderStatus(recall ? Loc.T("Pitch-only reading on. Press Tab for note details.") :
+                Loc.T("Pitch-only reading off. SpeakTab reading restored."));
         }
 
         private bool TryMoveReadingTab(Keys keyData)
@@ -149,7 +149,7 @@ namespace AccessibleGuitarTabReader
 
             int index = digit - Keys.D1;
             var lines = detailBox.Text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
-            AnnounceReaderStatus(index < lines.Length ? lines[index] : "No attribute on line " + (index + 1) + ".");
+            AnnounceReaderStatus(index < lines.Length ? lines[index] : String.Format(Loc.T("No attribute on line {0}."), index + 1));
             return true;
         }
 

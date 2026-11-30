@@ -283,15 +283,15 @@ namespace AccessibleGuitarTabReader
                             review.Shown+=delegate { report.Focus(); report.Select(0,0); };
                             if (review.ShowDialog(dialog)!=DialogResult.OK) return false;
                         }
-                        using (var save=new SaveFileDialog { Title="Save corrected MusicXML copy",
+                        using (var save=new SaveFileDialog { Title=Loc.T("Save corrected MusicXML copy"),
                             Filter="MusicXML score (*.musicxml)|*.musicxml",DefaultExt="musicxml",AddExtension=true,
                             FileName=Path.GetFileNameWithoutExtension(currentPath)+" - corrected.musicxml",OverwritePrompt=false })
                         {
                             if (save.ShowDialog(dialog)!=DialogResult.OK) return false;
                             if (File.Exists(save.FileName))
-                                throw new InvalidOperationException("Choose a new filename for the corrected copy.");
+                                throw new InvalidOperationException(Loc.T("Choose a new filename for the corrected copy."));
                             proposal.Save(save.FileName);
-                            AnnounceReaderStatus("Saved "+Path.GetFileName(save.FileName)+". Ctrl+O opens the corrected copy.");
+                            AnnounceReaderStatus(Loc.T("Saved ")+Path.GetFileName(save.FileName)+Loc.T(". Ctrl+O opens the corrected copy."));
                         }
                         return true;
                     };
@@ -300,7 +300,7 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception e)
             {
-                MessageBox.Show(this,e.GetBaseException().Message,"Correct music in a copy",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show(this,e.GetBaseException().Message,Loc.T("Correct music in a copy"),MessageBoxButtons.OK,MessageBoxIcon.Information);
             }
         }
     }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -440,7 +440,7 @@ namespace AccessibleGuitarTabReader
 
                     StringBuilder notice = new StringBuilder();
                     notice.Append("Read selectable string tablature on ")
-                        .Append(pagesRead).Append(" of ").Append(document.NumberOfPages)
+                        .Append(pagesRead).Append(Loc.T(" of ")).Append(document.NumberOfPages)
                         .Append(" PDF pages: ").Append(PageRanges(readablePages)).Append(". ");
                     if (skippedPages > 0)
                         notice.Append(skippedPages).Append(" pages yielded no selectable string/fret positions and were skipped; they may contain covers, notation-only music or unreadable tab. ");

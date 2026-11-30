@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -92,7 +92,7 @@ namespace AccessibleGuitarTabReader
                 if (!File.Exists(source))
                 {
                     RefreshMusicalPartSelector();
-                    AnnounceReaderStatus("The original score could not be found. Press Ctrl+T to locate it.");
+                    AnnounceReaderStatus(Loc.T("The original score could not be found. Press Ctrl+T to locate it."));
                     FocusScore();
                     return;
                 }
@@ -172,12 +172,12 @@ namespace AccessibleGuitarTabReader
             }
             if (!selected.HasValue)
             {
-                statusBox.Text = "Opening cancelled. Choose a part when you reopen the score.";
+                Loc.SetText(statusBox,"Opening cancelled. Choose a part when you reopen the score.");
                 eventList.Focus();
                 return true;
             }
             if (selected.Value < 0 || selected.Value >= names.Length)
-                throw new InvalidOperationException("The chosen musical part is outside this score.");
+                throw new InvalidOperationException(Loc.T("The chosen musical part is outside this score."));
             if (selected.Value == chart.SelectedPartIndex) return false;
             if (IsGuitarProPath(path)) ImportChosenGuitarPart(path, selected.Value + 1);
             else ImportChosenStructuredPart(path, selected.Value);
@@ -209,7 +209,7 @@ namespace AccessibleGuitarTabReader
             if (loadingFile) return;
             if (beatChart.AvailablePartNames.Count < 2 || !File.Exists(musicalPartSource))
             {
-                AnnounceReaderStatus("Open the original MIDI file to see all its channel choices.");
+                AnnounceReaderStatus(Loc.T("Open the original MIDI file to see all its channel choices."));
                 return;
             }
             using (var picker = new ScorePartChoiceForm(beatChart.Title, beatChart.AvailablePartNames.ToArray(),
@@ -251,7 +251,7 @@ namespace AccessibleGuitarTabReader
         {
             if (loadingFile)
             {
-                statusBox.Text = "Please wait for the current score to finish loading before choosing a musical part.";
+                Loc.SetText(statusBox,"Please wait for the current score to finish loading before choosing a musical part.");
                 return;
             }
             string readerPath = currentPath;
@@ -260,7 +260,7 @@ namespace AccessibleGuitarTabReader
             {
                 using (var dialog = new OpenFileDialog())
                 {
-                    dialog.Title = "Choose the original MusicXML or MuseScore file; a saved reading contains one selected part";
+                    dialog.Title = Loc.T("Choose the original MusicXML or MuseScore file; a saved reading contains one selected part");
                     dialog.Filter = "MusicXML or MuseScore scores|*.musicxml;*.xml;*.mxl;*.mscx;*.mscz";
                     if (dialog.ShowDialog(this) != DialogResult.OK) return;
                     path = dialog.FileName;
@@ -268,7 +268,7 @@ namespace AccessibleGuitarTabReader
             }
             int generation = ++openGeneration;
             loadingFile = true;
-            statusBox.Text = "Finding musical parts in " + beatChart.Title + ". Please wait.";
+            statusBox.Text = Loc.T("Finding musical parts in ") + beatChart.Title + Loc.T(". Please wait.");
             statusBox.Focus();
             Task<Tuple<string[], string>> inspection = Task.Factory.StartNew(delegate
             {
@@ -294,8 +294,8 @@ namespace AccessibleGuitarTabReader
                             : completed.Result.Item2;
                         if (names == null || names.Length == 0)
                         {
-                            statusBox.Text = "Could not list the score's readable parts. " + error;
-                            MessageBox.Show(this, statusBox.Text, "Choose musical part",
+                            statusBox.Text = Loc.T("Could not list the score's readable parts. ") + error;
+                            MessageBox.Show(this, statusBox.Text, Loc.T("Choose musical part"),
                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
                             return;
                         }
@@ -305,7 +305,7 @@ namespace AccessibleGuitarTabReader
                         {
                             if (picker.ShowDialog(this) != DialogResult.OK)
                             {
-                                statusBox.Text = "Musical part was not changed.";
+                                Loc.SetText(statusBox,Loc.T("Musical part was not changed."));
                                 eventList.Focus();
                                 return;
                             }
@@ -313,7 +313,7 @@ namespace AccessibleGuitarTabReader
                         }
                         if (choice == beatChart.SelectedPartIndex)
                         {
-                            statusBox.Text = "Current musical part kept: " + beatChart.SelectedPartName + ".";
+                            statusBox.Text = Loc.T("Current musical part kept: ") + beatChart.SelectedPartName + Loc.T(".");
                             eventList.Focus();
                             return;
                         }
@@ -329,7 +329,7 @@ namespace AccessibleGuitarTabReader
             string readerPath = currentPath;
             int generation = ++openGeneration;
             loadingFile = true;
-            statusBox.Text = "Reading the chosen musical part. Please wait.";
+            Loc.SetText(statusBox,Loc.T("Reading the chosen musical part. Please wait."));
             statusBox.Focus();
             Task<OpenResult> task = Task.Factory.StartNew(delegate
             {
@@ -355,8 +355,8 @@ namespace AccessibleGuitarTabReader
                             : completed.Result;
                         if (result.Chart == null)
                         {
-                            statusBox.Text = "Could not read that musical part. " + result.Error;
-                            MessageBox.Show(this, statusBox.Text, "Choose musical part",
+                            statusBox.Text = Loc.T("Could not read that musical part. ") + result.Error;
+                            MessageBox.Show(this, statusBox.Text, Loc.T("Choose musical part"),
                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
                             return;
                         }

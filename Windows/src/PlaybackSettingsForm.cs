@@ -1,4 +1,4 @@
-﻿using System;using System.Linq;using System.Drawing;using System.Windows.Forms;
+using System;using System.Linq;using System.Drawing;using System.Windows.Forms;
 namespace AccessibleGuitarTabReader
 {
     public sealed class PlaybackSettingsForm : EscapeDialog
@@ -18,7 +18,7 @@ namespace AccessibleGuitarTabReader
             var panel=new FlowLayoutPanel{FlowDirection=FlowDirection.TopDown,WrapContents=false,Dock=DockStyle.Fill,Padding=new Padding(16),AutoScroll=true};Controls.Add(panel);
             var soundDescription=new Label{AutoSize=true,MaximumSize=new Size(590,0),AccessibleName="Selected playback sound",Visible=!defaultsOnly};panel.Controls.Add(soundDescription);
             panel.Controls.Add(new Label{Text="Instrument sound for this reading:",AutoSize=true,Visible=!defaultsOnly});
-            instrumentSound=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=440,AccessibleName="Instrument sound for this reading",Enabled=chart!=null,Visible=!defaultsOnly};
+            instrumentSound=new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=440,AccessibleName="Instrument sound for this reading",Enabled=chart!=null,Visible=!defaultsOnly,Tag="LocNoTranslate"};
             instrumentSound.Items.Add("Automatic (use the score instrument)");instrumentSound.Items.AddRange(PlaybackSoundSettings.Choices);
             int choice=chart==null?-1:Array.IndexOf(PlaybackSoundSettings.Choices,chart.PlaybackSound);instrumentSound.SelectedIndex=choice+1;panel.Controls.Add(instrumentSound);
             panel.Controls.Add(new Label{Text=defaultsOnly ? "These settings apply to new readings. A reading with saved playback settings uses its own values. To use these defaults in an open reading, return to Settings and choose Apply playback defaults to this reading." : "Automatic uses the score instrument. Apply confirms your settings; Ctrl+S saves them with the reading.",AutoSize=true,MaximumSize=new Size(590,0)});
@@ -37,8 +37,8 @@ namespace AccessibleGuitarTabReader
             Explain(panel, "Steady down-strums", "Add even down-strums for practice when a chord chart has no written strumming rhythm. Written note rhythms retain their timing.");
             enhancedSound=new CheckBox{Text="Enhanced acoustic guitar sound",AutoSize=true,Checked=useEnhancedSound,AccessibleName="Enhanced acoustic guitar sound"};panel.Controls.Add(enhancedSound);
             var enhancedHelp = Explain(panel, "Enhanced acoustic guitar sound", "Add stereo room sound to the supported acoustic guitar playback. Leave unchecked for the standard guitar sound.");
-            Action refreshSound=delegate{soundDescription.Text=PlaybackSoundSettings.Description(chart,InstrumentSound)+" Written rhythm and rests are used when available. Supported barline repeats and numbered endings play as written. Other jumps and expressive techniques may be approximate.";bool guitar=PlaybackSoundSettings.GuitarOptions(chart,InstrumentSound);enhancedHelp.Visible=enhancedSound.Enabled=enhancedSound.Visible=guitar;};instrumentSound.SelectedIndexChanged+=delegate{refreshSound();};refreshSound();
-            var row=new FlowLayoutPanel{AutoSize=true};var ok=new Button{Text=defaultsOnly ? "Save defaults" : "Apply",DialogResult=DialogResult.OK,AutoSize=true};var cancel=new Button{Text="Cancel",DialogResult=DialogResult.Cancel,AutoSize=true};row.Controls.Add(ok);row.Controls.Add(cancel);panel.Controls.Add(row);AcceptButton=ok;CancelButton=cancel;
+            Action refreshSound=delegate{Loc.SetText(soundDescription,PlaybackSoundSettings.Description(chart,InstrumentSound)+" Written rhythm and rests are used when available. Supported barline repeats and numbered endings play as written. Other jumps and expressive techniques may be approximate.");bool guitar=PlaybackSoundSettings.GuitarOptions(chart,InstrumentSound);enhancedHelp.Visible=enhancedSound.Enabled=enhancedSound.Visible=guitar;};instrumentSound.SelectedIndexChanged+=delegate{refreshSound();};refreshSound();
+            var row=new FlowLayoutPanel{AutoSize=true};var ok=new Button{Text=defaultsOnly ? "Save defaults" : "Apply",DialogResult=DialogResult.OK,AutoSize=true};var cancel=new Button{Text="Cancel",DialogResult=DialogResult.Cancel,AutoSize=true};row.Controls.Add(ok);row.Controls.Add(cancel);panel.Controls.Add(row);AcceptButton=ok;CancelButton=cancel;Loc.ApplyToForm(this);
         }
 
         private static TextBox Explain(FlowLayoutPanel panel, string title, string text)

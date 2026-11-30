@@ -38,19 +38,19 @@ namespace AccessibleGuitarTabReader {
   }
   private async void RunTeacherMenuCommand(string command){
    ShowChatWindow();
-   try{AnnounceReaderStatus(await mainChat.ReaderTeacherCommandAsync(command));}catch(Exception ex){AnnounceReaderStatus("Teacher could not complete this request: "+ex.Message);}
+   try{AnnounceReaderStatus(await mainChat.ReaderTeacherCommandAsync(command));}catch(Exception ex){AnnounceReaderStatus(String.Format(Loc.T("Teacher could not complete this request: {0}"), ex.Message));}
   }
   private void ShowTeacherProfile() {
-   TeacherProfile profile;try{profile=TeacherProfile.Load(ProfilePath);}catch(Exception ex){MessageBox.Show(this,"Could not read the saved profile. "+ex.Message,"Teacher profile");return;}
+   TeacherProfile profile;try{profile=TeacherProfile.Load(ProfilePath);}catch(Exception ex){MessageBox.Show(this,Loc.T("Could not read the saved profile. ")+ex.Message,Loc.T("Teacher profile"));return;}
    using(var form=new EscapeDialog{Text="Teacher profile and onboarding",Size=new Size(740,650),StartPosition=FormStartPosition.CenterParent}) {
     var buttons=new FlowLayoutPanel{Dock=DockStyle.Bottom,AutoSize=true};var panel=new TableLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,ColumnCount=1,Padding=new Padding(12)};form.Controls.Add(panel);form.Controls.Add(buttons);
     panel.Controls.Add(new Label{Text="One teacher, separate guitar and piano preferences. These local preferences are sent as context when you use AI teaching. Leave any answer blank or change it later.",AutoSize=true,MaximumSize=new Size(660,0)});
     var memory=new CheckBox{Text="Automatically remember lesson conversation for each piece locally",AutoSize=true,Checked=profile.AutomaticPieceMemory};panel.Controls.Add(memory);
     var boxes=new List<TextBox>();for(int i=0;i<TeacherProfile.Fields.Length;i++){string field=TeacherProfile.Fields[i];panel.Controls.Add(new Label{Text=TeacherProfile.Questions[i],AutoSize=true});var box=new TextBox{Width=620,MaxLength=1500,AccessibleName=TeacherProfile.Questions[i],Text=profile.Answers.ContainsKey(field)?profile.Answers[field]:""};panel.Controls.Add(box);boxes.Add(box);}
     var save=new Button{Text="&Save",AutoSize=true};var spoken=new Button{Text="Spoken &onboarding",AutoSize=true};var clear=new Button{Text="&Forget profile",AutoSize=true};var cancel=new Button{Text="&Cancel",DialogResult=DialogResult.Cancel,AutoSize=true};buttons.Controls.AddRange(new Control[]{save,spoken,clear,cancel});form.CancelButton=cancel;form.AcceptButton=save;
-    Action<bool> commit=onboard=>{try{for(int i=0;i<boxes.Count;i++){string field=TeacherProfile.Fields[i];if(String.IsNullOrWhiteSpace(boxes[i].Text))profile.Answers.Remove(field);else profile.Answers[field]=boxes[i].Text.Trim();}profile.AutomaticPieceMemory=memory.Checked;profile.OnboardingRequested=onboard;WriteTeacherProfile(profile);form.DialogResult=DialogResult.OK;}catch(Exception ex){MessageBox.Show(form,"Profile not saved: "+ex.Message,"Teacher profile");}};
+    Action<bool> commit=onboard=>{try{for(int i=0;i<boxes.Count;i++){string field=TeacherProfile.Fields[i];if(String.IsNullOrWhiteSpace(boxes[i].Text))profile.Answers.Remove(field);else profile.Answers[field]=boxes[i].Text.Trim();}profile.AutomaticPieceMemory=memory.Checked;profile.OnboardingRequested=onboard;WriteTeacherProfile(profile);form.DialogResult=DialogResult.OK;}catch(Exception ex){MessageBox.Show(form,Loc.T("Profile not saved: ")+ex.Message,Loc.T("Teacher profile"));}};
     save.Click+=delegate{commit(false);};spoken.Click+=delegate{commit(true);};clear.Click+=delegate{profile=new TeacherProfile();memory.Checked=false;foreach(var box in boxes)box.Clear();commit(false);};
-    if(form.ShowDialog(this)==DialogResult.OK){if(profile.OnboardingRequested){statusBox.Text="Starting spoken onboarding. Checking the live teacher connection.";BeginInvoke((MethodInvoker)async delegate{await StartRequestedOnboardingAsync();});}else statusBox.Text="Teacher profile saved.";}
+    if(form.ShowDialog(this)==DialogResult.OK){if(profile.OnboardingRequested){statusBox.Text=Loc.T("Starting spoken onboarding. Checking the live teacher connection.");BeginInvoke((MethodInvoker)async delegate{await StartRequestedOnboardingAsync();});}else statusBox.Text=Loc.T("Teacher profile saved.");}
    }
   }
   private async System.Threading.Tasks.Task StartRequestedOnboardingAsync(){

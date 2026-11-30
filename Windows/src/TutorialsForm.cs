@@ -10,8 +10,8 @@ namespace AccessibleGuitarTabReader
     // These lessons are local text. Opening one never changes the current music.
     public sealed class TutorialsForm : EscapeDialog
     {
-        public static readonly string[] Topics = TutorialContent76.Topics;
-        public static readonly string[] Lessons = TutorialContent76.Lessons;
+        public static string[] Topics { get { return Loc.IsChinese ? TutorialContent76.TopicsZh : TutorialContent76.Topics; } }
+        public static string[] Lessons { get { return Loc.IsChinese ? TutorialContent76.LessonsZh : TutorialContent76.Lessons; } }
         private int stepIndex;
         private CheckBox wholeLesson;
         private Button previousStep, nextStep;
@@ -77,8 +77,8 @@ namespace AccessibleGuitarTabReader
             playAudio.Click += async delegate { await ReadLessonAloudAsync(); };
             stopAudio = new Button { Text = "&Stop audio", Width = 110, Enabled = false, AccessibleName = "Stop tutorial audio" };
             stopAudio.Click += delegate { StopLessonAudio(); };
-            var usingTutorials = new Button { Text = "&Using tutorials", AutoSize = true, AccessibleName = "Using tutorials" };
-            usingTutorials.Click += delegate { MessageBox.Show(this, "Ctrl+Shift+H opens Guided tutorials. Choose a lesson with Up or Down, then Tab to its text. Previous step and Next step move within the lesson; Show whole lesson displays every step. Checked practice is optional. Choose Read whole practice lesson there to read all its steps without checking your work. Alt+Tab returns to SpeakTab to try an action.", "Using tutorials", MessageBoxButtons.OK, MessageBoxIcon.Information); };
+            var usingTutorials = new Button { Text = "&Using tutorials", AutoSize = true, AccessibleName = Loc.T("Using tutorials") };
+            usingTutorials.Click += delegate { MessageBox.Show(this, Loc.T("Ctrl+Shift+H opens Guided tutorials. Choose a lesson with Up or Down, then Tab to its text. Previous step and Next step move within the lesson; Show whole lesson displays every step. Checked practice is optional. Choose Read whole practice lesson there to read all its steps without checking your work. Alt+Tab returns to SpeakTab to try an action."), Loc.T("Using tutorials"), MessageBoxButtons.OK, MessageBoxIcon.Information); };
             if (practice != null)
             {
                 var handsOn = new Button { Text = "Checked practice exercises", AutoSize = true, AccessibleName = "Checked practice exercises", AccessibleDescription = "Opens the separate exercises. Your guided topic stays selected." };
@@ -91,8 +91,8 @@ namespace AccessibleGuitarTabReader
             lessonActions.Controls.Add(next);
             lessonActions.Controls.Add(playAudio);
             lessonActions.Controls.Add(stopAudio);
-            var brailleReading = new Button { Text = "Braille music reading lessons", AutoSize = true,
-                AccessibleName = "Braille music reading lessons",
+            var brailleReading = new Button { Text = Loc.T("Braille music reading lessons"), AutoSize = true,
+                AccessibleName = Loc.T("Braille music reading lessons"),
                 AccessibleDescription = "Open the 22 Braille music reading lessons. Closing them returns to this Guided tutorials window and keeps your selected topic." };
             brailleReading.Click += delegate { BrailleMusicForm.ShowReadingLessons(this); };
             practiceActions.Controls.Add(brailleReading);
@@ -130,12 +130,12 @@ namespace AccessibleGuitarTabReader
         {
             if(topics.SelectedIndex<0||steps==null||wholeLesson==null)return;
             StopLessonAudio();
-            var lesson=TutorialContent76.All[topics.SelectedIndex];
+            var lesson=TutorialContent76.Current[topics.SelectedIndex];
             steps.Text=wholeLesson.Checked?lesson.FullText:lesson.Title+"\r\n\r\n"+lesson.Steps[stepIndex];
             steps.SelectionStart=0;steps.SelectionLength=0;steps.ScrollToCaret();
             previousStep.Enabled=!wholeLesson.Checked&&stepIndex>0;
             nextStep.Enabled=!wholeLesson.Checked&&stepIndex<lesson.Steps.Length-1;
-            audioStatus.Text="Lesson "+(topics.SelectedIndex+1)+" of "+Topics.Length+". "+(wholeLesson.Checked?"Whole lesson.":"Step "+(stepIndex+1)+" of "+lesson.Steps.Length+".")+" Audio stopped.";
+            audioStatus.Text=String.Format(wholeLesson.Checked?Loc.T("Lesson {0} of {1}. Whole lesson. Audio stopped."):Loc.T("Lesson {0} of {1}. Step {2} of {3}. Audio stopped."),topics.SelectedIndex+1,Topics.Length,stepIndex+1,lesson.Steps.Length);
             if(focusText)steps.Focus();
         }
 
@@ -147,21 +147,21 @@ namespace AccessibleGuitarTabReader
             audioPlayback = current;
             playAudio.Enabled = false;
             stopAudio.Enabled = true;
-            audioStatus.Text = "Reading " + Topics[topics.SelectedIndex] + " with local Windows voice. Press Stop audio to interrupt.";
+            audioStatus.Text = String.Format(Loc.T("Reading {0} with local Windows voice. Press Stop audio to interrupt."), Topics[topics.SelectedIndex]);
             try
             {
                 await readAloud(steps.Text, current.Token);
                 if (Object.ReferenceEquals(audioPlayback, current) && !IsDisposed)
-                    audioStatus.Text = "Finished reading " + Topics[topics.SelectedIndex] + ".";
+                    audioStatus.Text = String.Format(Loc.T("Finished reading {0}."), Topics[topics.SelectedIndex]);
             }
             catch (OperationCanceledException)
             {
-                if (Object.ReferenceEquals(audioPlayback, current) && !IsDisposed) audioStatus.Text = "Lesson audio stopped.";
+                if (Object.ReferenceEquals(audioPlayback, current) && !IsDisposed) audioStatus.Text = Loc.T("Lesson audio stopped.");
             }
             catch (Exception ex)
             {
                 if (Object.ReferenceEquals(audioPlayback, current) && !IsDisposed)
-                    audioStatus.Text = "Windows voice could not read this lesson. " + ex.Message + " The written steps remain available.";
+                    audioStatus.Text = Loc.T("Windows voice could not read this lesson. ") + ex.Message + Loc.T(" The written steps remain available.");
             }
             finally
             {
@@ -187,7 +187,7 @@ namespace AccessibleGuitarTabReader
                 catch (ObjectDisposedException) { } // The reader already finished.
                 catch (AggregateException error) { System.Diagnostics.Debug.WriteLine(error); }
             });
-            if (!IsDisposed) { playAudio.Enabled = true; stopAudio.Enabled = false; audioStatus.Text = "Lesson audio stopped."; }
+            if (!IsDisposed) { playAudio.Enabled = true; stopAudio.Enabled = false; audioStatus.Text = Loc.T("Lesson audio stopped."); }
         }
     }
 }

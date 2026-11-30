@@ -16,9 +16,9 @@ namespace AccessibleGuitarTabReader {
    // deliberately enters this same control with the person's chosen style.
    if(!selectedStyleExplanationFocus)explicitFullBeatDetails=true;
    bool full=explicitFullBeatDetails||(!conciseReading&&!CompactPairsActive);
-   detailBox.AccessibleName=AppLocale.Language=="it-IT"
+   Loc.SetAccessibleName(detailBox, AppLocale.Language=="it-IT"
     ?explicitFullBeatDetails?"Dettagli del movimento":full?"Descrizione completa del movimento corrente":CompactPairsActive?"Spiegazione compatta di corde e tasti":"Spiegazione concisa delle note correnti"
-    :explicitFullBeatDetails?"Beat attributes":full?"Full description of current beat":CompactPairsActive?"Compact string-fret explanation":"Concise explanation of current notes";
+    :explicitFullBeatDetails?Loc.T("Beat attributes"):full?Loc.T("Full description of current beat"):CompactPairsActive?Loc.T("Compact string-fret explanation"):Loc.T("Concise explanation of current notes"));
    if(full){string text=FullBeatDescription(SelectedGlobalIndex());if(detailBox.Text!=text)detailBox.Text=text;}
   }
   private string FullBeatDescription(int index) {

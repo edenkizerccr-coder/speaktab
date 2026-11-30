@@ -17,7 +17,7 @@ namespace AccessibleGuitarTabReader
             panel.Controls.Add(new Label { Text = "Windows was asked to open this address. Use Alt+Tab to reach your browser. If no page opened, copy the address below into your browser. For results inside SpeakTab, use Search with AI.", AutoSize = true, MaximumSize = new Size(730, 0) });
             var text = new TextBox { Text = address, ReadOnly = true, Dock = DockStyle.Fill, AccessibleName = "Requested browser address" }; panel.Controls.Add(text);
             var row = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill };
-            var copy = new Button { Text = "Copy address", AutoSize = true }; copy.Click += delegate { try { Clipboard.SetText(address); copy.Text = "Address copied"; } catch (Exception ex) { MessageBox.Show(this, ex.Message, "Copy address"); } };
+            var copy = new Button { Text = Loc.T("Copy address"), AutoSize = true }; copy.Click += delegate { try { Clipboard.SetText(address); copy.Text = "Address copied"; } catch (Exception ex) { MessageBox.Show(this, ex.Message, Loc.T("Copy address")); } };
             var close = new Button { Text = "Return to results", DialogResult = DialogResult.OK, AutoSize = true }; row.Controls.Add(copy); row.Controls.Add(close); panel.Controls.Add(row); AcceptButton = close; CancelButton = close;
         }
     }
@@ -92,13 +92,13 @@ namespace AccessibleGuitarTabReader
             modeBox.SelectedIndex = 0;
             signInButton.Click += async delegate {
                 signInButton.Enabled = false;
-                try { status.Text = "Complete sign-in in your browser, then return here."; await client.SignInAsync(lifetime.Token); if (!IsDisposed) { modeBox.SelectedIndex = 0; await LoadModelsAsync(); } }
+                try { status.Text = Loc.T("Complete sign-in in your browser, then return here."); await client.SignInAsync(lifetime.Token); if (!IsDisposed) { modeBox.SelectedIndex = 0; await LoadModelsAsync(); } }
                 catch (OperationCanceledException) { }
-                catch (Exception ex) { if (!IsDisposed) { status.Text = "Could not connect. " + ex.Message; status.Focus(); } }
+                catch (Exception ex) { if (!IsDisposed) { status.Text = Loc.T("Could not connect. ") + ex.Message; status.Focus(); } }
                 finally { if (!IsDisposed) signInButton.Enabled = true; }
             };
             searchButton.Click += async delegate { await SearchAsync(); };
-            Shown += async delegate { queryBox.Focus(); if (client.IsConnected) await LoadModelsAsync(); else status.Text = "Connect ChatGPT, or choose your API key. Your existing reader connection is reused when available."; };
+            Shown += async delegate { queryBox.Focus(); if (client.IsConnected) await LoadModelsAsync(); else status.Text = Loc.T("Connect ChatGPT, or choose your API key. Your existing reader connection is reused when available."); };
             FormClosed += delegate { lifetime.Cancel(); keyBox.Text = ""; };
         }
 
@@ -108,26 +108,26 @@ namespace AccessibleGuitarTabReader
             loadingModels = true; searchButton.Enabled = false;
             try
             {
-                status.Text = "Loading models for the connected ChatGPT account.";
+                status.Text = Loc.T("Loading models for the connected ChatGPT account.");
                 var models = await client.ListModelsAsync(lifetime.Token);
                 if (IsDisposed || modeBox.SelectedIndex != 0) return;
                 modelBox.Items.Clear(); foreach (var model in models) modelBox.Items.Add(model);
                 if (modelBox.Items.Count > 0) modelBox.SelectedIndex = 0;
-                status.Text = models.Count > 0 ? "Connected. Choose a model and Search with AI." : "No models were returned. Reconnect or use an API key.";
+                status.Text = models.Count > 0 ? Loc.T("Connected. Choose a model and Search with AI.") : Loc.T("No models were returned. Reconnect or use an API key.");
             }
             catch (OperationCanceledException) { }
-            catch (Exception ex) { if (!IsDisposed) status.Text = "Could not load models. " + ex.Message; }
+            catch (Exception ex) { if (!IsDisposed) status.Text = Loc.T("Could not load models. ") + ex.Message; }
             finally { loadingModels = false; if (!IsDisposed) searchButton.Enabled = true; }
         }
 
         private async Task SearchAsync()
         {
-            if (String.IsNullOrWhiteSpace(queryBox.Text)) { status.Text = "Enter a song or artist."; queryBox.Focus(); return; }
+            if (String.IsNullOrWhiteSpace(queryBox.Text)) { status.Text = Loc.T("Enter a song or artist."); queryBox.Focus(); return; }
             if (modeBox.SelectedIndex == 0 && (!client.IsConnected || !(modelBox.SelectedItem is ChatGptPlanModel)))
-            { status.Text = "Connect ChatGPT and select a model first."; status.Focus(); return; }
-            if (modeBox.SelectedIndex == 1 && String.IsNullOrWhiteSpace(keyBox.Text)) { status.Text = "Enter your API key first."; keyBox.Focus(); return; }
+            { status.Text = Loc.T("Connect ChatGPT and select a model first."); status.Focus(); return; }
+            if (modeBox.SelectedIndex == 1 && String.IsNullOrWhiteSpace(keyBox.Text)) { status.Text = Loc.T("Enter your API key first."); keyBox.Focus(); return; }
             searchButton.Enabled = false; modeBox.Enabled = false; signInButton.Enabled = false;
-            status.Text = "Searching music sources with AI."; status.Focus();
+            status.Text = Loc.T("Searching music sources with AI."); status.Focus();
             try
             {
                 string prompt = "User song/artist request: " + queryBox.Text.Trim() + "\n" + constraints;
@@ -141,11 +141,11 @@ namespace AccessibleGuitarTabReader
                 }
                 if (IsDisposed) return;
                 Results = SongSearchAi.Parse(response);
-                if (Results.Count == 0) { status.Text = "AI returned no usable, sourced page links. Try a song title or another model. Nothing was downloaded."; return; }
+                if (Results.Count == 0) { status.Text = Loc.T("AI returned no usable, sourced page links. Try a song title or another model. Nothing was downloaded."); return; }
                 DialogResult = DialogResult.OK; Close();
             }
-            catch (OperationCanceledException) { if (!IsDisposed) status.Text = "Search cancelled or timed out. Nothing was downloaded."; }
-            catch (Exception ex) { if (!IsDisposed) { status.Text = "AI web search could not complete. " + ex.Message + "\r\nIf web search is unavailable for this account/model, choose another available model or use a source page. Nothing was downloaded."; status.Focus(); } }
+            catch (OperationCanceledException) { if (!IsDisposed) status.Text = Loc.T("Search cancelled or timed out. Nothing was downloaded."); }
+            catch (Exception ex) { if (!IsDisposed) { status.Text = Loc.T("AI web search could not complete. ") + ex.Message + Loc.T("\r\nIf web search is unavailable for this account/model, choose another available model or use a source page. Nothing was downloaded."); status.Focus(); } }
             finally { if (!IsDisposed) { searchButton.Enabled = true; modeBox.Enabled = true; signInButton.Enabled = true; } }
         }
     }
@@ -184,7 +184,7 @@ namespace AccessibleGuitarTabReader
             var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(12), ColumnCount = 1, RowCount = 2 };
             layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); layout.RowStyles.Add(new RowStyle(SizeType.AutoSize)); Controls.Add(layout);
             var message = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, AccessibleName = "Download problem and recovery options",
-                Text = title + "\r\n\r\n" + reason + "\r\n\r\nNo file was saved. This result is marked as failed. You can select another result, ask AI for different links, or open the source page. If the browser shows selectable notation, copy it and use Paste copied tab in the reader." };
+                Text = title + "\r\n\r\n" + reason + "\r\n\r\n" + Loc.T("No file was saved. This result is marked as failed. You can select another result, ask AI for different links, or open the source page. If the browser shows selectable notation, copy it and use Paste copied tab in the reader.") };
             layout.Controls.Add(message);
             var row = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill }; layout.Controls.Add(row);
             string[] names = { "Select &next result", "Find &other sources with AI", "Open source &page", "Paste page &text", "&Return to results" };

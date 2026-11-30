@@ -155,7 +155,7 @@ namespace AccessibleGuitarTabReader
             error = String.Empty;
             if (String.IsNullOrWhiteSpace(path))
             {
-                error = "Choose a MusicXML score file first.";
+                error = Loc.T("Choose a MusicXML score file first.");
                 return false;
             }
             try
@@ -163,17 +163,17 @@ namespace AccessibleGuitarTabReader
                 FileInfo file = new FileInfo(path);
                 if (!file.Exists)
                 {
-                    error = "The selected MusicXML file was not found.";
+                    error = Loc.T("The selected MusicXML file was not found.");
                     return false;
                 }
                 if (file.Length == 0)
                 {
-                    error = "The selected MusicXML file is empty.";
+                    error = Loc.T("The selected MusicXML file is empty.");
                     return false;
                 }
                 if (file.Length > MaxFileBytes)
                 {
-                    error = "This score exceeds the 25 MB MusicXML import limit.";
+                    error = Loc.T("This score exceeds the 25 MB MusicXML import limit.");
                     return false;
                 }
 
@@ -184,27 +184,27 @@ namespace AccessibleGuitarTabReader
                 if (root == null || (root.LocalName != "score-partwise" &&
                                      root.LocalName != "score-timewise"))
                 {
-                    error = "This XML file is not a MusicXML score. Open a MusicXML .xml, .musicxml, or .mxl file.";
+                    error = Loc.T("This XML file is not a MusicXML score. Open a MusicXML .xml, .musicxml, or .mxl file.");
                     return false;
                 }
 
                 List<Part> parts = ReadParts(root);
                 if (parts.Count == 0)
                 {
-                    error = "The MusicXML score has no readable instrument parts.";
+                    error = Loc.T("The MusicXML score has no readable instrument parts.");
                     return false;
                 }
                 List<Part> readable = parts.FindAll(p => p.Measures.Count > 0);
                 if (selectedPartIndex >= readable.Count)
                 {
-                    error = "The selected MusicXML part is no longer available.";
+                    error = Loc.T("The selected MusicXML part is no longer available.");
                     return false;
                 }
                 Part selected = selectedPartIndex < 0 ? SelectPart(parts)
                     : readable[selectedPartIndex];
                 if (selected == null || selected.Measures.Count == 0)
                 {
-                    error = "The MusicXML score has no readable measures.";
+                    error = Loc.T("The MusicXML score has no readable measures.");
                     return false;
                 }
                 string title = Short(FirstNonEmpty(
@@ -240,18 +240,17 @@ namespace AccessibleGuitarTabReader
             }
             catch (InvalidDataException exception)
             {
-                error = "The MusicXML score could not be read: " + exception.Message;
+                error = String.Format(Loc.T("The MusicXML score could not be read: {0}"), exception.Message);
                 return false;
             }
             catch (XmlException exception)
             {
-                error = "The MusicXML contains invalid XML near line " +
-                        exception.LineNumber + ": " + exception.Message;
+                error = String.Format(Loc.T("The MusicXML contains invalid XML near line {0}: {1}"), exception.LineNumber, exception.Message);
                 return false;
             }
             catch (Exception exception)
             {
-                error = "Could not open this MusicXML score: " + exception.Message;
+                error = String.Format(Loc.T("Could not open this MusicXML score: {0}"), exception.Message);
                 return false;
             }
         }
@@ -280,15 +279,15 @@ namespace AccessibleGuitarTabReader
             {
                 if (String.IsNullOrWhiteSpace(path))
                 {
-                    error = "Choose a MusicXML score file first.";
+                    error = Loc.T("Choose a MusicXML score file first.");
                     return false;
                 }
                 FileInfo file = new FileInfo(path);
                 if (!file.Exists || file.Length == 0 || file.Length > MaxFileBytes)
                 {
-                    error = !file.Exists ? "The selected MusicXML file was not found."
-                        : file.Length == 0 ? "The selected MusicXML file is empty."
-                        : "This score exceeds the 25 MB MusicXML import limit.";
+                    error = !file.Exists ? Loc.T("The selected MusicXML file was not found.")
+                        : file.Length == 0 ? Loc.T("The selected MusicXML file is empty.")
+                        : Loc.T("This score exceeds the 25 MB MusicXML import limit.");
                     return false;
                 }
                 XmlDocument document = Path.GetExtension(path).Equals(".mxl",
@@ -297,13 +296,13 @@ namespace AccessibleGuitarTabReader
                 if (root == null || (root.LocalName != "score-partwise" &&
                                      root.LocalName != "score-timewise"))
                 {
-                    error = "This XML file is not a MusicXML score.";
+                    error = Loc.T("This XML file is not a MusicXML score.");
                     return false;
                 }
                 List<Part> readable = ReadParts(root).FindAll(p => p.Measures.Count > 0);
                 if (readable.Count == 0)
                 {
-                    error = "The MusicXML score has no readable instrument parts.";
+                    error = Loc.T("The MusicXML score has no readable instrument parts.");
                     return false;
                 }
                 partNames = readable.ConvertAll(p => p.Name).ToArray();
@@ -311,7 +310,7 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception exception)
             {
-                error = "Could not inspect this MusicXML score: " + exception.Message;
+                error = String.Format(Loc.T("Could not inspect this MusicXML score: {0}"), exception.Message);
                 return false;
             }
         }
@@ -328,13 +327,13 @@ namespace AccessibleGuitarTabReader
             using (ZipArchive archive = new ZipArchive(stream, ZipArchiveMode.Read))
             {
                 if (archive.Entries.Count > 2000)
-                    throw new InvalidDataException("The MXL archive contains too many files.");
+                    throw new InvalidDataException(Loc.T("The MXL archive contains too many files."));
                 ZipArchiveEntry selected = null;
                 ZipArchiveEntry container = archive.GetEntry("META-INF/container.xml");
                 if (container != null)
                 {
                     if (container.Length > 1024L * 1024L)
-                        throw new InvalidDataException("The MXL container record is too large.");
+                        throw new InvalidDataException(Loc.T("The MXL container record is too large."));
                     XmlDocument manifest;
                     using (Stream entryStream = container.Open())
                     using (MemoryStream bounded = CopyLimited(entryStream, 1024L * 1024L))
@@ -344,7 +343,7 @@ namespace AccessibleGuitarTabReader
                     if (entryName.Length > 0)
                         selected = archive.GetEntry(entryName.Replace('\\', '/'));
                     if (entryName.Length > 0 && selected == null)
-                        throw new InvalidDataException("The MXL score named by its container record is missing.");
+                        throw new InvalidDataException(Loc.T("The MXL score named by its container record is missing."));
                 }
                 if (selected == null)
                     foreach (ZipArchiveEntry entry in archive.Entries)
@@ -359,9 +358,9 @@ namespace AccessibleGuitarTabReader
                         }
                     }
                 if (selected == null)
-                    throw new InvalidDataException("The MXL archive does not contain a MusicXML score.");
+                    throw new InvalidDataException(Loc.T("The MXL archive does not contain a MusicXML score."));
                 if (selected.Length > MaxXmlBytes)
-                    throw new InvalidDataException("The MusicXML score inside the MXL exceeds 32 MB.");
+                    throw new InvalidDataException(Loc.T("The MusicXML score inside the MXL exceeds 32 MB."));
                 using (Stream entryStream = selected.Open())
                 using (MemoryStream bounded = CopyLimited(entryStream, MaxXmlBytes))
                     return ReadXml(bounded);
@@ -380,7 +379,7 @@ namespace AccessibleGuitarTabReader
                 if (total > limit)
                 {
                     output.Dispose();
-                    throw new InvalidDataException("The score expands beyond the import size limit.");
+                    throw new InvalidDataException(Loc.T("The score expands beyond the import size limit."));
                 }
                 output.Write(buffer, 0, count);
             }
@@ -410,7 +409,7 @@ namespace AccessibleGuitarTabReader
             foreach (XmlNode entry in Children(list, "score-part"))
             {
                 if (parts.Count >= MaxParts)
-                    throw new InvalidDataException("The score has more than 64 instrument parts.");
+                    throw new InvalidDataException(Loc.T("The score has more than 64 instrument parts."));
                 Part part = new Part();
                 part.Id = Attribute(entry, "id");
                 if (part.Id.Length == 0 || byId.ContainsKey(part.Id))
@@ -458,7 +457,7 @@ namespace AccessibleGuitarTabReader
                     if (!byId.TryGetValue(id, out part))
                     {
                         if (parts.Count >= MaxParts)
-                            throw new InvalidDataException("The score has more than 64 instrument parts.");
+                            throw new InvalidDataException(Loc.T("The score has more than 64 instrument parts."));
                         part = new Part();
                         part.Id = id;
                         part.Name = "Part " + (parts.Count + 1);
@@ -480,7 +479,7 @@ namespace AccessibleGuitarTabReader
                         if (!byId.TryGetValue(id, out part))
                         {
                             if (parts.Count >= MaxParts)
-                                throw new InvalidDataException("The score has more than 64 instrument parts.");
+                                throw new InvalidDataException(Loc.T("The score has more than 64 instrument parts."));
                             part = new Part();
                             part.Id = id;
                             part.Name = "Part " + (parts.Count + 1);
@@ -498,7 +497,7 @@ namespace AccessibleGuitarTabReader
         private static void ParseMeasure(Part part, XmlNode node)
         {
             if (part.Measures.Count >= MaxMeasures)
-                throw new InvalidDataException("A part has more than 5,000 measures.");
+                throw new InvalidDataException(Loc.T("A part has more than 5,000 measures."));
             Measure measure = new Measure();
             measure.Number = part.Measures.Count + 1;
             measure.MeterSupplied = part.MeterSupplied;
@@ -528,7 +527,7 @@ namespace AccessibleGuitarTabReader
                 {
                     int divisions = Number(Inner(Child(item, "divisions")), part.Divisions);
                     if (divisions < 1 || divisions > 1000000)
-                        throw new InvalidDataException("A measure has invalid MusicXML divisions.");
+                        throw new InvalidDataException(Loc.T("A measure has invalid MusicXML divisions."));
                     part.Divisions = divisions;
                     measure.Divisions = divisions;
                     XmlNode key = Child(item, "key");
@@ -727,7 +726,7 @@ namespace AccessibleGuitarTabReader
                 if (item.LocalName == "harmony")
                 {
                     if (++scoreItems > MaxScoreItems)
-                        throw new InvalidDataException("A measure contains too many score items.");
+                        throw new InvalidDataException(Loc.T("A measure contains too many score items."));
                     int offset = Number(Inner(Child(item, "offset")), 0);
                     decimal point = cursor + (decimal)offset / part.Divisions;
                     Position position = measure.At(point);
@@ -744,7 +743,7 @@ namespace AccessibleGuitarTabReader
                 {
                     int duration = Number(Inner(Child(item, "duration")), 0);
                     if (duration < 0)
-                        throw new InvalidDataException("A measure contains a negative duration.");
+                        throw new InvalidDataException(Loc.T("A measure contains a negative duration."));
                     decimal advance = (decimal)duration / part.Divisions;
                     cursor += item.LocalName == "backup" ? -advance : advance;
                     if (cursor < 0m) cursor = 0m;
@@ -796,11 +795,11 @@ namespace AccessibleGuitarTabReader
                     continue;
                 }
                 if (++scoreItems > MaxScoreItems)
-                    throw new InvalidDataException("A measure contains too many score items.");
+                    throw new InvalidDataException(Loc.T("A measure contains too many score items."));
                 bool isChord = Child(item, "chord") != null;
                 bool isGrace = Child(item, "grace") != null;
                 int noteDuration = Number(Inner(Child(item,"duration")),0);
-                if (noteDuration < 0) throw new InvalidDataException("A note has a negative duration.");
+                if (noteDuration < 0) throw new InvalidDataException(Loc.T("A note has a negative duration."));
                 if (noteDuration == 0) noteDuration=Child(item,"rest")!=null&&Attribute(Child(item,"rest"),"measure")=="yes" ? part.Divisions*measure.Numerator*4/Math.Max(1,measure.Denominator) : DurationFromType(item,part.Divisions);
                 XmlNode timeModification=Child(item,"time-modification");
                 int tupletActual=Number(Inner(Child(timeModification,"actual-notes")),1);
@@ -960,7 +959,7 @@ namespace AccessibleGuitarTabReader
                 {
                     int duration = Number(Inner(Child(item, "duration")), 0);
                     if (duration < 0)
-                        throw new InvalidDataException("A note has a negative duration.");
+                        throw new InvalidDataException(Loc.T("A note has a negative duration."));
                     if (duration == 0)
                         duration = noteDuration;
                     cursor += (decimal)duration / part.Divisions;
@@ -976,7 +975,7 @@ namespace AccessibleGuitarTabReader
             measure.EndQuarter = end;
             if(measure.FormExitAt.HasValue&&measure.FormExitAt.Value!=end)measure.Form.Unresolved=true;
             if (measure.Positions.Count > MaxDisplayedPositions)
-                throw new InvalidDataException("A measure has too many written positions.");
+                throw new InvalidDataException(Loc.T("A measure has too many written positions."));
             part.Measures.Add(measure);
             part.ElapsedQuarter += (double)measure.EndQuarter;
         }
@@ -1213,7 +1212,7 @@ namespace AccessibleGuitarTabReader
                 {
                     if (result.Beats.Count >= MaxDisplayedPositions)
                     {
-                        error = "This part exceeds the 10,000-position reading limit.";
+                        error = Loc.T("This part exceeds the 10,000-position reading limit.");
                         return false;
                     }
                     decimal beat = 1m + position.Quarter * measure.Denominator / 4m;
@@ -1347,7 +1346,7 @@ namespace AccessibleGuitarTabReader
             }
             if (result.Beats.Count == 0)
             {
-                error = "The selected MusicXML part has no readable beats.";
+                error = Loc.T("The selected MusicXML part has no readable beats.");
                 return false;
             }
             for (int i = 1; i < result.Beats.Count; i++)
@@ -1372,8 +1371,7 @@ namespace AccessibleGuitarTabReader
                 result.PercussionDetailSummary = PercussionInventory(part, result);
             LyricWordContextBuilder.Apply(result);
             chart = result;
-            error = "Loaded " + result.Beats.Count + " beat positions from " +
-                    part.Name + ".";
+            error = String.Format(Loc.T("Loaded {0} beat positions from {1}."), result.Beats.Count, part.Name);
             return true;
         }
 

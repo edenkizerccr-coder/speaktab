@@ -82,7 +82,7 @@ namespace AccessibleGuitarTabReader
         {
             explicitFullBeatDetails=false;
             OnSelectionChanged(this,EventArgs.Empty);
-            detailBox.AccessibleName=CompactPairsActive?"Compact string-fret explanation":conciseReading?"Concise explanation of current notes":"Full description of current beat";
+            detailBox.AccessibleName=CompactPairsActive?Loc.T("Compact string-fret explanation"):conciseReading?Loc.T("Concise explanation of current notes"):Loc.T("Full description of current beat");
             if(!conciseReading&&!CompactPairsActive)detailBox.Text=FullBeatDescription(SelectedGlobalIndex());
             detailBox.SelectionStart=0;detailBox.SelectionLength=0;
             selectedStyleExplanationFocus=true;
@@ -97,14 +97,14 @@ namespace AccessibleGuitarTabReader
         {
             explicitFullBeatDetails=true;
             detailBox.Text=FullBeatDescription(SelectedGlobalIndex());
-            detailBox.AccessibleName = "Beat attributes";
+            Loc.SetAccessibleName(detailBox, "Beat attributes");
             detailBox.SelectionStart=0;detailBox.SelectionLength=0;detailBox.Focus();detailBox.ScrollToCaret();
         }
         private void SetReadingStyle(bool concise,bool compact)
         {
             if (compact && !CompactPairsAvailable())
             {
-                AnnounceReaderStatus("This score has no supplied string and fret notation. Read its notes with Full or Concise explanations.");
+                AnnounceReaderStatus(Loc.T("This score has no supplied string and fret notation. Read its notes with Full or Concise explanations."));
                 return;
             }
             int position=Math.Max(0,SelectedGlobalIndex());
@@ -112,7 +112,7 @@ namespace AccessibleGuitarTabReader
             SavePracticePreferences();RebuildMeasureChoices(position);
             OnSelectionChanged(this,EventArgs.Empty);
             detailBox.SelectionStart=0;detailBox.SelectionLength=0;detailBox.ScrollToCaret();
-            AnnounceReaderStatus((compact?"Compact string-fret pairs":concise?"Concise explanations":"Full explanations")+" selected. Ctrl+3 collects this beat in readable text. Navigation gives essential musical facts; full details collect simultaneous and continuing context.");
+            AnnounceReaderStatus((compact?Loc.T("Compact string-fret pairs"):concise?Loc.T("Concise explanations"):Loc.T("Full explanations"))+Loc.T(" selected. Ctrl+3 collects this beat in readable text. Navigation gives essential musical facts; full details collect simultaneous and continuing context."));
         }
         private string ImportedTuningDescription()
         {
@@ -241,8 +241,8 @@ namespace AccessibleGuitarTabReader
                 else if(choice==DialogResult.OK&&editable)
                 {
                     RevealReaderRow(tuningBox,9,42);
-                    tuningBox.AccessibleName="Playback tuning selector";
-                    tuningBox.AccessibleDescription="Changes practice playback only. The preceding Tuning report states whether the source supplies a tuning.";
+                    Loc.SetAccessibleName(tuningBox,"Playback tuning selector");
+                    Loc.SetAccessibleDescription(tuningBox,"Changes practice playback only. The preceding Tuning report states whether the source supplies a tuning.");
                     tuningBox.Focus();
                 }
             }
@@ -328,8 +328,8 @@ namespace AccessibleGuitarTabReader
                     else if(editable&&!UserTuningInput.TryText(value,out pitches,out notice,out error)){}
                     if(error!=null)
                     {
-                        response.Text=error;
-                        MessageBox.Show(this,error,"Tuning entry",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                        response.Text=Loc.T(error);
+                        MessageBox.Show(this,Loc.T(error),Loc.T("Tuning entry"),MessageBoxButtons.OK,MessageBoxIcon.Warning);
                         input.Focus();input.SelectAll();
                         return;
                     }

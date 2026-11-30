@@ -84,7 +84,7 @@ namespace AccessibleGuitarTabReader
             if (command == "open file") return QueueOfflineDialog(QueueOpenDialog, "Opening the file chooser. Choose a file or press Escape to cancel.");
             if (command == "keyboard help") return QueueOfflineDialog(ShowHelp, "Opening keyboard help. Press Escape to return.");
             if (command == "user guide") return QueueOfflineDialog(delegate { ShowReleaseDocument("SpeakTab User Guide.txt", "User guide"); }, "Opening the user guide. Press Escape to return.");
-            if (command == "current playback speed") return "Playback speed " + playbackSpeed + " percent.";
+            if (command == "current playback speed") return Loc.T("Playback speed ") + playbackSpeed + " percent.";
             string chordResult = HandleVoiceChordCommand(command);
             if (chordResult != null) return chordResult;
             if (PositionCount() == 0)

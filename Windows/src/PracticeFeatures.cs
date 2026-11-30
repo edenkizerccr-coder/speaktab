@@ -51,7 +51,7 @@ namespace AccessibleGuitarTabReader
                 root.SetAttribute("speed",playbackSpeed.ToString());root.SetAttribute("bpm",practiceBpm.ToString());root.SetAttribute("strum",practiceStrum.ToString());
                 root.SetAttribute("nashville", nashvilleChoice.ToString(CultureInfo.InvariantCulture));
                 WriteState(xml,path);
-            } catch(Exception ex) { statusBox.Text="Could not save practice position: "+ex.Message; }
+            } catch(Exception ex) { statusBox.Text=Loc.T("Could not save practice position: ")+ex.Message; }
         }
         private void RestorePracticePosition()
         {
@@ -70,8 +70,8 @@ namespace AccessibleGuitarTabReader
                 if(Int32.TryParse(root.GetAttribute("nashville"),out value) && value>=0 &&
                     value<NashvilleChoices().Length) nashvilleChoice=value;
                 if(nashvilleChoice>0)RebuildMeasureChoices(Math.Max(0,SelectedGlobalIndex()));
-                if(Int32.TryParse(root.GetAttribute("position"),out value)&&value>=0&&value<PositionCount()) { value=NavigationStart(value);GoToGlobalPosition(value,false);statusBox.Text=(String.IsNullOrWhiteSpace(lastImportProblem) ? "" : lastImportProblem+" ")+"Restored saved practice position. "+ShortPositionForDisplay(value); }
-            } catch(Exception ex) { statusBox.Text="Saved practice position unavailable: "+ex.Message; }
+                if(Int32.TryParse(root.GetAttribute("position"),out value)&&value>=0&&value<PositionCount()) { value=NavigationStart(value);GoToGlobalPosition(value,false);statusBox.Text=(String.IsNullOrWhiteSpace(lastImportProblem) ? "" : lastImportProblem+" ")+Loc.T("Restored saved practice position. ")+ShortPositionForDisplay(value); }
+            } catch(Exception ex) { statusBox.Text=Loc.T("Saved practice position unavailable: ")+ex.Message; }
         }
         private void LoadPracticePreferences()
         {
@@ -135,7 +135,7 @@ namespace AccessibleGuitarTabReader
                 defaultEnhancedGuitarSound = dialog.EnhancedSound;
                 usePlaybackDefaults = true;
                 if (SavePracticePreferences())
-                    AnnounceReaderStatus("Playback defaults saved. Use Apply playback defaults to this reading to hear them now.");
+                    AnnounceReaderStatus(Loc.T("Playback defaults saved. Use Apply playback defaults to this reading to hear them now."));
             }
         }
 
@@ -145,15 +145,15 @@ namespace AccessibleGuitarTabReader
                 "\r\ndefaultPlaybackSpeed="+defaultPlaybackSpeed+"\r\ndefaultPracticeBpm="+defaultPracticeBpm+
                 "\r\ndefaultPracticeStrum="+defaultPracticeStrum+"\r\ndefaultEnhancedGuitarSound="+defaultEnhancedGuitarSound : ""));
                 return true;
-            }catch(Exception ex){AnnounceReaderStatus("Could not save reading preferences: "+ex.Message);return false;}
+            }catch(Exception ex){AnnounceReaderStatus(String.Format(Loc.T("Could not save reading preferences: {0}"), ex.Message));return false;}
         }
         private ToolStripMenuItem AddPracticeMenu(MenuStrip menu)
         {
             var practice=new ToolStripMenuItem("P&ractice");
-            var skipEmpty=new ToolStripMenuItem("Skip empty measures during navigation"){CheckOnClick=true,Checked=skipEmptyMeasures}; practice.DropDownOpening+=delegate { skipEmpty.Checked=skipEmptyMeasures; }; skipEmpty.Click+=delegate { StopPlayback(); skipEmptyMeasures=skipEmpty.Checked; SavePracticePreferences(); if(PositionCount()>0) { RebuildMeasureChoices(Math.Max(0,SelectedGlobalIndex())); statusBox.Text=skipEmptyMeasures?"Empty measures skipped during normal navigation. Original numbers and playback timing are preserved; use the measure selector or Ctrl+G to inspect any source measure.":"All source measures are available during navigation."; } }; practice.DropDownItems.Add(skipEmpty);
+            var skipEmpty=new ToolStripMenuItem("Skip empty measures during navigation"){CheckOnClick=true,Checked=skipEmptyMeasures}; practice.DropDownOpening+=delegate { skipEmpty.Checked=skipEmptyMeasures; }; skipEmpty.Click+=delegate { StopPlayback(); skipEmptyMeasures=skipEmpty.Checked; SavePracticePreferences(); if(PositionCount()>0) { RebuildMeasureChoices(Math.Max(0,SelectedGlobalIndex())); statusBox.Text=skipEmptyMeasures?Loc.T("Empty measures skipped during normal navigation. Original numbers and playback timing are preserved; use the measure selector or Ctrl+G to inspect any source measure."):Loc.T("All source measures are available during navigation."); } }; practice.DropDownItems.Add(skipEmpty);
             practice.DropDownItems.Add(NewMenuItem("Loop a measure range...",Keys.None,delegate{ShowMeasureLoop();}));
-            practice.DropDownItems.Add(NewMenuItem("Set loop start at selected beat",Keys.None,delegate{if(PositionCount()==0){AnnounceReaderStatus("Open music before setting a loop.");return;}StopPlayback();loopStart=Math.Max(0,SelectedGlobalIndex());loopEnd=-1;loopEnabled=false;AnnounceReaderStatus("Loop start set at "+PracticeLocationLabel(loopStart)+". Move to the last position, then press Ctrl+Shift+2 to set the end.");}));
-            practice.DropDownItems.Add(NewMenuItem("Set loop end and enable repeat",Keys.None,delegate{int selected=SelectedGlobalIndex();if(loopStart<0||selected<loopStart){AnnounceReaderStatus("Set the loop start first with Ctrl+Shift+1, then choose an end at or after it.");return;}StopPlayback();loopEnd=selected;loopEnabled=true;AnnounceReaderStatus("Loop enabled from "+PracticeLocationLabel(loopStart)+" through "+PracticeLocationLabel(loopEnd)+". Press Ctrl+P to play. Ctrl+Shift+P stops playback; Ctrl+Shift+0 clears the loop.");}));
+            practice.DropDownItems.Add(NewMenuItem("Set loop start at selected beat",Keys.None,delegate{if(PositionCount()==0){AnnounceReaderStatus(Loc.T("Open music before setting a loop."));return;}StopPlayback();loopStart=Math.Max(0,SelectedGlobalIndex());loopEnd=-1;loopEnabled=false;AnnounceReaderStatus(String.Format(Loc.T("Loop start set at {0}. Move to the last position, then press Ctrl+Shift+2 to set the end."), PracticeLocationLabel(loopStart)));}));
+            practice.DropDownItems.Add(NewMenuItem("Set loop end and enable repeat",Keys.None,delegate{int selected=SelectedGlobalIndex();if(loopStart<0||selected<loopStart){AnnounceReaderStatus(Loc.T("Set the loop start first with Ctrl+Shift+1, then choose an end at or after it."));return;}StopPlayback();loopEnd=selected;loopEnabled=true;AnnounceReaderStatus(String.Format(Loc.T("Loop enabled from {0} through {1}. Press Ctrl+P to play. Ctrl+Shift+P stops playback; Ctrl+Shift+0 clears the loop."), PracticeLocationLabel(loopStart), PracticeLocationLabel(loopEnd)));}));
             clearLoopMenu = NewMenuItem("Clear loop", Keys.None, delegate { AnnounceReaderStatus(ClearPracticeLoop()); });
             practice.DropDownItems.Add(clearLoopMenu);
             practice.DropDownItems.Add(NewMenuItem("Stop automatic playback speed increases",Keys.None,delegate{DisableGradualSpeed();}));
@@ -168,12 +168,12 @@ namespace AccessibleGuitarTabReader
             practice.DropDownItems.Add(NewMenuItem("Write or edit a practice reminder...",Keys.None,delegate{EditPositionNote();}));
             practice.DropDownItems.Add(NewMenuItem("Read saved practice note",Keys.None,delegate{RunOfflineMenuCommand("read practice note",false);}));
             practice.DropDownItems.Add(NewMenuItem("Review saved pract&ice notes...",Keys.None,delegate{ShowPracticeNotesReview();}));
-            practice.DropDownItems.Add(NewMenuItem("Save c&urrent practice position",Keys.None,delegate{SavePracticePosition();statusBox.Text="Practice position saved for this file, if available.";}));
-            var concise=new ToolStripMenuItem("Concise explanations"){CheckOnClick=true};
+            practice.DropDownItems.Add(NewMenuItem("Save c&urrent practice position",Keys.None,delegate{SavePracticePosition();Loc.SetText(statusBox,"Practice position saved for this file, if available.");}));
+            var concise=new ToolStripMenuItem(Loc.T("Concise explanations")){CheckOnClick=true};
             practice.DropDownOpening+=delegate{concise.Checked=conciseReading;};
             concise.Click+=delegate{SetReadingStyle(concise.Checked,false);};practice.DropDownItems.Add(concise);
             var compact=compactReadingMenu=new ToolStripMenuItem("Compact string-fret pairs (2-0 = string 2 open)"){CheckOnClick=true,Visible=CompactPairsAvailable(),Enabled=CompactPairsAvailable()};
-            compact.AccessibleName="Compact string-fret pairs";
+            compact.AccessibleName = Loc.T("Compact string-fret pairs");
             practice.DropDownOpening+=delegate{RefreshCompactReadingMenu();};
             compact.Click+=delegate{SetReadingStyle(false,compact.Checked);};practice.DropDownItems.Add(compact);
             practice.DropDownItems.Add(NewMenuItem("Import summary and uncertainties",Keys.None,delegate{ShowImportSummary();}));
@@ -199,12 +199,12 @@ namespace AccessibleGuitarTabReader
         private void Bookmark(bool go)
         {
             try {
-                string path=StatePath();if(path==null||PositionCount()==0){AnnounceReaderStatus("Open a saved music file before using bookmarks.");return;}
+                string path=StatePath();if(path==null||PositionCount()==0){AnnounceReaderStatus(Loc.T("Open a saved music file before using bookmarks."));return;}
                 if(!go)SavePracticePosition();var xml=ReadState();var root=xml.DocumentElement;int position;
-                if(go){if(root.GetAttribute("source")!=Fingerprint()||!Int32.TryParse(root.GetAttribute("bookmark"),out position)||position<0||position>=PositionCount()){AnnounceReaderStatus("No bookmark for this version of the file.");return;}StopPlayback();GoToGlobalPosition(position,true);}
+                if(go){if(root.GetAttribute("source")!=Fingerprint()||!Int32.TryParse(root.GetAttribute("bookmark"),out position)||position<0||position>=PositionCount()){AnnounceReaderStatus(Loc.T("No bookmark for this version of the file."));return;}StopPlayback();GoToGlobalPosition(position,true);}
                 else {position=Math.Max(0,SelectedGlobalIndex());root.SetAttribute("bookmark",position.ToString());var mark=root.GetElementsByTagName("mark").Cast<XmlElement>().FirstOrDefault(item=>item.GetAttribute("position")==position.ToString());
-                    if(mark==null){mark=xml.CreateElement("mark");mark.SetAttribute("position",position.ToString());mark.SetAttribute("measure",MeasureAtPosition(position).ToString());}root.AppendChild(mark);WriteState(xml,path);AnnounceReaderStatus("Bookmark saved at "+PracticeLocationLabel(position)+" for this file.");}
-            }catch(Exception ex){AnnounceReaderStatus("Bookmark unavailable: "+ex.Message);}
+                    if(mark==null){mark=xml.CreateElement("mark");mark.SetAttribute("position",position.ToString());mark.SetAttribute("measure",MeasureAtPosition(position).ToString());}root.AppendChild(mark);WriteState(xml,path);AnnounceReaderStatus(String.Format(Loc.T("Bookmark saved at {0} for this file."), PracticeLocationLabel(position)));}
+            }catch(Exception ex){AnnounceReaderStatus(String.Format(Loc.T("Bookmark unavailable: {0}"), ex.Message));}
         }
         private string SelectedInstrumentSummary()
         {
@@ -213,10 +213,10 @@ namespace AccessibleGuitarTabReader
         }
         private void ShowImportSummary()
         {
-            if(PositionCount()==0){statusBox.Text="Open music to review its import summary.";return;}
+            if(PositionCount()==0){Loc.SetText(statusBox,"Open music to review its import summary.");return;}
             var text=new StringBuilder();text.AppendLine(SelectedInstrumentSummary());text.AppendLine("Recovered "+PositionCount()+" beat or note groups in "+measureChoices.Count+" measure entries.");
             if(beatChart!=null){
-                if(beatChart.PdfTotalPages>0)text.AppendLine("PDF pages recovered: "+beatChart.PdfReadPages+" of "+beatChart.PdfTotalPages+". Page recovery does not confirm that every note was recovered.");
+                if(beatChart.PdfTotalPages>0)text.AppendLine("PDF pages recovered: "+beatChart.PdfReadPages+Loc.T(" of ")+beatChart.PdfTotalPages+". Page recovery does not confirm that every note was recovered.");
                 text.AppendLine(beatChart.TimingIsInferred ? "Timing is inferred for practice; it is not verified song rhythm." : "Timing depends on the imported source; seek help if the rhythm or repeats seem wrong.");
                 text.AppendLine(beatChart.ImportNotice);
             }else text.AppendLine("Plain-text tab spacing does not establish exact rhythm.");
@@ -645,10 +645,10 @@ namespace AccessibleGuitarTabReader
         }
         private void ChooseBookmark()
         {
-            try {if(StatePath()==null)return;var root=ReadState().DocumentElement;if(root.GetAttribute("source")!=Fingerprint()){statusBox.Text="No bookmarks for this version of the file.";return;}
+            try {if(StatePath()==null)return;var root=ReadState().DocumentElement;if(root.GetAttribute("source")!=Fingerprint()){Loc.SetText(statusBox,"No bookmarks for this version of the file.");return;}
                 var marks=new List<int>();foreach(XmlElement mark in root.GetElementsByTagName("mark")){int index;if(Int32.TryParse(mark.GetAttribute("position"),out index)&&index>=0&&index<PositionCount())marks.Add(index);}
-                if(marks.Count==0){statusBox.Text="No bookmarks yet. Use Bookmark this position.";return;}
-                using(var dialog=new EscapeDialog {Text="Saved bookmarks",Width=650,Height=400,StartPosition=FormStartPosition.CenterParent}){
+                if(marks.Count==0){Loc.SetText(statusBox,"No bookmarks yet. Use Bookmark this position.");return;}
+                using(var dialog=new EscapeDialog {Text=Loc.T("Saved bookmarks"),Width=650,Height=400,StartPosition=FormStartPosition.CenterParent}){
                     var list=new ListBox{Dock=DockStyle.Fill,AccessibleName="Saved bookmarks by measure and beat"};foreach(int index in marks)list.Items.Add(PracticeLocationLabel(index));list.SelectedIndex=0;dialog.Controls.Add(list);
                     var go=new Button{Text="Go to bookmark",Dock=DockStyle.Bottom,DialogResult=DialogResult.OK};dialog.Controls.Add(go);var cancel=new Button{Text="Cancel",Dock=DockStyle.Bottom,DialogResult=DialogResult.Cancel};dialog.Controls.Add(cancel);dialog.AcceptButton=go;dialog.CancelButton=cancel;
                     var remove=new Button{Text="Delete selected bookmark",Dock=DockStyle.Bottom,AccessibleName="Delete selected bookmark"};
@@ -657,7 +657,7 @@ namespace AccessibleGuitarTabReader
                         int selected=list.SelectedIndex;
                         if(selected<0)return;
                         int position=marks[selected];
-                        if(MessageBox.Show(dialog,"Delete the bookmark at "+PracticeLocationLabel(position)+"? Its practice note stays.","Delete bookmark",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+                        if(MessageBox.Show(dialog,Loc.T("Delete the bookmark at ")+PracticeLocationLabel(position)+Loc.T("? Its practice note stays."),Loc.T("Delete bookmark"),MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
                         try {
                             var xml=ReadState();var state=xml.DocumentElement;
                             var nodes=state.GetElementsByTagName("mark").Cast<XmlElement>().Where(node=>node.GetAttribute("position")==position.ToString()).ToList();
@@ -669,13 +669,13 @@ namespace AccessibleGuitarTabReader
                             }
                             WriteState(xml,StatePath());
                             marks.RemoveAt(selected);list.Items.RemoveAt(selected);
-                            if(marks.Count==0){dialog.Close();AnnounceReaderStatus("Bookmark deleted. No bookmarks remain.");}
-                            else {list.SelectedIndex=Math.Min(selected,marks.Count-1);list.Focus();AnnounceReaderStatus("Bookmark deleted.");}
-                        }catch(Exception ex){MessageBox.Show(dialog,"Could not delete the bookmark. "+ex.Message,"Saved bookmarks");}
+                            if(marks.Count==0){dialog.Close();AnnounceReaderStatus(Loc.T("Bookmark deleted. No bookmarks remain."));}
+                            else {list.SelectedIndex=Math.Min(selected,marks.Count-1);list.Focus();AnnounceReaderStatus(Loc.T("Bookmark deleted."));}
+                        }catch(Exception ex){MessageBox.Show(dialog,Loc.T("Could not delete the bookmark. ")+ex.Message,Loc.T("Saved bookmarks"));}
                     };
                     if(dialog.ShowDialog(this)==DialogResult.OK&&list.SelectedIndex>=0){StopPlayback();GoToGlobalPosition(marks[list.SelectedIndex],true);}
                 }
-            }catch(Exception ex){statusBox.Text="Bookmarks unavailable: "+ex.Message;}
+            }catch(Exception ex){statusBox.Text=Loc.T("Bookmarks unavailable: ")+ex.Message;}
         }
         private string SetMeasureLoop(int first,int last)
         {
@@ -708,13 +708,13 @@ namespace AccessibleGuitarTabReader
         private void ShowMeasureLoop(){ShowLoopSettings(false);}
         private void ShowLoopSettings(bool speedFocus)
         {
-            if(PositionCount()==0){statusBox.Text="Open music before choosing a loop.";return;}
+            if(PositionCount()==0){Loc.SetText(statusBox,"Open music before choosing a loop.");return;}
             int maximum=1;for(int i=0;i<PositionCount();i++)maximum=Math.Max(maximum,MeasureAtPosition(i));
             bool hasRange=loopStart>=0&&loopEnd>=loopStart&&loopEnd<PositionCount();
             int first=loopStart>=0&&loopStart<PositionCount()?MeasureAtPosition(loopStart):MeasureAtPosition(Math.Max(0,SelectedGlobalIndex()));
             int last=hasRange?MeasureAtPosition(loopEnd):first;
             using(var dialog=new LoopSettingsForm(maximum,first,last,hasRange,ActiveLoopDescription(),gradualSpeed,playbackSpeed,speedFocus))
-            while(dialog.ShowDialog(this)==DialogResult.OK){string result=ApplyLoopSettings(dialog.FirstMeasure,dialog.LastMeasure,dialog.KeepRange,dialog.UseGradualSpeed,dialog.StartPercent,dialog.TargetPercent,dialog.StepPercent,dialog.Repetitions);if(result.StartsWith("Loop enabled")||result.StartsWith("Loop settings unchanged"))break;MessageBox.Show(this,result,"Loop measures");dialog.DialogResult=DialogResult.None;}
+            while(dialog.ShowDialog(this)==DialogResult.OK){string result=ApplyLoopSettings(dialog.FirstMeasure,dialog.LastMeasure,dialog.KeepRange,dialog.UseGradualSpeed,dialog.StartPercent,dialog.TargetPercent,dialog.StepPercent,dialog.Repetitions);if(result.StartsWith("Loop enabled")||result.StartsWith("Loop settings unchanged"))break;MessageBox.Show(this,Loc.T(result),Loc.T("Loop measures"));dialog.DialogResult=DialogResult.None;}
         }
 
         private void EditPositionNote() { ReviewPositionNote(null,System.Threading.CancellationToken.None); }
@@ -741,14 +741,14 @@ namespace AccessibleGuitarTabReader
                 token.ThrowIfCancellationRequested();WriteState(xml,StatePath());
                 var verified=ReadState().DocumentElement.GetElementsByTagName("note").Cast<XmlElement>().FirstOrDefault(n=>n.GetAttribute("position")==index.ToString());
                 if(verified==null||verified.InnerText!=note.InnerText)return "Practice note save could not be verified. Review Personal notes before relying on it.";
-                AnnounceReaderStatus("Personal note saved at "+PracticeLocationLabel(index)+". Notes are included in saved readings.");return statusBox.Text;
+                AnnounceReaderStatus(String.Format(Loc.T("Personal note saved at {0}. Notes are included in saved readings."), PracticeLocationLabel(index)));return statusBox.Text;
             }catch(System.OperationCanceledException){return "Practice note cancelled. No note saved.";}
-            catch(Exception ex){return "Could not save personal note: "+ex.Message;}
+            catch(Exception ex){return Loc.T("Could not save personal note: ")+ex.Message;}
         }
         private string ReviewPositionNote(string proposed,System.Threading.CancellationToken token)
         {
             try {
-                if(StatePath()==null||PositionCount()==0){return statusBox.Text="Open a music file from disk and select a position before adding notes.";}
+                if(StatePath()==null||PositionCount()==0){Loc.SetText(statusBox,"Open a music file from disk and select a position before adding notes.");return statusBox.Text;}
                 SavePracticePosition();var xml=ReadState();var root=xml.DocumentElement;int index=Math.Max(0,SelectedGlobalIndex());
                 XmlElement note=null;foreach(XmlElement item in root.GetElementsByTagName("note"))if(item.GetAttribute("position")==index.ToString())note=item;
                 using(var dialog=new EscapeDialog {Text="Personal note: "+PracticeLocationLabel(index),Width=650,Height=400,StartPosition=FormStartPosition.CenterParent}){
@@ -757,10 +757,10 @@ namespace AccessibleGuitarTabReader
                     if(dialog.ShowDialog(this)!=DialogResult.OK)return "Practice note cancelled. No note changed.";
                     token.ThrowIfCancellationRequested();
                     if(note==null){note=xml.CreateElement("note");root.AppendChild(note);}note.SetAttribute("position",index.ToString());note.SetAttribute("measure",MeasureAtPosition(index).ToString());note.InnerText=box.Text;
-                    if(String.IsNullOrWhiteSpace(box.Text))root.RemoveChild(note);WriteState(xml,StatePath());AnnounceReaderStatus("Personal note saved at "+PracticeLocationLabel(index)+". It is available when you reopen this file and part.");return statusBox.Text;
+                    if(String.IsNullOrWhiteSpace(box.Text))root.RemoveChild(note);WriteState(xml,StatePath());AnnounceReaderStatus(String.Format(Loc.T("Personal note saved at {0}. It is available when you reopen this file and part."), PracticeLocationLabel(index)));return statusBox.Text;
                 }
             }catch(System.OperationCanceledException){return "Practice note cancelled. No note changed.";}
-            catch(Exception ex){return statusBox.Text="Could not save personal note: "+ex.Message;}
+            catch(Exception ex){return statusBox.Text=Loc.T("Could not save personal note: ")+ex.Message;}
         }
         private string PersonalNotesForExport()
         {

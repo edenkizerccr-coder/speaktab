@@ -139,7 +139,7 @@ namespace AccessibleGuitarTabReader
                 var section = headings.SelectedItem as GuideSection;
                 body.Text = section == null ? "" : section.Heading + "\r\n\r\n" + Regex.Replace(section.Text,@"(?m)^#{3,6}\s+",String.Empty);
                 body.SelectionStart = 0;
-                status.Text = "Section " + (headings.SelectedIndex + 1) + " of " + headings.Items.Count + ". Tab to read.";
+                status.Text = String.Format(Loc.T("Section {0} of {1}. Tab to read."), headings.SelectedIndex + 1, headings.Items.Count);
             };
             layout.Controls.Add(headings, 0, 1); layout.Controls.Add(body, 0, 2); layout.Controls.Add(status, 0, 3);
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = true, TabIndex = 3 };
@@ -153,9 +153,9 @@ namespace AccessibleGuitarTabReader
                     string path = Path.Combine(folder, "UserGuide-" + Guid.NewGuid().ToString("N") + ".html");
                     File.WriteAllText(path, UserGuideDocument.ToHtml(guide), new UTF8Encoding(false));
                     Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
-                    status.Text = "Guide opened in your browser. Use its heading navigation. Alt+Tab returns to SpeakTab.";
+                    status.Text = Loc.T("Guide opened in your browser. Use its heading navigation. Alt+Tab returns to SpeakTab.");
                 }
-                catch (Exception ex) { status.Text = "Could not open the browser guide. " + ex.Message + " Use the guide headings and section text here."; status.Focus(); }
+                catch (Exception ex) { status.Text = Loc.T("Could not open the browser guide. ") + ex.Message + Loc.T(" Use the guide headings and section text here."); status.Focus(); }
             };
             var word = new Button { Text = "Open full &Word manual", AutoSize = true,
                 AccessibleName = "Open full Word manual", TabIndex = 1 };
@@ -173,16 +173,16 @@ namespace AccessibleGuitarTabReader
                     string path = paths.FirstOrDefault(File.Exists);
                     if (path == null)
                     {
-                        status.Text = "The Word manual is missing. Extract the complete SpeakTab package and keep its Guides folder with SpeakTab.exe.";
+                        status.Text = Loc.T("The Word manual is missing. Extract the complete SpeakTab package and keep its Guides folder with SpeakTab.exe.");
                         status.Focus();
                         return;
                     }
                     Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
-                    status.Text = "Word manual opened. Alt+Tab returns to SpeakTab.";
+                    status.Text = Loc.T("Word manual opened. Alt+Tab returns to SpeakTab.");
                 }
                 catch (Exception ex)
                 {
-                    status.Text = "Could not open the Word manual. " + ex.Message;
+                    status.Text = Loc.T("Could not open the Word manual. ") + ex.Message;
                     status.Focus();
                 }
             };

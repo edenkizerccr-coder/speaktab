@@ -1,4 +1,4 @@
-﻿using System;using System.IO;using System.Linq;using System.Text;using System.Collections.Generic;using System.Drawing;using System.Windows.Forms;
+using System;using System.IO;using System.Linq;using System.Text;using System.Collections.Generic;using System.Drawing;using System.Windows.Forms;
 namespace AccessibleGuitarTabReader {
  public sealed class SavedPdfRepairChoice {
   public string PathName,Source,Title,Progress,Next;public DateTime Updated;
@@ -24,12 +24,12 @@ namespace AccessibleGuitarTabReader {
   }
   static string AttemptFolder(string path){string folder=Path.GetDirectoryName(path);return Path.GetFileName(folder)=="Repair progress"?Path.GetDirectoryName(folder):folder;}
   public static RemediationForm OpenSaved(string path,ChatGptPlanClient connection=null){var form=new RemediationForm(null,null,connection,false);try{form.LoadSavedPdfRepair(path);return form;}catch{form.Dispose();throw;}}
-  public static string Choose(Form owner,string root,string current){var choices=Find(root);if(choices.Count==0){MessageBox.Show(owner,"There are no saved PDF repairs here. A repair appears after its progress is saved.","Continue saved PDF repair",MessageBoxButtons.OK,MessageBoxIcon.Information);return null;}var matching=MatchCurrent(choices,current);if(matching!=null)return matching.PathName;if(choices.Count==1)return choices[0].PathName;using(var picker=new SavedPdfRepairPickerForm(choices)){return picker.ShowDialog(owner)==DialogResult.OK?picker.SelectedPath:null;}}
+  public static string Choose(Form owner,string root,string current){var choices=Find(root);if(choices.Count==0){MessageBox.Show(owner,Loc.T("There are no saved PDF repairs here. A repair appears after its progress is saved."),Loc.T("Continue saved PDF repair"),MessageBoxButtons.OK,MessageBoxIcon.Information);return null;}var matching=MatchCurrent(choices,current);if(matching!=null)return matching.PathName;if(choices.Count==1)return choices[0].PathName;using(var picker=new SavedPdfRepairPickerForm(choices)){return picker.ShowDialog(owner)==DialogResult.OK?picker.SelectedPath:null;}}
  }
  public sealed class SavedPdfRepairPickerForm:EscapeDialog {
   public string SelectedPath{get;private set;}
   public SavedPdfRepairPickerForm(IList<SavedPdfRepairChoice> choices){
-   Text="Continue saved PDF repair";AccessibleName=Text;Size=new Size(820,480);MinimumSize=new Size(640,380);Font=new Font("Segoe UI",10);StartPosition=FormStartPosition.CenterParent;
+   Text=Loc.T("Continue saved PDF repair");AccessibleName=Text;Size=new Size(820,480);MinimumSize=new Size(640,380);Font=new Font("Segoe UI",10);StartPosition=FormStartPosition.CenterParent;
    var layout=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=4,Padding=new Padding(12)};layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));layout.RowStyles.Add(new RowStyle(SizeType.Percent,65));layout.RowStyles.Add(new RowStyle(SizeType.Percent,35));layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));Controls.Add(layout);
    layout.Controls.Add(new Label{Text="Choose the music you want to continue or rebuild.",AutoSize=true,MaximumSize=new Size(760,0)});
    var list=new ListBox{Dock=DockStyle.Fill,HorizontalScrollbar=true,AccessibleName="Saved PDF repairs by music filename"};foreach(var choice in choices)list.Items.Add(choice);layout.Controls.Add(list);

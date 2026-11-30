@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -14,7 +14,7 @@ namespace AccessibleGuitarTabReader {
   public const int MaximumPassages=400;
   public static int PreferredPositions(string model){return String.Equals(model,"gpt-6.1-sol",StringComparison.Ordinal)?8:4;}
   public static string RangeLabel(int page,int first,int last,int pagePositions=0,int totalPages=0) {
-   string pageLabel="page "+page+(totalPages>0?" of "+totalPages:"");
+   string pageLabel="page "+page+(totalPages>0?Loc.T(" of ")+totalPages:"");
    if(pagePositions>0&&first>0)return "positions "+first+" through "+last+" on "+pageLabel;
    return "original "+pageLabel+(first>0?", measures "+first+" through "+last:"");
   }

@@ -36,10 +36,10 @@ namespace AccessibleGuitarTabReader
             layout.Controls.Add(status);layout.Controls.Add(files);
             var buttons=new FlowLayoutPanel { AutoSize=true,Dock=DockStyle.Fill };layout.Controls.Add(buttons);
             var selected=new Button { Text="Import selected download",AutoSize=true };selected.Click+=async delegate { if(files.SelectedItem!=null)await ImportAsync(files.SelectedItem.ToString()); };buttons.Controls.Add(selected);
-            var choose=new Button { Text="Choose downloaded file",AutoSize=true };choose.Click+=async delegate { using(var picker=new OpenFileDialog { InitialDirectory=folder,Filter="Guitar Pro|*.gp;*.gpx;*.gp3;*.gp4;*.gp5",Title="Choose your downloaded Guitar Pro file" })if(picker.ShowDialog(this)==DialogResult.OK)await ImportAsync(picker.FileName); };buttons.Controls.Add(choose);
+            var choose=new Button { Text="Choose downloaded file",AutoSize=true };choose.Click+=async delegate { using(var picker=new OpenFileDialog { InitialDirectory=folder,Filter="Guitar Pro|*.gp;*.gpx;*.gp3;*.gp4;*.gp5",Title=Loc.T("Choose your downloaded Guitar Pro file") })if(picker.ShowDialog(this)==DialogResult.OK)await ImportAsync(picker.FileName); };buttons.Controls.Add(choose);
             var close=new Button { Text="Stop waiting and return to music",AutoSize=true };close.Click+=delegate { Close(); };buttons.Controls.Add(close);
             if(Directory.Exists(folder))foreach(string file in Directory.EnumerateFiles(folder).Where(Supported))baseline[file]=Stamp(file);
-            status.Text="Use Alt+Tab to reach your normal browser. Sign in to Ultimate Guitar there, open a Guitar Pro arrangement, and use the site's Export/download control when available. Save the Guitar Pro file into "+folder+".\r\n\r\nFor ten minutes this window checks for new Guitar Pro downloads. One stable new file is imported automatically; if several arrive, select the intended file. Existing downloads are ignored; Choose downloaded file can open one already saved or saved elsewhere. Import checks structure, not musical accuracy. Sign-in and website export remain browser actions. Closing this window stops waiting.\r\n\r\nPage: "+address;
+            status.Text=Loc.T("Use Alt+Tab to reach your normal browser. Sign in to Ultimate Guitar there, open a Guitar Pro arrangement, and use the site's Export/download control when available. Save the Guitar Pro file into ")+folder+Loc.T(".\r\n\r\nFor ten minutes this window checks for new Guitar Pro downloads. One stable new file is imported automatically; if several arrive, select the intended file. Existing downloads are ignored; Choose downloaded file can open one already saved or saved elsewhere. Import checks structure, not musical accuracy. Sign-in and website export remain browser actions. Closing this window stops waiting.\r\n\r\nPage: ")+address;
             timer.Tick+=async delegate { await CheckDownloadsAsync(); };
             Shown+=delegate { timer.Start(); };
             FormClosed+=delegate { lifetime.Cancel();timer.Stop();timer.Dispose(); };
@@ -52,7 +52,7 @@ namespace AccessibleGuitarTabReader
         private async Task CheckDownloadsAsync()
         {
             if(importing||finished||IsDisposed)return;
-            if(DateTime.UtcNow>expires){timer.Stop();status.AppendText("\r\nAutomatic waiting expired. Choose downloaded file to continue.");return;}
+            if(DateTime.UtcNow>expires){timer.Stop();status.AppendText(Loc.T("\r\nAutomatic waiting expired. Choose downloaded file to continue."));return;}
             try
             {
                 if(!Directory.Exists(folder))return;
@@ -70,7 +70,7 @@ namespace AccessibleGuitarTabReader
                 files.BeginUpdate();files.Items.Clear();foreach(string file in candidates)files.Items.Add(file);files.EndUpdate();
                 if(changed.Count==1&&candidates.Count==1)await ImportAsync(candidates[0]);
             }
-            catch(IOException) { } catch(UnauthorizedAccessException ex) { timer.Stop();status.AppendText("\r\nCould not inspect Downloads: "+ex.Message+" Choose downloaded file instead."); }
+            catch(IOException) { } catch(UnauthorizedAccessException ex) { timer.Stop();status.AppendText(Loc.T("\r\nCould not inspect Downloads: ")+ex.Message+Loc.T(" Choose downloaded file instead.")); }
         }
         private async Task ImportAsync(string path)
         {
@@ -88,7 +88,7 @@ namespace AccessibleGuitarTabReader
                 else { baseline[path]=Stamp(path);stable.Remove(path); }
             }
             catch(Exception ex) { if(ex is OutOfMemoryException||ex is StackOverflowException)throw;if(!readable && ex is IOException)return;
-                if(!IsDisposed)status.AppendText("\r\nImport failed: "+ex.Message);if(File.Exists(path))baseline[path]=Stamp(path); }
+                if(!IsDisposed)status.AppendText(Loc.T("\r\nImport failed: ")+ex.Message);if(File.Exists(path))baseline[path]=Stamp(path); }
             finally { importing=false; }
         }
     }

@@ -17,7 +17,7 @@ namespace AccessibleGuitarTabReader
         };
         private string brailleText = "";
         private string unicode = "";
-        private string readingName = "Braille music";
+        private string readingName = Loc.T("Braille music");
 
         internal BrailleScoreViewer(string contents, string label, string saveLabel, string closeLabel, Action<IWin32Window> save)
         {
@@ -28,7 +28,7 @@ namespace AccessibleGuitarTabReader
             var saveButton = new Button { Text = saveLabel, AutoSize = true };
             saveButton.Click += delegate {
                 try { save(this); }
-                catch (Exception error) { MessageBox.Show(this, error.GetBaseException().Message, "Save Braille music"); }
+                catch (Exception error) { MessageBox.Show(this, error.GetBaseException().Message, Loc.T("Save Braille music")); }
             };
             var close = new Button { Text = closeLabel, AutoSize = true, DialogResult = DialogResult.Cancel };
             SetUp(saveButton, close);
@@ -69,7 +69,7 @@ namespace AccessibleGuitarTabReader
 
         private void ShowCells(int position)
         {
-            music.AccessibleName = display.Checked ? "Braille music display line" : readingName;
+            music.AccessibleName = display.Checked ? Loc.T("Braille music display line") : readingName;
             music.Text = display.Checked ? brailleText : unicode;
             FocusMusic(position);
         }

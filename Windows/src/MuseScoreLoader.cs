@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -118,14 +118,14 @@ namespace AccessibleGuitarTabReader
             XmlNode score = root == null ? null : Child(root, "Score");
             if (root == null || root.LocalName != "museScore" || score == null)
             {
-                error = "This file does not contain a MuseScore score.";
+                error = Loc.T("This file does not contain a MuseScore score.");
                 return false;
             }
             List<PartInfo> parts = ReadParts(score);
             List<PartInfo> readable = ReadableParts(score, parts);
             if (readable.Count == 0)
             {
-                error = "The MuseScore score has no readable instrument part.";
+                error = Loc.T("The MuseScore score has no readable instrument part.");
                 return false;
             }
             partNames = new string[readable.Count];
@@ -142,13 +142,13 @@ namespace AccessibleGuitarTabReader
             error = String.Empty;
             if (String.IsNullOrWhiteSpace(path))
             {
-                error = "Choose a MuseScore .mscz or .mscx file.";
+                error = Loc.T("Choose a MuseScore .mscz or .mscx file.");
                 return false;
             }
             string extension = Path.GetExtension(path).ToLowerInvariant();
             if (extension != ".mscz" && extension != ".mscx")
             {
-                error = "This is not a MuseScore .mscz or .mscx file.";
+                error = Loc.T("This is not a MuseScore .mscz or .mscx file.");
                 return false;
             }
             try
@@ -156,17 +156,17 @@ namespace AccessibleGuitarTabReader
                 FileInfo file = new FileInfo(path);
                 if (!file.Exists)
                 {
-                    error = "The MuseScore file was not found.";
+                    error = Loc.T("The MuseScore file was not found.");
                     return false;
                 }
                 if (file.Length == 0)
                 {
-                    error = "The MuseScore file is empty.";
+                    error = Loc.T("The MuseScore file is empty.");
                     return false;
                 }
                 if (file.Length > MaxFileBytes)
                 {
-                    error = "This MuseScore file exceeds the 25 MB import limit.";
+                    error = Loc.T("This MuseScore file exceeds the 25 MB import limit.");
                     return false;
                 }
 
@@ -176,19 +176,19 @@ namespace AccessibleGuitarTabReader
             }
             catch (InvalidDataException exception)
             {
-                error = "Could not read the MuseScore file: " + exception.Message;
+                error = String.Format(Loc.T("Could not read the MuseScore file: {0}"), exception.Message);
                 return false;
             }
             catch (XmlException exception)
             {
                 error = exception.Message.IndexOf("DTD", StringComparison.OrdinalIgnoreCase) >= 0
-                    ? "This MuseScore file contains a prohibited XML document type."
-                    : "The MuseScore score XML is damaged or unsupported: " + exception.Message;
+                    ? Loc.T("This MuseScore file contains a prohibited XML document type.")
+                    : String.Format(Loc.T("The MuseScore score XML is damaged or unsupported: {0}"), exception.Message);
                 return false;
             }
             catch (Exception exception)
             {
-                error = "Could not open the MuseScore file: " + exception.Message;
+                error = String.Format(Loc.T("Could not open the MuseScore file: {0}"), exception.Message);
                 return false;
             }
         }
@@ -205,7 +205,7 @@ namespace AccessibleGuitarTabReader
             using (ZipArchive archive = new ZipArchive(stream, ZipArchiveMode.Read, false))
             {
                 if (archive.Entries.Count > MaxZipEntries)
-                    throw new InvalidDataException("The archive contains too many files.");
+                    throw new InvalidDataException(Loc.T("The archive contains too many files."));
                 ZipArchiveEntry index = null;
                 foreach (ZipArchiveEntry entry in archive.Entries)
                 {
@@ -220,7 +220,7 @@ namespace AccessibleGuitarTabReader
                 if (index != null)
                 {
                     if (index.Length > 128 * 1024)
-                        throw new InvalidDataException("The archive index is too large.");
+                        throw new InvalidDataException(Loc.T("The archive index is too large."));
                     XmlDocument container;
                     using (Stream containerStream = index.Open())
                         container = ReadSafeXml(CopyBounded(containerStream, 128 * 1024));
@@ -241,7 +241,7 @@ namespace AccessibleGuitarTabReader
                     }
                     if (chosen == null)
                         throw new InvalidDataException(
-                            "The archive index does not point to a readable .mscx score.");
+                            Loc.T("The archive index does not point to a readable .mscx score."));
                 }
                 else
                 {
@@ -254,14 +254,14 @@ namespace AccessibleGuitarTabReader
                         {
                             if (chosen != null)
                                 throw new InvalidDataException(
-                                    "The archive has multiple scores and no index to choose one.");
+                                    Loc.T("The archive has multiple scores and no index to choose one."));
                             chosen = entry;
                         }
                 }
                 if (chosen == null)
-                    throw new InvalidDataException("No .mscx score is inside the .mscz archive.");
+                    throw new InvalidDataException(Loc.T("No .mscx score is inside the .mscz archive."));
                 if (chosen.Length > MaxXmlBytes)
-                    throw new InvalidDataException("The score XML exceeds the 20 MB import limit.");
+                    throw new InvalidDataException(Loc.T("The score XML exceeds the 20 MB import limit."));
                 using (Stream xml = chosen.Open())
                     return CopyBounded(xml, MaxXmlBytes);
             }
@@ -276,7 +276,7 @@ namespace AccessibleGuitarTabReader
                 while ((read = source.Read(buffer, 0, buffer.Length)) > 0)
                 {
                     if (output.Length + read > limit)
-                        throw new InvalidDataException("An XML file inside the archive exceeds its safe size limit.");
+                        throw new InvalidDataException(Loc.T("An XML file inside the archive exceeds its safe size limit."));
                     output.Write(buffer, 0, read);
                 }
                 return output.ToArray();
@@ -308,13 +308,13 @@ namespace AccessibleGuitarTabReader
             XmlNode root = document.DocumentElement;
             if (root == null || root.LocalName != "museScore")
             {
-                error = "This file does not contain a MuseScore score.";
+                error = Loc.T("This file does not contain a MuseScore score.");
                 return false;
             }
             XmlNode score = Child(root, "Score");
             if (score == null)
             {
-                error = "The MuseScore file has no score.";
+                error = Loc.T("The MuseScore file has no score.");
                 return false;
             }
 
@@ -323,7 +323,7 @@ namespace AccessibleGuitarTabReader
             List<PartInfo> readableParts = ReadableParts(score, ReadParts(score));
             if (readableParts.Count == 0)
             {
-                error = "The MuseScore score has no readable instrument part.";
+                error = Loc.T("The MuseScore score has no readable instrument part.");
                 return false;
             }
             PartInfo selectedPart = null;
@@ -331,7 +331,7 @@ namespace AccessibleGuitarTabReader
             {
                 if (selectedPartIndex >= readableParts.Count)
                 {
-                    error = "That instrument part is not in this MuseScore score.";
+                    error = Loc.T("That instrument part is not in this MuseScore score.");
                     return false;
                 }
                 selectedPart = readableParts[selectedPartIndex];
@@ -360,7 +360,7 @@ namespace AccessibleGuitarTabReader
             }
             if (measureCount > MaxMeasures)
             {
-                error = "The selected part exceeds the 5,000-bar import limit.";
+                error = Loc.T("The selected part exceeds the 5,000-bar import limit.");
                 return false;
             }
 
@@ -463,8 +463,7 @@ namespace AccessibleGuitarTabReader
                     if (specifiedTicks <= 0 ||
                         (writtenMeasureLength.Length > 0 && measureTicks != specifiedTicks))
                     {
-                        error = "Conflicting or unsupported written measure length at bar " +
-                            bar.ToString(CultureInfo.InvariantCulture) + ".";
+                        error = String.Format(Loc.T("Conflicting or unsupported written measure length at bar {0}."), bar.ToString(CultureInfo.InvariantCulture));
                         return false;
                     }
                     writtenMeasureLength = length;
@@ -681,7 +680,7 @@ namespace AccessibleGuitarTabReader
                     if (!HasWrittenEvent(position)) continue;
                     if (result.Beats.Count >= MaxSteps)
                     {
-                        error = "The selected staff exceeds the 10,000-position beat-list limit.";
+                        error = Loc.T("The selected staff exceeds the 10,000-position beat-list limit.");
                         return false;
                     }
                     BeatStep step = new BeatStep();
@@ -864,7 +863,7 @@ namespace AccessibleGuitarTabReader
             }
             if (result.Beats.Count == 0)
             {
-                error = "The selected MuseScore staff contains no readable beats.";
+                error = Loc.T("The selected MuseScore staff contains no readable beats.");
                 return false;
             }
             for (int index = 1; index < result.Beats.Count; index++)
@@ -887,8 +886,7 @@ namespace AccessibleGuitarTabReader
             result.SourceText = summary.ToString();
             LyricWordContextBuilder.Apply(result);
             chart = result;
-            error = "Loaded " + result.Beats.Count + " written positions from " +
-                    bar + " bars of a MuseScore score.";
+            error = String.Format(Loc.T("Loaded {0} written positions from {1} bars of a MuseScore score."), result.Beats.Count, bar);
             return true;
         }
 
@@ -1253,12 +1251,12 @@ namespace AccessibleGuitarTabReader
                 if (duration > 0 && stringNumber >= 0 && stringNumber < 6 && fret >= 0 && fret <= 36 &&
                     position.Frets[stringNumber] < 0)
                     position.Frets[stringNumber] = fret;
-                foreach (XmlNode lyric in Children(note, "Lyrics"))
+                foreach (XmlNode lyric in Children(note, Loc.T("Lyrics")))
                 {
                     AddLyric(position, lyric, part.IsVocal, sourceStaff, sourceVoice);
                 }
             }
-            foreach (XmlNode lyric in Children(chord, "Lyrics"))
+            foreach (XmlNode lyric in Children(chord, Loc.T("Lyrics")))
             {
                 AddLyric(position, lyric, part.IsVocal, sourceStaff, sourceVoice);
             }

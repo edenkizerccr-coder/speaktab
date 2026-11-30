@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
@@ -86,17 +86,22 @@ namespace AccessibleGuitarTabReader
 
         internal static string ReadReadingLessons(string appFolder)
         {
-            const string resource = "SpeakTabHelp.braille_music_course";
-            using (var embedded = typeof(BrailleMusicForm).Assembly.GetManifestResourceStream(resource))
-                if (embedded != null)
-                    using (var reader = new StreamReader(embedded, Encoding.UTF8))
-                        return reader.ReadToEnd();
+            string embedded = SpeakTabAppGuide.LocalizedResourceText("SpeakTabHelp.braille_music_course");
+            if (embedded != null) return embedded;
             string[] paths = {
                 Path.Combine(appFolder, @"MusicRecognition\SpeakTab\Guides\SpeakTab Braille Music Lessons.txt"),
                 Path.Combine(appFolder, @"Guides\SpeakTab Braille Music Lessons.txt"),
                 Path.Combine(appFolder, @"docs\Braille Music Lessons.txt"),
                 Path.Combine(appFolder, @"..\docs\Braille Music Lessons.txt")
             };
+            if (Loc.IsChinese)
+            {
+                foreach (string path in paths)
+                {
+                    string zhPath = Path.Combine(Path.GetDirectoryName(path), Path.GetFileNameWithoutExtension(path) + " zh-CN" + Path.GetExtension(path));
+                    if (File.Exists(zhPath)) return File.ReadAllText(zhPath, Encoding.UTF8);
+                }
+            }
             foreach (string path in paths)
                 if (File.Exists(path)) return File.ReadAllText(path, Encoding.UTF8);
             throw new FileNotFoundException("The Braille music reading lessons are missing. Extract the complete SpeakTab package and keep its Guides folder with SpeakTab.exe.");
@@ -111,13 +116,13 @@ namespace AccessibleGuitarTabReader
             }
             catch (IOException ex)
             {
-                MessageBox.Show(owner, ex.Message, "Braille music reading lessons",
+                MessageBox.Show(owner, ex.Message, Loc.T("Braille music reading lessons"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (UnauthorizedAccessException)
             {
-                MessageBox.Show(owner, "Windows did not allow the Braille music reading lessons to be read. Check the SpeakTab folder permissions.",
-                    "Braille music reading lessons", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(owner, Loc.T("Windows did not allow the Braille music reading lessons to be read. Check the SpeakTab folder permissions."),
+                    Loc.T("Braille music reading lessons"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (InvalidDataException ex)
             {
@@ -241,10 +246,14 @@ namespace AccessibleGuitarTabReader
                 layout.RowStyles[12].Height = 0;
                 directions.Text = composing
                     ? ComposerEntrySession.Position(score, position) + ". " + BrailleMusicEntry.Directions
-                    : "Practice lesson " + (lessons.SelectedIndex + 1) + " of " + BrailleCourse.Lessons.Length +
-                        ". " + BrailleMusicEntry.Titles[ExerciseIndex] + ".\r\n\r\n" +
-                        lesson.Explanation + "\r\n\r\nTry it. " + BrailleMusicEntry.Lessons[ExerciseIndex] +
-                        "\r\n\r\nUse numbered dots, six-key Braille or your display. In numbered entry, spaces separate cells and a slash divides measures. Enter in the music field starts a second hand on a new line when the task requires one; it does not check the exercise. Tab to Check exercise and press Space for feedback. If feedback names a difference, correct that position and check again. Read selected practice lesson gives the worked answer without checking.";
+                    : (Loc.IsChinese
+                        ? "\u7ec3\u4e60\u8bfe\u7b2c " + (lessons.SelectedIndex + 1) + " \u8bfe\uff0c\u5171 " + BrailleCourse.Lessons.Length + " \u8bfe\u3002 " + BrailleMusicEntry.Titles[ExerciseIndex] + "\u3002\r\n\r\n" +
+                            lesson.Explanation + "\r\n\r\n\u8bd5\u4e00\u8bd5\u3002 " + BrailleMusicEntry.Lessons[ExerciseIndex] +
+                            "\r\n\r\n\u7528\u6570\u5b57\u70b9\u4f4d\u3001\u516d\u952e\u76f2\u6587\u6216\u4f60\u7684\u70b9\u663e\u5668\u8f93\u5165\u3002\u6570\u5b57\u8f93\u5165\u91cc\uff0c\u7a7a\u683c\u5206\u9694\u76f2\u6587\u65b9\u683c\uff0c\u659c\u6760\u5206\u9694\u5c0f\u8282\u3002\u5728\u97f3\u4e50\u5b57\u6bb5\u91cc\u6309 Enter \u53ef\u5728\u4efb\u52a1\u9700\u8981\u65f6\u53e6\u8d77\u4e00\u884c\u5f00\u59cb\u53e6\u4e00\u53ea\u624b\uff1b\u8fd9\u4e0d\u4f1a\u68c0\u67e5\u7ec3\u4e60\u3002\u6309 Tab \u5230\u201c\u68c0\u67e5\u7ec3\u4e60\u201d\uff0c\u6309\u7a7a\u683c\u83b7\u53d6\u53cd\u9988\u3002\u5982\u679c\u53cd\u9988\u6307\u51fa\u67d0\u5904\u4e0d\u540c\uff0c\u8bf7\u5728\u8be5\u4f4d\u7f6e\u6539\u6b63\u5e76\u518d\u6b21\u68c0\u67e5\u3002\u201c\u8bfb\u6240\u9009\u7ec3\u4e60\u8bfe\u201d\u4f1a\u7ed9\u51fa\u5b8c\u6574\u7b54\u6848\uff0c\u4e0d\u505a\u68c0\u67e5\u3002"
+                        : "Practice lesson " + (lessons.SelectedIndex + 1) + " of " + BrailleCourse.Lessons.Length +
+                            ". " + BrailleMusicEntry.Titles[ExerciseIndex] + ".\r\n\r\n" +
+                            lesson.Explanation + "\r\n\r\nTry it. " + BrailleMusicEntry.Lessons[ExerciseIndex] +
+                            "\r\n\r\nUse numbered dots, six-key Braille or your display. In numbered entry, spaces separate cells and a slash divides measures. Enter in the music field starts a second hand on a new line when the task requires one; it does not check the exercise. Tab to Check exercise and press Space for feedback. If feedback names a difference, correct that position and check again. Read selected practice lesson gives the worked answer without checking.");
                 RefreshTeachingCells();
                 feedback.Clear();
             };
@@ -342,7 +351,7 @@ namespace AccessibleGuitarTabReader
         private void ReadTeachingSign()
         {
             var sign = signList.SelectedItem as BrailleTeachingSign;
-            signExplanation.Text = sign == null ? "" : sign.Name + ". Dots " + sign.Dots + ". " + sign.Meaning;
+            signExplanation.Text = sign == null ? "" : sign.Name + (Loc.IsChinese ? "\u3002\u70b9\u4f4d " : ". Dots ") + sign.Dots + (Loc.IsChinese ? "\u3002" : ". ") + sign.Meaning;
             signExplanation.Select(0, 0);
             RefreshTeachingCells();
         }
@@ -383,14 +392,14 @@ namespace AccessibleGuitarTabReader
                 else TranslateMusicXml(owner);
             }
             catch (Exception error) {
-                MessageBox.Show(owner, error.Message, "Export Braille music", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(owner, error.Message, Loc.T("Export Braille music"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
         private static void TranslateMusicXml(IWin32Window owner)
         {
             using (var file = new OpenFileDialog {
-                Title = "Choose a MusicXML score", Filter = "MusicXML scores (*.musicxml;*.mxl;*.xml)|*.musicxml;*.mxl;*.xml"
+                Title = Loc.T("Choose a MusicXML score"), Filter = "MusicXML scores (*.musicxml;*.mxl;*.xml)|*.musicxml;*.mxl;*.xml"
             })
             {
                 if (file.ShowDialog(owner) == DialogResult.OK) PreviewTranslatedScore(owner,file.FileName);
@@ -417,7 +426,7 @@ namespace AccessibleGuitarTabReader
             if (owner == null || owner == this)
             {
                 if (SaveBrfToFile(contents, suggestedName, this))
-                    Report("Saved the Braille music as BRF.");
+                    Report(Loc.T("Saved the Braille music as BRF."));
             }
             else SaveBrfAndConfirm(contents, suggestedName, owner);
         }
@@ -425,13 +434,13 @@ namespace AccessibleGuitarTabReader
         private static void SaveBrfAndConfirm(string contents, string suggestedName, IWin32Window owner)
         {
             if (SaveBrfToFile(contents, suggestedName, owner))
-                MessageBox.Show(owner,"Saved the Braille music as BRF.","Braille music");
+                MessageBox.Show(owner,Loc.T("Saved the Braille music as BRF."),Loc.T("Braille music"));
         }
 
         private static bool SaveBrfToFile(string contents, string suggestedName, IWin32Window owner)
         {
             using (var file = new SaveFileDialog {
-                Title = "Save Braille music as BRF", Filter = "Braille Ready Format (*.brf)|*.brf",
+                Title = Loc.T("Save Braille music as BRF"), Filter = "Braille Ready Format (*.brf)|*.brf",
                 DefaultExt = "brf", AddExtension = true, FileName = suggestedName
             })
                 if (file.ShowDialog(owner) == DialogResult.OK)

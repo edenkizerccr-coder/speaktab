@@ -19,7 +19,7 @@ namespace AccessibleGuitarTabReader {
    else if((line??"").Contains("ScoreExporter")&&(line??"").Contains("exported to"))Stage="Saving recognized music";
    return previous!=Description;
   }
-  public string Description {get{return "Local recognition: "+(Page>0?"page "+Page+(Pages>0?" of "+Pages:"")+". ":"")+Stage+". This is recognition activity, not confirmed musical accuracy.";}}
+  public string Description {get{return "Local recognition: "+(Page>0?"page "+Page+(Pages>0?Loc.T(" of ")+Pages:"")+". ":"")+Stage+". This is recognition activity, not confirmed musical accuracy.";}}
   static string StageName(string value){
    switch(value){
     case "LOAD":return "Loading the page image";

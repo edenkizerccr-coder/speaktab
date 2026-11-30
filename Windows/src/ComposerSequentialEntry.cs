@@ -107,7 +107,7 @@ internal sealed class ComposerEntryWindow : ComposerFields {
         octave=new NumericUpDown{Minimum=-1,Maximum=9,Value=draft==null?4:Math.Max(-1,Math.Min(9,draft.Octave)),Width=65,AccessibleName="Pitch octave"};
         var addPitch=new Button{Text="Add this pitch to chord",AccessibleName="Add this pitch to chord",AutoSize=true};
         addPitch.Click+=delegate{if(SelectedPart.Kind=="Piano")AppendPianoPitch();else Append(Pitch());};
-        pitchPanel.Controls.Add(letter);pitchPanel.Controls.Add(accidental);pitchPanel.Controls.Add(octave);pitchPanel.Controls.Add(addPitch);Add("Choose a pitch",pitchPanel);
+        pitchPanel.Controls.Add(letter);pitchPanel.Controls.Add(accidental);pitchPanel.Controls.Add(octave);pitchPanel.Controls.Add(addPitch);Add(Loc.T("Choose a pitch"),pitchPanel);
         appliedScore=Add("Applied score reading",new ComposerAppliedScoreList{Height=105});appliedScore.Announce=message=>position.Announce(message);
         percussion=Choice("Percussion sound",ComposerPercussion.Names,draft==null?"Acoustic Snare":draft.PercussionSound);
         var addDrum=AddAction("Add this percussion sound to simultaneous hits",()=>Append(percussion.Text));
@@ -166,7 +166,7 @@ internal sealed class ComposerEntryWindow : ComposerFields {
         Action partChanged=()=>{
             int previous=staff.SelectedIndex;bool piano=SelectedPart.Kind=="Piano";
             loading=true;staff.Items.Clear();staff.Items.AddRange(piano?pianoStaffChoices:ComposerInstruments.StaffNames(SelectedPart));staff.SelectedIndex=piano?pianoStaffMode:ComposerInstruments.GrandStaff(SelectedPart)?Math.Max(0,Math.Min(1,previous)):0;loading=false;
-            bool guitar=ComposerInstruments.Fretted(SelectedPart);guitarString.Maximum=ComposerInstruments.StringCount(SelectedPart);string label=SelectedPart.Kind.ToLowerInvariant();guitarString.AccessibleName="Chosen "+label+" string";fret.AccessibleName="Chosen "+label+" fret";addFret.AccessibleName="Add chosen "+label+" string and fret to notes sounding together";RenameField(guitarPanel,"Choose a "+label+" string and fret");if(mode.Items.Count>1)mode.Items[1]=SelectedPart.Kind+" string and fret";guitarPanel.Enabled=guitar;ShowField(guitarPanel,guitar);bool drums=SelectedPart.Kind=="Percussion";mode.Items[0]=drums?"Percussion sound":"Pitch letter and octave";ShowField(mode,guitar);ShowField(pitchPanel,!drums);ShowField(percussion,drums);addDrum.Visible=drums;addPitch.Text=addPitch.AccessibleName=piano?"Add selected pitch to chord":"Add this pitch to chord";pitches.AcceptsReturn=!piano;pitches.Height=piano?30:95;RenameField(pitches,piano?"Piano note or chord":"Chord notes — optional; all play together");noteHelp.Text=drums?"Choose a named Percussion sound and a Duration, then Enter records one hit. To play several sounds together, use Add this percussion sound to simultaneous hits for each sound, then Enter once. The Chord notes box lists their sound names. These are unpitched sounds, so no pitch letter or octave is required.":piano?pianoNoteHelp:guitar?frettedNoteHelp:pitchedNoteHelp;
+            bool guitar=ComposerInstruments.Fretted(SelectedPart);guitarString.Maximum=ComposerInstruments.StringCount(SelectedPart);string label=SelectedPart.Kind.ToLowerInvariant();Loc.SetAccessibleName(guitarString,"Chosen "+label+" string");Loc.SetAccessibleName(fret,"Chosen "+label+" fret");Loc.SetAccessibleName(addFret,"Add chosen "+label+" string and fret to notes sounding together");RenameField(guitarPanel,"Choose a "+label+" string and fret");if(mode.Items.Count>1)mode.Items[1]=Loc.T(SelectedPart.Kind+" string and fret");guitarPanel.Enabled=guitar;ShowField(guitarPanel,guitar);bool drums=SelectedPart.Kind=="Percussion";mode.Items[0]=drums?Loc.T("Percussion sound"):Loc.T("Pitch letter and octave");ShowField(mode,guitar);ShowField(pitchPanel,!drums);ShowField(percussion,drums);addDrum.Visible=drums;addPitch.Text=addPitch.AccessibleName=piano?Loc.T("Add selected pitch to chord"):Loc.T("Add this pitch to chord");pitches.AcceptsReturn=!piano;pitches.Height=piano?30:95;RenameField(pitches,piano?Loc.T("Piano note or chord"):Loc.T("Chord notes — optional; all play together"));noteHelp.Text=drums?Loc.T("Choose a named Percussion sound and a Duration, then Enter records one hit. To play several sounds together, use Add this percussion sound to simultaneous hits for each sound, then Enter once. The Chord notes box lists their sound names. These are unpitched sounds, so no pitch letter or octave is required."):piano?Loc.T(pianoNoteHelp):guitar?Loc.T(frettedNoteHelp):Loc.T(pitchedNoteHelp);
             advancedChanged();if(piano&&!pianoManualPosition)SetPianoPosition(WorkingPianoCursor(pianoInputStaff));RefreshPosition("");
         };
         part.SelectedIndexChanged+=delegate{partChanged();};partChanged();
@@ -407,17 +407,17 @@ internal sealed class ComposerEntryWindow : ComposerFields {
         OpenReaderRequested=true;DialogResult=DialogResult.Cancel;Close();
     }
     protected override bool ProcessCmdKey(ref Message msg,Keys key){
-        if(key==Keys.F11){if(appliedScore.Focused){position.Announce("Applied score reading. Left and Right Arrow move between written positions; Up and Down Arrow choose simultaneous notes or staves; Ctrl+Page Up and Ctrl+Page Down move by measure. Ctrl+E returns to note selection. Enter here does not add a note.");return true;}RefreshPosition("");position.Announce(position.Text);return true;}
-        if(key==(Keys.Control|Keys.S)){try{SaveDraft();}catch(Exception e){MessageBox.Show(this,e.GetBaseException().Message,"Save project",MessageBoxButtons.OK,MessageBoxIcon.Information);}return true;}
+        if(key==Keys.F11){if(appliedScore.Focused){position.Announce(Loc.T("Applied score reading. Left and Right Arrow move between written positions; Up and Down Arrow choose simultaneous notes or staves; Ctrl+Page Up and Ctrl+Page Down move by measure. Ctrl+E returns to note selection. Enter here does not add a note."));return true;}RefreshPosition("");position.Announce(position.Text);return true;}
+        if(key==(Keys.Control|Keys.S)){try{SaveDraft();}catch(Exception e){MessageBox.Show(this,e.GetBaseException().Message,Loc.T("Save project"),MessageBoxButtons.OK,MessageBoxIcon.Information);}return true;}
         if(key==(Keys.Control|Keys.Alt|Keys.Z)||key==(Keys.Control|Keys.Z)&&!new Control[]{beat,measure,pitches,chord,words,lyric,position}.Any(control=>control.ContainsFocus)){
-            try{RemoveLast();}catch(Exception e){MessageBox.Show(this,e.GetBaseException().Message,"Remove last entered note",MessageBoxButtons.OK,MessageBoxIcon.Information);}return true;
+            try{RemoveLast();}catch(Exception e){MessageBox.Show(this,e.GetBaseException().Message,Loc.T("Remove last entered note"),MessageBoxButtons.OK,MessageBoxIcon.Information);}return true;
         }
         if(key==(Keys.Control|Keys.Alt|Keys.Enter)){ReadAppliedScore();return true;}
-        if(key==(Keys.Control|Keys.Alt|Keys.G)){appliedScore.Focus();position.Announce("Applied score reading focused. Left and Right Arrow move between written positions; Ctrl+Page Up and Ctrl+Page Down move by measure. Ctrl+E returns to note selection.");return true;}
+        if(key==(Keys.Control|Keys.Alt|Keys.G)){appliedScore.Focus();position.Announce(Loc.T("Applied score reading focused. Left and Right Arrow move between written positions; Ctrl+Page Up and Ctrl+Page Down move by measure. Ctrl+E returns to note selection."));return true;}
         if(key==(Keys.Control|Keys.M)){measure.Focus();measure.Select(0,measure.Text.Length);return true;}
         if(key==(Keys.Control|Keys.Alt|Keys.B)){beat.Focus();beat.Select(0,beat.Text.Length);return true;}
         if(key==(Keys.Control|Keys.E)){if(SelectedPart.Kind=="Piano")pitches.Focus();else if(SelectedPart.Kind=="Percussion")percussion.Focus();else if(mode.SelectedIndex==1)guitarString.Focus();else letter.Focus();return true;}
-        if(key==(Keys.Control|Keys.Alt|Keys.A)){try{if(SelectedPart.Kind=="Piano")AppendPianoPitch();else if(SelectedPart.Kind=="Percussion")Append(percussion.Text);else Append(mode.SelectedIndex==1?Fingering():Pitch());}catch(Exception e){MessageBox.Show(this,e.GetBaseException().Message,"Add to chord",MessageBoxButtons.OK,MessageBoxIcon.Information);}return true;}
+        if(key==(Keys.Control|Keys.Alt|Keys.A)){try{if(SelectedPart.Kind=="Piano")AppendPianoPitch();else if(SelectedPart.Kind=="Percussion")Append(percussion.Text);else Append(mode.SelectedIndex==1?Fingering():Pitch());}catch(Exception e){MessageBox.Show(this,e.GetBaseException().Message,Loc.T("Add to chord"),MessageBoxButtons.OK,MessageBoxIcon.Information);}return true;}
         if(key==(Keys.Control|Keys.Alt|Keys.U)){duration.Focus();return true;}
         if(key==(Keys.Control|Keys.Alt|Keys.D)){advanced.Checked=true;dynamic.Focus();return true;}
         if(key==(Keys.Control|Keys.Alt|Keys.W)){advanced.Checked=true;words.Focus();return true;}
@@ -425,10 +425,10 @@ internal sealed class ComposerEntryWindow : ComposerFields {
             if(SelectedPart.Kind=="Piano"){if(pianoSelectorPreferred)letter.Focus();else pitches.Focus();}
             else if(SelectedPart.Kind=="Percussion")percussion.Focus();
             else if(mode.SelectedIndex==1)guitarString.Focus();else letter.Focus();
-            RefreshPosition("Position chosen. ");return true;
+            RefreshPosition(Loc.T("Position chosen. "));return true;
         }
         if(key==Keys.Enter&&position.Focused){if(SelectedPart.Kind=="Piano"){if(pianoSelectorPreferred)letter.Focus();else pitches.Focus();}else if(SelectedPart.Kind=="Percussion")percussion.Focus();else if(mode.SelectedIndex==1)guitarString.Focus();else letter.Focus();return true;}
-        if(key==Keys.Enter&&appliedScore.Focused){position.Announce(appliedScore.ReadingEvent==null?"No applied note at this position. Ctrl+E returns to note selection.":ScoreComposer.Describe(source,appliedScore.ReadingEvent)+". Ctrl+E returns to note selection; Enter here does not add a note.");return true;}
+        if(key==Keys.Enter&&appliedScore.Focused){position.Announce(appliedScore.ReadingEvent==null?Loc.T("No applied note at this position. Ctrl+E returns to note selection."):ScoreComposer.Describe(source,appliedScore.ReadingEvent)+Loc.T(". Ctrl+E returns to note selection; Enter here does not add a note."));return true;}
         if(key==Keys.Enter&&(letter.ContainsFocus||accidental.ContainsFocus||octave.ContainsFocus||duration.ContainsFocus
             ||percussion.ContainsFocus||guitarString.ContainsFocus||fret.ContainsFocus
             ||SelectedPart.Kind=="Piano"&&pitches.ContainsFocus)){

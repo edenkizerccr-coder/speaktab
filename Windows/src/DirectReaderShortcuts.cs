@@ -8,7 +8,7 @@ using System.Windows.Forms;
 namespace AccessibleGuitarTabReader
 {
     public static class VoiceControlNames {
-        private static readonly Dictionary<string,string> Captions=new Dictionary<string,string>{{"Show or hide chat panel","Open or close ChatGPT window"},{"Silence speech","Temporarily silence ChatGPT speech"},{"Resume speech","Resume ChatGPT speech"},{"Speak answers on/off","Speak ChatGPT answers on/off"},{"Read sheet music PDF","Import PDF or scanned music"},{"Repair score in ChatGPT window","Prepare repair on ChatGPT website"},{"Find classical and instrument scores (Q)...","Find notation (Q)..."},{"Find classical and instrument scores","Find notation"},{"Report a bug / email Eden","Report a bug / email the developer"},{"Free reader microphone on/off","Voice control on/off"},{"Navigation voice commands","Voice control window"},{"Reader microphone settings","Voice control settings"},{"Exact microphone phrases","Voice control phrases"},{"Free reader replies: screen reader only","Voice control feedback: screen reader only"},{"Stop spoken reader reply; keep microphone on","Stop Voice control feedback; keep listening"},{"Open tab","Open music file"},{"Which tab files work?","Supported music files"},{"Remediate current file with AI","Repair current file with AI in app"},{"Remediate another file with AI","Repair another file with AI in app"},{"Ask or fix reading","Ask about or correct reading text"},{"Write or edit a note at this position...","Write or edit a practice reminder..."},{"Remember voice key on/off","Remember AI teacher access key on/off"},{"Voice API key","AI teacher API access key"},{"Use Windows or AI voice","Explain conversation speech routing"},{"Continue listening on/off","Restart ChatGPT dictation after replies"},{"Playback speed","Automatic speed-increase status"},{"Which voice mode? Start, stop and setup help","Voice control, AI teacher and speech help"},};
+        private static readonly Dictionary<string,string> Captions=new Dictionary<string,string>{{"Show or hide chat panel","Open or close ChatGPT window"},{"Silence speech","Temporarily silence ChatGPT speech"},{"Resume speech","Resume ChatGPT speech"},{"Speak answers on/off","Speak ChatGPT answers on/off"},{"Read sheet music PDF","Import PDF or scanned music"},{"Repair score in ChatGPT window",Loc.T("Prepare repair on ChatGPT website")},{"Find classical and instrument scores (Q)...","Find notation (Q)..."},{"Find classical and instrument scores","Find notation"},{"Report a bug / email Eden","Report a bug / email the developer"},{"Free reader microphone on/off","Voice control on/off"},{"Navigation voice commands","Voice control window"},{"Reader microphone settings","Voice control settings"},{"Exact microphone phrases","Voice control phrases"},{"Free reader replies: screen reader only","Voice control feedback: screen reader only"},{"Stop spoken reader reply; keep microphone on","Stop Voice control feedback; keep listening"},{"Open tab","Open music file"},{"Which tab files work?","Supported music files"},{"Remediate current file with AI","Repair current file with AI in app"},{"Remediate another file with AI","Repair another file with AI in app"},{"Ask or fix reading","Ask about or correct reading text"},{"Write or edit a note at this position...","Write or edit a practice reminder..."},{"Remember voice key on/off","Remember AI teacher access key on/off"},{"Voice API key","AI teacher API access key"},{"Use Windows or AI voice","Explain conversation speech routing"},{"Continue listening on/off","Restart ChatGPT dictation after replies"},{"Playback speed","Automatic speed-increase status"},{"Which voice mode? Start, stop and setup help","Voice control, AI teacher and speech help"},};
         private static readonly Dictionary<string,string> CurrentRoutes=new Dictionary<string,string>{
             {"File > Open tab...", "File > Open..."},
             {"File > Read sheet music PDF...", "File > Open... (alternate shortcut)"},
@@ -72,7 +72,7 @@ namespace AccessibleGuitarTabReader
     public sealed class ReaderShortcutAction
     {
         public string Id; public Keys BasicKey; public Keys DefaultKey; public Keys Key; public ToolStripMenuItem Item;
-        public string DisplayId { get { var name=VoiceControlNames.Display(Id); if(Item!=null && Item.Text.StartsWith("Retired command;",StringComparison.Ordinal))return "Retired: "+name+" (use Settings or Help)"; return Item!=null && Item.Owner==null &&
+        public string DisplayId { get { var name=VoiceControlNames.Display(Id); if(Item!=null && Loc.MenuOriginalText(Item).StartsWith("Retired command;",StringComparison.Ordinal))return Loc.T("Retired: ")+name+Loc.T(" (use Settings or Help)"); return Item!=null && Item.Owner==null &&
             Id.StartsWith("Navigate >",System.StringComparison.Ordinal) ? "Keyboard shortcut only: "+name : name; } }
         public override string ToString() { return DisplayId + ". " + (BasicKey != Keys.None ? "Basic shortcut, unchanged: " : "Your shortcut: ") + KeyText(Key); }
         public static string KeyText(Keys key) { return key == Keys.None ? "Unassigned" : new KeysConverter().ConvertToString(key); }
@@ -197,7 +197,7 @@ namespace AccessibleGuitarTabReader
         }
         public static string Validate(IList<ReaderShortcutAction> actions, ReaderShortcutAction action, Keys key)
         {
-            if(action.Item!=null && action.Item.Text.StartsWith("Retired command;",StringComparison.Ordinal))
+            if(action.Item!=null && Loc.MenuOriginalText(action.Item).StartsWith("Retired command;",StringComparison.Ordinal))
                 return "This old command was retired. Use its current Settings or Help control instead.";
             if(action.BasicKey!=Keys.None)return "This basic shortcut stays assigned. Choose an action marked Unassigned or Your shortcut.";
             if(key==Keys.None)return null;
@@ -213,7 +213,7 @@ namespace AccessibleGuitarTabReader
             Keys[] reserved={Keys.Control|Keys.C,Keys.Control|Keys.V,Keys.Control|Keys.X,Keys.Control|Keys.A,Keys.Control|Keys.Z,Keys.Control|Keys.Y,Keys.Control|Keys.F,Keys.Control|Keys.L,Keys.Control|Keys.D,Keys.Control|Keys.Enter,Keys.Control|Keys.Shift|Keys.V,Keys.Control|Keys.Shift|Keys.A,Keys.Control|Keys.Left,Keys.Control|Keys.Right,Keys.Control|Keys.Home,Keys.Control|Keys.End,Keys.Alt|Keys.Left,Keys.Alt|Keys.Right,Keys.Control|Keys.Shift|Keys.Left,Keys.Control|Keys.Shift|Keys.Right,Keys.Control|Keys.Shift|Keys.Home,Keys.Control|Keys.Shift|Keys.End,Keys.Shift|Keys.F10};
             if(reserved.Contains(key))return "That key is reserved for existing reading or text-editing behavior. Choose another key.";
             var other=actions.FirstOrDefault(a=>!Object.ReferenceEquals(a,action)&&a.Key==key);
-            return other==null?null:"Already assigned to "+other.DisplayId+". Clear that optional assignment first, or choose another key.";
+            return other==null?null:Loc.T("Already assigned to ")+other.DisplayId+Loc.T(". Clear that optional assignment first, or choose another key.");
         }
     }
     public partial class ReaderForm
@@ -253,7 +253,7 @@ namespace AccessibleGuitarTabReader
             {"Go to most recent bookmark", Keys.Control | Keys.Shift | Keys.J},
             {"Choose a saved bookmark...", Keys.Alt | Keys.Shift | Keys.K},
             {"Write or edit a note at this position...", Keys.Control | Keys.Shift | Keys.Y},
-            {"Concise explanations", Keys.Alt | Keys.Shift | Keys.Q},
+            {Loc.T("Concise explanations"), Keys.Alt | Keys.Shift | Keys.Q},
             {"Pitch-only reading (7)", Keys.Alt | Keys.Shift | Keys.N},
             {"Skip Beat attributes", Keys.F3},
             {"Compact string-fret pairs (2-0 = string 2 open)", Keys.Alt | Keys.Shift | Keys.F},
@@ -261,7 +261,7 @@ namespace AccessibleGuitarTabReader
             {"Guided tutorials...", Keys.Control | Keys.Shift | Keys.H},
             {"User guide", Keys.Control | Keys.Shift | Keys.U},
             {"Exact microphone phrases", Keys.Control | Keys.Shift | Keys.X},
-            {"Open saved reading", Keys.Alt | Keys.Shift | Keys.O},
+            {Loc.T("Open saved reading"), Keys.Alt | Keys.Shift | Keys.O},
             {"Normal speed (100%)", Keys.Control | Keys.Alt | Keys.Shift | Keys.D5},
             {"Current playback speed", Keys.Control | Keys.Shift | Keys.F11},
             {"Play checked parts (M)", Keys.Control | Keys.Shift | Keys.M},
@@ -400,7 +400,7 @@ namespace AccessibleGuitarTabReader
                 if(dialog.ShowDialog(this)!=DialogResult.OK)return;
                 foreach(var action in readerShortcutActions)action.Key=dialog.Actions.Single(a=>a.Id==action.Id).Key;
                 ApplyReaderShortcuts(); ShortcutAccess.Menus(MainMenuStrip.Items,"");
-                statusBox.Text="Your keyboard shortcuts are saved. Basic keys are unchanged. Use Ctrl+2 to return to the score.";statusBox.Focus();
+                statusBox.Text=Loc.T("Your keyboard shortcuts are saved. Basic keys are unchanged. Use Ctrl+2 to return to the score.");statusBox.Focus();
             }
         }
         protected override void WndProc(ref Message msg)
@@ -535,12 +535,12 @@ namespace AccessibleGuitarTabReader
             assign=new Button{Text="&Assign",AutoSize=true,AccessibleName="Assign shortcut, Alt A"};clear=new Button{Text="&Clear selected shortcut",AutoSize=true,AccessibleName="Clear selected optional shortcut, Alt C"};input.Controls.Add(assign);input.Controls.Add(clear);layout.Controls.Add(input,0,3);
             status=new TextBox{ReadOnly=true,Multiline=true,Dock=DockStyle.Fill,ScrollBars=ScrollBars.Vertical,AccessibleName="Shortcut assignment result",AccessibleRole=AccessibleRole.Text};layout.Controls.Add(status,0,4);
             var buttons=new FlowLayoutPanel{AutoSize=true,Dock=DockStyle.Fill};var reset=new Button{Text="&Restore optional defaults",AutoSize=true,AccessibleName="Restore optional default shortcuts, Alt R"};var save=new Button{Text="&Save and close",AutoSize=true,AccessibleName="Save shortcuts and close, Alt S"};var cancel=new Button{Text="Cancel",AutoSize=true,DialogResult=DialogResult.Cancel,AccessibleName="Cancel shortcut changes"};buttons.Controls.AddRange(new Control[]{reset,save,cancel});layout.Controls.Add(buttons,0,5);CancelButton=cancel;
-            search.TextChanged+=delegate{RefreshActions(null);};actions.SelectedIndexChanged+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;bool editable=a!=null&&a.BasicKey==Keys.None;newKey.Enabled=assign.Enabled=clear.Enabled=editable;pending=Keys.None;newKey.Text="";status.Text=a==null?"No matching actions.":a.BasicKey!=Keys.None?"Basic shortcut remains "+ReaderShortcutAction.KeyText(a.Key)+". Choose another action to add your own key.":a.DisplayId+". Current shortcut: "+ReaderShortcutAction.KeyText(a.Key)+".";};
+            search.TextChanged+=delegate{RefreshActions(null);};actions.SelectedIndexChanged+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;bool editable=a!=null&&a.BasicKey==Keys.None;newKey.Enabled=assign.Enabled=clear.Enabled=editable;pending=Keys.None;newKey.Text="";status.Text=a==null?Loc.T("No matching actions."):a.BasicKey!=Keys.None?Loc.T("Basic shortcut remains ")+ReaderShortcutAction.KeyText(a.Key)+Loc.T(". Choose another action to add your own key."):a.DisplayId+Loc.T(". Current shortcut: ")+ReaderShortcutAction.KeyText(a.Key)+".";};
             newKey.KeyDown+=delegate(object sender,KeyEventArgs e){if(e.KeyCode==Keys.Tab||e.KeyCode==Keys.Escape)return;e.SuppressKeyPress=true;if(e.KeyCode==Keys.ControlKey||e.KeyCode==Keys.ShiftKey||e.KeyCode==Keys.Menu)return;pending=e.KeyData;newKey.Text=ReaderShortcutAction.KeyText(pending);};
-            assign.Click+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;if(a==null)return;string error=pending==Keys.None?"Press the desired combination in New shortcut first.":ReaderShortcutStore.Validate(Actions,a,pending);if(error!=null){status.Text=error;status.Focus();return;}a.Key=pending;RefreshActions(a.Id);status.Text="Assigned "+ReaderShortcutAction.KeyText(a.Key)+" to "+a.DisplayId+". Save and close to keep it.";status.Focus();};
-            clear.Click+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;if(a==null||a.BasicKey!=Keys.None)return;a.Key=Keys.None;RefreshActions(a.Id);status.Text="Shortcut cleared. Save and close to keep this change.";status.Focus();};
-            reset.Click+=delegate{foreach(var a in Actions.Where(a=>a.BasicKey==Keys.None))a.Key=a.DefaultKey;RefreshActions(null);status.Text="Optional default shortcuts are restored. Basic keys remain. Save and close to keep this reset, or Cancel to discard it.";status.Focus();};
-            save.Click+=delegate{try{ReaderShortcutStore.Save(path,Actions);DialogResult=DialogResult.OK;Close();}catch(Exception e){status.Text="Shortcuts were not saved. "+e.Message;status.Focus();}};
+            assign.Click+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;if(a==null)return;string error=pending==Keys.None?"Press the desired combination in New shortcut first.":ReaderShortcutStore.Validate(Actions,a,pending);if(error!=null){status.Text=error;status.Focus();return;}a.Key=pending;RefreshActions(a.Id);status.Text=Loc.T("Assigned ")+ReaderShortcutAction.KeyText(a.Key)+Loc.T(" to ")+a.DisplayId+Loc.T(". Save and close to keep it.");status.Focus();};
+            clear.Click+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;if(a==null||a.BasicKey!=Keys.None)return;a.Key=Keys.None;RefreshActions(a.Id);status.Text=Loc.T("Shortcut cleared. Save and close to keep this change.");status.Focus();};
+            reset.Click+=delegate{foreach(var a in Actions.Where(a=>a.BasicKey==Keys.None))a.Key=a.DefaultKey;RefreshActions(null);status.Text=Loc.T("Optional default shortcuts are restored. Basic keys remain. Save and close to keep this reset, or Cancel to discard it.");status.Focus();};
+            save.Click+=delegate{try{ReaderShortcutStore.Save(path,Actions);DialogResult=DialogResult.OK;Close();}catch(Exception e){status.Text=Loc.T("Shortcuts were not saved. ")+e.Message;status.Focus();}};
             Shown+=delegate{search.Focus();};RefreshActions(null);
         }
         private void RefreshActions(string selected)

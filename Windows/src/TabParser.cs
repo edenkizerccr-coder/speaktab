@@ -151,13 +151,13 @@ namespace AccessibleGuitarTabReader
             if (text == null)
                 text = String.Empty;
             if (text.Length > 1000000)
-                throw new FormatException("Tab text is too large. Split it into files smaller than one million characters.");
+                throw new FormatException(Loc.T("Tab text is too large. Split it into files smaller than one million characters."));
 
             document.RawLines = text.Replace("\r\n", "\n").Replace('\r', '\n')
                                     .Split(new char[] { '\n' });
             foreach (string rawLine in document.RawLines)
                 if (rawLine.Length > 10000)
-                    throw new FormatException("A tab line is over 10,000 characters. Split this tab into shorter sections.");
+                    throw new FormatException(Loc.T("A tab line is over 10,000 characters. Split this tab into shorter sections."));
             NormalizeLegacyStaves(document.RawLines);
             ValidateNumberedStringStaves(document.RawLines);
             bool titleFound = false;
@@ -339,7 +339,7 @@ namespace AccessibleGuitarTabReader
                 if (numbered)
                 {
                     if (run.Count % 6 != 0)
-                        throw new FormatException("Numbered tablature must preserve six complete string lines labelled 1 through 6, from top to bottom. No string lines were removed or added.");
+                        throw new FormatException(Loc.T("Numbered tablature must preserve six complete string lines labelled 1 through 6, from top to bottom. No string lines were removed or added."));
                     for (int block = 0; block < run.Count; block += 6)
                     {
                         bool blockNumbered = false;
@@ -348,7 +348,7 @@ namespace AccessibleGuitarTabReader
                         if (!blockNumbered) continue;
                         for (int row = 0; row < 6; row++)
                             if (run[block + row].Label != (row + 1).ToString())
-                                throw new FormatException("Numbered tab string labels must be 1, 2, 3, 4, 5, 6 from top to bottom. Reversed, duplicate, missing or mixed pitch/number labels are ambiguous; no partial staff was imported.");
+                                throw new FormatException(Loc.T("Numbered tab string labels must be 1, 2, 3, 4, 5, 6 from top to bottom. Reversed, duplicate, missing or mixed pitch/number labels are ambiguous; no partial staff was imported."));
                     }
                 }
                 run.Clear();
@@ -391,7 +391,7 @@ namespace AccessibleGuitarTabReader
             foreach (KeyValuePair<int, List<NoteItem>> pair in byColumn)
             {
                 if (document.Events.Count >= 10000)
-                    throw new FormatException("This tab has more than 10,000 notes or chords. Split it into smaller files.");
+                    throw new FormatException(Loc.T("This tab has more than 10,000 notes or chords. Split it into smaller files."));
                 while (scanColumn < pair.Key && scanColumn < topBody.Length)
                 {
                     if (topBody[scanColumn] == '|')

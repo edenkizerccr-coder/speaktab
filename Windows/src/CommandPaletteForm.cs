@@ -121,7 +121,7 @@ namespace AccessibleGuitarTabReader
                 int previous = selected == null ? -1 : results.Items.IndexOf(selected);
                 if (results.Items.Count > 0) results.SelectedIndex = previous >= 0 ? previous : 0;
             } finally { results.EndUpdate(); }
-            count.Text = results.Items.Count + " of " + all.Count + " commands and contextual keys shown.";
+            count.Text = String.Format(Loc.T("{0} of {1} commands and contextual keys shown."), results.Items.Count, all.Count);
             DescribeSelection();
         }
 
@@ -130,18 +130,18 @@ namespace AccessibleGuitarTabReader
             var entry = results.SelectedItem as CommandPaletteEntry;
             run.Enabled = entry != null && entry.CanRun && entry.MenuItem.Enabled;
             detail.Text = entry == null
-                ? "No matching command. Try an action, menu name, or key such as Ctrl+P."
-                : entry.Name + "\r\nKeyboard: " + (String.IsNullOrWhiteSpace(entry.Keys) ? "Use the menu keys below." : entry.Keys)
-                    + "\r\nLocation: " + entry.Location + "\r\n" + entry.Note
-                    + (entry.CanRun ? "\r\nPress Enter or Run selected command to choose this menu action."
-                        : "\r\nThis key works in the named control or dialog; use it there.");
+                ? Loc.T("No matching command. Try an action, menu name, or key such as Ctrl+P.")
+                : entry.Name + "\r\n" + Loc.T("Keyboard: ") + (String.IsNullOrWhiteSpace(entry.Keys) ? Loc.T("Use the menu keys below.") : entry.Keys)
+                    + "\r\n" + Loc.T("Location: ") + entry.Location + "\r\n" + entry.Note
+                    + (entry.CanRun ? "\r\n" + Loc.T("Press Enter or Run selected command to choose this menu action.")
+                        : "\r\n" + Loc.T("This key works in the named control or dialog; use it there."));
         }
 
         private void RunSelection()
         {
             var entry = results.SelectedItem as CommandPaletteEntry;
             if (entry == null || !entry.CanRun) { DescribeSelection(); return; }
-            if (!entry.MenuItem.Enabled) { detail.Text = entry.Name + " is unavailable in the current reader state."; return; }
+            if (!entry.MenuItem.Enabled) { detail.Text = entry.Name + Loc.T(" is unavailable in the current reader state."); return; }
             ToolStripMenuItem command = entry.MenuItem;
             Close();
             if (!reader.IsDisposed && reader.IsHandleCreated)
@@ -178,13 +178,21 @@ namespace AccessibleGuitarTabReader
                     if (end >= 0) route = route.Substring(0, end);
                     menuKeys = route.Replace("Alt ", "Alt+").Replace(", then ", ",").Replace(", poi ", ",").TrimEnd('.');
                 }
+                if (String.IsNullOrWhiteSpace(menuKeys))
+                {
+                    string access = item.AccessibleName ?? "";
+                    int markEn = access.LastIndexOf("menu keys ", StringComparison.OrdinalIgnoreCase);
+                    int markZh = access.LastIndexOf("菜单键 ", StringComparison.Ordinal);
+                    if (markZh >= 0 && markZh > markEn) menuKeys = access.Substring(markZh + "菜单键 ".Length).Replace(", 然后 ", ",").Replace("，然后 ", ",").TrimEnd('。').TrimEnd('.');
+                    else if (markEn >= 0) menuKeys = access.Substring(markEn + "menu keys ".Length);
+                }
                 string keys = direct;
                 if (!String.IsNullOrWhiteSpace(menuKeys) &&
                     !String.Equals(direct, menuKeys, StringComparison.OrdinalIgnoreCase))
                     keys += (keys.Length > 0 ? "; " : "") + menuKeys;
-                string note="The menu route is available from the SpeakTab reader.";
-                if(path=="Navigate > Next chord change")note="Alt+Right Arrow moves directly to the next written or inferred chord change, skipping a held continuation. Alt+Left Arrow moves back. These keys work throughout the main reader without opening a menu. Ctrl+2 returns to the music list.";
-                if(name=="Printed lyrics at this beat")note="Lyrics only for the selected beat or chord. Focus moves to Reader status with the full supplied lyric text, without notes or strings. Read with screen-reader text commands or Braille; Ctrl+2 returns to the same music position. A message says when no words are supplied here.";
+                string note=Loc.T("The menu route is available from the SpeakTab reader.");
+                if(path=="Navigate > Next chord change"||path==Loc.Plain("Navigate")+" > "+Loc.T("Next chord change"))note=Loc.T("Alt+Right Arrow moves directly to the next written or inferred chord change, skipping a held continuation. Alt+Left Arrow moves back. These keys work throughout the main reader without opening a menu. Ctrl+2 returns to the music list.");
+                if(name=="Printed lyrics at this beat"||name==Loc.T("Printed lyrics at this beat"))note=Loc.T("Lyrics only for the selected beat or chord. Focus moves to Reader status with the full supplied lyric text, without notes or strings. Read with screen-reader text commands or Braille; Ctrl+2 returns to the same music position. A message says when no words are supplied here.");
                 commands.Add(new CommandPaletteEntry(name, keys, path, note, item));
             }
         }
@@ -226,7 +234,8 @@ namespace AccessibleGuitarTabReader
 
         private static void Add(List<CommandPaletteEntry> commands, string name, string keys, string location, string note)
         {
-            commands.Add(new CommandPaletteEntry(name, keys, location, note, null));
+                        // Round 2 rereview RM-05, consequential: palette entries are list text, never buttons, so strip any explicit (&X) access-key marker (Plain) instead of showing it literally.
+            commands.Add(new CommandPaletteEntry(Loc.Plain(name), keys, Loc.T(location), Loc.T(note), null));
         }
     }
 }

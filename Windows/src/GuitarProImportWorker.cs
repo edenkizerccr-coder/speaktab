@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -74,7 +74,7 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception exception)
             {
-                error = "Could not import this Guitar Pro score: " + exception.Message;
+                error = String.Format(Loc.T("Could not import this Guitar Pro score: {0}"), exception.Message);
             }
             WriteResult(outputPath, chart, error);
         }
@@ -91,7 +91,7 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception exception)
             {
-                error = "Could not inspect the Guitar Pro score: " + exception.Message;
+                error = String.Format(Loc.T("Could not inspect the Guitar Pro score: {0}"), exception.Message);
             }
             WriteInspection(outputPath, choices, error);
         }
@@ -109,7 +109,7 @@ namespace AccessibleGuitarTabReader
             error = String.Empty;
             if (trackNumber < 0 || trackNumber > 64)
             {
-                error = "Choose a guitar part from this score.";
+                error = Loc.T("Choose a guitar part from this score.");
                 return false;
             }
             string output = Path.GetTempFileName();
@@ -122,7 +122,7 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception exception)
             {
-                error = "Could not start the Guitar Pro importer: " + exception.Message;
+                error = String.Format(Loc.T("Could not start the Guitar Pro importer: {0}"), exception.Message);
                 return false;
             }
             finally
@@ -149,8 +149,7 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception exception)
             {
-                error = "Could not inspect the Guitar Pro score: " +
-                    exception.Message;
+error = String.Format(Loc.T("Could not inspect the Guitar Pro score: {0}"), exception.Message);
                 return false;
             }
             finally
@@ -174,21 +173,19 @@ namespace AccessibleGuitarTabReader
             {
                 if (process == null)
                 {
-                    error = "The Guitar Pro importer could not start.";
+                    error = Loc.T("The Guitar Pro importer could not start.");
                     return false;
                 }
                 if (!process.WaitForExit(WorkerTimeoutMilliseconds))
                 {
                     try { process.Kill(); }
                     catch (InvalidOperationException) { }
-                    error = "This Guitar Pro file took more than 20 seconds to read. " +
-                        "The import was stopped; the app is still ready.";
+                    error = Loc.T("This Guitar Pro file took more than 20 seconds to read. The import was stopped; the app is still ready.");
                     return false;
                 }
                 if (process.ExitCode != 0)
                 {
-                    error = "The Guitar Pro importer stopped unexpectedly. " +
-                        "Try another file or a different Guitar Pro version.";
+                    error = Loc.T("The Guitar Pro importer stopped unexpectedly. Try another file or a different Guitar Pro version.");
                     return false;
                 }
             }
@@ -276,12 +273,12 @@ namespace AccessibleGuitarTabReader
                 FileInfo info = new FileInfo(path);
                 if (!info.Exists || info.Length == 0 ||
                     info.Length > MaxInspectionBytes)
-                    throw new InvalidDataException("The importer did not return a readable part list.");
+                    throw new InvalidDataException(Loc.T("The importer did not return a readable part list."));
                 using (BinaryReader reader = new BinaryReader(File.OpenRead(path),
                                                                Encoding.UTF8))
                 {
                     if (reader.ReadString() != InspectionSignature)
-                        throw new InvalidDataException("The importer returned an invalid part list.");
+                        throw new InvalidDataException(Loc.T("The importer returned an invalid part list."));
                     if (!reader.ReadBoolean())
                     {
                         error = reader.ReadString();
@@ -294,7 +291,7 @@ namespace AccessibleGuitarTabReader
                     result.MeasureCount = reader.ReadInt32();
                     int count = reader.ReadInt32();
                     if (count < 1 || count > 64)
-                        throw new InvalidDataException("The score has an invalid part count.");
+                        throw new InvalidDataException(Loc.T("The score has an invalid part count."));
                     for (int i = 0; i < count; i++)
                     {
                         GuitarProPartChoice part = new GuitarProPartChoice();
@@ -316,8 +313,7 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception exception)
             {
-                error = "Could not read the Guitar Pro part list: " +
-                    exception.Message;
+error = String.Format(Loc.T("Could not read the Guitar Pro part list: {0}"), exception.Message);
                 return false;
             }
         }
@@ -334,12 +330,12 @@ namespace AccessibleGuitarTabReader
                     return;
                 }
                 if (chart.Beats.Count > MaxBeats)
-                    throw new InvalidDataException("The score has more than 10,000 beat positions.");
+                    throw new InvalidDataException(Loc.T("The score has more than 10,000 beat positions."));
                 using (var text = new StringWriter())
                 {
                     new XmlSerializer(typeof(BeatChart)).Serialize(text, chart);
                     byte[] bytes = Encoding.UTF8.GetBytes(text.ToString());
-                    if (bytes.Length > MaxResultBytes) throw new InvalidDataException("The imported reading exceeds transfer capacity; no partial reading was returned.");
+                    if (bytes.Length > MaxResultBytes) throw new InvalidDataException(Loc.T("The imported reading exceeds transfer capacity; no partial reading was returned."));
                     writer.Write(bytes.Length);
                     writer.Write(bytes);
                 }
@@ -356,13 +352,13 @@ namespace AccessibleGuitarTabReader
                 FileInfo info = new FileInfo(path);
                 if (!info.Exists || info.Length == 0 || info.Length > MaxResultBytes)
                 {
-                    error = "The Guitar Pro importer did not return a readable result.";
+                    error = Loc.T("The Guitar Pro importer did not return a readable result.");
                     return false;
                 }
                 using (BinaryReader reader = new BinaryReader(File.OpenRead(path), Encoding.UTF8))
                 {
                     if (reader.ReadString() != Signature)
-                        throw new InvalidDataException("The Guitar Pro importer returned an invalid result.");
+                        throw new InvalidDataException(Loc.T("The Guitar Pro importer returned an invalid result."));
                     if (!reader.ReadBoolean())
                     {
                         error = reader.ReadString();
@@ -370,20 +366,20 @@ namespace AccessibleGuitarTabReader
                     }
                     int length = reader.ReadInt32();
                     if (length < 1 || length > MaxResultBytes || length > reader.BaseStream.Length - reader.BaseStream.Position)
-                        throw new InvalidDataException("The score transfer has an invalid length.");
+                        throw new InvalidDataException(Loc.T("The score transfer has an invalid length."));
                     BeatChart result;
                     using (var input = new StringReader(Encoding.UTF8.GetString(reader.ReadBytes(length))))
                     using (var xml = XmlReader.Create(input, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = MaxResultBytes }))
                         result = (BeatChart)new XmlSerializer(typeof(BeatChart)).Deserialize(xml);
                     if (result == null || result.Beats == null || result.Beats.Count < 1 || result.Beats.Count > MaxBeats)
-                        throw new InvalidDataException("The score transfer has an invalid event count.");
+                        throw new InvalidDataException(Loc.T("The score transfer has an invalid event count."));
                     chart = result;
                     return true;
                 }
             }
             catch (Exception exception)
             {
-                error = "Could not read the Guitar Pro import: " + exception.Message;
+                error = String.Format(Loc.T("Could not read the Guitar Pro import: {0}"), exception.Message);
                 return false;
             }
         }
