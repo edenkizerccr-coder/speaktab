@@ -1,0 +1,24 @@
+using System;using System.IO;using System.Linq;using System.Collections.Generic;using AccessibleGuitarTabReader;
+class SequentialEntryProbe {
+static void Check(bool ok,string text){if(!ok)throw new Exception(text);Console.WriteLine("PASS: "+text);}
+static void Reject(Action action,string text){bool rejected=false;try{action();}catch{rejected=true;}Check(rejected,text);}
+static ComposerEvent Note(int measure,decimal beat,string duration="quarter",string pitch="C4",int voice=1){return new ComposerEvent{Measure=measure,Beat=beat,Duration=duration,Voice=voice,Pitches=new List<ComposerPitch>{new ComposerPitch{Name=pitch}}};}
+static int Main(){try{
+var empty=new ComposerDocument();empty.Settings.Measures=1;string original=ComposerJson.Write(empty);var entry=new ComposerEntrySession(empty);ComposerContext next=null;
+foreach(var pair in new[]{new[]{"C4","1"},new[]{"D4","2"},new[]{"E4","3"},new[]{"G4","4"}})next=entry.Add(Note(1,Decimal.Parse(pair[1]),"quarter",pair[0]));
+Check(next.Measure==2&&next.Beat==1,"Four quarter notes advance to the first beat of the next measure");entry.Add(Note(next.Measure,next.Beat));
+var applied=ScoreComposer.Apply(empty,entry.Proposal());Check(applied.Settings.Measures==2&&applied.Events.Count==5,"Entering beyond the ending adds a measure in the reviewed proposal");Check(ComposerJson.Write(empty)==original,"Queued notes and their position changes leave the working score unchanged until Apply");
+var half=new ComposerEntrySession(new ComposerDocument());next=half.Add(Note(1,3,"half"));Check(next.Measure==2&&next.Beat==1,"Half note at beat three advances across the barline");
+var crossing=new ComposerEntrySession(new ComposerDocument());next=crossing.Add(Note(1,4,"half"));Check(next.Measure==2&&next.Beat==2,"A held note crossing a barline advances by its full duration");
+var compound=new ComposerDocument();compound.Settings.Numerator=6;compound.Settings.Denominator=8;var six=new ComposerEntrySession(compound);next=six.Add(Note(1,1,"quarter"));Check(next.Beat==3,"Written beat units are respected in six-eight");
+var tuplets=new ComposerEntrySession(new ComposerDocument());var triplet=Note(1,1,"eighth");triplet.TupletActual=3;triplet.TupletNormal=2;next=tuplets.Add(triplet);Check(Math.Abs(next.Beat-1.3333333333333333333333333333m)<0.000000001m,"Optional triplets advance by an exact duration rather than a whole beat");
+var overlap=new ComposerEntrySession(new ComposerDocument());overlap.Add(Note(1,1));Reject(()=>overlap.Add(Note(1,1)),"An occupied position is rejected without silently moving the note");Check(overlap.Notes.Count==1,"A failed addition does not partly change the entry batch");overlap.Add(Note(1,1,"half","E4",2));Check(ScoreComposer.Apply(new ComposerDocument(),overlap.Proposal()).Events.Count==2,"Another rhythm line supports overlapping note lengths on the same staff");
+var ties=new ComposerEntrySession(new ComposerDocument());var tied=Note(1,1);tied.Pitches[0].TieNext=true;ties.Add(tied);Reject(()=>ties.Proposal(),"An unfinished tie can be kept as a draft but cannot be reviewed as complete music");ties.Add(Note(1,2));Check(ties.Proposal().Actions.Count==2,"A tie is accepted after its following matching note is entered");
+var directory=Path.GetFullPath(Environment.GetEnvironmentVariable("COMPOSER_TEST_OUTPUT")??"work/ComposerClarity1076/Checks");Directory.CreateDirectory(directory);var path=Path.Combine(directory,"saved unfinished entry.speaktabscore");
+var workspace=new ComposerWorkspace{Description="measure 2 beat 2 right hand D4 half note",Context=next,Entry=new ComposerEntryDraft{Notes=entry.Notes,Current=Note(2,2),PitchText="unfinished pitch wording",BeatText="2.5",ChordText="Am7",WordsText="keep this direction"},Review=applied,ReviewUsesEntry=true};
+ComposerWorkspaceStore.Save(path,empty,workspace);ComposerWorkspace reopened;var restored=ComposerWorkspaceStore.Read(path,out reopened);Check(ComposerJson.Write(restored)==original&&ComposerJson.Write(reopened)==ComposerJson.Write(workspace),"Saving and reopening preserves typed wording, unfinished selectors, queued notes, position and pending review without applying anything");
+var legacy=Path.Combine(directory,"old project.speaktabscore");ComposerMusicXml.SaveProject(legacy,empty);restored=ComposerWorkspaceStore.Read(legacy,out reopened);Check(reopened==null&&ComposerJson.Write(restored)==original,"Earlier composer projects remain readable");
+string xml=ComposerMusicXml.Export(applied);Check(!xml.Contains("unfinished pitch wording")&&!xml.Contains("measure 2 beat 2 right hand"),"MusicXML exports applied music and excludes private unfinished workspace text");File.WriteAllText(Path.Combine(directory,"Sequential notes.musicxml"),xml);
+Console.WriteLine("No provider, microphone or physical audio used.");return 0;
+}catch(Exception e){Console.Error.WriteLine(e);return 1;}}
+}

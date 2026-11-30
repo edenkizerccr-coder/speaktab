@@ -1,0 +1,12 @@
+package org.speaktab.practice;
+import java.util.*;import org.w3c.dom.*;import alphaTab.model.*;
+/** Per-note XML durations supplement a decoder whose chord members share a beat. */
+final class SourceNoteLengths {
+ static double duration(Note note,Map<Note,Double> lengths){double total=0;Set<Note> seen=Collections.newSetFromMap(new IdentityHashMap<Note,Boolean>());while(note!=null&&seen.add(note)&&seen.size()<10000){total+=lengths.getOrDefault(note,note.getBeat().getDisplayDuration()/960);note=note.getTieDestination();}return total;}
+ static IdentityHashMap<Note,Double> load(byte[] data,String name,Track track)throws Exception{
+  IdentityHashMap<Note,Double> result=new IdentityHashMap<>();if(!name.toLowerCase(Locale.ROOT).matches(".*\\.(xml|musicxml|mxl)$"))return result;Document d=MusicXmlTools.source(data,name);ArrayList<Element> parts=MusicXmlTools.children(d.getDocumentElement(),"part");int ti=(int)track.getIndex();if(ti>=parts.size())return result;double divisions=1;int mi=0;Set<Note> used=Collections.newSetFromMap(new IdentityHashMap<Note,Boolean>());
+  for(Element measure:MusicXmlTools.children(parts.get(ti),"measure")){double at=0,attack=0;for(Element e:MusicXmlTools.children(measure,"")){String tag=e.getTagName();if(tag.equals("attributes")){divisions=MusicXmlTools.number(e,"divisions",divisions);continue;}if(tag.equals("backup")){at-=MusicXmlTools.number(e,"duration",0)/divisions;continue;}if(tag.equals("forward")){at+=MusicXmlTools.number(e,"duration",0)/divisions;continue;}if(!tag.equals("note"))continue;boolean chord=ReadingImporter.child(e,"chord")!=null;if(!chord)attack=at;double length=MusicXmlTools.number(e,"duration",0)/divisions;if(!chord&&ReadingImporter.child(e,"grace")==null)at+=length;Element pitch=ReadingImporter.child(e,"pitch");if(pitch==null||length<=0)continue;String step=MusicXmlTools.text(pitch,"step"),octave=MusicXmlTools.text(pitch,"octave");int midi=ComposerScore.pitchValue(step+octave)+(int)MusicXmlTools.number(pitch,"alter",0),staff=(int)MusicXmlTools.number(e,"staff",1)-1,voice=((int)MusicXmlTools.number(e,"voice",1)-1)%4;
+   for(Staff st:track.getStaves())if((int)st.getIndex()==staff&&mi<st.getBars().getLength())for(Voice v:st.getBars().get(mi).getVoices())if((int)v.getIndex()==voice)for(Beat b:v.getBeats())if(Math.abs(b.getDisplayStart()-attack*960)<.001)for(Note n:b.getNotes())if(!used.contains(n)&&Math.round(n.getDisplayValue())==midi){used.add(n);result.put(n,length);break;}
+  }mi++;}return result;
+ }
+}

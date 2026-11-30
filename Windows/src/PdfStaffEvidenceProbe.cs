@@ -1,0 +1,5 @@
+using System;using System.Linq;using AccessibleGuitarTabReader;
+class PdfStaffEvidenceProbe{
+ static void Check(bool b,string s){if(!b)throw new Exception(s);Console.WriteLine("PASS: "+s);}
+ static int Main(){try{BeatChart c;string reason;string staff="Viola score\n\uE05C\n\uE0A4\n[Verse]\nA\nmolto cresc.\nB\npoco cresc.\nC\nsempre dim.\n";Check(!ChordFileLoader.TryParse(staff,out c,out reason)&&reason.Contains("rehearsal"),"Staff rehearsal letters and Italian dynamics do not become a false chord chart");string lyric="Lead sheet\n\uE050\n[Verse]\nC     G\nMorning light is shining here\nAm     F\nCarry all these words along\n";Check(ChordFileLoader.TryParse(lyric,out c,out reason)&&c.Beats.Any(b=>b.LyricText.Contains("Morning")),"Actual chord-and-lyric material remains usable alongside staff notation");Check(ChordFileLoader.TryParse("Chord practice\n[Verse]\nC G Am F\n",out c,out reason),"A genuine chord-only progression remains readable without invented lyrics");return 0;}catch(Exception e){Console.WriteLine("FAIL: "+e.GetBaseException().Message);return 1;}}
+}

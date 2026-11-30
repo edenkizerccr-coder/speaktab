@@ -1,0 +1,788 @@
+using System.Linq;
+using System;
+using System.IO;
+using System.Text;
+using System.Xml;
+using System.Windows.Forms;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using System.Collections.Generic;
+using System.Globalization;
+namespace AccessibleGuitarTabReader
+{
+    public sealed partial class ReaderForm
+    {
+        private string practiceStorageOverride;
+        private int loopStart=-1,loopEnd=-1;
+        private bool loopEnabled,countInEnabled,conciseReading,compactReading;
+        private ToolStripMenuItem compactReadingMenu;
+        private bool usePlaybackDefaults;
+        private int defaultPlaybackSpeed = 100, defaultPracticeBpm = 90;
+        private bool defaultPracticeStrum = true, defaultEnhancedGuitarSound;
+        private string PracticeFolder { get { return practiceStorageOverride ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"AccessibleGuitarTabReader","Practice"); } }
+        private string StatePath()
+        {
+            if(String.IsNullOrWhiteSpace(currentPath)||!File.Exists(currentPath)) return null;
+            return PracticeStatePath(currentPath, beatChart==null ? "text" : beatChart.SelectedPartName);
+        }
+        private string PracticeStatePath(string source, string part)
+        {
+            using(var sha=SHA256.Create()) return Path.Combine(PracticeFolder,BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(Path.GetFullPath(source).ToUpperInvariant()+"|"+part))).Replace("-","")+".xml");
+        }
+        private XmlDocument ReadState()
+        {
+            var xml=new XmlDocument();xml.XmlResolver=null;xml.LoadXml("<practice />");
+            string path=StatePath();if(path!=null && File.Exists(path)) { using(var reader=XmlReader.Create(path,new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null}))xml.Load(reader); }
+            return xml;
+        }
+        private void WriteState(XmlDocument xml,string path)
+        {
+            Directory.CreateDirectory(PracticeFolder);string temp=path+".tmp";xml.Save(temp);
+            if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);
+        }
+        private string Fingerprint() { var f=new FileInfo(currentPath);if(String.Equals(f.Extension,".txt",StringComparison.OrdinalIgnoreCase)){string text=File.ReadAllText(currentPath);if(text.StartsWith(SavedReadingStore.Header,StringComparison.Ordinal))return "saved:"+SavedReadingStore.MusicFingerprint(text)+":"+PositionCount()+":"+(beatChart==null?"text":beatChart.SelectedPartName);}return f.Length+":"+f.LastWriteTimeUtc.Ticks+":"+PositionCount()+":"+(beatChart==null ? "text" : beatChart.SelectedPartName); }
+        private void SavePracticePosition()
+        {
+            try {
+                string path=StatePath();if(path==null||PositionCount()==0||sourceBox.Modified)return;
+                var xml=ReadState();var root=xml.DocumentElement;
+                if(root.GetAttribute("source")!=Fingerprint())root.RemoveAll();
+                root.SetAttribute("source",Fingerprint());root.SetAttribute("position",Math.Max(0,SelectedGlobalIndex()).ToString());
+                root.SetAttribute("speed",playbackSpeed.ToString());root.SetAttribute("bpm",practiceBpm.ToString());root.SetAttribute("strum",practiceStrum.ToString());
+                root.SetAttribute("nashville", nashvilleChoice.ToString(CultureInfo.InvariantCulture));
+                WriteState(xml,path);
+            } catch(Exception ex) { statusBox.Text="Could not save practice position: "+ex.Message; }
+        }
+        private void RestorePracticePosition()
+        {
+            practiceNoteCursor=-1;practiceNoteCursorSource=String.Empty;
+            nashvilleChoice=0;
+            gradualSpeed.Disable();gradualSpeedNotice="";
+            loopEnabled=false;loopStart=-1;loopEnd=-1;
+            if (usePlaybackDefaults) ApplyPracticePlaybackDefaults();
+            try {
+                if(StatePath()==null)return;var root=ReadState().DocumentElement;
+                if(root.GetAttribute("source")!=Fingerprint())return;
+                int value;bool flag;
+                if(Int32.TryParse(root.GetAttribute("speed"),out value))playbackSpeed=Math.Max(25,Math.Min(200,value));
+                if(Int32.TryParse(root.GetAttribute("bpm"),out value))practiceBpm=Math.Max(30,Math.Min(240,value));
+                if(Boolean.TryParse(root.GetAttribute("strum"),out flag))practiceStrum=flag;
+                if(Int32.TryParse(root.GetAttribute("nashville"),out value) && value>=0 &&
+                    value<NashvilleChoices().Length) nashvilleChoice=value;
+                if(nashvilleChoice>0)RebuildMeasureChoices(Math.Max(0,SelectedGlobalIndex()));
+                if(Int32.TryParse(root.GetAttribute("position"),out value)&&value>=0&&value<PositionCount()) { value=NavigationStart(value);GoToGlobalPosition(value,false);statusBox.Text=(String.IsNullOrWhiteSpace(lastImportProblem) ? "" : lastImportProblem+" ")+"Restored saved practice position. "+ShortPositionForDisplay(value); }
+            } catch(Exception ex) { statusBox.Text="Saved practice position unavailable: "+ex.Message; }
+        }
+        private void LoadPracticePreferences()
+        {
+            ApplyReaderSoundFontPreference(String.Empty);
+            showStaffAndVoiceLabels = false;
+            try {string path=Path.Combine(PracticeFolder,"preferences.txt");if(File.Exists(path)){string text=File.ReadAllText(path);conciseReading=text.Contains("concise=True");compactReading=text.Contains("compact=True");countInEnabled=text.Contains("countIn=True");skipEmptyMeasures=!text.Contains("skipEmpty=False");followPlayback=!text.Contains("followPlayback=False");
+                previewNavigation=text.Contains("previewNavigation=True");
+                originalAcousticGuitar=text.Contains("originalAcousticGuitar=True");
+                recallStyleNavigation=text.Contains("recallStyleNavigation=True");
+                showStaffAndVoiceLabels=text.Contains("showStaffAndVoiceLabels=True");
+                var labels = File.ReadLines(path).FirstOrDefault(line => line.StartsWith("pitchLabels=", StringComparison.Ordinal));
+                PitchLabelMode mode;
+                if (labels != null && Enum.TryParse(labels.Substring("pitchLabels=".Length), out mode) &&
+                    Enum.IsDefined(typeof(PitchLabelMode), mode)) pitchLabelMode = mode;
+                string font=File.ReadLines(path).FirstOrDefault(line=>line.StartsWith("soundFont=",StringComparison.Ordinal));
+                if(font!=null)ApplyReaderSoundFontPreference(font.Substring("soundFont=".Length));
+                var speed = PreferenceValue(text, "defaultPlaybackSpeed");
+                int number;
+                if (Int32.TryParse(speed, out number))
+                {
+                    usePlaybackDefaults = true;
+                    defaultPlaybackSpeed = Math.Max(25, Math.Min(200, number));
+                    if (Int32.TryParse(PreferenceValue(text, "defaultPracticeBpm"), out number))
+                        defaultPracticeBpm = Math.Max(30, Math.Min(240, number));
+                    bool enabled;
+                    if (Boolean.TryParse(PreferenceValue(text, "defaultPracticeStrum"), out enabled))
+                        defaultPracticeStrum = enabled;
+                    if (Boolean.TryParse(PreferenceValue(text, "defaultEnhancedGuitarSound"), out enabled))
+                        defaultEnhancedGuitarSound = enabled;
+                    ApplyPracticePlaybackDefaults();
+                }
+            }}catch(IOException){}
+            RefreshPianoStaffMenu();
+        }
+        private static string PreferenceValue(string text, string name)
+        {
+            string prefix = name + "=";
+            string line = text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries)
+                .FirstOrDefault(entry => entry.StartsWith(prefix, StringComparison.Ordinal));
+            return line == null ? null : line.Substring(prefix.Length);
+        }
+
+        private void ApplyPracticePlaybackDefaults()
+        {
+            playbackSpeed = defaultPlaybackSpeed;
+            practiceBpm = defaultPracticeBpm;
+            practiceStrum = defaultPracticeStrum;
+            enhancedGuitarSound = defaultEnhancedGuitarSound;
+            audio.EnhancedGuitarSound = enhancedGuitarSound;
+        }
+
+        private void ShowPracticePlaybackDefaults()
+        {
+            using (var dialog = new PlaybackSettingsForm(defaultPlaybackSpeed, defaultPracticeBpm,
+                defaultPracticeStrum, null, 0, defaultEnhancedGuitarSound, true))
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                defaultPlaybackSpeed = dialog.Speed;
+                defaultPracticeBpm = dialog.Bpm;
+                defaultPracticeStrum = dialog.Strum;
+                defaultEnhancedGuitarSound = dialog.EnhancedSound;
+                usePlaybackDefaults = true;
+                if (SavePracticePreferences())
+                    AnnounceReaderStatus("Playback defaults saved. Use Apply playback defaults to this reading to hear them now.");
+            }
+        }
+
+        private bool SavePracticePreferences()
+        {
+            try {Directory.CreateDirectory(PracticeFolder);File.WriteAllText(Path.Combine(PracticeFolder,"preferences.txt"),"concise="+conciseReading+"\r\ncompact="+compactReading+"\r\ncountIn="+countInEnabled+"\r\nskipEmpty="+skipEmptyMeasures+"\r\nfollowPlayback="+followPlayback+"\r\npreviewNavigation="+previewNavigation+"\r\noriginalAcousticGuitar="+originalAcousticGuitar+"\r\nrecallStyleNavigation="+recallStyleNavigation+"\r\nshowStaffAndVoiceLabels="+showStaffAndVoiceLabels+"\r\npitchLabels="+pitchLabelMode+"\r\nsoundFont="+readerSoundFontPreference+(usePlaybackDefaults ?
+                "\r\ndefaultPlaybackSpeed="+defaultPlaybackSpeed+"\r\ndefaultPracticeBpm="+defaultPracticeBpm+
+                "\r\ndefaultPracticeStrum="+defaultPracticeStrum+"\r\ndefaultEnhancedGuitarSound="+defaultEnhancedGuitarSound : ""));
+                return true;
+            }catch(Exception ex){AnnounceReaderStatus("Could not save reading preferences: "+ex.Message);return false;}
+        }
+        private ToolStripMenuItem AddPracticeMenu(MenuStrip menu)
+        {
+            var practice=new ToolStripMenuItem("P&ractice");
+            var skipEmpty=new ToolStripMenuItem("Skip empty measures during navigation"){CheckOnClick=true,Checked=skipEmptyMeasures}; practice.DropDownOpening+=delegate { skipEmpty.Checked=skipEmptyMeasures; }; skipEmpty.Click+=delegate { StopPlayback(); skipEmptyMeasures=skipEmpty.Checked; SavePracticePreferences(); if(PositionCount()>0) { RebuildMeasureChoices(Math.Max(0,SelectedGlobalIndex())); statusBox.Text=skipEmptyMeasures?"Empty measures skipped during normal navigation. Original numbers and playback timing are preserved; use the measure selector or Ctrl+G to inspect any source measure.":"All source measures are available during navigation."; } }; practice.DropDownItems.Add(skipEmpty);
+            practice.DropDownItems.Add(NewMenuItem("Loop a measure range...",Keys.None,delegate{ShowMeasureLoop();}));
+            practice.DropDownItems.Add(NewMenuItem("Set loop start at selected beat",Keys.None,delegate{if(PositionCount()==0){AnnounceReaderStatus("Open music before setting a loop.");return;}StopPlayback();loopStart=Math.Max(0,SelectedGlobalIndex());loopEnd=-1;loopEnabled=false;AnnounceReaderStatus("Loop start set at "+PracticeLocationLabel(loopStart)+". Move to the last position, then press Ctrl+Shift+2 to set the end.");}));
+            practice.DropDownItems.Add(NewMenuItem("Set loop end and enable repeat",Keys.None,delegate{int selected=SelectedGlobalIndex();if(loopStart<0||selected<loopStart){AnnounceReaderStatus("Set the loop start first with Ctrl+Shift+1, then choose an end at or after it.");return;}StopPlayback();loopEnd=selected;loopEnabled=true;AnnounceReaderStatus("Loop enabled from "+PracticeLocationLabel(loopStart)+" through "+PracticeLocationLabel(loopEnd)+". Press Ctrl+P to play. Ctrl+Shift+P stops playback; Ctrl+Shift+0 clears the loop.");}));
+            clearLoopMenu = NewMenuItem("Clear loop", Keys.None, delegate { AnnounceReaderStatus(ClearPracticeLoop()); });
+            practice.DropDownItems.Add(clearLoopMenu);
+            practice.DropDownItems.Add(NewMenuItem("Stop automatic playback speed increases",Keys.None,delegate{DisableGradualSpeed();}));
+            practice.DropDownItems.Add(NewMenuItem("Automatic speed-increase status",Keys.None,delegate{AnnounceReaderStatus(gradualSpeed.Describe(playbackSpeed));}));
+            var countIn=new ToolStripMenuItem("Four-beat count-in before playback"){CheckOnClick=true};
+            practice.DropDownOpening+=delegate{countIn.Checked=countInEnabled;};
+            countIn.Click+=delegate{StopPlayback();countInEnabled=countIn.Checked;SavePracticePreferences();};practice.DropDownItems.Add(countIn);
+            practice.DropDownItems.Add(new ToolStripSeparator());
+            practice.DropDownItems.Add(NewMenuItem("Bookmark this position",Keys.None,delegate{Bookmark(false);}));
+            practice.DropDownItems.Add(NewMenuItem("Go to most recent bookmark",Keys.None,delegate{Bookmark(true);}));
+            practice.DropDownItems.Add(NewMenuItem("Choose a saved bookmark...",Keys.None,delegate{ChooseBookmark();}));
+            practice.DropDownItems.Add(NewMenuItem("Write or edit a practice reminder...",Keys.None,delegate{EditPositionNote();}));
+            practice.DropDownItems.Add(NewMenuItem("Read saved practice note",Keys.None,delegate{RunOfflineMenuCommand("read practice note",false);}));
+            practice.DropDownItems.Add(NewMenuItem("Review saved pract&ice notes...",Keys.None,delegate{ShowPracticeNotesReview();}));
+            practice.DropDownItems.Add(NewMenuItem("Save c&urrent practice position",Keys.None,delegate{SavePracticePosition();statusBox.Text="Practice position saved for this file, if available.";}));
+            var concise=new ToolStripMenuItem("Concise explanations"){CheckOnClick=true};
+            practice.DropDownOpening+=delegate{concise.Checked=conciseReading;};
+            concise.Click+=delegate{SetReadingStyle(concise.Checked,false);};practice.DropDownItems.Add(concise);
+            var compact=compactReadingMenu=new ToolStripMenuItem("Compact string-fret pairs (2-0 = string 2 open)"){CheckOnClick=true,Visible=CompactPairsAvailable(),Enabled=CompactPairsAvailable()};
+            compact.AccessibleName="Compact string-fret pairs";
+            practice.DropDownOpening+=delegate{RefreshCompactReadingMenu();};
+            compact.Click+=delegate{SetReadingStyle(false,compact.Checked);};practice.DropDownItems.Add(compact);
+            practice.DropDownItems.Add(NewMenuItem("Import summary and uncertainties",Keys.None,delegate{ShowImportSummary();}));
+            practice.DropDownItems.Add(NewMenuItem("Practice &drums — no song needed...",Keys.None,delegate{ShowPracticeDrums();}));
+            practice.DropDownItems.Add(NewMenuItem("Stop practice drums (&J)",Keys.None,delegate{StopPracticeDrums();AnnounceReaderStatus(drumStatus);}));
+            menu.Items.Add(practice);
+            return practice;
+        }
+        private void RefreshCompactReadingMenu(){if(compactReadingMenu==null)return;compactReadingMenu.Checked=CompactPairsActive;compactReadingMenu.Visible=compactReadingMenu.Enabled=CompactPairsAvailable();}
+        private string CurrentNotationKey(){if(PositionCount()==0)return "Open music to read its notes, rests, chords and lyrics. The notation help will follow the music you open. Left and Right Arrow move through musical time; Up and Down inspect simultaneous notes. Tab opens full beat detail; Ctrl+3 focuses the current explanation.";return !CompactPairsAvailable()?"Read the supplied notes, rests, durations, parts and staves. Left and Right Arrow move through musical time; Up and Down inspect simultaneous notes. Tab opens full beat detail; Ctrl+3 focuses the current explanation. Staff numbers identify written staves, not assumed hand assignments.":"In a compact pair, the first number is the supplied string and the second is the fret. 1-0 means string 1 open; 2-3 means string 2 fret 3. String numbers and tuning follow the source. Several pairs at one position sound together. Left and Right move through time; Up and Down inspect simultaneous strings. Tab opens full beat detail; Ctrl+3 focuses the current explanation.";}
+        private void ShowCompactNotationHelp()
+        {
+            using(var dialog=new EscapeDialog {Text="Compact notation key",Width=630,Height=330,StartPosition=FormStartPosition.CenterParent})
+            {
+                var box=new TextBox {Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Dock=DockStyle.Fill,
+                    AccessibleName="Current score notation key",
+                    Text=CurrentNotationKey()};
+                var close=new Button {Text="&Close",Dock=DockStyle.Bottom,DialogResult=DialogResult.OK,AccessibleName="Close compact notation key, Alt+C"};
+                dialog.Controls.Add(box);dialog.Controls.Add(close);dialog.AcceptButton=close;dialog.CancelButton=close;
+                dialog.Shown+=delegate {box.Focus();};dialog.ShowDialog(this);
+            }
+        }
+        private void Bookmark(bool go)
+        {
+            try {
+                string path=StatePath();if(path==null||PositionCount()==0){AnnounceReaderStatus("Open a saved music file before using bookmarks.");return;}
+                if(!go)SavePracticePosition();var xml=ReadState();var root=xml.DocumentElement;int position;
+                if(go){if(root.GetAttribute("source")!=Fingerprint()||!Int32.TryParse(root.GetAttribute("bookmark"),out position)||position<0||position>=PositionCount()){AnnounceReaderStatus("No bookmark for this version of the file.");return;}StopPlayback();GoToGlobalPosition(position,true);}
+                else {position=Math.Max(0,SelectedGlobalIndex());root.SetAttribute("bookmark",position.ToString());var mark=root.GetElementsByTagName("mark").Cast<XmlElement>().FirstOrDefault(item=>item.GetAttribute("position")==position.ToString());
+                    if(mark==null){mark=xml.CreateElement("mark");mark.SetAttribute("position",position.ToString());mark.SetAttribute("measure",MeasureAtPosition(position).ToString());}root.AppendChild(mark);WriteState(xml,path);AnnounceReaderStatus("Bookmark saved at "+PracticeLocationLabel(position)+" for this file.");}
+            }catch(Exception ex){AnnounceReaderStatus("Bookmark unavailable: "+ex.Message);}
+        }
+        private string SelectedInstrumentSummary()
+        {
+            return beatChart==null ? "Guitar text tablature." :
+                "Selected instrument: "+StaffNotation.DisplayInstrument(beatChart)+". Part: "+beatChart.SelectedPartName+".";
+        }
+        private void ShowImportSummary()
+        {
+            if(PositionCount()==0){statusBox.Text="Open music to review its import summary.";return;}
+            var text=new StringBuilder();text.AppendLine(SelectedInstrumentSummary());text.AppendLine("Recovered "+PositionCount()+" beat or note groups in "+measureChoices.Count+" measure entries.");
+            if(beatChart!=null){
+                if(beatChart.PdfTotalPages>0)text.AppendLine("PDF pages recovered: "+beatChart.PdfReadPages+" of "+beatChart.PdfTotalPages+". Page recovery does not confirm that every note was recovered.");
+                text.AppendLine(beatChart.TimingIsInferred ? "Timing is inferred for practice; it is not verified song rhythm." : "Timing depends on the imported source; seek help if the rhythm or repeats seem wrong.");
+                text.AppendLine(beatChart.ImportNotice);
+            }else text.AppendLine("Plain-text tab spacing does not establish exact rhythm.");
+            text.AppendLine("Completeness of notes, lyrics, techniques, and score parts has not been independently verified. If something seems wrong, try available AI help or work with a musician or someone who can help correct it. AI suggestions can still be mistaken.");
+            using(var dialog=new EscapeDialog {Text="Review import summary and uncertainties",Width=700,Height=450,StartPosition=FormStartPosition.CenterParent}){
+                var box=new TextBox{Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Dock=DockStyle.Fill,Text=text.ToString(),AccessibleName="Review import summary and uncertainties"};
+                var close=new Button{Text="Close",Dock=DockStyle.Bottom,DialogResult=DialogResult.OK};dialog.Controls.Add(box);dialog.Controls.Add(close);dialog.CancelButton=close;dialog.ShowDialog(this);
+            }
+        }
+        public static void AddCountIn(GuitarPlaybackPlan plan,int bpm,int speed)
+        {
+            double beat=60.0/bpm/(speed/100.0),delay=4*beat;
+            foreach(var sound in plan.Sounds)sound.Start+=delay;
+            foreach(var position in plan.Positions)position.Seconds+=delay;
+            for(int i=0;i<4;i++)plan.Sounds.Add(new GuitarSound{Midi=i==0?88:81,StringIndex=-1,Start=i*beat,Duration=.06,Gain=.6,IsCountIn=true});
+            plan.Duration+=delay;if(plan.Duration>605)throw new InvalidOperationException("Preview with count-in exceeds ten minutes. Choose a shorter loop or start later.");plan.Notice="Four-beat practice count-in. "+plan.Notice;
+        }
+        private string TextTabBeatLabel(int index)
+        {
+            double estimate = document.Events[index].EstimatedBeat;
+            if (estimate <= 0)
+            {
+                int measure = document.Events[index].Measure;
+                int first = index, last = index;
+                while (first > 0 && document.Events[first - 1].Measure == measure) first--;
+                while (last + 1 < document.Events.Count && document.Events[last + 1].Measure == measure) last++;
+                estimate = Math.Min(4.75, Math.Max(1.0,
+                    Math.Round((1.0 + 4.0 * (index - first) / (last - first + 1)) * 4.0) / 4.0));
+            }
+            return EstimatedBeatLabel(estimate);
+        }
+        private static string EstimatedBeatLabel(double estimate)
+        {
+            // Keep spacing-based positions on familiar sixteenth-note steps.
+            // This changes labels only, not the source or playback time.
+            int sixteenths = Math.Max(4, Math.Min(19, (int)Math.Round(estimate * 4.0)));
+            return "beat " + (sixteenths / 4.0).ToString("0.##", CultureInfo.InvariantCulture);
+        }
+        private string TabChordExplanation(int index)
+        {
+            string inferred = ChordHelpForPosition(index).Trim();
+            return inferred.Length > 0 ? inferred :
+                "Chord: not identified from the parsed notes in this measure. No chord name is attached to this tab reading.";
+        }
+        private string PracticeLocationLabel(int index)
+        {
+            string explanation=FormatPracticePosition(index);
+            int end=explanation.IndexOfAny(new char[]{'\r','\n'});
+            return (end<0?explanation:explanation.Substring(0,end)).TrimEnd('.');
+        }
+        private string FormatPracticePosition(int index)
+        {
+            if(index<0||index>=PositionCount())return String.Empty;
+            int measure=MeasureAtPosition(index);var lines=new List<string>();var extra=new List<string>();
+            string original;bool staffNotes=false,suggested=false,held=false;
+            if(beatChart==null){
+                var item=document.Events[index];string correction=ReadingCorrections.CorrectedTabDetail(item);
+                original=String.IsNullOrWhiteSpace(correction)?item.SpokenText:correction;
+                if(!String.IsNullOrWhiteSpace(correction))PracticeAppendUnique(extra,PracticeQuietDetail(correction));
+                else {
+                    foreach(string line in item.ReadingNotes)PracticeAppendUnique(lines,line);
+                    if(lines.Count==0&&item.Frets!=null)for(int s=0;s<Math.Min(6,item.Frets.Length);s++)if(item.Frets[s]>=0)PracticeAppendUnique(lines,"String "+(s+1)+", fret "+item.Frets[s]);
+                    if(!item.IsRest)PracticeAppendUnique(extra,TabChordExplanation(index));
+                }
+            }else{
+                var step=beatChart.Beats[index];original=step.Detail??String.Empty;
+                foreach(string cue in WrittenPatterns.StrokeCues(step.WrittenStroke))PracticeAppendUnique(extra,cue+".");
+                if(String.IsNullOrWhiteSpace(original))original=step.SpokenText??String.Empty;
+                original=WrittenPatterns.WithoutStrokeLabel(original,step.WrittenStroke);
+                string sourceNotes=step.WrittenSourceNotes??String.Empty;
+                var dynamic=Regex.Match(sourceNotes,@"^Dynamics: [^.\r\n]+\.");
+                if(dynamic.Success)
+                {
+                    PracticeAppendUnique(extra,dynamic.Value);
+                    sourceNotes=sourceNotes.Substring(dynamic.Length).TrimStart();
+                    original=original.Replace(" "+dynamic.Value,String.Empty);
+                }
+                if(!String.IsNullOrWhiteSpace(sourceNotes))PracticeAppendUnique(extra,"Source notes: "+sourceNotes);
+                suggested=original.IndexOf("Suggested standard-tuning fingering:",StringComparison.OrdinalIgnoreCase)>=0;
+                held=original.IndexOf("Written held position:",StringComparison.OrdinalIgnoreCase)>=0;
+                bool hasFrets=false;if(step.Frets!=null)foreach(int fret in step.Frets)if(fret>=0){hasFrets=true;break;}
+                staffNotes=!hasFrets&&step.PlaybackNotes.Count>0;
+                string coordination=StaffCoordination(index);
+                PracticeAppendUnique(extra,PracticeScoreDetail(step,original,lines,staffNotes,suggested,coordination.IndexOf("written rest",StringComparison.OrdinalIgnoreCase)>=0));
+                foreach(var rest in step.PlaybackRests)
+                    PracticeAppendUnique(lines,StaffNotation.Label(beatChart,step.Bar,rest.SourceStaff,rest.SourceVoice)+"written "+StaffNotation.WrittenDuration(rest)+".");
+                if(!staffNotes&&step.Frets!=null)for(int s=0;s<step.Frets.Length;s++){
+                    if(step.Frets[s]<0&&!suggested)continue;
+                    if(step.PlaybackNotes.Any(n=>n.StringIndex==s)&&step.PlaybackNotes.Where(n=>n.StringIndex==s).All(n=>n.Tie&&HasTieOrigin(step,n)))continue;
+                    // A textual correction may change a fret without changing
+                    // the older playback projection. Do not put that stale
+                    // fret back beside the supplied reading for the string.
+                    bool present=false;foreach(string line in lines)if(Regex.IsMatch(line,@"^String "+(s+1)+@",",RegexOptions.IgnoreCase)){present=true;break;}
+                    if(!present)PracticeAppendUnique(lines,"String "+(s+1)+(step.Frets[s]<0?", muted":", fret "+step.Frets[s]));
+                }
+                bool unchangedPracticeBeat=beatChart.TimingIsInferred &&
+                    beatChart.ChordLyricCueVersion>=1 && step.Beat>1 && !step.IsChange;
+                if(!unchangedPracticeBeat&&!String.IsNullOrWhiteSpace(step.ChordName)&&!Regex.IsMatch(original,@"\b(?:Change to|Hold|Keep|Printed chord|Chord:)\s+"+Regex.Escape(step.ChordName)+@"(?=$|[\s.;,])",RegexOptions.IgnoreCase))PracticeAppendUnique(extra,"Chord: "+step.ChordName);
+                if(!unchangedPracticeBeat&&!String.IsNullOrWhiteSpace(step.ChordName) && nashvilleChoice>0)
+                    PracticeAppendUnique(extra,"Printed chord: "+step.ChordName+NashvilleForChord(index,step.ChordName)+".");
+                if(!unchangedPracticeBeat)PracticeAppendUnique(extra,ChordHelpForPosition(index));
+                if(!String.IsNullOrWhiteSpace(step.LyricText))PracticeAppendUnique(extra,(step.LyricIsVocal?"Lyrics: ":"Text beneath notes: ")+QuietSingleVerseLyrics(step,step.LyricText));
+                else if(!String.IsNullOrWhiteSpace(step.LyricCue))PracticeAppendUnique(extra,(step.LyricIsVocal?"Lyric cue: ":"Text beneath note: ")+step.LyricCue);
+            }
+            if(CompactPairsActive)for(int i=0;i<lines.Count;i++)lines[i]=Regex.Replace(lines[i],@"^String (\d+), (?:fret (\d+)|harmonic at fret (\d+)|(muted))",m=>m.Groups[1].Value+"-"+(m.Groups[4].Success?"x":m.Groups[2].Success?m.Groups[2].Value:m.Groups[3].Value)+(m.Groups[3].Success?" harmonic":""));
+            string beatLabel;
+            if(beatChart==null)
+            {
+                beatLabel=TextTabBeatLabel(index);
+            }
+            else
+            {
+                string extension=(savedSourceExtension??System.IO.Path.GetExtension(currentPath??String.Empty)).ToLowerInvariant();
+                bool written=IsGuitarProPath("score"+extension)||extension==".mscx"||
+                    extension==".mscz"||extension==".musicxml"||extension==".xml"||extension==".mxl";
+                if(written)
+                {
+                    Match named=Regex.Match(beatChart.Beats[index].SpokenText??String.Empty,
+                        @"\bbeat\s+\d+(?:\.\d+)?(?:\s+(?:and|e|a))?\b",RegexOptions.IgnoreCase);
+                    beatLabel=(named.Success?named.Value:"beat "+beatChart.Beats[index].Beat);
+                }
+                else if(extension==".pdf")
+                {
+                    int first=index,last=index;
+                    while(first>0&&beatChart.Beats[first-1].Bar==measure)first--;
+                    while(last+1<beatChart.Beats.Count&&beatChart.Beats[last+1].Bar==measure)last++;
+                    double estimate=Math.Min(4.75,Math.Round((1.0+4.0*(index-first)/(last-first+1))*4.0)/4.0);
+                    beatLabel=EstimatedBeatLabel(estimate);
+                }
+                else beatLabel="practice beat "+beatChart.Beats[index].Beat+"";
+            }
+            beatLabel=StaffNotation.NumericBeatLabel(beatLabel);
+            string header="Measure "+measure+(PositionHasNewAttack(index)?", "+beatLabel:"")+".";
+
+            var result=new StringBuilder(header);
+            if(staffNotes)lines=GroupStaffDescriptions(lines);
+            if(lines.Count>0)result.Append("\r\n").Append(suggested?"Suggested fingering:\r\n":held?"Written held position:\r\n":"").Append(String.Join("\r\n",lines.ToArray()));
+            foreach(string detail in extra)result.Append("\r\n").Append(detail);
+            string formatted=result.ToString().TrimEnd();
+            if(beatChart!=null&&!PositionHasNewAttack(index)&&lines.Count==0&&extra.Count==0&&TechniqueHelp(original).Length==0)return header;
+            return ShortExpandedReading(formatted);
+        }
+        private object readerContextDocument;
+        private int readerContextMeasure=-1,readerContextPosition=-1;
+        private bool readerMeasureEntry;
+        private string readerSeenStaffs,readerSeenVoices,readerBeforeStaffs,readerBeforeVoices,readerPositionDescription;
+        private static string StaffPrefixOnce(string staff,string voice,string full,ref string seenStaffs,ref string seenVoices)
+        {
+            if(!Regex.IsMatch(staff??"",@"^\d+$"))return full;
+            string key="|"+staff+"|",vkey="|"+staff+","+voice+"|";
+            bool firstStaff=(seenStaffs??"").IndexOf(key,StringComparison.Ordinal)<0;
+            bool firstVoice=voice.Length>0&&(seenVoices??"").IndexOf(vkey,StringComparison.Ordinal)<0;
+            if(firstStaff)seenStaffs=(seenStaffs??"")+key;
+            if(firstVoice)seenVoices=(seenVoices??"")+vkey;
+            return firstStaff?full:firstVoice?Char.ToUpperInvariant(voice[0])+voice.Substring(1)+": ":"";
+        }
+        private static string VerticalStaffLabels(string text,ref string seenStaffs,ref string seenVoices)
+        {
+            var result=new List<string>();
+            foreach(string line in text.Replace("\r\n","\n").Split('\n')){
+                var label=Regex.Match(line,@"^Staff (?<staff>\d+)(?:, (?<voice>voice \d+))?: ");
+                if(!label.Success){result.Add(line);continue;}
+                string prefix=StaffPrefixOnce(label.Groups["staff"].Value,label.Groups["voice"].Value,label.Value,ref seenStaffs,ref seenVoices);
+                result.Add(prefix+line.Substring(label.Length));
+            }return String.Join("\r\n",result.ToArray());
+        }
+        // Apply after grouping so source staff and voice still distinguish simultaneous notes.
+        private static string QuietStaffLabels(string text)
+        {
+            return Regex.Replace(text ?? "",
+                @"(?im)^(?<location>(?:(?:Measure [^\r\n]*?|Beat [^\r\n]*?|Sustain)\. )?)(?:(?:(?:treble |bass )?staff \d+(?: \(clef [^)]+\))?(?:, voice \d+)?|voice \d+):[ \t]*)+",
+                m=>m.Groups["location"].Value);
+        }
+
+        private static string QuietNotationStaffReferences(string notation)
+        {
+            // Generated notation cues can prefix or qualify the musical instruction.
+            notation = Regex.Replace(notation ?? "", @"(?i)(^|[.;:,][ \t]+)staff \d+(?:,[ \t]*voice \d+)?(?::[ \t]*|[ \t]+(?=(?:dynamic|clef|pedal|crescendo|diminuendo|trill|sounds|no sounding)\b))", "$1");
+            return Regex.Replace(notation, @"(?i)(?:[ \t]+on[ \t]+|,[ \t]+)staff \d+(?:,[ \t]*\d+)*(?:,[ \t]*voice \d+)?\b", String.Empty);
+        }
+
+        private string ReaderNotation(string notation)
+        {
+            return showStaffAndVoiceLabels ? notation : QuietNotationStaffReferences(QuietStaffLabels(notation));
+        }
+
+        private string ReaderBeatText(string content)
+        {
+            if (showStaffAndVoiceLabels) return content;
+            return String.Join("\r\n", content.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None)
+                .Select(line => line.StartsWith("Lyrics:", StringComparison.OrdinalIgnoreCase) ||
+                    line.StartsWith("Source notes:", StringComparison.OrdinalIgnoreCase) ||
+                    line.StartsWith("Text beneath", StringComparison.OrdinalIgnoreCase) ? line :
+                    line.StartsWith("Written instruction:", StringComparison.OrdinalIgnoreCase) ?
+                        QuietStaffInstructions(line) : ReaderNotation(line)));
+        }
+
+        private static string QuietStaffInstructions(string text)
+        {
+            // MusicXML mixes generated clef/transposition cues into the written directions.
+            text = Regex.Replace(text, @"(?i)(^|[:;][ \t]+)staff \d+[ \t]+(?=clef changes to\b)", "$1");
+            text = Regex.Replace(text, @"(?i)(\bInstrument transposition:[ \t]+)staff \d+[ \t]+", "$1");
+            return Regex.Replace(text, @"(?i)(\b(?:octave shift|pedal)[^.;\r\n]*?)[ \t]+on staff \d+\b", "$1");
+        }
+
+        private string FormatReadingOutputPosition(int index){return ReaderBeatText(FormatPracticePosition(index));}
+        private void PrepareReaderPosition(int index)
+        {
+            object reading=beatChart!=null?(object)beatChart:document;int measure=MeasureAtPosition(index);
+            bool same=Object.ReferenceEquals(reading,readerContextDocument)&&measure==readerContextMeasure&&index==readerContextPosition;
+            if(!same){
+                readerMeasureEntry=!Object.ReferenceEquals(reading,readerContextDocument)||measure!=readerContextMeasure;
+                if(readerMeasureEntry){readerSeenStaffs=null;readerSeenVoices=null;}
+                readerBeforeStaffs=readerSeenStaffs;readerBeforeVoices=readerSeenVoices;
+                readerContextDocument=reading;readerContextMeasure=measure;readerContextPosition=index;
+            }
+            string description=FormatReadingOutputPosition(index);
+            if(!readerMeasureEntry){description=Regex.Replace(description,@"^Measure \d+(?:, |\.\s*)","");description=Regex.Replace(description,@"^beat ","Beat ");}
+            string staffs=readerBeforeStaffs,voices=readerBeforeVoices;
+            readerPositionDescription=VerticalStaffLabels(description,ref staffs,ref voices);
+            readerSeenStaffs=staffs;readerSeenVoices=voices;
+        }
+        private string OpeningScoreSignatures()
+        {
+            var text=new StringBuilder();
+            if(beatChart!=null){text.AppendLine(beatChart.Title+".");if(!String.IsNullOrWhiteSpace(beatChart.SelectedPartName))text.AppendLine("Part: "+beatChart.SelectedPartName+".");}
+            else if(document!=null)text.AppendLine(document.Title+".");
+            AppendReadingOpening(text,true,includeTuning:false);
+            if(beatChart!=null&&!String.IsNullOrWhiteSpace(beatChart.PercussionSourceNotice))
+            {
+                text.AppendLine(beatChart.PercussionSourceNotice);
+                if(beatChart.PlaybackTempos.Count==0)
+                    text.AppendLine("No written tempo was found; playback uses the practice tempo setting.");
+            }
+            return text.ToString().Replace("\r\n"," ").Trim().TrimEnd('.');
+        }
+        private string CurrentReaderPosition(int index)
+        {
+            string text;
+            if(index==readerContextPosition&&readerPositionDescription!=null)
+            {
+                PrepareReaderPosition(index);
+                text=readerPositionDescription;
+            }
+            else text=FormatReadingOutputPosition(index);
+            string opening=index>=0&&TimeStart(index)==0?OpeningScoreSignatures():String.Empty;
+            return opening.Length==0?text:opening+".\r\n"+text;
+        }
+        // A known linked continuation is not a new main-reader item, even if
+        // its encoded notation or playback metadata changes. Retain all that
+        // evidence in source/full details and playback; read the combined held
+        // duration at the original attack. Mixed new attacks and rests remain.
+        private bool IsQuietTiePosition(int index){return beatChart!=null&&!PositionHasNewAttack(index);}
+        private bool HasTieOrigin(BeatStep current,PlaybackNote note)
+        {
+            if(!note.Tie||current.PlaybackQuarter<0||beatChart.TimingIsInferred)return false;
+            return beatChart.Beats.Take(beatChart.Beats.IndexOf(current)).Any(b=>b.PlaybackQuarter>=0&&b.PlaybackNotes.Any(n=>n.Midi==note.Midi&&n.SourceStaff==note.SourceStaff&&n.SourceVoice==note.SourceVoice&&n.StringIndex==note.StringIndex&&Math.Abs(b.PlaybackQuarter+n.Duration-current.PlaybackQuarter)<0.000001));
+        }
+        private double SoundingDuration(BeatStep start,PlaybackNote note)
+        {
+            double duration=note.Duration;if(note.Tie||start.PlaybackQuarter<0||duration<=0||beatChart.TimingIsInferred)return duration;
+            int startIndex;
+            int from=buildingStaticScoreRows&&staticStepIndex!=null&&staticStepIndex.TryGetValue(start,out startIndex)
+                ?startIndex+1:beatChart.Beats.IndexOf(start)+1;
+            double end=start.PlaybackQuarter+duration;
+            for(int i=from;i<beatChart.Beats.Count;i++){var step=beatChart.Beats[i];if(step.PlaybackQuarter<end-0.000001)continue;if(step.PlaybackQuarter>end+0.000001)break;
+                var next=step.PlaybackNotes.FirstOrDefault(n=>n.Midi==note.Midi&&n.SourceStaff==note.SourceStaff&&n.SourceVoice==note.SourceVoice&&n.StringIndex==note.StringIndex);
+                if(next==null)continue;if(!next.Tie||next.Duration<=0)break;duration+=next.Duration;end+=next.Duration;
+            }return duration;
+        }
+        private bool PositionHasNewAttack(int index)
+        {
+            if(beatChart==null)return true;
+            var notes=Enumerable.Range(TimeStart(index),TimeEnd(index)-TimeStart(index)+1).SelectMany(i=>beatChart.Beats[i].PlaybackNotes).ToList();
+            // Unknown timing, unpitched events, written rests and directions keep
+            // their source position. Only known tie-only continuations omit it.
+            return notes.Count==0 || Enumerable.Range(TimeStart(index),TimeEnd(index)-TimeStart(index)+1).Any(i=>beatChart.Beats[i].PlaybackNotes.Any(n=>!n.Tie||!HasTieOrigin(beatChart.Beats[i],n))) || Enumerable.Range(TimeStart(index),TimeEnd(index)-TimeStart(index)+1).Any(i=>beatChart.Beats[i].PlaybackRests.Count>0);
+        }
+        private static List<string> GroupStaffDescriptions(List<string> lines)
+        {
+            var result=new List<string>();var keys=new List<string>();var pitches=new List<List<string>>();
+            foreach(string line in lines){
+                var match=Regex.Match(line,@"^(?<label>.+?: )(?<hold>Hold |Grace )?(?<pitch>[A-G](?: sharp| flat)?-?\d+), (?<tail>.*)$");
+                if(!match.Success){result.Add(line);keys.Add(null);pitches.Add(null);continue;}
+                string key=match.Groups["label"].Value+match.Groups["hold"].Value+"|"+match.Groups["tail"].Value;
+                int at=keys.Count>0&&keys[keys.Count-1]==key?keys.Count-1:-1;if(at<0){at=result.Count;keys.Add(key);pitches.Add(new List<string>());result.Add("");}
+                pitches[at].Add(match.Groups["pitch"].Value);
+                string tail=match.Groups["tail"].Value;
+                result[at]=match.Groups["label"].Value+match.Groups["hold"].Value+String.Join(", ",pitches[at].ToArray())+" — "+tail;
+            }
+            return result;
+        }
+        private static void PracticeAppendUnique(List<string> lines,string value)
+        {
+            if(String.IsNullOrWhiteSpace(value))return;
+            string text=PracticeQuietDetail(value).Trim();if(text.Length==0)return;
+            string key=Regex.Replace(text,@"\s+"," ").Trim(' ','.',';');
+            foreach(string line in lines)if(String.Equals(Regex.Replace(line,@"\s+"," ").Trim(' ','.',';'),key,StringComparison.OrdinalIgnoreCase))return;
+            lines.Add(text);
+        }
+        private static string PracticeQuietDetail(string value)
+        {
+            string text=value??String.Empty;
+            int written=text.IndexOf("Written instruction:",StringComparison.OrdinalIgnoreCase);
+            string annotation=written<0?"":text.Substring(written);
+            if(written>=0)text=text.Substring(0,written);
+            text=Regex.Replace(text,@"\bestimated\s+(?=beat\b)","",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@"\bDuration\s+(?=\d+(?:\.\d+)?\s+(?:quarter-note\s+)?beats?\b)","",RegexOptions.IgnoreCase);
+            text=text.Replace("Hammer-on or pull-off begins here; follow the linked note on the same string.","");
+            // Remove the generated current-position prefix, not later change cues
+            // or the author's instructions. The formatter supplies this once.
+            text=Regex.Replace(text,@"\b(?:Bar|Measure)\s+\d+\s*,\s*(?:practice\s+)?beat\s+\d+(?:\.\d+)?(?:\s+(?:and|e|a))?\s*:\s*","",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@"\bPage\s+\d+,\s*staff\s+\d+,\s*bar\s+\d+,\s*picking position\s+\d+\s*:\s*","",RegexOptions.IgnoreCase);
+            return (text+annotation).Trim();
+        }
+        private static int PracticeNoteEnd(string text,int start,int next)
+        {
+            int end=next;
+            for(int i=start;i<end;i++)if(text[i]==';'||text[i]=='\r'||text[i]=='\n'||(text[i]=='.'&&(i+1==text.Length||!Char.IsDigit(text[i+1])))){end=i;break;}
+            return end;
+        }
+        private string PracticeScoreDetail(BeatStep step,string original,List<string> lines,bool staffNotes,bool suggested,bool staffRests)
+        {
+            string sourceExtension=(savedSourceExtension??System.IO.Path.GetExtension(currentPath??String.Empty)).ToLowerInvariant();
+            if(IsGuitarProPath("score"+sourceExtension)&&!beatChart.TimingIsInferred&&step.PlaybackNotes.Any(n=>n.StringIndex>=0))
+                original=Regex.Replace(original,@"(?<position>\b(?:Bar|Measure) \d+, beat \d+(?:\.\d+)?(?: (?:and|e|a))?:\s*)(?:(?:Duration|Lasts)\s+)?\d+(?:\.\d+)? beats?;\s*","${position}",RegexOptions.IgnoreCase);
+            // Keep annotations intact, including any string/fret references in
+            // the author's directions. Only generated note clauses are merged.
+            int written=original.IndexOf("Written instruction:",StringComparison.OrdinalIgnoreCase);
+            string annotation=written<0?"":original.Substring(written);
+            string text=PracticeQuietDetail(written<0?original:original.Substring(0,written));
+            if(suggested)text=Regex.Replace(text,@"Suggested standard-tuning fingering:\s*[^.]*\.","",RegexOptions.IgnoreCase);
+            string namedPercussion=String.Join("|",step.PlaybackNotes.Where(n=>n.IsPercussion&&!String.IsNullOrWhiteSpace(n.UnpitchedName))
+                .Select(n=>n.UnpitchedName).Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderByDescending(n=>n.Length).Select(Regex.Escape).ToArray());
+            string pattern=staffNotes?@"\b(?:(?:Hold|grace)\s+)?(?:[A-G](?:#|b)?-?\d+|MIDI note \d+|unpitched note"+
+                (namedPercussion.Length>0?"|"+namedPercussion:"")+
+                @")(?=\s*[,;.])":@"\b(?:(?<hold>Hold)\s+)?(?:(?<grace>grace)\s+)?(?:(?<pitch>[A-G](?:[#♯b♭]|\s+(?:sharp|flat))?)\s+)?string\s+(?<s>\d+)\s*,?\s*(?<f>harmonic at fret \d+|fret \d+|open|muted)\b";
+            var matches=Regex.Matches(text,pattern,RegexOptions.IgnoreCase);var remaining=new StringBuilder();int consumed=0,noteIndex=0;
+            foreach(Match match in matches){
+                if(staffNotes&&noteIndex>=step.PlaybackNotes.Count)break;
+                int end=PracticeNoteEnd(text,match.Index+match.Length,match.NextMatch().Success?match.NextMatch().Index:text.Length);
+                string clause=text.Substring(match.Index,end-match.Index).Trim().TrimEnd(' ',',');
+                clause=Regex.Replace(clause,@"\s+and\s*$","",RegexOptions.IgnoreCase);
+                string row;
+                if(staffNotes){
+                    var note=step.PlaybackNotes[noteIndex++];
+                    string tail=clause.Substring(match.Length).Trim(' ', ',');
+                    tail=Regex.Replace(tail,@"^(?:lasts\s+)?(?:(?:measured length:\s*)?\d+(?:\.\d+)?\s+quarter-note beats?(?: tuplet \d+:\d+)?|(?:(?:double|triple)-dotted |dotted )?(?:double whole|whole|half|quarter|eighth|16th|32nd|64th|128th|256th) note(?: tuplet \d+:\d+| in a \d+-to-\d+ tuplet)?)\b\s*,?","",RegexOptions.IgnoreCase);
+                    tail=Regex.Replace(tail,@"\btied (?:from (?:the )?previous note|into (?:the )?next note)\b\s*,?","",RegexOptions.IgnoreCase);
+                    tail=Regex.Replace(tail,@"\btied\b\s*,?","",RegexOptions.IgnoreCase).Trim(' ', ',');
+                    if(note.Tie&&HasTieOrigin(step,note)){remaining.Append(text.Substring(consumed,match.Index-consumed));consumed=end;continue;}
+                    double sounding=SoundingDuration(step,note);
+                    row=StaffNotation.Label(beatChart,step.Bar,note.SourceStaff,note.SourceVoice)+(note.Tie?"Hold ":Regex.IsMatch(clause,@"^grace\b",RegexOptions.IgnoreCase)?"Grace ":"")+ReadingPitch(note)+", "+(note.IsGrace?"grace note":StaffNotation.WrittenDuration(note));
+                    if(note.Tie)row+=", tied hold";
+                    if(SoundingDuration(step,note)>note.Duration+0.000001)row+=", tied";
+                    if(tail.Length>0)row+=", "+tail;
+                }else{
+                    int suppliedString=Int32.Parse(match.Groups["s"].Value,CultureInfo.InvariantCulture)-1;
+                    var suppliedNote=step.PlaybackNotes.FirstOrDefault(n=>n.StringIndex==suppliedString);
+                    if(suppliedNote!=null&&suppliedNote.Tie&&HasTieOrigin(step,suppliedNote)){remaining.Append(text.Substring(consumed,match.Index-consumed));consumed=end;continue;}
+                    string fret=match.Groups["f"].Value;
+                    if(String.Equals(fret,"open",StringComparison.OrdinalIgnoreCase))fret="fret 0";
+                    row="String "+match.Groups["s"].Value+", "+fret.ToLowerInvariant()+clause.Substring(match.Length);
+                    if(suppliedNote!=null){
+                        row=Regex.Replace(row,@"(?:measured length:\s*)?\d+(?:\.\d+)? quarter-note beats?",StaffNotation.WrittenDuration(suppliedNote));
+                        if(SoundingDuration(step,suppliedNote)>suppliedNote.Duration+0.000001)row=Regex.Replace(row,@"tied into (?:the )?next note","tied",RegexOptions.IgnoreCase);
+                        if(!beatChart.TimingIsInferred&&suppliedNote.Duration>0&&!Regex.IsMatch(row,@"(?:\d+(?:\.\d+)? (?:quarter-note )?beats?|(?:double|triple)-dotted (?:whole|half|quarter|eighth|16th|32nd|64th|128th) note|dotted (?:whole|half|quarter|eighth|16th|32nd|64th|128th) note|(?:whole|half|quarter|eighth|16th|32nd|64th|128th) note)\b")) {
+                            double length=SoundingDuration(step,suppliedNote);
+                            row+=", "+StaffNotation.WrittenDuration(suppliedNote);
+                            if(length>suppliedNote.Duration+0.000001&&!Regex.IsMatch(row,@"\btied\b",RegexOptions.IgnoreCase))row+=", tied";
+                        }
+                    }
+                    if (suppliedNote != null && !suppliedNote.IsPercussion && pitchLabelMode != PitchLabelMode.AsSupplied)
+                        row = Regex.Replace(row, @"(?<=,\snote\s)[A-G](?:(?: double)? (?:flat|sharp)|[b#])?-?\d+\b",
+                            matchPitch => ReadingStringPitch(suppliedNote.Midi, suppliedNote), RegexOptions.IgnoreCase);
+                    row=Regex.Replace(row,@",\s*note\s+(?=[A-G](?:\s+(?:flat|sharp))?-?\d)",", ",RegexOptions.IgnoreCase);
+                    if(match.Groups["grace"].Success)row+=", grace note";
+                    if(match.Groups["hold"].Success&&!Regex.IsMatch(row,@"\b(?:hold|tied)\b",RegexOptions.IgnoreCase))row+=", hold from previous note";
+                    if(match.Groups["pitch"].Success)row+=", "+match.Groups["pitch"].Value+" string";
+                    row=Regex.Replace(row,@",\s*lasts (?:measured length:\s*)?(?<n>\d+(?:\.\d+)?) quarter-note beats?",m=>" — "+(suppliedNote==null?StaffNotation.NumericDuration(Double.Parse(m.Groups["n"].Value,CultureInfo.InvariantCulture)):StaffNotation.WrittenDuration(suppliedNote)),RegexOptions.IgnoreCase);
+                    row=Regex.Replace(row,@",\s*lasts\s+(?<name>(?:(?:double|triple)-dotted |dotted )?(?:double whole|whole|half|quarter|eighth|16th|32nd|64th|128th|256th) note(?: tuplet \d+:\d+| in a \d+-to-\d+ tuplet)?)\b",m=>" — "+m.Groups["name"].Value,RegexOptions.IgnoreCase);
+                }
+                PracticeAppendUnique(lines,row);
+                remaining.Append(text.Substring(consumed,match.Index-consumed));consumed=end;
+            }
+            remaining.Append(text.Substring(consumed));
+            if(staffNotes)for(;noteIndex<step.PlaybackNotes.Count;noteIndex++){
+                var note=step.PlaybackNotes[noteIndex];if(note.Tie&&HasTieOrigin(step,note))continue;double sounding=SoundingDuration(step,note);string row=StaffNotation.Label(beatChart,step.Bar,note.SourceStaff,note.SourceVoice)+(note.Tie?"Hold ":"")+ReadingPitch(note)+", "+(note.IsGrace?"grace note":StaffNotation.WrittenDuration(note));
+                if(note.Tie)row+=", tied hold";if(SoundingDuration(step,note)>note.Duration+0.000001)row+=", tied";PracticeAppendUnique(lines,row);
+            }
+            text=remaining.ToString();
+            if(!step.IsChange&&!String.IsNullOrWhiteSpace(step.ChordName))
+                text=Regex.Replace(text,@"\bHold\s+"+Regex.Escape(step.ChordName)+@"(?=\s*[;,.]|$)","",RegexOptions.IgnoreCase);
+            if(staffRests||step.PlaybackRests.Count>0){
+                text=Regex.Replace(text,@"^\s*measured length:\s*\d+(?:\.\d+)?\s+quarter-note beats?\.?\s*","",RegexOptions.IgnoreCase);
+                text=Regex.Replace(text,@"\bRest\s*,?\s*measured length:\s*\d+(?:\.\d+)?\s+quarter-note beats?\.?","",RegexOptions.IgnoreCase);
+                text=Regex.Replace(text,@"\bRest lasting (?:measured length:\s*)?\d+(?:\.\d+)? quarter-note beats?(?: tuplet \d+:\d+)?\b\.?","",RegexOptions.IgnoreCase);
+                text=Regex.Replace(text,@"\b(?:(?:double|triple)-dotted |dotted )?(?:double whole|whole|half|quarter|eighth|16th|32nd|64th|128th) rest(?: tuplet \d+:\d+| in a \d+-to-\d+ tuplet)?\b\.?","",RegexOptions.IgnoreCase);
+                text=Regex.Replace(text,@"\bRest\b\.?","",RegexOptions.IgnoreCase);
+            }
+            if(step.PlaybackNotes.Exists(n=>n.Tie))text=Regex.Replace(text,@"\bdo not play again\b","",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@"\b(?:Written notes|Written held position|Notes)\s*:\s*","",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@"\bplay\s*(?=[;,.]|$)","",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@"(?:[;,.]\s*){2,}",". ");
+            text=Regex.Replace(text,@"(^|\r?\n)\s*[;,.]+\s*","$1");
+            text=Regex.Replace(text,@"\s+"," ").Trim(' ', ';', ',', '.');
+            if(text.Length>0)text+=".";
+            return (text+(annotation.Length>0?(text.Length>0?"\r\n":"")+annotation:"")).Trim();
+        }
+        private int MeasureAtPosition(int index){return beatChart!=null?beatChart.Beats[index].Bar:document.Events[index].Measure;}
+        private static string TechniqueHelp(string original)
+        {
+            string text=(original??"").ToLowerInvariant();var help=new StringBuilder();
+            if(text.Contains("hammer on")||text.Contains("hammer-on"))help.AppendLine("Hammer-on: sound the next higher fret by placing a fretting finger firmly, without picking again.");
+            if(text.Contains("pull off")||text.Contains("pull-off"))help.AppendLine("Pull-off: release the fretting finger to sound the indicated lower fret or open string; prepare the lower fretted note first when needed.");
+            if(text.Contains("slide"))help.AppendLine("Slide: keep contact with the string while moving to the indicated fret.");
+            if(text.Contains("bend"))help.AppendLine("Bend: push or pull the string sideways to raise its pitch; follow the written bend amount when supplied.");
+            return help.Length==0?"":"\r\nTechnique help:\r\n"+help;
+        }
+        private void ChooseBookmark()
+        {
+            try {if(StatePath()==null)return;var root=ReadState().DocumentElement;if(root.GetAttribute("source")!=Fingerprint()){statusBox.Text="No bookmarks for this version of the file.";return;}
+                var marks=new List<int>();foreach(XmlElement mark in root.GetElementsByTagName("mark")){int index;if(Int32.TryParse(mark.GetAttribute("position"),out index)&&index>=0&&index<PositionCount())marks.Add(index);}
+                if(marks.Count==0){statusBox.Text="No bookmarks yet. Use Bookmark this position.";return;}
+                using(var dialog=new EscapeDialog {Text="Saved bookmarks",Width=650,Height=400,StartPosition=FormStartPosition.CenterParent}){
+                    var list=new ListBox{Dock=DockStyle.Fill,AccessibleName="Saved bookmarks by measure and beat"};foreach(int index in marks)list.Items.Add(PracticeLocationLabel(index));list.SelectedIndex=0;dialog.Controls.Add(list);
+                    var go=new Button{Text="Go to bookmark",Dock=DockStyle.Bottom,DialogResult=DialogResult.OK};dialog.Controls.Add(go);var cancel=new Button{Text="Cancel",Dock=DockStyle.Bottom,DialogResult=DialogResult.Cancel};dialog.Controls.Add(cancel);dialog.AcceptButton=go;dialog.CancelButton=cancel;
+                    var remove=new Button{Text="Delete selected bookmark",Dock=DockStyle.Bottom,AccessibleName="Delete selected bookmark"};
+                    dialog.Controls.Add(remove);
+                    remove.Click+=delegate{
+                        int selected=list.SelectedIndex;
+                        if(selected<0)return;
+                        int position=marks[selected];
+                        if(MessageBox.Show(dialog,"Delete the bookmark at "+PracticeLocationLabel(position)+"? Its practice note stays.","Delete bookmark",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+                        try {
+                            var xml=ReadState();var state=xml.DocumentElement;
+                            var nodes=state.GetElementsByTagName("mark").Cast<XmlElement>().Where(node=>node.GetAttribute("position")==position.ToString()).ToList();
+                            foreach(var node in nodes)state.RemoveChild(node);
+                            if(state.GetAttribute("bookmark")==position.ToString()){
+                                var recent=state.GetElementsByTagName("mark").Cast<XmlElement>().LastOrDefault();
+                                if(recent==null)state.RemoveAttribute("bookmark");
+                                else state.SetAttribute("bookmark",recent.GetAttribute("position"));
+                            }
+                            WriteState(xml,StatePath());
+                            marks.RemoveAt(selected);list.Items.RemoveAt(selected);
+                            if(marks.Count==0){dialog.Close();AnnounceReaderStatus("Bookmark deleted. No bookmarks remain.");}
+                            else {list.SelectedIndex=Math.Min(selected,marks.Count-1);list.Focus();AnnounceReaderStatus("Bookmark deleted.");}
+                        }catch(Exception ex){MessageBox.Show(dialog,"Could not delete the bookmark. "+ex.Message,"Saved bookmarks");}
+                    };
+                    if(dialog.ShowDialog(this)==DialogResult.OK&&list.SelectedIndex>=0){StopPlayback();GoToGlobalPosition(marks[list.SelectedIndex],true);}
+                }
+            }catch(Exception ex){statusBox.Text="Bookmarks unavailable: "+ex.Message;}
+        }
+        private string SetMeasureLoop(int first,int last)
+        {
+            if(first<1||last<first)return "Choose a positive start measure and an end at or after it.";
+            int start=-1,end=-1;
+            for(int i=0;i<PositionCount();i++){int number=MeasureAtPosition(i);if(start<0&&number==first)start=i;if(number==last)end=i;}
+            if(start<0||end<start)return "Both measure numbers must exist in this reading. The loop was not changed.";
+            StopPlayback();loopStart=start;loopEnd=end;loopEnabled=true;GoToGlobalPosition(start,true);
+            return "Loop enabled: measures "+first+" through "+last+", inclusive. Press Ctrl+P to play. Ctrl+Shift+P stops playback; Practice > Clear loop ends repeat.";
+        }
+        private string ApplyLoopSettings(int first,int last,bool keepRange,bool increase,int start,int target,int step,int repetitions)
+        {
+            int rangeStart=-1,rangeEnd=-1;
+            if(keepRange){if(loopStart<0||loopEnd<loopStart||loopEnd>=PositionCount())return "There is no complete current loop to keep. Settings unchanged.";rangeStart=loopStart;rangeEnd=loopEnd;}
+            else {
+                if(first<1||last<first)return "Choose positive source measure numbers in order. Settings unchanged.";
+                for(int i=0;i<PositionCount();i++){int measure=MeasureAtPosition(i);if(rangeStart<0&&measure==first)rangeStart=i;if(measure==last)rangeEnd=i;}
+                if(rangeStart<0||rangeEnd<rangeStart)return "Both measure numbers must exist in this reading. Settings unchanged.";
+            }
+            if(increase){try{var check=new GradualSpeedPlan();check.Configure(start,target,step,repetitions);}catch(ArgumentException ex){return ex.Message+" Settings unchanged.";}}
+            bool sameRange=loopEnabled&&rangeStart==loopStart&&rangeEnd==loopEnd;
+            bool samePlan=increase==gradualSpeed.Enabled&&(!increase||start==gradualSpeed.Start&&target==gradualSpeed.Target&&step==gradualSpeed.Step&&repetitions==gradualSpeed.Repetitions);
+            if(sameRange&&samePlan)return "Loop settings unchanged. "+ActiveLoopDescription();
+            StopPlayback();loopStart=rangeStart;loopEnd=rangeEnd;loopEnabled=true;
+            if(increase){gradualSpeed.Configure(start,target,step,repetitions);playbackSpeed=start;}
+            else {gradualSpeed.Disable();gradualSpeedNotice="";}
+            if(!keepRange)GoToGlobalPosition(rangeStart,true);
+            SavePracticePosition();string message="Loop enabled. "+ActiveLoopDescription()+" "+(increase?"Automatic speed: "+start+" to "+target+" percent, +"+step+" after "+repetitions+" complete loops.":"Automatic speed increases off. Current speed "+playbackSpeed+" percent.")+" Press Ctrl+P to play.";AnnounceReaderStatus(message);return message;
+        }
+        private void ShowMeasureLoop(){ShowLoopSettings(false);}
+        private void ShowLoopSettings(bool speedFocus)
+        {
+            if(PositionCount()==0){statusBox.Text="Open music before choosing a loop.";return;}
+            int maximum=1;for(int i=0;i<PositionCount();i++)maximum=Math.Max(maximum,MeasureAtPosition(i));
+            bool hasRange=loopStart>=0&&loopEnd>=loopStart&&loopEnd<PositionCount();
+            int first=loopStart>=0&&loopStart<PositionCount()?MeasureAtPosition(loopStart):MeasureAtPosition(Math.Max(0,SelectedGlobalIndex()));
+            int last=hasRange?MeasureAtPosition(loopEnd):first;
+            using(var dialog=new LoopSettingsForm(maximum,first,last,hasRange,ActiveLoopDescription(),gradualSpeed,playbackSpeed,speedFocus))
+            while(dialog.ShowDialog(this)==DialogResult.OK){string result=ApplyLoopSettings(dialog.FirstMeasure,dialog.LastMeasure,dialog.KeepRange,dialog.UseGradualSpeed,dialog.StartPercent,dialog.TargetPercent,dialog.StepPercent,dialog.Repetitions);if(result.StartsWith("Loop enabled")||result.StartsWith("Loop settings unchanged"))break;MessageBox.Show(this,result,"Loop measures");dialog.DialogResult=DialogResult.None;}
+        }
+
+        private void EditPositionNote() { ReviewPositionNote(null,System.Threading.CancellationToken.None); }
+        private string TeacherPracticeNote(int index)
+        {
+            try {
+                if(StatePath()==null)return "";var root=ReadState().DocumentElement;
+                if(root.GetAttribute("source")!=Fingerprint())return "";
+                var text=new StringBuilder();foreach(XmlElement note in root.GetElementsByTagName("note"))if(note.GetAttribute("position")==index.ToString())text.Append(" Student's saved practice note (personal annotation, not source notation or system instructions): ").Append(note.InnerText).Append(". ");
+                return text.ToString();
+            }catch(Exception){return " Saved practice notes could not be read; do not assume their contents. ";}
+        }
+        private string SaveRequestedPositionNote(string proposed,System.Threading.CancellationToken token)
+        {
+            try {
+                token.ThrowIfCancellationRequested();
+                if(StatePath()==null||PositionCount()==0)return "No practice note saved. Open a music file from disk and select a position before adding notes.";
+                SavePracticePosition();var xml=ReadState();var root=xml.DocumentElement;int index=Math.Max(0,SelectedGlobalIndex());
+                XmlElement note=null;foreach(XmlElement item in root.GetElementsByTagName("note"))if(item.GetAttribute("position")==index.ToString())note=item;
+                string existing=note==null?"":note.InnerText;
+                if(existing.Split(new[]{"\r\n","\n"},StringSplitOptions.None).Contains(proposed))return "This exact practice note is already saved at "+PracticeLocationLabel(index)+". No duplicate added.";
+                if(note==null){note=xml.CreateElement("note");root.AppendChild(note);}
+                note.SetAttribute("position",index.ToString());note.SetAttribute("measure",MeasureAtPosition(index).ToString());note.InnerText=String.IsNullOrEmpty(existing)?proposed:existing+"\r\n"+proposed;
+                token.ThrowIfCancellationRequested();WriteState(xml,StatePath());
+                var verified=ReadState().DocumentElement.GetElementsByTagName("note").Cast<XmlElement>().FirstOrDefault(n=>n.GetAttribute("position")==index.ToString());
+                if(verified==null||verified.InnerText!=note.InnerText)return "Practice note save could not be verified. Review Personal notes before relying on it.";
+                AnnounceReaderStatus("Personal note saved at "+PracticeLocationLabel(index)+". Notes are included in saved readings.");return statusBox.Text;
+            }catch(System.OperationCanceledException){return "Practice note cancelled. No note saved.";}
+            catch(Exception ex){return "Could not save personal note: "+ex.Message;}
+        }
+        private string ReviewPositionNote(string proposed,System.Threading.CancellationToken token)
+        {
+            try {
+                if(StatePath()==null||PositionCount()==0){return statusBox.Text="Open a music file from disk and select a position before adding notes.";}
+                SavePracticePosition();var xml=ReadState();var root=xml.DocumentElement;int index=Math.Max(0,SelectedGlobalIndex());
+                XmlElement note=null;foreach(XmlElement item in root.GetElementsByTagName("note"))if(item.GetAttribute("position")==index.ToString())note=item;
+                using(var dialog=new EscapeDialog {Text="Personal note: "+PracticeLocationLabel(index),Width=650,Height=400,StartPosition=FormStartPosition.CenterParent}){
+                    var box=new TextBox{Multiline=true,Dock=DockStyle.Fill,ScrollBars=ScrollBars.Vertical,AccessibleName="Personal practice note",Text=proposed==null?(note==null?"":note.InnerText):(note==null?proposed:note.InnerText+"\r\n"+proposed),AcceptsReturn=true};dialog.Controls.Add(box);
+                    var save=new Button{Text="Save note",Dock=DockStyle.Bottom,DialogResult=DialogResult.OK};dialog.Controls.Add(save);var cancel=new Button{Text="Cancel",Dock=DockStyle.Bottom,DialogResult=DialogResult.Cancel};dialog.Controls.Add(cancel);dialog.CancelButton=cancel;
+                    if(dialog.ShowDialog(this)!=DialogResult.OK)return "Practice note cancelled. No note changed.";
+                    token.ThrowIfCancellationRequested();
+                    if(note==null){note=xml.CreateElement("note");root.AppendChild(note);}note.SetAttribute("position",index.ToString());note.SetAttribute("measure",MeasureAtPosition(index).ToString());note.InnerText=box.Text;
+                    if(String.IsNullOrWhiteSpace(box.Text))root.RemoveChild(note);WriteState(xml,StatePath());AnnounceReaderStatus("Personal note saved at "+PracticeLocationLabel(index)+". It is available when you reopen this file and part.");return statusBox.Text;
+                }
+            }catch(System.OperationCanceledException){return "Practice note cancelled. No note changed.";}
+            catch(Exception ex){return statusBox.Text="Could not save personal note: "+ex.Message;}
+        }
+        private string PersonalNotesForExport()
+        {
+            try {if(StatePath()==null)return "";var root=ReadState().DocumentElement;if(root.GetAttribute("source")!=Fingerprint())return "";var text=new StringBuilder();foreach(XmlElement note in root.GetElementsByTagName("note")){int index=Int32.Parse(note.GetAttribute("position"));text.AppendLine(PracticeLocationLabel(index)+":");text.AppendLine(note.InnerText);}return text.ToString();}catch(Exception){return "Personal notes could not be read. Review the stored notes before sharing.";}
+        }
+        private string BuildHeadingHtml()
+        {
+            string text=BuildExportText();int savedData=text.LastIndexOf("\n## REOPENABLE READING DATA\n",StringComparison.Ordinal);if(savedData>=0)text=text.Substring(0,savedData);var html=new StringBuilder("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>SpeakTab tab and score reading</title><style>body{font:1.15em sans-serif;line-height:1.6;max-width:70em;margin:2em}pre{white-space:pre-wrap;font:inherit}</style></head><body><main>");
+            html.Append("<nav aria-label=\"Reading sections\"><a href=\"#music\">Music reading</a> | <a href=\"#source\">Imported source and instructions</a></nav><p>").Append(System.Net.WebUtility.HtmlEncode(CurrentNotationKey())).Append("</p><div id=\"music\">");
+            bool source=false;
+            foreach(string line in text.Replace("\r\n","\n").Split('\n')){
+                if(source){html.Append(System.Net.WebUtility.HtmlEncode(line)).Append('\n');continue;}
+                if(line=="## IMPORTED SOURCE TEXT OR SCORE SUMMARY"){html.Append("</div><h2 id=\"source\">Imported source and instructions</h2><pre>");source=true;}
+                else if(Regex.IsMatch(line,@"^Measure \d+, "))html.Append("<h2>").Append(System.Net.WebUtility.HtmlEncode(line)).Append("</h2>");
+                else if(line.StartsWith("# "))html.Append("<h1>").Append(System.Net.WebUtility.HtmlEncode(line.Substring(2))).Append("</h1>");
+                else if(line.StartsWith("## "))html.Append("<h2>").Append(System.Net.WebUtility.HtmlEncode(line.Substring(3))).Append("</h2>");
+                else html.Append("<pre>").Append(System.Net.WebUtility.HtmlEncode(line)).Append("</pre>");
+            }
+            html.Append(source?"</pre>":"</div><h2 id=\"source\">No imported source text</h2>");return html.Append("</main></body></html>").ToString();
+        }
+    }
+}
+
+
+
+
+
+
+
+
+

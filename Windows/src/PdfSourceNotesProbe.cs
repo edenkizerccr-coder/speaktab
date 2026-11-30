@@ -1,0 +1,32 @@
+using System;using System.IO;using System.Linq;using System.Reflection;using System.Threading;using System.Windows.Forms;using System.Xml;using AccessibleGuitarTabReader;
+class PdfSourceNotesProbe {
+static BindingFlags F=BindingFlags.Instance|BindingFlags.NonPublic;
+static object Get(object o,string n){return o.GetType().GetField(n,F).GetValue(o);}static void Set(object o,string n,object v){o.GetType().GetField(n,F).SetValue(o,v);}static object Call(object o,string n,params object[] a){return o.GetType().GetMethod(n,F).Invoke(o,a);}
+static void Check(bool b,string s){if(!b)throw new Exception(s);Console.WriteLine("PASS: "+s);}
+static void Wait(ReaderForm r){var end=DateTime.UtcNow.AddSeconds(25);while((bool)Get(r,"loadingFile")&&DateTime.UtcNow<end){Application.DoEvents();Thread.Sleep(5);}Check(!(bool)Get(r,"loadingFile"),"Reader load completes");}
+static string Signature(BeatChart c){return String.Join("|",c.Beats.Select(b=>b.Bar+":"+b.Beat+":"+String.Join(",",b.Frets)+":"+String.Join(",",b.PlaybackNotes.Select(n=>n.Midi+":"+n.Duration+":"+n.Tie))));}
+[STAThread]static int Main(){try{
+AppDomain.CurrentDomain.AssemblyResolve+=delegate(object s,ResolveEventArgs e){using(var stream=typeof(ReaderForm).Assembly.GetManifestResourceStream("Embedded."+new AssemblyName(e.Name).Name+".dll")){if(stream==null)return null;var bytes=new byte[stream.Length];stream.Read(bytes,0,bytes.Length);return Assembly.Load(bytes);}};
+string fixture=Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"..","fixtures","teacher-source-notes.pdf"));byte[] original=File.ReadAllBytes(fixture);BeatChart c;string error;
+Check(PdfPickingLoader.TryImport(fixture,out c,out error)==PdfPickingImportStatus.Imported,"Two-staff teacher PDF imports");
+Check(c.Beats.Count==8&&c.Beats.Select(b=>b.Frets[0]).SequenceEqual(new[]{0,2,3,5,0,2,3,5}),"Teacher prose adds no fret or timing events");
+Check(c.Beats[0].WrittenSourceNotes.Contains("Explore the contrast before practising this passage.")&&c.Beats[4].WrittenSourceNotes.Contains("Keep a pencil nearby and mark your own observations."),"Arbitrary teacher wording stays beside its corresponding staff");
+Check(c.Beats.Count(b=>!String.IsNullOrEmpty(b.WrittenSourceNotes))==3&&!c.Beats[1].WrittenSourceNotes.Any(),"Source notes occur at passage entry and the text-only page boundary rather than every beat");
+Check(c.SourceText.Contains("Original PDF page 2")&&c.SourceText.Contains("After the lesson: write down what surprised you."),"Words on a page without playable music remain in source view");
+string folder=Path.Combine(Path.GetTempPath(),"TeacherNotes27-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(folder);string saved=Path.Combine(folder,"reading.txt");string sig=Signature(c);
+using(var r=ReaderProbeSetup.Create()){r.OpenPath(fixture);Wait(r);var list=(StableScoreList)Get(r,"eventList");Check(list.Items.Cast<object>().Any(o=>o.ToString().Contains("Source notes: Original PDF page 1")),"Native reader exposes a separate source-note row");Check(!list.SelectedItem.ToString().Contains("Explore the contrast"),"Teacher paragraph does not replace the selected playable row");foreach(string name in new[]{"BuildExportText","BuildPracticeMarkdown","BuildPracticeHeadingHtml"}){string output=(string)Call(r,name);Check(output.Contains("Explore the contrast")&&output.Contains("Keep a pencil nearby")&&output.Contains("After the lesson"),name+" retains both passage notes and the text-only page");}File.WriteAllText(saved,(string)Call(r,"BuildDescriptionText"));}
+using(var r=ReaderProbeSetup.Create()){r.OpenPath(saved);Wait(r);var reopened=(BeatChart)Get(r,"beatChart");Check(Signature(reopened)==sig&&reopened.Beats[4].WrittenSourceNotes.Contains("mark your own observations"),"Saved reading restores source notes and the exact musical events");}
+string xml=Path.Combine(folder,"piano.musicxml");File.WriteAllText(xml,"<score-partwise><identification><miscellaneous/></identification><part-list><score-part id='P'><part-name>Piano</part-name></score-part></part-list><part id='P'><measure number='1'><attributes><divisions>1</divisions><time><beats>4</beats><beat-type>4</beat-type></time></attributes><note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration></note></measure><measure number='2'><print new-page='yes'/><note><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration></note></measure></part></score-partwise>");
+string embedded=Path.Combine(folder,"piano-with-source.musicxml");
+using(var form=new SheetMusicReaderForm()){Set(form,"score",SheetScore.Read(xml));Set(form,"scorePath",xml);Set(form,"sourcePath",fixture);form.SaveAllRecognizedParts(embedded);}
+var doc=new XmlDocument();doc.Load(embedded);
+Check(MusicXmlLoader.TryImport(embedded,out c,out error)&&c.Beats.Count==2,"Piano source metadata leaves music intact");
+Check(c.Beats[0].WrittenSourceNotes.Contains("Explore the contrast")&&c.Beats[1].WrittenSourceNotes.Contains("After the lesson"),"Recognized piano keeps original-page text at supplied page breaks");
+doc.SelectSingleNode("//print").ParentNode.RemoveChild(doc.SelectSingleNode("//print"));doc.Save(embedded);Check(MusicXmlLoader.TryImport(embedded,out c,out error)&&c.Beats[0].WrittenSourceNotes.Contains("placement unconfirmed")&&c.SourceText.Contains("After the lesson"),"Missing page alignment keeps text with an explicit uncertainty label");
+var tied=new BeatChart();for(int i=0;i<3;i++){var b=new BeatStep();b.PlaybackNotes.Add(new PlaybackNote{Midi=60,Tie=i==1});tied.Beats.Add(b);}PdfSourceNotes.Attach(tied,1,"Original page 2","Teacher comment");Check(tied.Beats[1].WrittenSourceNotes==""&&tied.Beats[2].WrittenSourceNotes.Contains("Teacher comment"),"Teacher comments do not turn tied continuations into new navigation stops");
+var root=new DirectoryInfo(Environment.CurrentDirectory);while(root!=null&&!Directory.Exists(Path.Combine(root.FullName,"work","PdfExpansion1071-27")))root=root.Parent;
+var harp=SheetScore.Read(Path.Combine(root.FullName,"work","PdfExpansion1071-27","Local","MoreHarp01","Original.mxl"));
+Check(harp.Warnings.Any(w=>w.Contains("measure 13:")&&w.Contains("short of"))&&harp.Warnings.Any(w=>w.Contains("measure 15:")&&w.Contains("fingering numbers")),"Real harp false-tuplet measures receive targeted source-review guidance");
+Check(original.SequenceEqual(File.ReadAllBytes(fixture)),"Original teacher PDF remains unchanged");return 0;
+}catch(Exception e){Console.WriteLine(e.GetBaseException());return 1;}}
+}

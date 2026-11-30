@@ -1,0 +1,24 @@
+package org.speaktab.practice;
+import java.io.*;import java.util.*;import org.json.*;import org.w3c.dom.*;
+public final class RepairResult {
+ public String summary="",coverage="",status="partial",missing="",kind="music",notation="",warnings="",reading="",format="",content="",validation="";public boolean importable;
+ public boolean complete(){return status.equals("complete")&&missing.trim().isEmpty()&&(importable||kind.equals("non_music"));}
+ public static RepairResult parse(String raw)throws Exception{
+  if(raw.length()>8*1024*1024)throw new IOException("The repair reply exceeds the local result limit.");String value=raw.trim();if(value.startsWith("```")){int line=value.indexOf('\n');if(line<0||!value.endsWith("```"))throw new IOException("The response is incomplete.");value=value.substring(line+1,value.length()-3).trim();}JSONObject o=new JSONObject(value);RepairResult r=new RepairResult();r.summary=o.optString("summary");r.coverage=o.optString("coverage");r.status=o.optString("coverage_status","partial");r.missing=o.optString("missing_ranges");r.kind=o.optString("page_kind","music");r.notation=o.optString("source_notation");r.warnings=o.optString("warnings");r.reading=o.optString("reading_text");r.format=o.optString("format").toLowerCase(Locale.ROOT);r.content=o.optString("content");
+  if(!o.has("coverage_status")||r.coverage.isEmpty())r.problem("Explicit source coverage was not supplied.");
+  if(r.kind.equals("non_music")){if(r.reading.isEmpty()&&r.content.isEmpty())r.problem("No readable companion wording was supplied.");return r;}
+  try{
+   if(r.format.equals("musicxml")){Document d=MusicXmlTools.source(MusicXmlTools.utf8(r.content),"result.musicxml");r.content=MusicXmlTools.serialize(d);validateTiming(d);ArrayList<Reading> loaded=ReadingImporter.load(MusicXmlTools.utf8(r.content),"recovered.musicxml");r.importable=!loaded.isEmpty();}
+   else if(r.format.equals("txt")){r.importable=!ReadingImporter.load(MusicXmlTools.utf8(r.content),"recovered.txt").isEmpty();if(!r.notation.equals("chords")&&!r.notation.equals("text"))r.problem("Written notes, rests and rhythm need MusicXML; text TAB is provisional and cannot count as complete recovery.");}
+   else throw new IOException("Return MusicXML or text for a genuine chord/lyric chart.");
+  }catch(Exception e){r.validation=e.getMessage();r.problem("The returned score needs correction: "+e.getMessage());}
+  return r;
+ }
+ public void problem(String message){status="partial";missing+=(missing.isEmpty()?"":"\n")+message;}
+ public JSONObject json()throws Exception{return new JSONObject().put("summary",summary).put("coverage",coverage).put("coverage_status",status).put("missing_ranges",missing).put("page_kind",kind).put("source_notation",notation).put("warnings",warnings).put("reading_text",reading).put("format",format).put("content",content);}
+ static void validateTiming(Document d)throws Exception{
+  for(Element part:MusicXmlTools.children(d.getDocumentElement(),"part")){double divisions=0,expected=0;for(Element m:MusicXmlTools.children(part,"measure")){double cursor=0,max=0,attack=0;for(Element e:MusicXmlTools.children(m,"")){switch(e.getTagName()){case "attributes":divisions=MusicXmlTools.number(e,"divisions",divisions);Element time=ReadingImporter.child(e,"time");if(time!=null){String beats=MusicXmlTools.text(time,"beats");double total=0;try{for(String b:beats.split("\\+"))total+=Double.parseDouble(b);}catch(Exception ignored){total=0;}double unit=MusicXmlTools.number(time,"beat-type",0);expected=unit>0?total*4/unit:0;}break;case "backup":if(divisions<=0)throw new IOException("Missing duration divisions.");cursor-=MusicXmlTools.number(e,"duration",0)/divisions;if(cursor<-.00001)throw new IOException("A backup moves before the start of measure "+m.getAttribute("number"));break;case "forward":if(divisions<=0)throw new IOException("Missing duration divisions.");cursor+=MusicXmlTools.number(e,"duration",0)/divisions;max=Math.max(max,cursor);break;case "note":if(ReadingImporter.child(e,"grace")!=null)break;double duration=MusicXmlTools.number(e,"duration",-1);if(divisions<=0||duration<=0)throw new IOException("Missing written note/rest duration at measure "+m.getAttribute("number"));boolean chord=ReadingImporter.child(e,"chord")!=null;if(!chord)attack=cursor;double end=attack+duration/divisions;max=Math.max(max,end);if(!chord)cursor=end;break;}}
+   if(expected>0&&!m.getAttribute("implicit").equals("yes")&&Math.abs(max-expected)>.00001)throw new IOException("Written durations do not fill measure "+m.getAttribute("number")+" ("+ReadingImporter.num(max)+" of "+ReadingImporter.num(expected)+" quarter-note beats). Declare a genuine partial measure explicitly; do not invent rests.");}}
+ }
+ public String report(){return summary+"\nCoverage: "+coverage+"\nStatus: "+status+(missing.isEmpty()?"":"\nUnresolved: "+missing)+(warnings.isEmpty()?"":"\nWarnings: "+warnings)+(validation.isEmpty()?"":"\nValidation: "+validation);}
+}

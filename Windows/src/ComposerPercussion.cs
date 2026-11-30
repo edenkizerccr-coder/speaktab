@@ -1,0 +1,15 @@
+using System;using System.Linq;using System.Collections.Generic;using System.Text.RegularExpressions;
+namespace AccessibleGuitarTabReader {
+public static class ComposerPercussion {
+    // General MIDI keys 35–81; MusicXML midi-unpitched uses these keys plus one.
+    public static readonly string[] Names={"Acoustic Bass Drum","Bass Drum 1","Side Stick","Acoustic Snare","Hand Clap","Electric Snare","Low Floor Tom","Closed Hi-Hat","High Floor Tom","Pedal Hi-Hat","Low Tom","Open Hi-Hat","Low-Mid Tom","Hi-Mid Tom","Crash Cymbal 1","High Tom","Ride Cymbal 1","Chinese Cymbal","Ride Bell","Tambourine","Splash Cymbal","Cowbell","Crash Cymbal 2","Vibraslap","Ride Cymbal 2","Hi Bongo","Low Bongo","Mute Hi Conga","Open Hi Conga","Low Conga","High Timbale","Low Timbale","High Agogo","Low Agogo","Cabasa","Maracas","Short Whistle","Long Whistle","Short Guiro","Long Guiro","Claves","Hi Wood Block","Low Wood Block","Mute Cuica","Open Cuica","Mute Triangle","Open Triangle"};
+    static string Norm(string s){return Regex.Replace(s??"",@"[\s_-]+"," ").Trim().ToLowerInvariant();}
+    static Dictionary<string,int> Choices(){var d=new Dictionary<string,int>();for(int i=0;i<Names.Length;i++)d[Norm(Names[i])]=35+i;d["kick"]=36;d["kick drum"]=36;d["bass drum"]=36;d["snare"]=38;d["snare drum"]=38;d["closed hat"]=42;d["open hat"]=46;d["hi hat"]=42;return d;}
+    public static string Name(int key){ScoreComposer.Require(key>=35&&key<=81,"Choose a supplied General MIDI percussion sound.");return Names[key-35];}
+    public static ComposerPitch Hit(int key){Name(key);return new ComposerPitch{Name="",PercussionKey=key};}
+    public static List<ComposerPitch> Parse(string text){var result=new List<ComposerPitch>();foreach(string raw in Regex.Split(text??"",@"[\r\n;,+]+").Where(s=>!String.IsNullOrWhiteSpace(s))){string value=raw.Trim();bool tie=Regex.IsMatch(value,@"\s+tie$",RegexOptions.IgnoreCase);if(tie)value=Regex.Replace(value,@"\s+tie$","",RegexOptions.IgnoreCase);int key;ScoreComposer.Require(Choices().TryGetValue(Norm(value),out key),"Choose a named percussion sound, such as Acoustic Snare or Closed Hi-Hat. Put simultaneous hits on separate lines. These are sounds, not pitched notes.");var hit=Hit(key);hit.TieNext=tie;result.Add(hit);}return result;}
+    public static List<ComposerPitch> TakeNames(ref string text){var found=new List<Tuple<int,int,int>>();string masked=text;foreach(var choice in Choices().OrderByDescending(p=>p.Key.Length)){string pattern=@"\b"+Regex.Escape(choice.Key).Replace(@"\ ",@"[\s_-]+")+@"\b";foreach(Match m in Regex.Matches(masked,pattern,RegexOptions.IgnoreCase)){found.Add(Tuple.Create(m.Index,m.Length,choice.Value));masked=masked.Remove(m.Index,m.Length).Insert(m.Index,new string(' ',m.Length));}}text=masked;return found.OrderBy(x=>x.Item1).Select(x=>Hit(x.Item3)).ToList();}
+    public static bool CrossHead(int key){return new[]{42,44,46,49,51,52,53,55,57,59}.Contains(key);}
+    public static string Display(int key){return key==35||key==36?"F4":key==41?"G4":key==43?"A4":key==45?"B4":key==47?"D5":key==48?"E5":key==50?"F5":key==42||key==46?"G5":key==44?"D4":key==49||key==57?"A5":key==51||key==59?"F5":"C5";}
+}
+}

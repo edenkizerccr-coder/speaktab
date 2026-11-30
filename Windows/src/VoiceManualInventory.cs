@@ -1,0 +1,1 @@
+using System;using System.IO;using System.Web.Script.Serialization;using AccessibleGuitarTabReader;class VoiceManualInventory{static void Main(string[] a){File.WriteAllText(a[0],new JavaScriptSerializer().Serialize(new {commands=VoiceNavigationForm.Commands,alternatives=VoiceNavigationForm.AlternativePhrases}));}}

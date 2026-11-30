@@ -1,0 +1,4 @@
+using System;using System.IO;using System.Linq;using AccessibleGuitarTabReader;using AlphaTab;using AlphaTab.Importer;using AlphaTab.Core.EcmaScript;using AlphaTab.Model;
+class VibratoAudit100Probe {
+ static int Main(){try{string path=System.Environment.GetEnvironmentVariable("SPEAKTAB_VIBRATO_FIXTURE");if(String.IsNullOrEmpty(path))throw new Exception("Explicit local fixture required");var score=ScoreLoader.LoadScoreFromBytes(new Uint8Array(File.ReadAllBytes(path)),null);foreach(var t in score.Tracks){int notes=0,nv=0,beats=0,bv=0;foreach(var s in t.Staves)foreach(var bar in s.Bars)foreach(var v in bar.Voices)foreach(var b in v.Beats){if(b.IsEmpty)continue;beats++;if(b.Vibrato!=VibratoType.None)bv++;foreach(var note in b.Notes){notes++;if(note.Vibrato!=VibratoType.None)nv++;}}Console.WriteLine(t.Name+": beats="+beats+", beat-vibrato="+bv+", notes="+notes+", note-vibrato="+nv);}return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
+}

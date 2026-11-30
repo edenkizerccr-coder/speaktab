@@ -1,0 +1,23 @@
+using System;using System.Diagnostics;using System.Reflection;using AccessibleGuitarTabReader;
+class VersionIdentity100Probe {
+ static void Check(bool ok,string label){if(!ok)throw new Exception(label);Console.WriteLine("PASS "+label);}
+ static int Main(){try{
+  var assembly=typeof(ReaderForm).Assembly;var internalVersion=assembly.GetName().Version;
+  Check(internalVersion.Equals(new Version(10,14,176,0)),
+      "Updater identity is exactly 10.14.176.0 for Windows 1.0.88");
+  Check(SpeakTabVersion.Display(internalVersion)==SpeakTabVersion.Current,"Current version displays the same version as the build");
+  Check(SpeakTabVersion.Display(new Version(10,14,95,0))=="1.0.7"&&SpeakTabVersion.Display(new Version(10,14,96,0))=="1.0.8","Previous releases retain their own public versions");
+  Check(SpeakTabVersion.Display(new Version(10,14,149,0))=="1.0.61","Previous installed release retains its public version");
+  Check(SpeakTabVersion.Display(new Version(10,14,151,0))=="1.0.63","Earlier Windows release retains its public version");
+  Check(SpeakTabVersion.Display(new Version(10,14,152,0))=="1.0.64","Previous Windows release retains its public version");
+  Check(SpeakTabVersion.Display(new Version(10,14,153,0))=="1.0.65","Previous Windows release retains its public version");
+  Check(SpeakTabVersion.Display(new Version(10,14,154,0))=="1.0.66","Previous Windows release retains its public version");
+  Check(SpeakTabVersion.Display(new Version(10,14,155,0))=="1.0.67","Previous Windows release retains its public version");
+  Check(SpeakTabVersion.Display(new Version(10,14,156,0))=="1.0.68","Previous Windows release retains its public version");
+  var info=FileVersionInfo.GetVersionInfo(assembly.Location);
+  Check(info.FileVersion==SpeakTabVersion.Current+".0"&&info.ProductVersion==SpeakTabVersion.Current,"Windows file and product properties show the build version");
+  var title=(string)typeof(ReaderForm).GetProperty("ReaderTitle",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null,null);
+  Check(title=="SpeakTab "+SpeakTabVersion.Current,"Reader window title shows the build version");
+  Console.WriteLine("Version identity checks passed");return 0;
+ }catch(Exception e){Console.WriteLine(e);return 1;}}
+}

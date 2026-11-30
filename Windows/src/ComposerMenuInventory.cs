@@ -1,0 +1,7 @@
+using System;using System.IO;using System.Linq;using System.Collections.Generic;using System.Text.RegularExpressions;using System.Windows.Forms;using AccessibleGuitarTabReader;
+class ComposerMenuInventory {
+static readonly List<string> rows=new List<string>();
+static string Norm(string s){return Regex.Replace(s,@" \([A-Z0-9]\)$","").Replace("...","").Trim();}
+static void Walk(ToolStripItemCollection items,string parent,string keys){foreach(var i in items.OfType<ToolStripMenuItem>()){string path=parent.Length==0?i.Text.Replace("&",""):parent+" > "+i.Text.Replace("&","");int at=i.Text.IndexOf('&');string access=keys+(keys.Length==0?"Alt+":", then ")+(at<0?"?":i.Text.Substring(at+1,1).ToUpperInvariant());if(i.DropDownItems.OfType<ToolStripMenuItem>().Any())Walk(i.DropDownItems,path,access);else{string direct=new KeysConverter().ConvertToString(i.ShortcutKeys).Replace("PgDn","PageDown").Replace("PgUp","PageUp");if(direct=="None")direct="No default direct shortcut";rows.Add("Menu route: "+Norm(path)+". Menu access: "+access+". Direct shortcut: "+direct+".");}}}
+[STAThread]static int Main(){try{using(var reader=ReaderProbeSetup.Create())Walk(reader.MainMenuStrip.Items,"","");if(rows.Count!=190)throw new Exception("Expected 190 actions including New score");File.WriteAllLines(Environment.GetEnvironmentVariable("COMPOSER_MENU_OUTPUT"),rows);Console.WriteLine("Recorded 190 actual menu routes");return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
+}

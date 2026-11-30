@@ -1,0 +1,8 @@
+using System;using System.IO;using System.Linq;using System.Collections.Generic;using AccessibleGuitarTabReader;
+public class ManualPhraseCase {public string Instrument,Text;public int Count;}
+class ManualExamples97Probe {
+ static ComposerDocument Score(string kind){var s=new ComposerDocument();s.Parts.Clear();s.Parts.Add(new ComposerPart{Id="P1",Name=kind,Kind=kind,Clef=ComposerInstruments.DefaultClef(kind),Tuning=ComposerInstruments.DefaultTuning(kind)});return s;}
+ static int Main(string[] args){try{int count=0;foreach(var c in ComposerJson.Read<List<ManualPhraseCase>>(File.ReadAllText(args[0]))){var s=Score(c.Instrument);var p=ScoreComposer.Apply(s,ComposerLanguage.Local(s,new ComposerContext(),c.Text));if(p.Events.Count<c.Count)throw new Exception(c.Text);ComposerPlayback.Plan(p,1,p.Settings.Measures);ComposerMusicXml.Export(p);count++;Console.WriteLine("PASS manual example "+c.Instrument);}
+ var voice=Score("Voice");voice.Parts.Add(new ComposerPart{Id="P2",Name="Piano",Kind="Piano"});foreach(string code in MusicalMarks.Codes){var p=ScoreComposer.Apply(voice,ComposerLanguage.Local(voice,new ComposerContext(),"C4 quarter dynamic "+code+" lyric \"soft Piano then sing\""));var e=p.Events.Single();if(e.PartId!="P1"||e.Dynamic!=code||e.Lyrics.Single().Text!="soft Piano then sing"||ComposerMusicXml.Export(p).Contains("<string>"))throw new Exception("Vocal "+code);count++;}
+ var g=Score("Guitar");g=ScoreComposer.Apply(g,ComposerLanguage.Local(g,new ComposerContext(),"string 1 fret 0 natural harmonic touch fret 12 for 1 beat"));File.WriteAllText(args[1],ComposerMusicXml.Export(g));Console.WriteLine("TOTAL "+count+" manual and vocal example checks passed");return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
+}

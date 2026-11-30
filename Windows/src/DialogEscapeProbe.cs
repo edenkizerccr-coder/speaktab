@@ -1,0 +1,11 @@
+using System;using System.Linq;using System.Reflection;using System.Windows.Forms;using AccessibleGuitarTabReader;
+class DialogEscapeProbe {
+ static void Check(bool b,string text){if(!b)throw new Exception(text);Console.WriteLine("PASS: "+text);}
+ static bool Escape(Form form,Control focus){Message m=Message.Create(focus.Handle,0x100,new IntPtr((int)Keys.Escape),IntPtr.Zero);object[] args={m,Keys.Escape};return (bool)form.GetType().GetMethod("ProcessCmdKey",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(form,args);}
+ static System.Collections.Generic.IEnumerable<Control> All(Control c){foreach(Control x in c.Controls){yield return x;foreach(Control y in All(x))yield return y;}}
+ [STAThread]static int Main(){try{
+ foreach(Type type in typeof(ReaderForm).Assembly.GetTypes().Where(t=>t.IsSubclassOf(typeof(Form))&&t!=typeof(ReaderForm)))Check(typeof(EscapeDialog).IsAssignableFrom(type),type.Name+" uses consistent Escape dismissal");
+ foreach(Form form in new Form[]{new SheetMusicReaderForm(),new PasteSongTextForm(),new PlaybackSettingsForm(100,90,false),new EscapeDialog()})using(form){var edit=new TextBox{Multiline=true,AcceptsReturn=true};form.Controls.Add(edit);form.Show();edit.Focus();Application.DoEvents();var buttons=All(form).OfType<Button>().ToArray();Check(buttons.All(b=>b.AccessibleName!=null&&b.AccessibleName.Contains("Alt ")),form.GetType().Name+" announces action access keys");Check(buttons.Select(b=>b.AccessibleName.Substring(b.AccessibleName.LastIndexOf("Alt "))).Distinct().Count()==buttons.Length,"Action access keys do not collide within "+form.GetType().Name);Check(Escape(form,edit)&&!form.Visible&&form.DialogResult==DialogResult.Cancel,"Escape closes "+form.GetType().Name+" from a multiline editor without accepting");}
+ using(var reader=ReaderProbeSetup.Create()){foreach(ToolStripMenuItem menu in reader.MainMenuStrip.Items){Check(menu.AccessibleDescription.Contains("Menu keys Alt "),"Top menu announces access key");foreach(ToolStripMenuItem item in menu.DropDownItems.OfType<ToolStripMenuItem>())Check(item.AccessibleDescription.Contains("Menu keys Alt ")&&item.Text.Contains("&"),"Menu action announces shortcut route: "+item.Text.Replace("&",""));}}
+ return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}
+}
