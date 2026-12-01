@@ -1,0 +1,405 @@
+SpeakTab Braille Music Reading Course
+
+For SpeakTab 1.0.89 for Windows
+
+These 22 lessons assume you already read six-dot Braille. They teach music Braille signs through worked readings. In the numbered examples, a group such as 1456 names the dots in one music cell; spaces separate cells. Reading a lesson does not check your work.
+
+Open Help > Braille music course (Alt+H, then 8). Tab to Read 22 Braille music lessons and press Space. The course opens lesson 1 in Current Braille music lesson. Ctrl+L focuses the Braille music lessons list; Ctrl+Page Down and Ctrl+Page Up move to the next and previous lessons. Alt+N and Alt+P use the Next lesson and Previous lesson buttons. Alt+I reads the course introduction.
+
+When you want to enter music, press Alt+E for Checked practice exercises. Choose one of 23 exercises. Alt+R opens Read selected practice lesson, including its signs, worked example, task and answer, without checking a step. Alt+S starts checked practice and focuses Braille music cells or numbered dots. Tab to Check exercise and press Space when you want feedback. In that entry field, Enter begins a second hand; it does not check the exercise.
+
+The references in these lessons refer to the Braille Authority of North America’s Music Braille Code, 2015. The code is available in PDF and BRF at https://brailleauthority.org/music/music.html.
+
+01 Read C4 notes and a quarter rest
+
+Music Braille combines pitch and written length in a note cell. Dot 5, written 5 here, sets octave 4, which begins at middle C. Dots 1456 are C quarter; dots 1236 are a quarter rest. In 4/4, each takes one beat. The octave sign takes no time.
+
+Read the first worked bar
+
+Read 5 1456 1236 1456 1236. The cells mean C4 quarter, quarter rest, C4 quarter, quarter rest. Count C, silence, C, silence across beats 1 through 4. You can read this example without entering anything.
+
+Read the two-measure melody
+
+The other quarter-note cells are D 156, E 1246, F 12456, G 1256, A 246 and B 2456. With those signs, read measure 1 as 5 1456 156 1246 12456 and measure 2 as 5 1256 1246 156 1456. They say C4 D4 E4 F4, then G4 E4 D4 C4, all quarters. If the rest sounds like a note in your reading, compare its dots 1236 with C quarter 1456. To try entry later, use Alt+E for Checked practice exercises.
+
+If something is wrong
+Compare C quarter 1456 with quarter rest 1236. The octave sign 5 names the register and takes no time.
+
+BANA, Music Braille Code, 2015. See sections 1, 2.1, 3 and 29.3.
+
+02 Read both piano hands together
+
+The right-hand line begins with 46 345 and the left-hand line with 456 345. Octave 3 is 456. C whole is 13456. An interval sign adds a pitch with the note's length: 35 adds a fifth and 346 a third. Count intervals upward in an ordinary left-hand line and downward in the right hand.
+
+Read bass chords under the melody
+
+Read the right-hand melody from lesson 1 with one left-hand chord under each measure. In the first measure the left hand holds C3 with G3; in the second it holds C3 with E3. Each chord begins with the first melody note of its measure and lasts four beats.
+
+Align both hands at the barline
+
+The right hand begins with 46 345 and the two measures from lesson 1. The left hand begins with 456 345. Its first measure is 456 13456 35 and its second is 456 13456 346. Four melody notes sound above each bass chord.
+
+If something is wrong
+Check the hand sign first. Count interval signs down in the right hand and up in the left hand.
+
+BANA, Music Braille Code, 2015. See sections 2.1, 9.2 and 29.1–29.3.
+
+03 Read changing rhythm across two measures
+
+Start with the eighth-note shapes for C through B, in order: 145, 15, 124, 1245, 125, 24 and 245. To form a quarter note, add dot 6 within its cell. Add dot 3 within the cell for a half note, or both dots for a whole note. A separate dot 3 after the note adds half its value. The eighth-rest cell is 1346 and the quarter-rest cell is 1236.
+
+Read the dotted note and rest
+
+Read a new right-hand rhythm over the held bass chords from lesson 2. Measure 1 has a dotted-quarter C4, an eighth rest and a half-note D4. Measure 2 has eighth-note E4 and F4, quarter-note G4, a quarter rest and quarter-note C4. Count the silent time while the bass holds.
+
+Locate each attack in the changing rhythm
+
+Right-hand measure 1 is 5 1456 3 1346 135. Its rest fills the second half of beat 2 and D4 begins on beat 3. Measure 2 is 5 124 1245 1256 1236 1456. The two eighth notes share beat 1, G4 is on beat 2, and beat 3 is silent in the right hand.
+
+If something is wrong
+A separate dot 3 lengthens the preceding note; a dot inside the note cell changes its basic value. Count the eighth rest as half a quarter-note beat.
+
+BANA, Music Braille Code, 2015. See sections 2.1, 2.3 and 5.
+
+04 Read long and short values
+
+A single pitch cell can have two rhythmic values. The pairs are whole and sixteenth, half and thirty-second, quarter and sixty-fourth, and eighth and hundred twenty-eighth. Meter and grouping often settle which value fits. An explicit longer-value sign is 45 126 2 and a shorter-value sign is 6 126 2. The 256th-note group has a separate prefix.
+
+Read the same cells in a bar and a fragment
+
+Read 5 1456 156 1246 12456 as an entire 4/4 bar. Which durations fill the measure? Now read only 5 1456 156 as a short fragment. Look for what would distinguish its longer and shorter values.
+
+Resolve quarter notes and sixty-fourths
+
+Four quarter notes fill the 4/4 measure. The shorter fragment gives the octave and two pitch cells. Without the rest of the measure, their durations could be quarters or sixty-fourths. A longer-value sign identifies them as quarters.
+
+If something is wrong
+A short fragment may not settle the longer or shorter value. Look for a value sign or enough meter context before choosing a length.
+
+BANA, Music Braille Code, 2015. See sections 2.4 and 8.1.
+
+05 Find the octave from the interval
+
+Octave 4 starts at middle C. For octave 5 use dots 46. A second or third can cross into the next octave without a new octave sign. A fourth or fifth needs the sign when it changes octave. A sixth or larger needs an octave sign. A new line also needs an octave sign for its opening note.
+
+Read B across the octave boundary
+
+Read 5 2456 1456 as two quarter-note pitches. Then consider C4 followed by G4. Decide whether G needs another octave sign.
+
+Check the octave of the next pitch
+
+The first example goes from B4 up a second to C5. C4 to G4 reads 5 1456 1256; this fifth stays within octave 4.
+
+If something is wrong
+B4 to C5 is a step, so the octave can change without a second sign. A wider leap follows the octave-sign rules above.
+
+BANA, Music Braille Code, 2015. See sections 3.1 and 3.2.
+
+06 Read accidentals and key signatures
+
+A sharp is dots 146, a flat is 126 and a natural is 16. Place the accidental before its note. When you need an octave sign too, put it between the accidental and the note. Read accidentals in the key and measure where they occur.
+
+Read F sharp and F natural
+
+Read 146 5 12456 16 12456. The first F is sharp and the second is natural, both quarters in octave 4. For other accidentals, compare the double-sharp, double-flat and quarter-tone signs in BANA Table 6.
+
+Check the order of accidental, octave and pitch
+
+The two notes read 146 5 12456 16 12456. A double sharp repeats 146 and a double flat repeats 126. For a quarter-tone accidental, consult the specific microtonal form in Table 6.
+
+If something is wrong
+Read the accidental before its note. The natural sign 16 belongs to the second F, not the first.
+
+BANA, Music Braille Code, 2015. See sections 6.1–6.5.
+
+07 Read meter and silence
+
+A numerical time signature starts with numeric indicator 3456. Read its numerator in upper-cell digits, then its denominator in lower-cell digits. In these examples, 4/4 reads 3456 145 256 and 6/8 reads 3456 124 236. A whole-measure rest fills the entire bar even when the meter has fewer than four quarter-note beats.
+
+Compare two time signatures
+
+Read the two time signatures above, then compare them with BANA Table 7. For a whole-measure rest in 3/4, how many quarter-note beats are silent?
+
+Count a full silent measure
+
+Both signatures begin with dots 3456. In 4/4 the next cells are 145 256, and in 6/8 they are 124 236. Count three quarter-note beats for the silent 3/4 bar.
+
+If something is wrong
+A whole-measure rest takes the full measure. In 3/4 that is three quarter-note beats of silence.
+
+BANA, Music Braille Code, 2015. See sections 5.1, 5.3 and 7.1.
+
+08 Read a triplet and beamed groups
+
+A triplet can fit three notes into the time of two of the same written value. The single-cell triplet sign is dots 23. Section 8 of BANA’s Music Braille Code also describes numbered tuplet signs, irregular groups and how beaming affects the written values of small notes.
+
+Fit three eighths into one beat
+
+Read 23 5 145 15 124 as C4, D4 and E4 in an eighth-note triplet. The 23 sign comes before the octave and first note. Count the group in the time of two ordinary eighth notes.
+
+Check the triplet subdivision
+
+Use 23 at the start of the group. Each triplet eighth lasts one third of a quarter-note beat. All three together fill one beat.
+
+If something is wrong
+The triplet sign 23 starts the group. Count all three eighths within one quarter-note beat.
+
+BANA, Music Braille Code, 2015. See sections 8.1–8.6.
+
+09 Read chords with intervals
+
+For notes of the same duration starting together, write one pitch and use intervals for the other chord tones. In ordinary right-hand piano writing, start with the highest pitch and count downward. In the left hand, start with the lowest and count upward. Dots 346 give a third.
+
+Read a chord in each hand
+
+Read a right-hand quarter-note chord with E4 as its anchor and C4 a third below. For the same pitches in the left hand, decide which pitch anchors the chord when intervals count upward.
+
+Count the third from each starting note
+
+For the right hand, 5 1246 346 gives E4 with a third below, C4. For the left hand, C4 is the starting pitch and the third reaches up to E4.
+
+If something is wrong
+For the right hand, begin at the highest chord pitch and count the interval down. For the left hand, begin at the lowest and count up.
+
+BANA, Music Braille Code, 2015. See sections 9.1–9.5.
+
+10 Hold a note across a beat or bar
+
+A single-note tie holds the same written pitch from one note into the next. Its two cells are 4 14. Tying an entire chord or a note implied in another figure uses a different form or placement.
+
+Read middle C tied across a barline
+
+Read a whole middle C in each of two consecutive bars, joined by the 4 14 tie. Count both bars while sounding the pitch only once.
+
+Hear one attack across two measures
+
+On one line, the cells are 5 13456 4 14, a measure boundary, then 13456. C4 sounds once and holds through the second bar. If the continuation starts a new line, it needs an opening octave sign.
+
+If something is wrong
+The tie 4 14 follows the first note. The matching note after the boundary continues its sound without a second attack.
+
+BANA, Music Braille Code, 2015. See sections 10.1–10.3.
+
+11 Read a second voice in the right hand
+
+An in-accord lets you write simultaneous voices one after the other in a measure. The full-measure sign is 126 345; the new voice starts again at beat 1. In ordinary right-hand writing, give the upper voice first. An opening note after the sign needs an octave sign. For the example, octave 3 is 456, octave 2 is 45, G whole is 12356, A half is 234 and B half is 2345.
+
+Read two rhythms in the right hand
+
+Read the right-hand melody from lesson 2 with a held G3 beneath measure 1. In measure 2, the inner voice has half-note A3 and B3, changing on beat 3. Both left-hand chords are an octave lower than in lesson 2.
+
+Line up both right-hand voices with the bass
+
+Append 126 345 456 12356 to right-hand measure 1. Append 126 345 456 234 2345 to measure 2. Octave 2 is 45, so the left-hand measures are 45 13456 35 and 45 13456 346. The bass, inner voice and melody begin together.
+
+If something is wrong
+The in-accord sign starts another voice at beat 1, not after the first voice ends. Check the opening octave of that voice.
+
+BANA, Music Braille Code, 2015. See sections 11, 12 and 29.
+
+12 Distinguish slurs and tremolo
+
+A slur connects notes, including different pitches; the simple short slur is dots 14. A tremolo calls for repeated attacks. Repeated sixteenths use 45 123; alternating sixteenths use 46 123. Read the pitches and the sign to tell which action is intended.
+
+Read a slur and compare tremolos
+
+Read 5 1456 14 156 as C4 quarter slurred to D4 quarter. Then compare the two tremolo signs above with BANA Table 14. A slur connects the phrase; a tremolo asks for repeated attacks.
+
+Distinguish a slur from repeated attacks
+
+The slur reads 5 1456 14 156. For repeated sixteenths the tremolo signs are 45 123. For alternating sixteenths they are 46 123.
+
+If something is wrong
+A slur connects the phrase. A tremolo sign calls for repeated attacks; compare 45 123 with 46 123.
+
+BANA, Music Braille Code, 2015. See sections 13 and 14.
+
+13 Read fingering and ornaments
+
+A fingering tells the player which finger to use for a pitch. Dot 1 means finger 1, dots 12 finger 2 and dots 123 finger 3. An ornament changes the pitches or attacks around a note. Dots 235 mark a trill; sharp 146 before it raises the inflection.
+
+Read finger signs and a trill
+
+Read 1, 12 and 123 as fingers 1, 2 and 3. Then compare 235 with 146 235: the second trill has a sharp inflection. Use BANA Tables 15 and 16 to check their placement with a note.
+
+Check the first three finger signs and trill
+
+The first three fingers use 1, 12 and 123. For the sharp-inflected trill the sharp, 146, comes before the trill, 235.
+
+If something is wrong
+A finger sign follows the pitch it marks. Sharp 146 comes before the trill sign 235 when the trill is inflected.
+
+BANA, Music Braille Code, 2015. See sections 15 and 16.
+
+14 Follow repeats and jumps
+
+A printed repeat sends the performer back through a passage. The opening repeat is 126 2356 and the closing repeat is 126 23. Braille also abbreviates music that repeats within a bar. Da capo returns to the beginning, dal segno to a marked place. Read endings, Fine or coda instructions to determine the route.
+
+Read a repeated pair of measures
+
+Imagine measures 1 and 2 between the opening and closing repeat signs, with measure 3 after them. Read the played order once through the repeat, then check the signs in BANA Table 17.
+
+Check the played order and repeat signs
+
+The playing order is measures 1, 2, 1, 2, 3. The opening repeat reads 126 2356 and the closing repeat reads 126 23.
+
+If something is wrong
+Find the opening and closing repeat signs first, then apply any ending, Fine or coda instruction.
+
+BANA, Music Braille Code, 2015. See sections 17–20.
+
+15 Read expression and alternate readings
+
+A dynamic gives the loudness at a point. Piano, p or soft, is 345 1234; forte, f or loud, is 345 124. A crescendo hairpin begins with 345 14 and ends with 345 25; a diminuendo begins with 345 145 and ends with 345 256. After a hairpin sign, give the following note its octave. A dot-3 separator can follow a hand sign. Editorial marks can identify a variant separately from the principal reading.
+
+Read a four-note phrase with hairpins
+
+Read the worked right-hand phrase below: C4, D4, E4 and F4 are quarters. The first pair grows louder and the second grows softer. The left hand holds C3 with G3. Compare the hairpins with BANA Table 22 after reading the worked cells.
+
+Locate each increase and decrease in volume
+
+Right hand: 46 345 3 345 14 5 1456 156 345 25 345 145 5 1246 12456 345 256. Left hand: 456 345 456 13456 35. The crescendo opens with 345 14 and closes with 345 25. The diminuendo opens with 345 145 and closes with 345 256. Each opening or closing requires an octave on the next note. For p use 345 1234 and for f use 345 124.
+
+If something is wrong
+Match each hairpin opening with its closing sign and read the octave again on the following note.
+
+BANA, Music Braille Code, 2015. See sections 21 and 22.
+
+16 Read chord symbols and lead sheets
+
+A lead sheet can align chord names with a melody or sung words. A slash chord uses dots 34 for the slash: C/E names E as bass and C/G names G as bass. The symbol tells you the harmony; its position tells you when it changes. The player chooses a voicing unless notes are supplied.
+
+Read the bass in a slash chord
+
+Compare C/E with C/G and name each bass note. Then use BANA Table 23 to check where a chord symbol belongs beside melody or sung words.
+
+Place a chord change against the lyric
+
+E is the bass of C/E and G the bass of C/G. The slash is dots 34. Place the new harmony at the syllable or musical position where the change occurs.
+
+If something is wrong
+Read the chord root and the slash bass separately: C/E still names C harmony, with E in the bass.
+
+BANA, Music Braille Code, 2015. See sections 23, 27 and 36.
+
+17 Read bowed strings and guitar
+
+Guitar staff notation is written one octave above its sound and normally reads chord intervals downward. Cello reads intervals upward even in treble clef. A guitar string sign comes before its note or interval: string 3 is 146 123, string 4 is 146 2 and string 6 is 146 23. A fingering follows its pitch: finger 2 is 12, finger 3 is 123 and an open string is 13. Cello down-bow is 126 12.
+
+Read guitar string and cello markings
+
+Read the guitar pitch-and-fingering sequence below. It has written A4 with F4 a third below, fingers 2 and 3, then open E3 in a second voice. Read the cello example as C3 with a fifth above under a down-bow. Compare the string sign order with BANA Table 24 and section 26.5.
+
+Separate the string, finger and pitch information
+
+The string signs are 146 123 for string 3, 146 2 for string 4 and 146 23 for string 6. The separate guitar pitch-and-fingering sequence is 5 2346 12 346 123 126 345 456 12346 13. It sounds A3, F3 and E2. To include the string numbers in the transcription, place each two-cell sign before its corresponding note or interval in the order given in section 26.5. For cello, 126 12 456 13456 35 gives the down-bow on C3 and G3.
+
+If something is wrong
+A guitar string sign comes before its pitch or interval; its finger sign follows. The written guitar pitch sounds an octave lower.
+
+BANA, Music Braille Code, 2015. See sections 24–26.
+
+18 Read keyboard and harp layout
+
+In bar-over-bar layout the hands or parts align by measure. A harp pedal diagram uses flat 12, natural 2 and sharp 23 for each pedal; dots 123 divide the left-foot group from the right-foot group. Keyboard hands, harp pedals, organ feet and accordion rows have different signs. In the Windows Reader, Alt+Shift+B opens the experimental Braille music panel for a MusicXML score; Ctrl+Page Up/Down move by measure, Ctrl+2 returns to the score, and Escape closes the focused panel.
+
+Read a harp pedal diagram
+
+Read the worked diagram below as D flat, C natural, B sharp, E natural, F flat, G natural and A sharp. The diagram stands on its own line above the right-hand music in BANA section 31.2.3. For a separate entry exercise, use Alt+E for Checked practice exercises; its Braille music cells or numbered dots field takes the cells after you choose Start checked practice (Alt+S).
+
+Check left- and right-foot pedal positions
+
+The diagram reads 345 36 12 2 23 123 2 12 2 23 3. Flat is 12, natural is 2 and sharp is 23. Dots 123 divide the left-foot group from the right-foot group. Right hand is 46 345 and left hand is 456 345. Piano damper pedal down (126 14) and up (16 14) are different markings.
+
+If something is wrong
+Dots 123 divide the pedal groups. Read the seven positions in order before combining the diagram with music lines.
+
+BANA, Music Braille Code, 2015. See sections 28–32.
+
+19 Read ensemble parts and percussion
+
+When parts are interleaved, keep track of the instrument, its transposition and its rests. An unpitched percussion note can carry a written rhythm and notehead without naming a sounding pitch. Right-hand sticking is dots 123 and left-hand sticking is dot 1. The instrument label identifies the sound; the sticking sign identifies the hand.
+
+Read sticking on a percussion part
+
+Read two quarter notes on a part labeled Snare drum: the first has dots 123 for right hand, the second dot 1 for left hand. Name the instrument and hand for each attack, then compare the signs with BANA Table 30.
+
+Distinguish written rhythm from sounding pitch
+
+Right-hand sticking is dots 123 and left-hand sticking is dot 1. The part label names the snare drum. The first quarter uses the right hand, the second the left. In a part with several instruments, use its labels and notehead key to identify the sound. See section 34 for percussion.
+
+If something is wrong
+The part label names the percussion sound. The sticking sign names the hand; neither sign supplies a pitched note.
+
+BANA, Music Braille Code, 2015. See sections 24, 33 and 34.
+
+20 Read sung words with notes
+
+Vocal notation places sung syllables against their notes. A syllabic slur can carry one syllable across several pitches. In a choral score identify the singer first, then follow that part’s words and music together.
+
+Read one syllable across several notes
+
+Compare C4, D4 and E4 as three quarter notes with one syllable, 'go', held across them, then with the separate words 'one', 'two' and 'three'. Read the two conventions in BANA section 35 before entering lyrics in a score.
+
+Check the words against each attack
+
+In the first example one syllable lasts across all three notes. Section 35.2 describes how a syllabic slur marks that continuation. For separate syllables, pair each with its attack under section 35.1. Follow the word-line rules when the lyrics continue onto another line.
+
+If something is wrong
+One held syllable spans several notes; separate words pair with separate attacks. Check the singer's line first.
+
+BANA, Music Braille Code, 2015. See sections 35–38.
+
+21 Recognize historical layouts
+
+Historical layouts include line-over-line, section-by-section, vertical score and note-for-note. Identifying the layout helps you recognize when familiar cells have a different function.
+
+Read about an older transcription format
+
+Read BANA section 43 on note-for-note notation. Compare its chord tones and intervals with the ordinary piano chord in lesson 9. This is a reading comparison; it does not ask you to enter historical notation.
+
+Interpret the signs within that layout
+
+The historical note-for-note format can write chord tones as notes and give interval signs another role. Identify the transcription format before deciding what a familiar cell means.
+
+If something is wrong
+Identify the historical layout before treating an interval cell as an ordinary modern chord interval.
+
+BANA, Music Braille Code, 2015. See sections 39–43.
+
+22 Read a four measure piano piece
+
+This final worked reading brings earlier signs together in 4/4. Right hand begins 46 345, left hand 456 345, and a blank cell separates measures. Chord tie 46 14 follows the completed chord. Pedal down 126 14 precedes its note; pedal up 16 14 follows the attack where release belongs. Full-measure in-accord 126 345 starts another voice again at beat 1, with its own opening octave.
+
+Read the four-measure piano piece
+
+Measure 1. The right hand has C4, D4, E4 and F4 as quarters, starting piano (p, soft). The left hand holds C3 and G3 for four beats.
+
+Measure 2. Forte (f, loud) begins before right-hand G4, E4, D4 and C4 quarters. The left hand holds C3 and E3.
+
+Measure 3. The right-hand E4–C4 quarter-note chord ties from beat 1 to the same chord on beat 2; G4 is on beat 3 and a rest on beat 4. The left hand has dotted-quarter C3 under pedal, an eighth-note G3 with pedal release, then half-note E3.
+
+Measure 4. The right hand has dotted-quarter C4, an eighth rest and half-note D4 above a held G3 in another voice. The left hand holds C3 and G3 together. Each measure has four beats.
+
+Read the worked cells by hand and measure
+
+Right-hand measure 1. Begin the line with 46 345. The measure is 3 345 1234 5 1456 156 1246 12456. The four quarter notes begin softly.
+
+Left-hand measure 1. Begin the line with 456 345. The measure is 456 13456 35. C3 and G3 sound together beneath the four quarters.
+
+Right-hand measure 2 reads 345 124 5 1256 1246 156 1456. The forte sign belongs before G4.
+
+Left-hand measure 2 reads 456 13456 346. C3 and E3 sound together for all four beats.
+
+Right-hand measure 3 reads 5 1246 346 46 14 1246 346 1256 1236. The chord has one attack across beats 1 and 2. G4 begins on beat 3. Beat 4 is silent.
+
+Left-hand measure 3 reads 126 14 456 1456 3 125 16 14 1234. Pedal down comes before C3. The short G3 occupies the second half of beat 2 and carries the release. E3 sounds on beats 3 and 4.
+
+Right-hand measure 4 reads 5 1456 3 1346 135 126 345 456 12356. C4 and its following rest fill the first two beats, and D4 fills the last two. The second voice holds G3 through the bar.
+
+Left-hand measure 4 reads 456 13456 35. C3 and G3 hold for four beats under the independent right-hand rhythms.
+
+If something is wrong
+Read one hand and one measure at a time. Then align voices at beat 1 after in-accord and count each rest and tie before joining the hands.
+
+BANA, Music Braille Code, 2015. See sections 2, 3, 9, 10.2, 11.1, 22.3.3 and 29.10.

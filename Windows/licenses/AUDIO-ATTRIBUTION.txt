@@ -1,0 +1,17 @@
+AUDIO ATTRIBUTION
+The embedded GuitarSamples.bin is a decoded and repacked 61-pitch subset of the FluidR3 acoustic steel-guitar samples, converted to 44.1 kHz mono PCM for this reader.
+FluidR3: Frank Wen. Pre-rendered MIDI.js soundfont samples: Benjamin Gleitzman and contributors.
+Source: https://github.com/gleitz/midi-js-soundfonts
+License: Creative Commons Attribution 3.0 US
+License text: https://creativecommons.org/licenses/by/3.0/us/legalcode
+The sample set was converted/shortened for this reader; retain this attribution when redistributing it.
+
+Other bundled components retain their upstream licenses. The accompanying package manifests record the versions, authors, repositories and declared licenses. No new project-wide license for the application-authored code is selected by this handoff.
+
+PianoSamples.bin is an 88-pitch acoustic grand piano subset of the same FluidR3 library, repacked to 44.1 kHz mono PCM. Source: https://github.com/gleitz/midi-js-soundfonts/blob/gh-pages/FluidR3_GM/acoustic_grand_piano-mp3.js . Frank Wen; MIDI.js conversion by Benjamin Gleitzman and contributors. CC BY 3.0. This subset is converted and shortened for SpeakTab. Enhanced guitar sound is optional local post-processing of the credited guitar samples.
+
+
+Airfont 380 Final SoundFont by Milton Paredes (mpj factory studios).
+Source: https://musical-artifacts.com/artifacts/635
+Thanks to Chris (Chessel85), developer of RecallScore, for introducing us to the sound bank and inspiring the pitch-only reading and web tab import workflows.
+RecallScore: https://github.com/Chessel85/RecallScore

@@ -1,0 +1,49 @@
+BEGINNER GUITAR PRACTICE
+Twelve newly composed eight-bar studies in standard tuning. Eleven are in 4/4; one separate waltz study is explicitly in 3/4. The first three use quarter notes in 4/4; later studies introduce eighth notes, rests or ties. No copied songs or arrangements. String 1 is the highest string. Fret 0 means open. In the first three studies, every event is one quarter note, one on each count 1 2 3 4. Chord tones at the same event sound together. Suggested starting tempo is 60 quarter-note BPM; choose slower when helpful.
+
+START WITH THE MELODY
+Open beginner-melody.musicxml in SpeakTab. Ask the teacher to teach measure 1 using string and fret positions. Its four notes are string 1 open E4, string 2 fret 3 D4, string 2 fret 1 C4, string 2 fret 3 D4. Count 1 2 3 4. Work on one measure before adding the next; the eight-bar study forms a short complete exercise. The last bar repeats string 2 fret 1 four times: four new attacks, not one held note. Self-check: each note is distinct and the next measure starts after four pulses.
+Suggested practice: speak the four positions; locate them without time pressure; play one slow bar; repeat three times if comfortable; then join bars 1 and 2. If moving between strings is hard, isolate that movement. Do not speed up just because a repetition finished. Ask the teacher to save a practice note with what needs work.
+
+ADD THE TWO CHORD STUDY
+Open beginner-chords.musicxml. Pluck only strings 3 2 1 together on each quarter-note count. C major uses frets 0 1 0 on those strings, sounding G3 C4 E4. A minor uses frets 2 1 0, sounding A3 C4 E4. The pattern by bar is C C Am Am C Am C C. These are small three-string chords, so a full six-string grip is not needed. The chord name C does not mean sound the C note alone.
+Suggested practice: get one clean three-string chord, then the other; move between the two without a pulse; finally count four separate attacks in each bar. Begin with just one chord per bar if needed as a clearly simplified exercise, then return to the four written attacks. Self-check: only the third-string fret changes between these shapes; confirm each intended string sounds. Stop before fatigue rather than drilling a tense grip.
+
+TRY THE FINGERPICKING STUDY
+Open beginner-fingerpicking.musicxml. The four quarter-note attacks alternate bass, melody, bass, melody. Suggested thumb plays the fifth string; another comfortable picking finger plays each melody note. Bar 1 is string 5 fret 3 C3, string 2 fret 1 C4, string 5 fret 3 C3, string 1 open E4. Bar 2 swaps the two melody notes. Some later bars use the open fifth string A2 for the bass. All positions are supplied in the file.
+Suggested practice: play the bass on counts 1 and 3 with silence on 2 and 4, keeping four counts. Add one melody note on 2, then the other on 4. Self-check: bass attacks stay on 1 and 3 while melody falls on 2 and 4. A different picking method or hand assignment can be suggested for lap-style playing; the pitches and count stay the same.
+
+USE YOUR TEACHER
+Say: I am learning guitar. Please guide me through the first beginner study, one manageable musical practice step at a time. Explain the string, fret and count before asking me to play. For a full measure breakdown, ask for every written attack and hold in that measure. Compare the response with the score before playing it.
+Ask her to remember any preference you want used later, such as exact counting words, slower instructions or feedback after you finish. Wait for a successful profile-save result. Ask Save a practice note here saying followed by your passage reminder, and wait for its saved location. Press Ctrl+S to update the saved reading before transferring it. The full manual explains both kinds of saving.
+These study files contain notes, not recorded performance evaluation. Use the original score and your own result to check teaching claims. Check the time signature, written ties and actual attacks against the score. A description of the notes does not establish how you played them; performance feedback needs suitable audio input.
+
+MORE STUDIES IN A GRADUAL ORDER
+Begin with the first three studies above, then choose a goal below. You do not need to complete every study before working on music you enjoy. Ask the teacher to choose a study that addresses the difficulty you actually report. Repeat only a short section, describe the result, and change one challenge at a time.
+
+beginner-one-string.musicxml
+Find frets 0 1 3 and 5 on string 1. Every note is a quarter note in 4/4. Move to fret 5 rather than forcing a stretched grip. Learn the first four notes at your own pace before joining bars.
+
+beginner-call-response.musicxml
+Use two strings for short musical questions and answers. Speak the notes in one bar, play it on four counts, then compare its ending with the next bar. Finish each four-beat bar before starting another.
+
+beginner-bass-notes.musicxml
+Learn low notes on strings 4 and 5. Each note is a quarter note lasting one beat in 4/4. Check the string before the fret, then keep the four-count bar. Aim for distinct notes while other strings stay quiet.
+
+beginner-c-g7.musicxml
+Play only strings 3 2 1 together. C uses frets 0 1 0; the small G7 uses 0 0 1, sounding G3 B3 F4 with its fifth omitted. Find both shapes before adding four separate quarter-note attacks per bar.
+
+beginner-am-em.musicxml
+Play strings 3 2 1 together. A minor uses 2 1 0; the small E-minor shape uses 0 0 0. These are three-note voicings, not a requirement to strum all six strings. Count four distinct attacks per bar.
+
+beginner-eighth-notes.musicxml
+There are eight even eighth notes in each 4/4 bar. Count 1 and 2 and 3 and 4 and, or use your chosen equivalent words. First clap all eight slots; then play the first bar slowly without changing the meter.
+
+beginner-rests.musicxml
+Alternate one quarter note and one quarter rest. Keep counting 1 2 3 4, including the silent beats. Release for each rest. A rest is time with no attack, not permission to skip a count.
+
+beginner-ties.musicxml
+Each 4/4 bar has attacks on beats 1 2 and 4. The note attacked on beat 2 is tied through beat 3, so beat 3 has no new attack. The earlier beat 1 is not part of that tie. Count all four beats, first speaking attack attack hold attack.
+
+beginner-waltz.musicxml
+This separate study is explicitly written in 3/4. Count 1 2 3 in each bar. Bass sounds on 1 and upper notes on 2 and 3. It introduces a new meter; it does not change the 4/4 studies into another time signature.

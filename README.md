@@ -24,8 +24,8 @@ For Android, use the [main beta Word guide](https://github.com/edenkizerccr-code
 
 Original SpeakTab Windows and Android code is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). People may use and change it for noncommercial purposes. Musicians may run the official apps in paid work under the separate [app-use permission](LICENSING.md). Windows code pull requests are welcome; Android code submissions are closed, though suggestions and problem reports are welcome. Third-party components and practice samples keep their own terms.
 
-- [Browse Windows source](Windows/) or [download the complete Windows source package](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.89/SpeakTab-Source.zip).
+- [Browse Windows source](Windows/). Everything needed to build the Windows app is in this repository; see [BUILDING.md](BUILDING.md).
 - [Browse Android source](Android/) or [download the complete main Android source package](https://github.com/edenkizerccr-coder/speaktab/releases/download/android-v0.6.12-beta5/SpeakTab-Android-Source-0.6.12-beta5.zip).
 - Android 12–14 has a [separate compatibility source package](https://github.com/edenkizerccr-coder/speaktab/releases/download/android-compat-v0.6.12-beta4/SpeakTab-Android-Source-0.6.12-beta4.zip).
 
-The browsable folders contain code. The release source ZIPs include large build inputs that are not kept in Git. See [how to propose a Windows code change](CONTRIBUTING.md) or [report an issue or suggest an Android change](https://github.com/edenkizerccr-coder/speaktab/issues).
+The Android source ZIPs include large build inputs that are not kept in Git. See [how to propose a Windows code change](CONTRIBUTING.md) or [report an issue or suggest an Android change](https://github.com/edenkizerccr-coder/speaktab/issues).

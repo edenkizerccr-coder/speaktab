@@ -1,21 +1,10 @@
 # Building SpeakTab
 
-This guide explains how to build the Windows app and the Android beta from source. It is based on the build scripts in this repository. The `BUILD-AND-TEST-1.0.89.txt` file inside the [Windows source ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.89/SpeakTab-Source.zip) remains the release reference. If the two disagree, follow that file and please report the difference.
-
-## Why you need the source ZIP
-
-Git stores only the code. The large build inputs are published in the source ZIPs under Releases. These inputs include libraries, sound banks, the speech model, test fixtures and the help text that is built into the app. You cannot build from a plain clone of this repository yet.
-
-The current workflow is:
-
-1. Download and extract the source ZIP for the edition you are working on.
-2. Make your change in this repository.
-3. Copy the changed files into the matching places in the extracted folder.
-4. Build and check in the extracted folder.
-
-When you open a pull request, send only the files from this repository, never the ZIP's contents.
+This guide explains how to build the Windows app and the Android beta from source.
 
 ## Windows
+
+Everything needed to build and check the Windows app is in this repository. Clone it and build; you do not need a source ZIP.
 
 ### What you need
 
@@ -31,17 +20,26 @@ That built-in compiler supports **C# 5 and no later version**. Code that uses ne
 
 ### Folder layout
 
-`Windows/src/Build.ps1` treats its parent folder as the workspace. It expects this layout, which the extracted source ZIP provides:
+All paths below are inside [`Windows/`](Windows).
 
-| Path in the workspace | Contents |
+| Path | Contents |
 | --- | --- |
-| `src/` | C# source and `Build.ps1`. Matches [`Windows/src`](Windows/src) here. |
-| `Build.ps1`, `Check.ps1` | Build-then-check wrapper and the check runner. Match [`Windows/`](Windows) here. |
-| `vendor/` | Third-party .NET libraries (see below). Not in Git. |
-| `assets/` | Sound samples, soundfont, Liblouis runtime and word lists. Not in Git. |
-| `SpeakTab User Guide.txt`, `Keyboard Shortcuts.txt`, `Release Notes.txt` and other `.txt` guides | Help text built into the app. Not in Git. |
-| `docs/Braille Music Lessons.txt` | Braille course built into the app. Not in Git. |
-| `CurrentReadingChecks116.json`, `OptionalFixtureChecks.json`, `PrivateDesktopLauncher.cs`, `fixtures/`, `Samples/` | Used by `Check.ps1`. Not in Git. |
+| `src/` | C# source and `Build.ps1`, the compiler script. |
+| `Build.ps1`, `Check.ps1` | Build-then-check wrapper and the check runner. |
+| `vendor/` | Third-party .NET libraries (see below). |
+| `assets/` | Piano and guitar samples, the GeneralUser GS soundfont, the Liblouis runtime and the lyric word list. |
+| `SpeakTab User Guide.txt`, `Keyboard Shortcuts.txt`, `Release Notes.txt` and the other `.txt` guides | Help text built into the app. These are the master copies of the in-app help. |
+| `docs/Braille Music Lessons.txt` | Braille course built into the app. |
+| `docs/SpeakTab User Manual.txt` and three other `.txt` guides in `docs/` | Text the checks compare against the app's help. |
+| `licenses/` | Licenses and notices for the third-party libraries and sounds. |
+| `CurrentReadingChecks116.json`, `OptionalFixtureChecks.json`, `PrivateDesktopLauncher.cs`, `fixtures/` | Used by `Check.ps1`. The checks also use the top-level [`Samples/`](Samples) folder. |
+
+Two large runtime components are not in Git, because the app loads them while running rather than building them in. They ship only in the [app download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.89/SpeakTab-Windows.zip):
+
+- `MusicRecognition/`: Audiveris 5.11.0 with its own Java runtime, used to recognise printed music.
+- `SoundFonts/Airfont_380_final.sf2`: an optional 263 MB soundfont, over GitHub's 100 MB file limit.
+
+To try a build with those features, copy the two folders from the app download next to your built `SpeakTab-1.0.exe`.
 
 ### Third-party components
 
@@ -58,7 +56,7 @@ Each component keeps its own license.
 
 ### Build the app
 
-From the extracted workspace folder:
+From the `Windows` folder:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\src\Build.ps1
@@ -88,12 +86,14 @@ powershell -ExecutionPolicy Bypass -File .\Check.ps1
 
 | Option | Effect |
 | --- | --- |
-| *(none)* | Runs the checks listed in `CurrentReadingChecks116.json`. |
+| *(none)* | Runs the 56 checks listed in `CurrentReadingChecks116.json`. |
 | `-Probes Name1,Name2` | Runs only the named checks (file names without `.cs`). |
-| `-MainGate` | Also runs `ReleaseGate` first. |
+| `-MainGate` | Also runs `ReleaseGate` first. This is the 57-check gate used before a release. |
 | `-IncludeFixtureChecks` | Adds the corpus checks in `OptionalFixtureChecks.json`. Set `SPEAKTAB_STAFF_FIXTURE` and `SPEAKTAB_COMPLETED_FIXTURE` to your local fixture copies first. |
 | `-EvidenceRoot <folder>` | Where logs and results go. The default is `CheckOutput`. |
 | `-Append` | Adds to the existing results file instead of starting over. |
+
+Keep the path to your clone short, such as `C:\src\speaktab`. Some checks create deeply nested temporary files, and they fail with "The specified path, file name, or both are too long" in a deep folder.
 
 Checking stops at the first failure and prints the end of that check's log. Each check's compile log and run log are saved in `CheckOutput`. Pass and fail results are saved to `CheckOutput\CheckResults87.json`.
 

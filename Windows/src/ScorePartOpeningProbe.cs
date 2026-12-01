@@ -106,8 +106,10 @@ internal static class ScorePartOpeningProbe
     {
         try
         {
-            string samples = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
-                "..", "Samples"));
+            string samples = Environment.GetEnvironmentVariable("SPEAKTAB_SAMPLES");
+            if (String.IsNullOrEmpty(samples))
+                samples = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
+                    "..", "Samples"));
             string satb = Path.Combine(samples, "06-SATB.musicxml");
             string single = Path.Combine(samples, "01-Piano.musicxml");
             Check(File.Exists(satb) && File.Exists(single),

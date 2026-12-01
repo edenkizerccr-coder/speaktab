@@ -1,0 +1,540 @@
+Composing and practising expressive music
+
+
+
+To read a Guitar Pro score, press Ctrl+O in the Reader and open the file. To write your own music, press Ctrl+Shift+N once for New score. Parts has focus when the chooser opens; choose an instrument, then Tab through Time signature: beats per measure, Time signature: beat unit, and Key signature before Create score. The defaults are 4/4 and no sharps or flats. The Composer opens on Enter music, with focus in Describe music to add or change. For a score with several parts, check which part is selected before entering notes.
+
+
+
+Write, hear and apply
+
+
+
+Type one phrase in Describe music to add or change. Press Ctrl+Enter for a local preview. Read the proposed change. Tab to Hear proposed score and press Enter to audition it. Press Ctrl+Shift+Enter to apply it. Ctrl+P plays the applied score. Ctrl+S saves the editable project. If you use Start dictation, review the transcribed words before previewing. Ctrl+E still opens the individual note controls.
+
+
+
+To mark an existing note without typing a phrase, select its event on the Score tab. Tab to Expression on selected note and press Enter. Use arrow keys to choose the technique. Tab to its amount, destination fret or sounding pitch if offered. Choose Preview change, review, and press Ctrl+Shift+Enter to apply.
+
+
+
+Piano and pitched instruments
+
+
+
+In a new piano score, enter: measure 1 beat 1 C4 quarter trill to D4
+
+
+
+This alternates C4 and D4 within one quarter note. For an upper or lower piano staff, include right hand or left hand. For a sustained violin note, select the violin part and enter: measure 1 beat 1 A4 half vibrato
+
+
+
+Vibrato uses a small repeating pitch movement. Trills rearticulate the two written pitches. Choose a single pitched note for each instruction. Unpitched percussion keeps its existing named-hit entry.
+
+
+
+Guitar bass and ukulele
+
+
+
+Direct string-pair chord entry uses Ctrl+Enter to preview and Ctrl+Shift+Enter to apply the reviewed result. First choose the intended fretted instrument in New score or the current part control; starting in a Piano part will correctly reject guitar pairs. Each pair is string number then fret: 6-3 means string 6 fret 3, and 4-0 means open string 4. Commas or plus between pairs in one phrase mean one simultaneous chord; then introduces the next attack.
+
+
+
+measure 1, beat 1, 6-3, 5-2, 4-0, 3-0, 2-3, 1-3, 2.5 beats then repeat chord for 1.5 beats
+
+
+
+This example gives one six-string chord for 2.5 beats, then a fresh attack of the same chord for 1.5 beats, filling a 4/4 measure. Windows uses the time-signature denominator as the beat unit. The review may show tied standard note values for one sustained chord. A tie continues the first attack; repeat chord starts another attack. No fingering is guessed, and the current tuning and capo determine sounding pitches.
+
+
+
+Strum directions can be upstrum, up strum, upstroke or strum up, and downstrum, down strum, downstroke or strum down. For example: measure 1 beat 1 downstrum 6-3, 5-2, 4-0, 3-0, 2-3, 1-3 for two and a half beats then upstroke repeat chord for one and a half beats. Named note lengths such as half or dotted quarter also work. Repeat chord, same chord and again refer to the last chord in that description. Separate later phrases with then, a semicolon or a new line. Unsupported words produce an error before anything is applied; freer requests can use Interpret with ChatGPT after F4 and model selection.
+
+
+
+After Apply, Ctrl+P starts the applied score and Escape stops it. Hear proposed score remains a separate Tab-to-button action before Apply. In the main reader Ctrl+P still plays from the selected reading position. Instrument preparation can take time; wait while the status says Preparing, or press Escape to cancel.
+
+
+
+With the guitar part selected, try each example in a separate empty measure or score. Use string numbers from high to low and frets from the capo. Available string numbers depend on the instrument.
+
+
+
+measure 1 beat 1 string 2 fret 16 quarter bend whole step release
+
+
+
+measure 2 beat 1 string 2 fret 16 quarter pre-bend half step release
+
+
+
+measure 3 beat 1 string 3 fret 4 quarter slide to fret 6
+
+
+
+measure 4 beat 1 string 3 fret 4 quarter trill to fret 6
+
+
+
+A bend starts at the written pitch. A pre-bend starts already raised. Add the word release to return to the original pitch. A slide reaches its destination during the written note. Omit release for a bend that stays raised. Half step and whole step are supported bend amounts.
+
+
+
+Tempo for the whole arrangement
+
+
+
+slow from 88 to 64 over measures 1 through 2
+
+
+
+speed up from 64 to 96 over measures 3 through 4
+
+
+
+Tempo tells every part how fast to play. A decrescendo changes loudness. The ending tempo carries forward until another tempo marking. Use existing measures and tempos between 20 and 300 BPM.
+
+
+
+Practice and guitar sounds
+
+
+
+In a structured reading, press Alt+N and use the arrow keys to reach Find musical markings. Press Right Arrow, choose the type, press Right Arrow again, and choose Next or Previous. Press Enter to move to the marked beat. The search wraps within the current part. Ctrl+G jumps to a known measure. Ctrl+Shift+L loops the current measure. Escape cancels playback preparation.
+
+
+
+In the composer, Part settings includes playback volume, mute, solo and a guitar sound choice. Choose All parts to hear the mix. Solo two parts to hear them together. Muting a part silences its audio during preview. Use Ctrl+S to retain the settings with the project.
+
+
+
+Saving and sharing
+
+
+
+Save the project for further editing. Export MusicXML for other notation programs. SpeakTab includes the editable project in its own MusicXML exports. Other players can interpret markings differently. Exported slides normally connect two timed notes on the same staff. Together they occupy the original duration. When the final note cannot be divided, the destination is written as a grace note. Vibrato is a written technical instruction. Half-step and whole-step rising trills specify their playback interval. Tempo ramps include tempo steps. For external playback, check the result in the receiving program.
+
+
+Composer language and spoken entry
+SpeakTab for Windows
+
+This reference explains the words the composer accepts, where to enter them and what happens next. The same musical words can be typed or transcribed with Start dictation. Examples are optional. Use your own pitches, rhythms and part names. Typed descriptions, settings and edits use Preview change and Apply reviewed changes. In Enter notes, ordinary selected notes add directly after you choose their pitch and duration.
+
+Choose the entry route
+
+For selected notes, press Ctrl+E in Composer. Piano starts at Pitch letter; choose letter and octave, then press Ctrl+Alt+U to choose Duration. Pitch accidental is under Show additional note options. Enter adds one selected note. For a chord, choose each pitch and activate Add selected pitch to chord (Ctrl+Alt+A), then press Enter once. Ctrl+E inside Enter notes focuses Piano note or chord for typing C4 quarter or C4 E4 G4 quarter. Successive lower-staff notes need separate entries: C3 whole, Enter; G3 whole, Enter. C3 G3 whole instead makes one simultaneous lower-staff chord. An unqualified C4+G3 whole writes aligned notes on upper and lower staves. F11 reports your measure, beat, staff, selected note, written value and what Enter will do. Ctrl+M focuses Measure, Ctrl+Alt+B Beat, Ctrl+Alt+D Dynamic, Ctrl+Alt+W Written direction or note, and Ctrl+Alt+Z removes the last entered note or complete chord from any Enter notes control. After each direct Enter, SpeakTab announces the note added and the next measure and beat. Guitar, Bass and Ukulele can use string and fret; Voice also has lyrics; unpitched Percussion uses named sounds. Ordinary selected notes go directly to Score. Review before adding to score is optional: use Preview change, then Ctrl+Shift+Enter to apply. A tied or tuplet group can wait until complete. Ctrl+Alt+Enter opens the applied score in Reader. This route does not require a written sentence.
+
+For local phrases, press Ctrl+D in Composer to focus Describe music to add or change. Type one instruction on each line, or separate instructions with semicolons. A new line or semicolon does not advance the beat; give the intended beat for each independent instruction. Ctrl+Enter previews the supported wording below without contacting an AI service; Ctrl+Shift+Enter applies the reviewed change. Enter in this multiline description starts another line; it does not enter a note. Interpret with ChatGPT (Alt+I) is a separate optional action and runs only when invoked.
+
+Enter a passage in quick form
+
+In Composer, press Ctrl+D for Describe music to add or change. Press Ctrl+Enter to preview, read Review changes, and press Ctrl+Shift+Enter to apply.
+
+Quick entry uses a pitch with an octave followed by its length. Use w for whole, h for half, q for quarter, e for eighth and s for sixteenth. Put r before a length for a rest. Join chord tones with plus signs and give the chord one length, as in C4+E4+G4q. A dot after the length adds a dot to the note value.
+
+In an empty 4/4 measure, try quick m1 b1 C4q E4e re G4h. This enters C4 at beat 1, E4 at beat 2, an eighth rest at beat 2.5 and G4 at beat 3. Separate events with spaces. Give each event its length. The phrase advances from the chosen entry position when you leave out m1 and b1.
+
+In a fretted part, try quick 1-3q 2-1e re. The first number is the string and the second is the fret. Read the preview to check the selected part, pitch, fret and rhythm.
+
+For a freer request, deliberately use Interpret with ChatGPT (Alt+I) after selecting an available model and the intended connection. The request and current composition are sent for interpretation. The reply is a proposed edit or a clarification. This route can use connected service credits. A sentence accepted by ChatGPT is not necessarily accepted by Preview described music.
+
+Ctrl+Shift+T from any Composer page opens Time signature and key signature to change the starting signatures. Preview and apply the change; a signature assigned to a later measure remains there until changed through Measure tools. To read applied music while composing, press Ctrl+D in main Composer and Tab once to Applied score reading on Enter music. Ctrl+Alt+G from main Composer instead goes to Score and focuses its editable Applied score reading list. In Enter notes, Ctrl+Alt+G focuses an in-place reading list of all applied notes; Ctrl+E returns to the note selector. Right/Left Arrow move by written position, Up/Down among simultaneous notes or staves, and Ctrl+Page Down/Up by measure, including empty-measure announcements. Ctrl+P plays the applied score. Reading does not change the next entry position. Enter on the Enter notes reading list repeats the selected note without adding; Enter on Score edits the selected event.
+
+How to compose is available through Composer commands (Ctrl+K); search How to compose and press Enter. F1 explains the focused control. For typed descriptions, settings, edits or optionally reviewed selected notes, Review changes shows a proposal; Hear proposed score is optional, Ctrl+Shift+Enter applies it and Discard proposal abandons it. Ordinary selected notes are already on Score. On Score, Shift+Tab from Applied score reading reaches the collapsed Score tools checkbox; Space opens settings, part, measure and expression controls. Ctrl+K can find any of those tools by name without expanding Score tools. Ctrl+Alt+Z in Enter notes removes a wrong direct addition. Press Ctrl+Alt+Enter in Enter notes for full Reader navigation; Ctrl+2 focuses Notes and chords and Ctrl+P plays. Ctrl+S saves applied music and unfinished entry. Ctrl+Shift+S opens Save as (also Alt+F, then X); MusicXML score in Save as type exports applied music only.
+
+Part position staff and rhythm line
+
+Different ways to write the same music
+
+You can write the same music more than one way. Each example below adds C4 at beat 1 and E4 at beat 2 of measure 1. Try one example in an empty measure.
+
+In full words
+
+measure 1 beat 1 C4 quarter note then E4 quarter note
+
+In shorthand
+
+m1 b1 C4 qn then E4 qn
+
+With a starting position on each line
+
+measure 1 beat 1 C4 quarter note
+measure 1 beat 2 E4 quarter note
+
+Here m1 means measure 1, b1 means beat 1 and qn means quarter note. Then starts the next note when the preceding one ends. When rhythms overlap, give each one its own line and starting position. The rest of this reference lists the local words and forms for notes, chords, rests, markings and the other supported actions.
+
+Starting positions and separate rhythms
+
+You do not need to repeat the measure at every beat. Name the measure once, then write beat 2.5, beat 3 and so on. A named measure uses the visible Entry beat unless you give a beat; say beat 1 when you mean the start of that measure. State another measure when you want to change it. Phrases that advance beyond a bar line reach the next measure; state a measure and beat explicitly when returning to an earlier position.
+
+A note or chord event has one starting position and one duration. Use plus or + between tones that start together and share that duration. To hold a bass note while shorter notes move above it, write separate lines for those rhythms. Begin each independent line at its actual measure and beat. The lines can start together: their order in the description does not mean they must sound one after the other.
+
+Use left hand or LH for piano staff 2 and right hand or RH for staff 1. Harp also has two staves. A voice is an independent rhythm on one staff, not a singer or playback voice. If two different lengths overlap on the same staff, choose different voice numbers. Windows allows voice 1 through 8; Android allows 1 through 4. Keep voice 1 for ordinary entry on each staff.
+
+Give the duration of every note while learning. Omitted values can use entry defaults, and Android carries duration and cursor choices through a description. Always read the review. The app does not infer a missing duration by looking ahead to your next stated beat. Start a new phrase whenever a duration, hand, part or independent rhythm changes.
+
+A held piano bass under a chord and melody
+
+measure 1 beat 1 left hand C3 whole note
+
+measure 1 beat 1 right hand C4 plus E4 plus G4 for 1.5 beats
+
+beat 2.5 E4 eighth note
+
+beat 3 D4 16th note
+
+beat 3.25 E4 16th note
+
+beat 3.5 F4 quarter note
+
+beat 4.5 C4 eighth note
+
+In a 4/4 score these lines create seven events. C3 stays on the lower staff for four beats. The upper C4 E4 G4 chord lasts one and a half beats. E4 starts at beat 2.5; D4 at 3; E4 at 3.25; F4 at 3.5; C4 at 4.5. The last two lengths are stated as a quarter and an eighth; these are explicit choices for the example, not lengths guessed from incomplete wording.
+
+C3 whole note plus C4 E4 G4 1.5 beats gives two lengths to one phrase. Use the separate left-hand and right-hand lines above. If both rhythms belong on the upper staff, replace left hand with staff 1 voice 2 and right hand with staff 1 voice 1. Adding voice 2 does not change the pitch or instrument.
+
+On Enter music, Entry part is visible. To change the local description defaults, press Ctrl+D to focus Describe music, Shift+Tab to Starting position and options, then Space to open it. Tab reaches Entry measure, Entry beat, Entry staff, Rhythm line and Default note duration in that order. A phrase can override these choices. The part must already exist. Use its exact displayed name, such as Violin 1, Viola, Cello, Soprano or Drum kit. The word part may precede the name. An instrument name is not a command to add that instrument.
+
+A named measure continues until another measure is named or an advancing phrase crosses its bar line. You can write measure 1 once and then beat 2.5, beat 3 and beat 3.25. Always give the measure and beat again when starting an independent rhythm at an earlier place. Numeric-length, compact chord and linked-attack phrases advance in order; older explicit-position forms use the displayed defaults for omitted choices. Giving each intended beat and duration is the clearest way to avoid an accidental overlap.
+
+Optional example: measure 2 beat 1 C4 half note; beat 3 D4 quarter note. Both notes belong to measure 2. For a held lower-staff note beneath the upper line, start another phrase with measure 2 beat 1 left hand C3 whole note. Review the staff, part, beat and length of every event.
+
+Choose distinct part names that do not also mean a position, pitch or percussion sound. Plain names are matched as words in the instruction, with longer names tried first. A name such as Bass can also occur in Bass Drum 1. If a phrase selects the wrong part, use the Ctrl+E Part selector and named-sound controls, or rename the part clearly, instead of applying the wrong proposal.
+
+Use measure 2 or bar 2, beat 1 or beat 2.5, staff 1 or staff 2, and voice 1 through voice 8. Voice here means a rhythm line on the same staff. It does not choose a singer or instrument. Keep voice 1 for ordinary entry. Choose a named vocal part to select its singer.
+
+Piano and Harp have staff 1 upper and staff 2 lower. Other parts have staff 1. Right hand or RH selects staff 1; left hand or LH selects staff 2. These words only set a staff number: they do not select Piano or Harp and do not enforce which hand plays. For harp, staff 1 and staff 2 are the clearest phrases.
+
+Beat numbers follow the written time signature. In 4/4 a quarter note lasts one beat. In 6/8 each numbered beat is an eighth note, so a quarter lasts two numbered beats. A duration can continue across a bar line, but the initial measure must exist and the resulting passage must fit the score. Use Score settings or Measure tools to add enough measures before a typed passage. The selection window can extend the score as successive notes are entered; this is a different entry route.
+
+Pitch words and octaves
+
+Write a pitch letter A through G, an optional accidental and an octave number. C4 is middle C. C3 is the C below it; C5 is the C above. F#4 is F sharp in octave 4; Bb3 is B flat in octave 3. Natural pitches have no accidental symbol, as in F4. Spell the pitch you intend even when a key signature is set. The key signature does not guess an accidental for an unqualified pitch name.
+
+Accepted spoken-style spellings include C sharp four, B flat three, F natural four, C double sharp four and C double flat four. C four and middle C are also accepted. For positions, staff, rhythm line, string and fret, the number words zero through nine are accepted after their full labels, such as measure two or fret three. Use digits for larger numbers and decimal positions. Tempo requires digits.
+
+Typed accidentals include # or the sharp sign, b or the flat sign, ## or x for a double sharp, and bb for a double flat. Use Cbb4 for a double flat. The supported musical pitch and export ranges are checked; an octave outside the accepted range produces a correction message.
+
+All pitched parts use sounding pitches. Viola and Cello retain their sounding octaves when written in alto, bass or tenor clef. Ukulele retains its sounding octave. Standard guitar and bass staff notation is exported an octave above sounding pitches, with octave-down transposition retained. TAB uses sounding pitches. Choosing another clef does not change the pitch entered.
+
+Notes chords rests and sequence words
+
+One pitch makes one note: measure 1 beat 1 C4 quarter note. Use plus, + or together to make simultaneous chord tones: measure 1 beat 1 C4 plus E4 plus G4 half note. All tones in that instruction share its position, duration, part, staff and rhythm line.
+
+Use then for successive notes: measure 1 beat 1 C4 then D4 then E4 eighth notes. A plain pitch sequence such as C4 D4 E4 eighth notes also makes successive notes. Commas can separate these pitches. Each note in the sequence has the same duration; its next position is calculated from that duration.
+
+Use then within one phrase for a next attack with another duration or pitch. On a separate line or after a semicolon, give that attack its intended beat. For a chord followed by a note, write measure 1 beat 1 C4 plus E4 for 1 beat then G4 for 1 beat. Plus joins simultaneous pitches with one duration; it cannot assign different durations to independent rhythms. For those, give separate staff or voice lines with explicit starting positions.
+
+Rest or rests creates silence of the supplied duration: measure 1 beat 3 rest half note. A rest cannot also have pitches or lyrics. It occupies time on that part, staff and rhythm line. An empty interval is not permission to invent a note.
+
+Add, play, put, write, enter, a, an, the, at, on, in, note, notes and please can occur around a supported local phrase. They do not add another operation. In particular, play C4 quarter note proposes a written note; it does not start playback. Use Play score to hear applied music. Keep phrases simple when wording is unclear.
+
+All local duration words and short forms
+
+Writing note lengths in different ways
+
+In 4/4, C4 for 1.5 beats, C4 1.5 beats, C4 for one and a half beats, and C4 dotted quarter note describe the same length. C4 for 0.5 beats, C4 for half a beat, and C4 eighth note describe half a beat. C4 for 2.5 beats gives two and a half beats. A beat number such as beat 2.5 is a starting place; a length such as for 1.5 beats is elapsed time.
+
+Whole, half, quarter, eighth, sixteenth or 16th, 32nd, 64th and 128th are note values. Dotted adds half the ordinary value; double dotted adds three quarters. In 4/4 their ordinary lengths are 4, 2, 1, 0.5, 0.25, 0.125, 0.0625 and 0.03125 beats. For example dotted half lasts 3 beats and double dotted quarter lasts 1.75. Some very short dotted and tuplet combinations do not fit the exact timing grid; an error asks for a supported value rather than rounding it.
+
+British names also work: semibreve means whole, minim half, crotchet quarter, quaver eighth, semiquaver 16th, demisemiquaver 32nd and hemidemisemiquaver 64th. Singular and plural forms are accepted. Example: C4 quaver then D4 quaver. Use the full note-value spelling when an abbreviation is unclear.
+
+Windows uses the written time-signature denominator as its beat unit: in 6/8, beat 2 is the second eighth-note position and a quarter lasts two beats. Android uses quarter-note coordinates: the six eighth positions in 6/8 are 1, 1.5, 2, 2.5, 3 and 3.5. These are different coordinate conventions. The examples in this chapter use 4/4, where both agree.
+
+A tied duration has one attack held across its written pieces. A repeated chord has a new attack. Windows may display a 2.5-beat note as tied standard values; Android keeps its numeric length and writes ties as needed on MusicXML export. The tied pieces have one attack.
+
+Full duration words are whole, half, quarter, eighth, sixteenth or 16th, thirty-second or thirty second or 32nd, sixty-fourth or sixty fourth or 64th, and 128th. Note or notes may follow. A dotted prefix adds half the original value; double dotted adds three quarters of the original value. Examples: dotted quarter note and double dotted half note.
+
+In 4/4 a whole note lasts four beats, a half two, a quarter one and an eighth half. Numeric and spoken half-beat lengths work for piano and guitar: C4 for 1.5 beats, C4 for one and a half beats and C4 dotted quarter note are equivalent. Windows beat lengths follow the written denominator; in 6/8 a quarter is two numbered beats.
+
+Plain values are available through 128th, dotted values through 64th and double dotted values through 32nd. Dotted 128th and double dotted 64th or 128th do not fit the current exact timing grid and are rejected. The duration selector omits those invalid choices. Tuplet subdivisions must also fit the supported exact grid.
+
+Short duration words are wn for whole, hn for half, qn for quarter, en for eighth and sn for sixteenth. A final dot gives dotted duration; two final dots give double dotted duration. The token "qn." means dotted quarter and "hn.." means double dotted half. Type the token and its dots, without quotation marks.
+
+The slash forms /w, /h, /q, /e and /s mean the same five values. Place a space before a slash form, as in "C4 /q". Add one or two dots for dotted or double dotted values: "/q." means dotted quarter and "/h.." means double dotted half. Enter these examples without quotation marks. Full duration words remain the clearest choice if punctuation is confusing.
+
+M2 or m2 means measure 2. Lowercase b1 or b2.5 means beat 1 or beat 2.5. Uppercase B1 means the musical pitch B in octave 1; it is not a beat instruction. @1 or @2.5 also specifies a beat when separated by a space. RH and LH mean right hand and left hand. V2 or v2 means rhythm line 2, not the second vocal part. Except for lowercase b as a beat abbreviation, these short words are not case sensitive.
+
+Optional equivalent chord phrases: measure 1 beat 1 right hand C4 plus E4 plus G4 half note; m1 b1 RH C4+E4+G4 hn. Enter either phrase on its own, not both at the same occupied position. A normal piano bass example is m1 b1 LH C3 wn. Give the full voice-part name for a singer rather than RH or LH.
+
+Triplet or triplets sets three of the chosen note value in the time of two. Example: measure 1 beat 1 C4 then D4 then E4 eighth notes triplet. Each of those three notes is one triplet eighth. Direct entry provides this 3-in-2 wording; choose an explicit Actual notes and Normal notes ratio in the selection controls for another supported tuplet. For recurring decimal beat positions use enough digits, such as 1.66666667 for a quarter-note triplet position in 4/4. Review the resulting beats rather than rounding them by eye.
+
+Guitar bass and ukulele words
+
+Choosing exact pitches or a named chord
+
+In Composer, Tab to Describe music to add or change on Enter music. Press Ctrl+Enter to preview and Ctrl+Shift+Enter to apply after review.
+
+The local catalog has 45 guitar shapes and 26 piano chord qualities. On Guitar, try Am(add9) chord quarter or Cmaj9/E chord quarter. On Piano, try C4 maj9/E3 chord quarter. The note after the slash is the lowest pitch. Cmaj9/E chord quarter uses C4 for the root and E3 for the bass on Piano. Read the preview to check your pitches or strings and frets. Use exact pitches or string-fret pairs when you want a different voicing.
+
+For an exact piano voicing, use C4 plus E4 plus G4 half note, C4 + E4 + G4 half note, or C4 together E4 together G4 half note. On Android the word chord also groups supplied tones, as in chord C4 E4 G4 half. All listed tones share the event duration. To choose an inversion, list its actual pitches, for example E4 plus G4 plus C5 quarter.
+
+For piano chords, supply the root with its octave, the quality and the length. Try C4 major chord quarter, C4 minor chord quarter or F3 major seventh chord half. A named extension or slash bass can use octave 4 for a root without an octave. For a basic chord like C major, give the root octave.
+
+The complete piano quality list is major, minor, diminished, augmented, sus2, sus4, 7, major seventh, minor seventh, diminished seventh, half diminished, 6, minor sixth, add9, minor add9, add11, 9, major ninth, minor ninth, 11, 13, 7b5, 7#5, 7b9, 7#9 and 7#11. Accepted short alternatives include maj, min or m, dim, aug, maj7 or major7, min7 or m7 or minor7, dim7, m7b5, dominant seventh or dominant7, sixth, m6, suspended second, suspended fourth, maj9, m9 and m(add9). Try C4 maj7 chord quarter. For a specific spacing or a different voicing, list the pitches explicitly.
+
+On a standard-tuned six-string Guitar part, G chord for 1.5 beats and C chord half note choose a documented shape from the local catalog below. These words work without ChatGPT. A Chord symbol field is different: it labels harmony on an existing event and does not itself add notes.
+
+Named guitar shapes require tuning E4 B3 G3 D3 A2 E2, string 1 first. With a capo say chord shape explicitly, for example G chord shape quarter, to request that physical shape relative to the capo. Its sounding key is then higher. With another tuning, or for a different voicing, supply exact string-fret pairs.
+
+Complete named guitar shape catalog
+
+G chord: 6-3, 5-2, 4-0, 3-0, 2-3, 1-3.
+
+C chord: 5-3, 4-2, 3-0, 2-1, 1-0.
+
+D chord: 4-0, 3-2, 2-3, 1-2.
+
+A chord: 5-0, 4-2, 3-2, 2-2, 1-0.
+
+E chord: 6-0, 5-2, 4-2, 3-1, 2-0, 1-0.
+
+Am chord: 5-0, 4-2, 3-2, 2-1, 1-0.
+
+Dm chord: 4-0, 3-2, 2-3, 1-1.
+
+Em chord: 6-0, 5-2, 4-2, 3-0, 2-0, 1-0.
+
+F chord: 6-1, 5-3, 4-3, 3-2, 2-1, 1-1.
+
+Bm chord: 5-2, 4-4, 3-4, 2-3, 1-2.
+
+G7 chord: 6-3, 5-2, 4-0, 3-0, 2-0, 1-1.
+
+C7 chord: 5-3, 4-2, 3-3, 2-1, 1-0.
+
+D7 chord: 4-0, 3-2, 2-1, 1-2.
+
+A7 chord: 5-0, 4-2, 3-0, 2-2, 1-0.
+
+E7 chord: 6-0, 5-2, 4-0, 3-1, 2-0, 1-0.
+
+B7 chord: 5-2, 4-1, 3-2, 2-0, 1-2.
+
+Cmaj7 chord: 5-3, 4-2, 3-0, 2-0, 1-0.
+
+Am7 chord: 5-0, 4-2, 3-0, 2-1, 1-0.
+
+Em7 chord: 6-0, 5-2, 4-2, 3-0, 2-3, 1-0.
+
+Dsus2 chord: 4-0, 3-2, 2-3, 1-0.
+
+Dsus4 chord: 4-0, 3-2, 2-3, 1-3.
+
+Asus2 chord: 5-0, 4-2, 3-2, 2-0, 1-0.
+
+Asus4 chord: 5-0, 4-2, 3-2, 2-3, 1-0.
+
+Cadd9 chord: 5-3, 4-2, 3-0, 2-3, 1-3.
+
+Gadd9 chord: 6-3, 5-2, 4-0, 3-2, 2-0, 1-3.
+
+Dadd9 chord: 5-5, 4-4, 3-2, 2-3, 1-0.
+
+Aadd9 chord: 5-0, 4-2, 3-4, 2-2, 1-0.
+
+Eadd9 chord: 6-0, 5-2, 4-4, 3-1, 2-0, 1-0.
+
+Am(add9) chord: 5-0, 4-2, 3-4, 2-1, 1-0.
+
+Dm(add9) chord: 5-5, 4-3, 3-2, 2-5, 1-5.
+
+Em(add9) chord: 6-0, 5-2, 4-4, 3-0, 2-0, 1-0.
+
+Cmaj9 chord: 5-3, 4-2, 3-4, 2-3, 1-3.
+
+Cmaj9/E chord: 6-0, 5-3, 4-5, 3-4, 2-3, 1-0.
+
+Em9 chord: 6-0, 5-2, 4-0, 3-0, 2-0, 1-2.
+
+D9 chord: 5-5, 4-4, 3-5, 2-5, 1-5.
+
+Gmaj7 chord: 6-3, 5-2, 4-0, 3-0, 2-0, 1-2.
+
+Dmaj7 chord: 4-0, 3-2, 2-2, 1-2.
+
+Dm7 chord: 4-0, 3-2, 2-1, 1-1.
+
+Amaj7 chord: 5-0, 4-2, 3-1, 2-2, 1-0.
+
+Emaj7 chord: 6-0, 5-2, 4-1, 3-1, 2-0, 1-0.
+
+C/E chord: 6-0, 5-3, 4-2, 3-0, 2-1, 1-0.
+
+G/B chord: 5-2, 4-0, 3-0, 2-0, 1-3.
+
+D/F# chord: 6-2, 4-0, 3-2, 2-3, 1-2.
+
+Fmaj7 chord: 4-3, 3-2, 2-1, 1-0.
+
+E7#9 chord: 6-0, 5-7, 4-6, 3-7, 2-8.
+
+Each pair means string number followed by fret. The highest guitar string is 1, the lowest is 6, and fret 0 is open. A shape such as G uses six supplied pairs. Omitted strings are not played. Bass and ukulele have their own four-string tuning; named six-string guitar shapes are not substituted onto them.
+
+String pairs repeated chords and strums
+
+The exact six-string G voicing requested in this lesson is 6-3, 5-2, 4-0, 3-0, 2-3, 1-3. Write the pairs with commas or plus: 6-3 + 5-2 + 4-0 + 3-0 + 2-3 + 1-3 for 1.5 beats. You can also spell each pair as string 6 fret 3. These are string and fret numbers, not left-hand finger numbers.
+
+Downstrum, down strum, downstroke and strum down mean an attack from the lower-pitched guitar strings towards the higher-pitched strings. Upstrum, up strum, upstroke and strum up reverse it. The parser also accepts the common downsturm and upsturm spelling. Playback approximates separate string attacks; it does not reproduce the full physical motion of a guitarist.
+
+Repeat chord and same chord reattack the preceding chord in the same description and part. Again also repeats the supplied preceding pitches. Then starts a new attack; a semicolon or new line can separate it too. Give its beat explicitly when you want a particular position. Repeat chord does not refer to an unrelated chord elsewhere in an open score.
+
+Two measures with G strums a harmonic and C
+
+measure 1 beat 1 G chord downstrum for 1.5 beats
+
+beat 2.5 upstrum repeat chord for 1 beat
+
+beat 3.5 upstrum repeat chord for 0.5 beats
+
+beat 4 downstrum repeat chord for 0.5 beats
+
+beat 4.5 upstrum repeat chord for 0.5 beats
+
+measure 2 beat 1 string 1 fret 0 natural harmonic touch fret 12 for 1.5 beats
+
+beat 2.5 C chord for 2.5 beats
+
+The first measure has attacks at 1, 2.5, 3.5, 4 and 4.5. Its last three attacks are half a beat each. Beat 4 uses a downstrum in this worked example. Measure 2 starts with an open-first-string natural harmonic touched at fret 12, sounding E5 for 1.5 beats. The C shape then lasts 2.5 beats. This example teaches the specified choices; you can replace every pitch, shape, direction or duration.
+
+Alternative single-line entry: measure 1 beat 1 downstroke 6-3, 5-2, 4-0, 3-0, 2-3, 1-3 for two and a half beats then upstroke repeat chord for one and a half beats. It fills a 4/4 bar with two attacks. It is a different rhythm from the five-attack example above.
+
+Natural and artificial harmonics
+
+A harmonic needs the base string and fret, the harmonic type and the touching fret. Natural harmonics use an open base string. Artificial harmonics use a fretted base note and a lighter touch above it. The app calculates the sounding pitch; base fret and touching fret are not interchangeable. Fret numbers are relative to the capo.
+
+Natural example: measure 1 beat 1 string 1 fret 0 natural harmonic touch fret 12 for 1.5 beats. On a standard guitar this sounds E5. The open string is E4; the touch is at fret 12. You may say touching fret 12, touch at fret 12 or node fret 12. A harmonic request without the type or touching position asks for that missing information.
+
+Artificial example: measure 1 beat 1 string 1 fret 3 artificial harmonic touch fret 15 for 1.5 beats. The fretted base is G4 and the sounding harmonic is G5. The touch is twelve frets above the base, not fret 12 on the instrument. Review shows base, touch and sounding note.
+
+Supported touch distances above the base are 12 for an octave; 7 or 19 for an octave plus a fifth; and 5 or 24 for two octaves. For an open first string these sound E5, B5 and E6 respectively. Other nodes, pinch and semi harmonics are not guessed by the composer. Imported source descriptions can retain additional harmonic types. The practice sound is a harmonic sample approximation, not a recording of each physical technique.
+
+Windows: in Composer press Ctrl+K, type Add guitar harmonic, press Down Arrow, then Enter. Set Harmonic type, Harmonic string, Harmonic base fret, Harmonic touching fret and Harmonic duration, then Tab to Preview harmonic and press Space. Read Review changes before Ctrl+Shift+Enter. Android: from Composer, F3 to Add guitar harmonic and Enter; F3 through Harmonic type: natural or artificial, Harmonic string, Harmonic base fret, Harmonic touching fret and Harmonic duration; F3 to Preview harmonic and Enter, then Review and Accept these changes.
+
+Both types remain in the editable project and MusicXML export with explicit type and sounding pitch. Preview uses the calculated sounding pitch and a harmonic instrument sound. Changing a tuning, capo or harmonic fingering must still agree with its sounding pitch. Choose new harmonic base and touch explicitly before transposing a harmonic passage.
+
+Hammer ons pull offs and slides
+
+Enter two explicit, adjacent notes on one string. Give the first note a length, then name the connection on the second. A hammer-on moves to a higher fret; a pull-off moves to a lower fret. Hammer off is accepted as an alternative for pull-off. Slide up must go higher and slide down lower. The connection starts from the immediately preceding note on the same part, staff, voice and string.
+
+Hammer-on example: string 1 fret 3 for 0.5 beats then hammer on to fret 5 for 0.5 beats. Hammer-on and hammeron also work. The first note is G4 and the second A4 on a standard guitar.
+
+Pull-off example: string 1 fret 5 for 0.5 beats then pull off to fret 3 for 0.5 beats. Pull-off, hammer off and hammer-off are accepted. Slide example: string 1 fret 3 for 0.5 beats then slide up to fret 5 for 0.5 beats. For the reverse, begin at fret 5 and slide down to fret 3.
+
+The score keeps both timed notes. Playback joins their sound and changes pitch; slide moves gradually, while hammer-on and pull-off change at the second onset. This is a practice approximation. A linked interval cannot exceed two octaves; reattack an intermediate note for a wider passage. Use ordinary notes for the connection, not harmonics or a chord of several strings.
+
+Windows selectors: Ctrl+E opens Choose notes and rhythm. Check Show additional note options, then Tab to Connection from preceding guitar note and choose blank, hammer-on, pull-off or slide. Enter the target string, fret and duration. The same named connection is available in Edit selected event. Android: Control+E in Composer outside text fields opens Enter music; F3 to More note options and Enter, then F3 to Connection from preceding guitar note optional. Enter hammer-on, pull-off or slide. Preview, review and accept. Neither platform assigns a separate shortcut to the connection field.
+
+On an existing Guitar, Bass or Ukulele part, string 1 fret 0 enters its open first string. The local phrase may also name its sounding pitch, such as E4 string 1 fret 0 quarter note on a standard-tuned guitar. If the named pitch disagrees with the tuning, capo, string and fret, preview is rejected. Frets are counted from the capo. Set tuning and capo in Part settings before entering fingerings.
+
+Guitar strings are numbered 1 through 6. Bass and ukulele strings are 1 through 4. Standard bass tuning is G2 D2 A1 E1, string 1 first; string 4 fret 0 is sounding E1. Default high-G ukulele is A4 E4 C4 G4, string 1 first; low-G changes the last pitch to G3. High-G string numbering does not follow descending pitch. Do not enter a guitar sixth string on Bass or Ukulele. Five- and six-string bass are not supported.
+
+A local phrase can supply one or several string-fret pairs. Commas or plus join pairs into a chord. Use then repeat chord or same chord for another attack, with its duration and strum direction. Choose documented named guitar shapes only for standard tuning, or give exact pairs for your own voicing. The Chord symbol field remains a label.
+
+Guitar or ukulele pattern on Score has its own pattern field. D is down strum, U is up strum and - is a rest. Picking uses string numbers; + joins simultaneous plucks, as in 4+1. Supply Played strings and frets separately, one string/fret per line, and choose the length of each step. The complete pattern must fill one measure. For optional eighth-note ukulele picking in 4/4, 4 3 2 1 4 3 2 1 is eight successive steps. These pattern symbols belong in that tool, not in the direct description box. Occupied time is rejected.
+
+Words in note and chord editing boxes
+
+The Notes in selected note or chord box describes one simultaneous event, rather than a whole passage. Put each sounding pitch on its own line, for example C4 on one line and E4 on the next. Commas or semicolons also separate simultaneous entries here. This differs from a plain pitch sequence in the direct description box.
+
+For Guitar, Bass or Ukulele, a line can be string 1 fret 0, or a matching pitch followed by that string and fret. A final tie on a line, as in C4 tie, connects that same spelled pitch to an immediately following event on the same staff and rhythm line. In fretted music it stays on the supplied string. Enter the next note as well. An unfinished selection draft can retain the tie while you continue entering, but a reviewed passage must contain its matching continuation.
+
+The word tie belongs to these pitch lines; it is not a supported local-description instruction. A slur is a separate expression over note onsets and does not mean a repeated pitch is held. For an unpitched Percussion part, each line instead contains a named sound such as Acoustic Snare; it may have a final tie for a written continuation. A tie does not generate repeated drum strikes or a roll.
+
+Lyrics and written expression
+
+Dynamics and articulation on every pitched part
+
+To make a passage gradually louder, Tab to Describe music to add or change on Enter music. Type crescendo from beat 1 to beat 2 or get louder from beat 1 to beat 2. Ctrl+Enter previews. Ctrl+Shift+Enter applies after you read the review. The example goes from p to f. Use diminuendo or get softer for f to p. On Windows, put the expression on a separate line after your notes to preview and apply both together. A gradual change uses a span with two endpoints. Use cresc. for crescendo or dim. for diminuendo. If you forget a phrase, press Ctrl+K in Composer, type louder or softer, then press Down Arrow and Enter on the matching command. You can name both measures and add from mp to f to choose the levels.
+
+Dynamics apply to Piano, Guitar and the other pitched composing parts, including Voice. They are not restricted to markings found in your own files. Type the symbol after the note, for example C4 quarter mf, or label it explicitly: C4 quarter dynamic mf. Dynamic and dynamics or marked may precede the symbol. One event takes one dynamic marking.
+
+The complete standard-symbol list is p, pp, ppp, pppp, ppppp, pppppp, f, ff, fff, ffff, fffff, ffffff, mp, mf, sf, sfp, sfpp, fp, rf, rfz, sfz, sffz, fz, n, pf, sfzp. The p series becomes softer as more letters are added; the f series louder. mp is moderately soft and mf moderately loud. n means niente, or silence in the preview. The marked change continues to following events on that staff until another marking changes it.
+
+Accepted words include pianississimo (ppp), pianissimo (pp), mezzo piano (mp), mezzo forte (mf), forte (f), fortissimo (ff), fortississimo (fff), soft or softly (p), loud or loudly (f), sforzando or sforzato (sfz), rinforzando or rinforzato (rfz), fortepiano (fp), sforzando piano (sfp), sforzato piano (sfzp), and niente (n). Write dynamic piano for p: bare Piano can be the instrument part name.
+
+sf, sfz and fz indicate a forceful attack; rf and rfz a reinforced one; sffz a stronger attack. sfp and sfzp settle to p, sfpp to pp, fp changes from f towards p, and pf from p towards f. Playback uses an approximation of these levels and transitions. The written symbol is preserved exactly even when two markings have similar preview sounds.
+
+Staccato, staccatissimo, tenuto, accent, accented, strong accent, strong-accent and marcato are local words. Accented means accent; marcato and strong accent mean strong-accent. Example: C4 quarter staccato mf. Choose one articulation per event. In playback staccato and staccatissimo shorten a note, tenuto holds it nearly to its full length, and accents strengthen its attack.
+
+Windows: Ctrl+E opens Enter notes; check Show additional note options and Tab to Dynamic or Articulation, then choose with Up/Down. Enter from a pitch control adds the selected note directly. Edit selected event offers the same choices and requires review. Android: Control+E outside Composer fields opens note entry; F3 to More note options and Enter, then F3 to Dynamic marking optional or Articulation optional. Type a listed symbol or accepted name. Preview and review before Apply. These fields have no dedicated action shortcuts.
+
+A quoted direction retains any other musical instruction: C4 half direction "dolce e cantabile". Words, direction, instruction and marking introduce the quoted text. It stays written text in the score and MusicXML. Words such as ritardando, fermata, rubato, con espressione, pizzicato, tremolo, let ring, palm mute or a breathing instruction do not automatically create a corresponding performed effect merely because they are written in quotes.
+
+Windows passage controls: in Composer press Ctrl+K, type Expression over passage, press Down Arrow, then Enter. Choose crescendo, diminuendo, pedal or slur; set part, staff and exact start/end measure and beat. Crescendo and diminuendo use Starting dynamic and Ending dynamic; pedal is for Piano and slur has a rhythm line. Tab to Preview change and press Space, review, then press Ctrl+Shift+Enter. Android also authors these ranges through Expression over a passage: F3 to that control in Composer and Enter. Set kind, endpoints, staff, voice and dynamics, choose Preview new expression, read Review and Control+Enter there accepts. No dedicated action shortcut opens the range controls.
+
+A vocal line with lyrics and changing dynamics
+
+Choose a Voice part, or a clearly named singer using the Voice instrument type. Enter sounding note names and octaves, not guitar string-fret pairs. A singer and the guitar accompaniment must be separate parts. In imported vocal music the reader presents notes and octaves without guitar string labels; lyrics appear only when supplied by the source.
+
+Use this 4/4 example in an empty Voice part. Each lyric belongs to one note. Start with a soft complete word, increase the level, then give a stronger final attack:
+
+measure 1 beat 1 C4 quarter dynamic piano direction "breathe before the phrase" lyric "Sing"
+
+beat 2 D4 quarter mp lyric "a"
+
+beat 3 E4 quarter mf lyric "new"
+
+beat 4 G4 quarter sfz lyric "song"
+
+Alternative vocal markings use the same complete symbol list taught under Dynamics and articulation, including pppppp, ffffff, sfpp, rfz, fp, pf and n. For example A4 half pp lyric "Stay", or A4 half fortissimo lyric "Stay". Use a new event for a new syllable or new attack; do not give several different lengths to a single chord event.
+
+Playback uses a wordless vocal sound. It does not sing the lyric words, choose a breathing point or certify a singer’s range. Windows lyric controls can set verses, syllable types and extenders; Android retains one lyric item per event. For a gradual Windows vocal crescendo, use Expression over passage with the Voice part. On Android choose the Voice part, then F3 to Expression over a passage and Enter. Set crescendo and its dynamic endpoints, preview, review and Control+Enter there accepts.
+
+A direct phrase can attach one quoted word or syllable to its one note or chord: measure 1 beat 1 C4 quarter note lyric "Hello". Lyric or lyrics, optionally followed by : or =, is accepted before the straight double quotes. The word is placed in verse 1 as a complete word. A lyric on a chord is attached once, not once per tone.
+
+Use separate instructions for syllables at different notes. One quoted lyric cannot be distributed across several notes. Straight double quotes protect then, semicolons and line breaks inside a lyric or direction. Ctrl+L edits the selected event’s lyrics and gives the controls for verses, syllable types and extenders.
+
+Dynamics and articulation can be typed locally or set with the named controls. Example: C4 quarter note staccato mf. Quoted words or direction retains other text, for example C4 half direction "dolce". Bow/string/finger marks, harp pedal diagrams and passage spans use their existing controls. These separate markings do not silently choose pitches or fingerings.
+
+Supported dynamic symbols are p, pp, ppp, pppp, ppppp, pppppp, f, ff, fff, ffff, fffff, ffffff, mp, mf, sf, sfp, sfpp, fp, rf, rfz, sfz, sffz, fz, n, pf, sfzp. Articulations are staccato, staccatissimo, tenuto, accent and strong-accent; marcato and accented are accepted alternatives. Empty means no such mark. Bow and harp-pedal choices remain written instrumental markings rather than a guarantee of physical feasibility.
+
+Written direction accepts ordinary text, including a technique name, without implementing a new notation or performance effect. Vocal playback uses a wordless sound; entering lyrics does not make it sing those words. Use the control reference for the preview and correction of each expression.
+
+Named drum sounds and aliases
+
+On a Percussion part, use a named sound instead of a pitched note: measure 1 beat 1 Bass Drum 1 plus Closed Hi-Hat quarter note; beat 2 Acoustic Snare quarter note. Plus makes simultaneous hits. Use separate instructions with explicit beats for successive hits. A duplicate sound at one event is rejected. A written duration is not a request for a roll.
+
+The complete supported sound names follow. They can be chosen from Percussion sound or used in a local phrase. Hyphens, underscores and spaces in sound names are treated alike. The visible names are the clearest reference.
+
+Acoustic Bass Drum; Bass Drum 1; Side Stick; Acoustic Snare; Hand Clap; Electric Snare; Low Floor Tom; Closed Hi-Hat; High Floor Tom; Pedal Hi-Hat; Low Tom; Open Hi-Hat; Low-Mid Tom; Hi-Mid Tom; Crash Cymbal 1; High Tom; Ride Cymbal 1; Chinese Cymbal; Ride Bell; Tambourine; Splash Cymbal; Cowbell; Crash Cymbal 2; Vibraslap; Ride Cymbal 2; Hi Bongo; Low Bongo; Mute Hi Conga; Open Hi Conga; Low Conga; High Timbale; Low Timbale; High Agogo; Low Agogo; Cabasa; Maracas; Short Whistle; Long Whistle; Short Guiro; Long Guiro; Claves; Hi Wood Block; Low Wood Block; Mute Cuica; Open Cuica; Mute Triangle; Open Triangle.
+
+Accepted short alternatives: kick, kick drum and bass drum mean Bass Drum 1; snare and snare drum mean Acoustic Snare; closed hat and hi hat mean Closed Hi-Hat; open hat means Open Hi-Hat. Timpani is pitched: use its ordinary note names and octaves instead of these unpitched drum names.
+
+Tempo and deletion phrases
+
+Tempo 96, set tempo 96, tempo to 96 and set tempo to 96 bpm are local instructions for the overall tempo setting. The number is quarter notes per minute, from 20 through 300. It does not choose note duration or playback speed percentage. Existing measure-specific tempo settings can still override the overall setting.
+
+Delete selected, delete selected event, delete selected note, remove selected, remove selected event and remove selected note propose deletion of the event selected on Score. Select the event before returning to Enter music. This deletes the whole event, including every simultaneous pitch and its attached lyrics, after Apply. To remove one chord tone, edit that event instead.
+
+Advanced local deletion also accepts delete event followed by SpeakTab's unique event ID, or remove event followed by that ID; event is optional. The event ID identifies one event in the score. It is not a measure number or part name. Selecting the event on Score and using Delete selected event is the clearer ordinary workflow. Unknown IDs are rejected.
+
+Freer ChatGPT requests and their limits
+
+Use Interpret with ChatGPT for supported edits that do not have a local phrase: settings, adding or removing parts, replacing events, lyrics and verses, copying/inserting/deleting measures, transposition, per-measure settings, repeats and supported expressions. Name the part, staff, measure range and intended result. Unspecified details should be clarified or explained as visible defaults. The app validates the returned proposal before presenting Apply.
+
+Optional request examples: In Viola, change only the note at measure 2 beat 1 to D4, keeping its duration and all other music. Copy measures 1 through 2 of Cello to measures 3 through 4 without replacing occupied notes. In Piano, add a crescendo from p at measure 1 beat 1 to f at measure 2 beat 4 on upper staff rhythm line 1. Add a second lyric verse at the specified notes, keeping verse 1. These are examples of requests to interpret, not fixed local commands or guarantees of a particular model response.
+
+If you want creative choices, say so explicitly: suggest four measures for these named parts, or propose a voicing for this chord. The response must still be reviewed as newly proposed music. Outside the documented local catalog, a chord name alone does not identify the intended fingering or voicing. Do not treat a model explanation as proof of the notes actually returned.
+
+Measure tools and the direct controls perform the same supported arranging jobs without a model. Copy rejects occupied destinations; Insert and Delete affect shared measures across all parts. Transpose moves pitched notes, retaining valid supplied fretted strings and shifting their frets; unpitched drum sounds stay unchanged. Transpose does not automatically rewrite the key signature. Repeats export, while composer practice playback currently plays the written measures once.
+
+The composer edits SpeakTab projects and unchanged authored XML that retains its matching embedded project. It does not edit arbitrary downloaded scores or provide page engraving, editable grace notes or unsupported advanced instrumental techniques. A written instruction can preserve a direction but cannot make an unsupported operation work.
+
+Dictate a phrase and check its transcript
+
+In the composer, focus Describe music to add or change and choose Start dictation. This uses local Windows speech recognition to transcribe words into that box. It does not execute them. Say a clear musical phrase such as measure one beat one C sharp four quarter note. Choose Stop dictation when finished, then check the transcript, especially letter, accidental, octave, number and punctuation.
+
+Use the keyboard to correct the transcript and supply line breaks, semicolons and quoted lyrics where needed. Speech recognition may hear C as see or four as for; those are not additional accepted pitch spellings. Preview described music uses the same supported local wording as typed text. Interpret with ChatGPT is a separate, explicit action for freer wording.
+
+Saying stop dictation is not a fixed composer command; use the Stop dictation button, the composer Stop action or Escape during active dictation. Stopping keeps the transcribed text. Ctrl+S retains unfinished text for reopening. Merely opening a tutorial, help or the composer does not start dictation or send a request.
+
+Understand a rejected or unclear request
+
+Preview described music does not understand followed by a quoted remainder identifies words outside its supported local wording. Remove or correct those words, use the named controls, or deliberately choose Interpret with ChatGPT. No earlier part of a rejected description is silently applied.
+
+An overlap means two events occupy overlapping time in the same part, staff and rhythm line. Correct the beat, enter the pitches as one chord, use another rhythm line only for an independent overlapping rhythm, or edit the existing event. A missing part or out-of-score measure needs a real part or more measures first.
+
+A clarification asks for a missing musical choice. Press F6 to read it, F5 to focus Your reply to ChatGPT, then Enter to send. A valid preview is still only a proposal. Read the complete before/after result, including pitches, duration, part, staff, rhythm line, lyrics and expression, before Apply. If it is wrong, Discard returns to the applied score. Undo restores a change after Apply; Save project writes the working copy to disk.

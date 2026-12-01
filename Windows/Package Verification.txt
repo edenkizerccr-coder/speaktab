@@ -1,0 +1,3 @@
+SpeakTab for Windows 1.0.78 package verification
+
+Current-package-SHA256.csv lists the size and SHA-256 checksum of the Windows release files. Documentation.SHA256.csv covers the documents. The executable uses internal update version 10.14.166.0. Help > Check for updates (Alt+H, then E) checks the official GitHub Windows package and verifies its SHA-256 digest and internal version before installation.

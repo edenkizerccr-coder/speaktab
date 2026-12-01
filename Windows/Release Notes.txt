@@ -1,0 +1,119 @@
+SpeakTab for Windows 1.0.89
+
+Written questions now offer ChatGPT, Claude or Gemini. Press Ctrl+Alt+J to open the question window and choose the answer service. ChatGPT account sign-in uses F4; Claude needs a Claude Console API key and Gemini needs a Google AI Studio API key. Score repair offers all three services. The API keys stay only in the current question session; enter one separately for Claude or Gemini repair. Live provider requests were not tested for this release.
+
+Optional MIDI foot pedal control is under Settings > Playback and practice (Ctrl+Alt+F7; Alt+S, then P, then M). Select a MIDI input and SpeakTab action, choose Learn and press the pedal, then Save. Choose Clear to remove a mapping. MIDI Note, Control Change and Program Change messages are supported; keyboard shortcuts remain available. Configure screen reader speech to use an in-ear monitor in the screen reader's audio settings. SpeakTab does not select a separate speech output device. Physical pedal hardware was not tested for this release.
+
+Settings > Interface language (Alt+S, then L) offers an Italian music-reading preview in the same Windows app. Select Italiano (anteprima), save, then restart SpeakTab. Core Reader controls, score rows, current position and Beat attributes, piano staff navigation, score information and chord/lyric views, and Composer applied-score reading use Italian generated descriptions. Text TAB and percussion summaries are included. Help, tutorials, manuals, many entry dialogs and general, playback and AI statuses remain English; source titles, lyrics, chord symbols and directions remain as supplied. The Windows user manual is still a work in progress; updated Word and RTF files accompany this version.
+
+Settings > Reading > Note names (Alt+S, then R, then M) separately lets anyone choose Do/Re/Mi or C/D/E generated pitch names. Save and restart to apply the choice. It persists independently of Interface language and does not change source chord symbols, lyrics or playback.
+
+SpeakTab for Windows 1.0.88
+
+In Composer Enter notes, F11 reports the selected hand, measure, beat, pitch and written Duration without moving focus. With a selector closed, Enter adds the selected note or chord once. When its list is open, Enter chooses an item first; pressing Enter again adds the note. Review before adding remains optional, and Ctrl+Alt+G opens Applied score reading.
+
+Guided tutorials and practice reading have clearer lesson controls, including Read whole practice lesson. The Braille music reading course separates reading a complete lesson from checked practice with feedback. Help, Navigate and File menus are reorganized. Shift+F11 opens Latest message; Ctrl+Alt+E opens Edit as composition; Ctrl+Shift+Up Arrow and Ctrl+Shift+Down Arrow move by beat across staves; Alt+W returns to an already open Composer. The website navigation puts Composing before Contact. The Windows user manual remains a work in progress; updated Word and RTF manuals, tutorials, course and keyboard references accompany this version.
+
+SpeakTab for Windows 1.0.87
+
+New score now presents Time signature and Key signature as named fields before you create a score. In an existing composition, Ctrl+Shift+T or Time and key signature on the Score page opens the starting signature settings directly. For a change at a later measure, use Set measure directions or signature in Score tools.
+
+In Composer, the first Tab on Score reaches Applied score reading and selects the first written note. Left and Right Arrow move through written positions; Up and Down Arrow move among simultaneous notes; Ctrl+Page Up and Ctrl+Page Down move by measure, including empty measures. Ctrl+Alt+G focuses the editable Score reading directly; Enter edits the selected event and Delete proposes its removal. In Enter music, one Tab from Describe music reaches an in-place applied reading. Enter notes opens its in-place reading with Ctrl+Alt+G. Reading does not change the next-entry position, and selection is kept when a new note refreshes the score. Ctrl+P plays the score.
+
+The Piano lesson now explains the two hands' separate next positions. After the fourth right-hand quarter note in measure 1, “next upper: measure 2” means where the next right-hand note would go. The untouched lower hand remains at measure 1, beat 1; switching to it adds the left-hand whole note there without a backward measure command. Typed C3 whole is placed on the lower staff automatically unless you deliberately override the staff. A same-staff overlap now identifies the conflicting note and offers a clearer correction. F11 reports the selected hand and position before you add a note. The Windows user manual remains a work in progress; updated Word and RTF manuals, tutorials and keyboard references accompany this version.
+
+SpeakTab for Windows 1.0.86
+
+Piano Enter notes now starts at Pitch letter and shows the relevant note selectors. Choose each written Duration with Ctrl+Alt+U and press Enter to add one note; Ctrl+Alt+A collects selected pitches into one chord, and Ctrl+Alt+Z removes the last entered note or chord. A typed C4+G3 whole creates simultaneous upper- and lower-staff notes. Piano keeps separate staff positions while you complete each measure. Guitar, Bass, Ukulele, Voice and Percussion retain their own relevant entry controls and markings.
+
+Composer now has direct keys for its three distinct composing routes: Ctrl+E for direct Enter notes, Ctrl+D for a local typed description (Ctrl+Enter preview, Ctrl+Shift+Enter apply), and optional Alt+I to invoke ChatGPT interpretation deliberately. Ctrl+Alt+Enter opens the applied score in Reader. Ctrl+G chooses an existing measure, Ctrl+Alt+G focuses the applied event list, Enter edits the selected event, and Ctrl+Shift+S opens Save as. The Windows user manual remains a work in progress; updated Word and RTF manuals and keyboard references accompany this version.
+
+SpeakTab for Windows 1.0.85
+
+Piano Enter notes gained separate next positions for upper and lower staves. The former typed example C3 G3 whole represents one simultaneous lower-staff chord at measure 1 beat 1. Successive whole notes in separate measures require separate entries: C3 whole in measure 1 and G3 whole in measure 2. A written value applies to the complete note or chord entered before pressing Enter.
+
+The Windows manual remains a work in progress. Updated Word and RTF manuals and keyboard references accompany this version.
+
+SpeakTab for Windows 1.0.84
+
+In Composer, Piano Enter notes accepts an octave-marked pitch or a space-separated chord in Piano note or chord. Staff is chosen automatically from pitch, with an optional override. One Duration applies to the chord; Enter adds it at one position, and Advance moves once. For other pitched parts, Add this pitch to chord collects simultaneous tones without moving to the next position.
+
+Enter notes presents controls for the selected instrument. Piano entry no longer requires guitar string or fret controls. The Windows manual and keyboard reference describe the current entry order and shortcuts. The manual remains a work in progress.
+
+SpeakTab for Windows 1.0.83
+
+In Composer, Ctrl+E opens Enter notes. Enter from a note control now adds an ordinary note directly to the score, with Advance moving by its duration across beats and measures. A dependent tie or tuplet group remains visibly pending until it can be added together. Review before adding to score remains available when wanted. Read and play applied score in SpeakTab opens normal Reader navigation; Ctrl+P plays the applied music.
+
+Composer now keeps its main toolbar short. Optional ChatGPT reply controls stay out of ordinary note entry until the Composer conversation is opened. File > Save project (Alt+F, then S; Ctrl+S) preserves the editable score and unfinished work. File > Save as (Alt+F, then X) offers SpeakTab project, MusicXML, Guitar Pro and MIDI file types; nonproject exports use applied music and leave the editable project separate. Existing Windows shortcuts retain their keys.
+
+Written ChatGPT follow-up questions retain the full earlier answer as conversation context.
+
+A rest without a supplied written note value is identified as a rest with one measured-length fallback in Reader details.
+
+The Windows manual remains a work in progress. Updated Word and RTF manuals and keyboard references accompany this version.
+
+SpeakTab for Windows 1.0.82
+
+Routine Reader rows and short text exports name the written note or rest value without adding a tuplet label. At a triplet, each eighth note is read as "eighth note." Press Tab at a selected score position for full Beat attributes, which retain the tuplet ratio. Readings saved by earlier Windows versions use the same wording when reopened. Playback timing and saved practice places are unchanged.
+
+SpeakTab for Windows 1.0.81
+
+Readings saved by earlier Windows versions now use the same short tuplet wording when reopened: “eighth note tuplet 3:2” at the first note of a group, then each following note’s written value without repeating the group label. Full Beat attributes retain the ratio at a selected middle note. Existing practice places and playback timing are preserved.
+
+The Windows manual remains a work in progress. The reviewed Word and RTF manual and keyboard reference are included.
+
+SpeakTab for Windows 1.0.80
+
+Reader announces a tuplet once at the start of each written group, for example “eighth note tuplet 3:2.” Later notes in that group still give their written note values without repeating the tuplet label. A source without a reliable written note value keeps the measured-length fallback and identifies the tuplet group once when its ratio is supplied. Playback timing is unchanged.
+
+The Windows manual and keyboard reference have been reviewed further. The manual remains a work in progress.
+
+SpeakTab for Windows 1.0.79
+
+When the source supplies a written note or rest length, Reader names it during score navigation and in Beat attributes: quarter note, eighth note, dotted half note, quarter rest, and other supplied values. The same announcement does not repeat the length as a beat count. If a reliable written value is unavailable, Reader says “measured length” and gives the numeric length in quarter-note beats. Beat and measure positions and playback timing are unchanged.
+
+SpeakTab for Windows 1.0.78
+
+A plain-text Nashville sheet that prints number chords and lyrics together can now be read by source line. Open the saved .txt file with Ctrl+O, press Ctrl+1 for its original text, move with Up Arrow or Down Arrow, and press Ctrl+Alt+Y to hear the next line's printed numbers and supplied lyrics together. The line view does not claim that the source provided musical measures, beats, note pitches or voicings. The same command still reads a whole selected measure in a scored file or parsed chord chart.
+
+Written ChatGPT questions and the live AI Teacher now receive the supplied number chords and lyrics as source facts when present. They distinguish printed chord degrees from beat or fret numbers and do not treat a text line as a timed musical measure. Offline reading remains available without an AI connection.
+
+For selectable chord-and-lyric PDFs, open with Ctrl+O and choose Alt+T for local text reading. If drawn lines resemble TAB but contain no readable frets, SpeakTab now checks for independently verified printed chord-and-lyric pairs. Dense staff or percussion notation is not turned into a chord chart from isolated dynamics or number marks. The recovered chart still has inferred practice timing and should be checked against the original PDF.
+
+SpeakTab for Windows 1.0.77
+
+In an inferred four-beat chord guide, Reader now names each printed chord once at its first practice beat. Right and Left Arrow still move through the remaining practice beats and report their positions without adding a Hold or Keep instruction that the source did not supply. Ctrl+Page Down and Ctrl+Page Up move between measures; Ctrl+Alt+Y opens Measure chords and lyrics to review the printed chord and supplied lyric cue with the timing notice. Older saved chord readings receive the corrected announcement when reopened.
+
+MusicXML, MuseScore and Guitar Pro readings no longer add Hold speech merely because an earlier chord name remains in effect. Written chord symbols, actual tied notes and explicit source instructions remain available. The Word and RTF manuals and in-app help describe the reading behavior.
+
+SpeakTab for Windows 1.0.76
+
+Open a supplied chord chart, lyric sheet, notation score or TAB with Ctrl+O. A lyrics-only text file now opens as read-only source text; Ctrl+1 returns to its complete words. It has no invented chords, beats or measures. Ask ChatGPT about the open text with Ctrl+R; if you request chords for lyrics alone, any proposed accompaniment is labelled as a suggestion rather than a transcription of printed music.
+
+For a PDF or image needing recognition, use File > PDF and score repair > Repair with AI (Alt+F, then 9, then R). The shared conversion instructions identify staff notation, TAB, letter-chord charts, Nashville-number charts, lyrics-only pages and mixtures before choosing a readable result. They retain supplied lyrics and number-chord spelling and report uncertain or missing music. A PDF's Read printed sheet locally choice now reaches the existing local sheet reader; from song search, press F2, Tab to Read downloaded sheet music and press Enter. Recognition still requires review against the source, especially for scans and inferred timing.
+
+Navigate > Measure chords and lyrics (Ctrl+Alt+Y or Alt+N, then Y) now states when a chord chart uses inferred practice measures and shows its printed chord once per such measure beside its supplied lyric cue. To ask which printed number chord meets a lyric word, use Ctrl+R and name the number, such as 5/7. Existing Windows shortcuts, including Ctrl+Shift+O for alternate Open, keep their meanings.
+
+SpeakTab for Windows 1.0.75
+
+The Reader can add Nashville numbers beside printed chord names. Choose Settings, Reading, Nashville numbers (Alt+S, then R, then N). Use the written major key when it is supplied, or choose a major tonic for a chart without one. The original chord names remain available. To read an already-numbered plain-text chart, press Ctrl+N, paste its bar-style numbers, then press Ctrl+Enter; this preserves the printed numbers without inferring played pitches or exact beat timing. Navigate, Measure chords and lyrics (Ctrl+Alt+Y or Alt+N, then Y) collects supplied chord changes and lyric text for the selected measure in beat order. A measure without a printed chord identifies the last earlier supplied chord without assuming it continues.
+
+In Composer, choose a Nashville major tonic in Score settings before entering a number chord. Describe music accepts a phrase such as Nashville 6m chord quarter for Guitar; Piano also needs an octave. The Chord symbol field accepts a number symbol. Preview the resolved chord and notes before accepting, and keep the original score when comparing an imported reading. The Word and RTF manual, keyboard reference, Quick Start and in-app help include the reviewed November guidance and these new routes.
+
+SpeakTab for Windows 1.0.74
+
+The practice-music inventory now lists exactly the 50 files supplied with the samples. It includes the SHA-256 checksum for each score, the practice instructions and the license. The recognition package also omits eleven source editor backup files from a bundled Java library. A standalone Windows keyboard shortcut reference is available in Word and RTF. The reader download also omits an outdated testing checklist.
+
+SpeakTab for Windows 1.0.73
+
+In the Reader or Composer, File > Open (Ctrl+O or Alt+F, then O) shows All files (*.*). Choose a score, a saved reading, a PDF, a scanned image or a SpeakTab score project. A project opens in Composer. Other scores and saved readings open in the Reader, PDFs open their reading and repair choices, and scans open the repair window. The User Guide introduces instrumental, vocal and percussion parts alongside tablature and chord charts.
+
+SpeakTab for Windows 1.0.72
+
+The Windows user guide and the in-app lessons have been rewritten. They include routes to the current reading settings, editable MusicXML imports, accessible text exports and experimental music Braille.
+
+SpeakTab for Windows 1.0.71
+
+The PDF repair tutorial, context help and Quick Start now use the keys shown in the Windows Reader. In the PDF choices, Alt+A opens in-app repair, Alt+W selects the browser route, Alt+T reads available PDF text, and Alt+L closes the choices. An already converted score opens directly in the Reader with Ctrl+O. Alt+C opens the ChatGPT menu.
+
+Update an existing Windows 1.0.68 or later installation with Help > Check for updates (Alt+H, then E). Save open work first. On an earlier version, download the complete SpeakTab-Windows.zip from the official downloads, extract it into a new folder, and run SpeakTab.exe. Keep the earlier folder and saved music as a recovery copy.

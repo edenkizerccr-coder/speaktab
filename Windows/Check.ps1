@@ -17,7 +17,7 @@ $application=Join-Path $PSScriptRoot 'src/SpeakTab-1.0.exe'
 $runner=Join-Path (Split-Path $application -Parent) ('IsolatedProbeRunner-'+[guid]::NewGuid().ToString('N')+'.exe')
 $env:COMPOSER_TEST_OUTPUT=Join-Path $probeTemporaryRoot 'Checks'
 $env:SCORE_LOOKUP_EVIDENCE=Join-Path $sourceWorkRoot 'fixtures/ScoreLookups'
-$env:SPEAKTAB_SAMPLES=Join-Path $sourceWorkRoot 'Samples'
+$env:SPEAKTAB_SAMPLES=Join-Path (Split-Path $sourceWorkRoot -Parent) 'Samples'
 New-Item -ItemType Directory -Path $env:COMPOSER_TEST_OUTPUT -Force|Out-Null
 & $compiler /nologo /target:exe /r:System.Windows.Forms.dll /r:System.Core.dll ('/r:'+$application) ('/out:'+$runner) (Join-Path $probeRoot 'IsolatedProbeRunner.cs')
 if($LASTEXITCODE -ne 0){throw 'Settings isolation helper compilation failed.'}

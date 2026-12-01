@@ -1,0 +1,7 @@
+Liblouis 3.39.0 textual braille translator
+Official project: https://liblouis.io/
+Binary: https://github.com/liblouis/liblouis/releases/download/v3.39.0/liblouis-3.39.0-win32.zip
+Matching complete source: Liblouis-3.39.0-source.zip in this licenses directory.
+Unmodified Windows binary archive is embedded in SpeakTab and retained in source assets. It is extracted to the Windows user application-data folder and run as a separate process.
+See the included COPYING and COPYING.LESSER license texts and source archive for program, library and table licensing.
+No SpeakTab music, settings or credentials are included in the source archive.

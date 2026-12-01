@@ -1,9 +1,7 @@
 # Windows source
 
-This folder contains the C# source for the released Windows 1.0.89 app. `src/Build.ps1` is the compiler script. The complete [Windows source ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.89/SpeakTab-Source.zip) provides the large assets, libraries, embedded help and other build inputs that Git does not store.
+This folder contains everything needed to build and check the Windows 1.0.89 app: the C# source in `src/`, the build and check scripts, the third-party libraries in `vendor/`, the sounds in `assets/`, and the help text built into the app. See [BUILDING.md](../BUILDING.md) for the tools you need and the commands to run.
 
-To build the released version, download and extract that source ZIP, then run `Build.ps1` inside its `SpeakTab Source Handoff` folder. To build a change from this repository, copy the changed files from this folder into the matching places in the extracted handoff, then run its `Build.ps1`. The full ZIP's `BUILD-AND-TEST-1.0.89.txt` gives the build and test commands.
+The ready-to-use app is the [complete Windows ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.89/SpeakTab-Windows.zip). It also contains the music recognition component and an optional large soundfont, which are not kept in Git.
 
-The ready-to-use app is the [complete Windows ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.89/SpeakTab-Windows.zip). The source folder is for editing code, not for running the app.
-
-Original SpeakTab code is available for noncommercial use under the [PolyForm Noncommercial License 1.0.0](../LICENSE). See [the app-use permission](../LICENSING.md) for paid musical work. Windows code changes may be proposed through [pull requests](../CONTRIBUTING.md).
+Original SpeakTab code is available for noncommercial use under the [PolyForm Noncommercial License 1.0.0](../LICENSE). See [the app-use permission](../LICENSING.md) for paid musical work. Third-party components keep their own licenses, listed in [`licenses/`](licenses). Windows code changes may be proposed through [pull requests](../CONTRIBUTING.md).

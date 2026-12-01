@@ -1,0 +1,2693 @@
+SpeakTab Windows Guided Tutorials
+
+Version 1.0.87
+
+## Using the tutorials
+
+Open Guided tutorials with Ctrl+Shift+H in Reader or Composer. Its one topic list contains written reading and composing lessons. Choose a topic to read one instruction at a time. These steps explain what to try and what to expect, but do not check your work. Return to SpeakTab to try the action, then come back for the next step. Show whole lesson displays every step.
+
+For a task that checks what you did, choose Checked practice exercises in Guided tutorials. Open this step’s task presents the action; Check this step and continue checks your answer.
+
+In this window, choose Braille music reading lessons for 22 worked lessons or Braille music checked exercises for 23 entries that check your work. Closing either returns to your selected tutorial topic. The Windows User Guide gives the full Braille course in Appendix D.
+
+## 1 Start with a song
+
+Open a music file you already have, read its first positions and measures, then try another part if the score supplies one. Press Ctrl+D for an included practice example.
+For two-staff practice, use Ctrl+O to open Samples/01-Piano.musicxml; Samples/03-Voice-and-piano.musicxml has a separate voice part and a two-staff piano part.
+
+Step 1 of 5: Open music to read
+
+What to do
+Press Ctrl+O in the Reader or Composer and open your score or saved reading from wherever you saved it. It opens in the Reader; an open composition stays open.
+
+What to expect
+A MusicXML, Guitar Pro or MuseScore file with several supported parts offers a part list. Choose the instrument or singer you want. A one-part score opens directly. For a MIDI file with several channels, press Ctrl+T after opening to choose one.
+
+If something is wrong
+Escape in the Open dialog or part list keeps your previous reading. If a PDF opens conversion choices, see Read printed sheet music and PDFs before sending it for repair.
+
+Step 2 of 5: Focus Notes and chords
+
+What to do
+Press Ctrl+2 to focus Notes and chords.
+Right and Left Arrow move between written positions; Ctrl+Page Down and Ctrl+Page Up move by measure.
+
+What to expect
+The selected position names its measure and beat. It may hold one note, several notes sounding together or a rest.
+
+If something is wrong
+If the arrows read characters, press Ctrl+2 to put focus back in Notes and chords.
+
+Step 3 of 5: Read the selected position
+
+What to do
+Tab from Notes and chords: Focus Beat attributes, which always gives full available detail for the selected position.
+Ctrl+3: Focus Explanation of current beat in your chosen Full, Concise or Compact style. Full can show the same detail as Tab; the other styles can shorten it. Read either text with your screen reader or Braille display.
+
+What to expect
+Both commands keep your place. Beat attributes gathers available notes, durations, lyrics and markings, plus continuing notes and rests when their timing is known.
+
+If something is wrong
+Ctrl+2 or Escape returns to the same musical position.
+
+Step 4 of 5: Choose another part when supplied
+
+What to do
+With the original score open, press Ctrl+T and choose the instrument or singer.
+
+What to expect
+The Reader describes the chosen part. Ctrl+1 gives the source summary, including available parts.
+
+If something is wrong
+Escape keeps your current part. From a saved reading, locate its linked original score when prompted.
+
+Step 5 of 5: Find help for a control
+
+What to do
+Press F1 for help on the control with focus.
+For a longer explanation, press Ctrl+Shift+U for Help, User guide and choose a subject in Guide headings.
+
+What to expect
+The local help opens without changing your music.
+
+If something is wrong
+Escape closes help; Ctrl+2 returns to Notes and chords.
+
+## 2 Find commands in menus
+
+A menu can help you find a command whose shortcut you have forgotten. Try Settings first, then compare how the arrows work in the menu and in the score.
+
+Step 1 of 4: Open a menu
+
+What to do
+In the Reader press Alt+S to open Settings, then release the keys. With Reading highlighted, press Right Arrow to move across to Help. Press Alt+S again and Enter on Reading. Press Enter on Pitch-only reading to inspect its setting.
+
+What to expect
+Right Arrow at the menu-bar level moves across menus. Enter opens the selected submenu or dialog. Alt+Shift+N is the direct shortcut for Pitch-only reading.
+
+If something is wrong
+Escape leaves the setting unchanged. Press Escape again if a menu remains open, then Ctrl+2 to return to Notes and chords.
+
+Step 2 of 4: Choose a command
+
+What to do
+Alt+F: Open File for opening and saving.
+Alt+N: Open Navigate for moving through music.
+Alt+P: Open Playback.
+Alt+R: Open Practice for loops and reminders.
+Alt+C: Open ChatGPT.
+Alt+A: Open AI teacher.
+Alt+V: Open Voice control.
+Alt+S: Open Settings.
+Alt+H: Open Help. Choose a command with the arrows and press Enter.
+
+What to expect
+A command ending in three dots usually asks for more choices in a dialog.
+
+If something is wrong
+Tab and Shift+Tab move between dialog controls. Escape or Cancel leaves its unconfirmed choices unchanged.
+
+Step 3 of 4: Understand focus and controls
+
+What to do
+Press Ctrl+2 to focus Notes and chords. Use Left or Right Arrow to move through time. Use Up or Down Arrow to inspect notes at the same time. Press Tab to read the selected position as text.
+
+What to expect
+In Beat attributes, the arrows read text. Moving through its words preserves the selected musical position.
+
+If something is wrong
+Press Ctrl+2 before trying to move to a new note.
+Use Alt+Tab if another work window has focus.
+
+Step 4 of 4: Find an action by name
+
+What to do
+Press Ctrl+Alt+P for the command palette. Type part of a name or shortcut, press Down Arrow to hear the matches, then press Enter on a menu command.
+
+What to expect
+Its entry gives the current shortcut and menu route. An entry for a key used only inside one control tells you where it works.
+
+If something is wrong
+Escape closes the palette. Alt+H, then K, then C opens the complete keyboard reference.
+
+## 3 Navigate with keyboard, screen reader and Braille
+
+Read where you are in musical time, then inspect everything happening at that moment. The checked exercise “Read a MusicXML score” supplies a three-measure example of rests, repeated chord names and a change of chord.
+
+Step 1 of 4: Move in musical time
+
+What to do
+Press Ctrl+2. Right and Left Arrow move through written positions.
+Ctrl+Page Down and Ctrl+Page Up move by measure.
+Ctrl+Home: Select the first note group.
+Ctrl+End: Select the last note group.
+
+What to expect
+A position can contain a chord or a rest, including a rest between numbered beats. A held tie alone may add no new position.
+
+If something is wrong
+If the arrows read text, press Ctrl+2. At the end of the score, move in the opposite direction.
+
+Step 2 of 4: Inspect this position and find your place
+
+What to do
+At a position, use Up or Down Arrow to inspect simultaneous rows. F11: Report your measure and beat.
+Ctrl+F11: Report the tempo here. From the score, press Tab for full Beat attributes.
+
+What to expect
+F11 reports the measure and beat.
+Ctrl+F11 reports the written or practice tempo and the effective playback tempo. Neither command moves the music.
+
+If something is wrong
+If focus has moved away from the score, press Ctrl+2 to return to the same musical position.
+
+Step 3 of 4: Jump to a measure or chord change
+
+What to do
+Press Ctrl+G or Ctrl+M, type a measure number and press Enter.
+Alt+Right Arrow: Move to the next change of chord.
+Alt+Left Arrow: Move to the previous change of chord.
+
+What to expect
+If two measures say C and the next says G, the next change from the first C is G. Ctrl+Page Down still reaches the second C when you want that measure.
+
+If something is wrong
+If a number within the score has no readable position, SpeakTab moves to the next available measure. For a number beyond the last measure, enter a number within the range shown, or press Escape to cancel. A score without chord changes has no change to jump to.
+
+Step 4 of 4: Read with speech or Braille
+
+What to do
+Press Ctrl+3 for the selected beat’s explanation. Read the text with speech or Braille.
+Then press Ctrl+1 to examine the source text or score summary.
+
+What to expect
+For plain tablature, Ctrl+1 shows the imported characters. For a structured score, it describes the source.
+Ctrl+3 describes just the selected musical position.
+
+If something is wrong
+Ctrl+2 returns to the same musical position. Press Tab there for full beat detail even if concise reading is on.
+
+## 4 Read strings, chords, lyrics and beats
+
+In ordinary guitar reading, SpeakTab reports a note's pitch together with any supplied string and fret. A staff-only note has a pitch without a fingerboard position; a chord chart may give only chord names. Check what the source supplies.
+
+Step 1 of 4: Identify the source information
+
+What to do
+With the music open, press Ctrl+1 for its source text or score summary.
+Press Ctrl+2 to inspect a position.
+
+What to expect
+Staff notation can provide pitches and written durations. A chord chart might give only chord names and words. The selected instrument determines whether string labels are meaningful.
+
+If something is wrong
+If you need an exact melody, open a structured score with that part using Ctrl+O. A chord chart alone cannot supply it.
+
+Step 2 of 4: Read a chord
+
+What to do
+At a simultaneous chord, use Up or Down Arrow to inspect each note sounding at that position. Ctrl+4 shows Tuning and source availability.
+
+What to expect
+For a fretted note with supplied string and fret, ordinary reading includes its pitch; fret 0 means an open string. Staff-only parts give pitches without fingerboard positions. In standard guitar tuning, string 1 is the highest string.
+
+If something is wrong
+If a fretted part has no known tuning, press Ctrl+4 and Tab to User-provided tuning, high to low. For a text tab, enter a recognized tuning name or six open pitches, highest first, and press Enter. For a structured fretted score, the tuning you supply is retained as a note.
+To save it with the reading, press Ctrl+S, choose Text and press Enter.
+
+Step 3 of 4: Move between chords and read their lyrics
+
+What to do
+Alt+Right Arrow: Jump to the next chord change.
+Alt+Left Arrow: Jump to the previous chord change.
+Alt+Shift+L reads supplied lyrics at that position.
+
+What to expect
+Reader status shows the supplied lyrics for that beat or chord. Changing chord skips consecutive positions with the same chord name.
+
+If something is wrong
+If the position has no words, try an adjacent sung note.
+
+Step 4 of 4: Check timing qualifications
+
+What to do
+Press Alt+Shift+I, or Alt+R, then Y, to open Review import summary and uncertainties.
+Read the report, close it with Escape, then inspect the relevant measure with Ctrl+G.
+
+What to expect
+The report identifies the part, recovered measures and timing limitations. A tab with estimated positions such as 1.25 or 1.75 may lack written durations.
+
+If something is wrong
+For printed dynamics:
+Ctrl+Shift+D: Find the next marking.
+Ctrl+Alt+D: Find the previous marking. Compare an uncertain passage with its source.
+
+## 5 Find music online
+
+F2 searches tabs and chord charts.
+Use Find music (Alt+F, then F) when you also want written scores. Checked music is a file SpeakTab inspected; Website page opens a source in your browser.
+
+Step 1 of 4: Search for music
+
+What to do
+Enter an artist or composer, a title, or both. In Find music, Source filter and Material can narrow the search; their starting choices include all sources and music types. Press Enter from a search field to run Search now.
+
+What to expect
+Music results lists matching checked files and website pages. Searching alone does not download or open music.
+
+If something is wrong
+Ctrl+F returns to Artist or composer so you can try fewer words or another source. For optional AI discovery, Tab to AI search the web and press Space; in AI song search, Tab to Search with AI and press Space.
+
+Step 2 of 4: Open checked music
+
+What to do
+Press Ctrl+L for Music results. Select Checked music and press Enter.
+Alternatively Alt+D activates Download and open for the selected result.
+
+What to expect
+SpeakTab saves the supported file in My Music and opens it in the Reader. A multipart score offers a part list.
+
+If something is wrong
+If the arrangement is wrong, return to Find music and revise the query.
+
+Step 3 of 4: Open music from a website page
+
+What to do
+Select Website page and press Enter to open its source in your browser. If that edition offers a supported file, download it. Alt+Tab: Return to SpeakTab.
+Ctrl+O: Open the downloaded file in the Reader from wherever you saved it.
+
+What to expect
+Opening the webpage does not import music. The downloaded file becomes a reading only after SpeakTab opens it.
+
+If something is wrong
+If the site offers only a picture, video or protected viewer, look for an edition with a permitted file download.
+
+Step 4 of 4: Paste selectable tab or chord text
+
+What to do
+Copy selectable tab or chord text with Ctrl+C.
+In the Reader:
+Ctrl+2: Focus Notes and chords.
+Ctrl+V: Import the copied music.
+
+What to expect
+SpeakTab opens a reading when the copied text contains supported music.
+
+If something is wrong
+Copy the visible music characters and try again. If SpeakTab cannot recognize them, try a supported downloadable file.
+
+## 6 Play and practice a passage
+
+Start with a few measures you know. Slow the music until you can play along, then compare any picking or strumming directions with the score.
+
+Step 1 of 4: Play a short section
+
+What to do
+Select a position with Ctrl+2 and the arrows.
+Ctrl+P: Start playback from there; press it again to pause or resume.
+Ctrl+Shift+P: Stop playback.
+F12: Silence or resume SpeakTab's automatic note, beat and measure announcements during playback. The music continues; manual navigation and the AI teacher are unaffected.
+
+What to expect
+You hear the selected reading. If a practice loop is enabled, playback repeats its range.
+
+If something is wrong
+If a section repeats unexpectedly, stop playback, then clear the practice loop with Ctrl+Shift+0.
+
+Step 2 of 4: Slow the music
+
+What to do
+Press Ctrl+Shift+Page Down to reduce playback speed by ten percentage points, for example from 80 to 70 percent.
+Ctrl+Shift+Page Up raises it.
+Ctrl+Shift+F11 reports the current percentage.
+
+What to expect
+The same notes take longer or shorter to play. Their written values stay the same.
+
+If something is wrong
+Press Ctrl+Alt+Shift+5 for normal speed.
+Alt+P, then C reports the current speed in Reader status.
+
+Step 3 of 4: Prepare to play along
+
+What to do
+Press Alt+S, then P, then O for the four-beat count-in. Check the option with Space, Tab to Apply and press Space. For backing parts in an original multipart score, use Alt+S, then P, then L. Choose parts with Up or Down Arrow and Space. Tab to OK and press Enter to save the mix without playing. Tab also reaches All parts, Other parts, Solo highlighted part, Mute highlighted part and Clear all; press Space on one to change the checks. At least one part must be checked for OK. Escape cancels the chooser in one step.
+
+What to expect
+The count-in gives four preparation beats.
+Ctrl+Shift+M: Start the checked mix directly, opening its chooser first if needed.
+Ctrl+P: Play the reading part, or pause or resume a checked mix while it plays.
+
+If something is wrong
+Ctrl+Shift+P: Stop the mix.
+Ctrl+Shift+M: Restart the checked mix.
+Alt+S, then P, then S: Open tempo and sound for this reading.
+
+Step 4 of 4: Check written technique
+
+What to do
+At the opening position, press Tab from Notes and chords for full Beat attributes and any recognized written source pattern. At a later beat, Tab gives its supplied stroke and markings. Ctrl+Shift+W opens the separate written-pattern list from anywhere in the Reader.
+
+What to expect
+A source-wide pattern is labelled as general guidance, not assigned to this beat. A beat-specific stroke appears only where the score supplies it. A chord label alone leaves the stroke direction open.
+
+If something is wrong
+If no written pattern appears, the source may not supply one in readable text. Images and video-only patterns cannot be recovered from the chord name.
+
+## 7 Loop measures and beats
+
+A practice loop repeatedly plays the passage you choose. Try one measure first, then use measure numbers or two exact beat positions for a longer or shorter passage.
+
+Step 1 of 4: Repeat just the selected measure
+
+What to do
+Select a position in the measure with Ctrl+2 and the arrows.
+Ctrl+Shift+L: Loop that measure.
+Ctrl+P: Play it.
+
+What to expect
+The entire measure repeats. Ctrl+Shift+P stops the music and retains the range for another attempt.
+
+If something is wrong
+If you hear the wrong bar, stop, select the intended measure and press Ctrl+Shift+L again.
+Ctrl+Shift+0 clears the loop.
+
+Step 2 of 4: Repeat a range of whole measures
+
+What to do
+Press Ctrl+Shift+9. Tab to First measure included in loop and Last measure included in loop and enter both numbers. For whole measures clear Keep exact current loop endpoints if available. For steady speed leave automatic increases unchecked.
+Tab to Enable loop, press Space, then Ctrl+P.
+
+What to expect
+Both numbered measures are included. Reader status confirms the range.
+
+If something is wrong
+If the range is rejected, check that both measures exist and the last follows or equals the first. Ctrl+Shift+8 stops further automatic speed increases at the current speed.
+
+Step 3 of 4: Choose a shorter passage
+
+What to do
+Ctrl+Shift+P: Stop playback.
+Ctrl+2: Focus Notes and chords.
+Use the arrows to reach the first included beat and press Ctrl+Shift+1 for Set loop start at selected beat.
+Move to the last included beat and press Ctrl+Shift+2 for Set loop end and enable repeat.
+Press Ctrl+P.
+
+What to expect
+Playback repeats the exact selected range, including its final position. Both endpoints can lie within a measure.
+
+If something is wrong
+If an endpoint is wrong, stop and set both again. F11 reports the selected position before you mark it.
+
+Step 4 of 4: Return to ordinary playback
+
+What to do
+Ctrl+Shift+P: Stop playback.
+Ctrl+Shift+0: Clear the loop using the number row. The menu alternative is Alt+R, then C.
+Ctrl+2: Focus Notes and chords and choose a starting position.
+Ctrl+P: Play from that position.
+
+What to expect
+Ordinary playback continues past the former loop end.
+
+If something is wrong
+If a section still repeats, check Reader status for a practice loop and check the original for a written repeat.
+
+## 8 Use Voice control
+
+Voice control recognizes a fixed list of spoken app commands when your hands are on an instrument. Replies remain text for your screen reader or Braille display. The AI teacher and Composer dictation have separate purposes.
+
+Step 1 of 3: Read the spoken phrases
+
+What to do
+Press Ctrl+Shift+X for the exact Voice control phrases. Choose a short phrase such as “next measure”.
+
+What to expect
+The phrase list opens without starting the microphone. It includes the supported words and examples.
+
+If something is wrong
+If Require SpeakTab wake word is on, say “SpeakTab” before each command.
+
+Step 2 of 3: Listen and try a command
+
+What to do
+Press Ctrl+Alt+L to start local listening. With a score open, say “next measure”. At a simultaneous chord, say “read all notes here”, then “next note in chord” or “previous note in chord”. You can also say “play” and “stop music”.
+
+What to expect
+The chord phrases report the supplied pitches together or one at a time without moving in time. “Next note” moves to another written position, which may be a rest; “next played note” skips to the next supplied pitched attack. Voice control reports each result as text.
+
+If something is wrong
+If a phrase is not heard, check the default microphone, Windows microphone permission, and installed English speech recognizer. If no pitches are supplied here, SpeakTab says so.
+
+Step 3 of 3: Stop listening
+
+What to do
+Say “stop listening” or press Ctrl+Alt+L while listening is on.
+
+What to expect
+SpeakTab reports that local Voice control is off.
+
+If something is wrong
+Closing the Voice control window does not stop listening. Open Local voice command settings with Alt+S, then V, then L to check its status.
+
+## 9 Choose concise or compact reading
+
+Compare the same beat in different reading styles. Concise explanations shorten the description. Compact pairs shorten how supplied guitar fingerings are written.
+
+Step 1 of 3: Compare full and concise
+
+What to do
+Press Ctrl+2 and choose a beat.
+Press Ctrl+3 and read the explanation.
+Alt+Shift+Q: Change concise reading.
+Ctrl+3: Read the explanation again in that style.
+Its Settings dialog is under Reading, Concise explanations (Alt+S, then R, then C).
+
+What to expect
+A long beat description becomes shorter. Its first words can stay the same in both styles.
+
+If something is wrong
+Choose a beat with several notes or markings if the difference is hard to hear. Ctrl+2 followed by Tab always reads full Beat attributes.
+
+Step 2 of 3: Try compact pairs
+
+What to do
+On a fretted part, choose a position with supplied fingering. Press Alt+Shift+F to change compact pairs.
+The Settings path is Reading, Compact string-fret pairs (Alt+S, then R, then O).
+
+What to expect
+The first number is the string and the second is the fret. For instance, 1-0 is the open first string and 2-3 is the second string at fret 3.
+
+If something is wrong
+Use a part with actual string and fret data. Press Alt+Shift+F again to restore full wording.
+
+Step 3 of 3: Read the setting explanation and return
+
+What to do
+Press Alt+S, then R, then O. Tab from the compact-pairs checkbox to its explanation.
+Shift+Tab returns to the checkbox.
+
+What to expect
+You can read what the preference changes before applying it. Changing the style keeps your musical position.
+
+If something is wrong
+Escape leaves the setting as it was. Press Ctrl+2 to return to Notes and chords.
+
+## 10 Save, reopen and export a reading
+
+Save reading uses one Windows Save dialog for a resumable Text reading or a readable copy. Choose the folder and filename each time. Export music files is a separate command for notation and playback files.
+
+Step 1 of 4: Save a reading to resume
+
+What to do
+Ctrl+S: Open Save reading.
+Alt+F, then S: Open the same Save dialog from File.
+In Save as type, choose Text, choose a folder and filename, then save.
+
+What to expect
+The .txt reading keeps the selected part, current place, entered tuning and practice state. My readings lists it from the folder you chose. Other parts remain in the original score.
+
+If something is wrong
+If a folder cannot be used, choose another. Cancel leaves the reading open. Keep the original score if you may need its other parts.
+
+Step 2 of 4: Reopen and resume
+
+What to do
+Alt+F, then G: Open My readings.
+Alt+E: Resume the selected Text reading at its saved place.
+Alt+O: Start it from the beginning.
+Alt+1: Open its linked original score, when available.
+
+What to expect
+My readings lists Text readings saved in different folders. In the Reader, Alt+Shift+O opens the saved Text reading linked to the current score and part, when one exists.
+
+If something is wrong
+The Text reading still opens if its original has moved. In My readings, Alt+T copies the original's recorded path to help identify it.
+
+Step 3 of 4: Save a readable copy or export music
+
+What to do
+Ctrl+S: Open the Save dialog again.
+In Save as type, choose Word, Markdown, HTML, contracted textual Braille or uncontracted textual Braille. Choose a folder and filename, then save.
+Alt+F, then 7: Open Export music files for MusicXML from Guitar Pro, MIDI or experimental Braille music from MusicXML.
+
+What to expect
+Word, Markdown, HTML and textual BRF are readable copies. Export music files produces the chosen notation, playback or music Braille file. Neither replaces your original score.
+
+If something is wrong
+Check Save as type before saving, and use another filename when you want to keep an earlier copy. A readable copy does not appear in My readings as a resumable Text reading.
+
+Step 4 of 4: Find the saved reading and original
+
+What to do
+In My readings, select the Text reading:
+Alt+S: Show that saved reading in its folder.
+Alt+Y: Copy its path.
+Alt+W: Show the linked original in its folder, when available.
+Alt+T: Copy the linked original's recorded path.
+
+What to expect
+The saved Text reading remains in the folder you chose. Readable Word, Markdown, HTML and BRF copies remain in their own chosen folders.
+
+If something is wrong
+If you need another part or the original notation, use the linked original score rather than the one-part Text reading.
+
+## 11 Review and repair uncertain music
+
+Compare a doubtful passage with the original before correcting it. A wording edit changes this reading's description; connected repair makes a separate score.
+
+Step 1 of 5: Identify the problem
+
+What to do
+Ctrl+1: Read the source summary.
+Alt+Shift+I: Open Review import summary and uncertainties.
+Note the affected part, measure and beat, then compare them with the original.
+
+What to expect
+You can tell which details the source supplied and which details need review.
+
+If something is wrong
+A chord chart may provide accompaniment without a melody. Check the source before treating absent notes as an import error.
+
+Step 2 of 5: Correct the description locally
+
+What to do
+Ctrl+R: Open Ask or correct this reading.
+Choose Offline in Answer provider. Type a question about the selected beat.
+Ctrl+Enter: Send that offline question.
+For a wording correction, Tab to Editable short beat announcement or Editable full explanation for this beat, edit the text and choose Save.
+
+What to expect
+The corrected words belong to this reading. The original score's notes and durations do not change.
+
+If something is wrong
+If the pitches or rhythm are wrong, use a score correction instead of editing the description.
+
+Step 3 of 5: Request a separate score repair
+
+What to do
+Alt+F, then 9, then R: Open Repair with AI for the current file.
+In the repair window, check the selected source and What the AI should repair.
+Alt+E: Connect or reconnect ChatGPT there if needed.
+F5: Send the checked file and request from the repair window.
+
+What to expect
+SpeakTab reports progress and keeps the original file. A connected request can use account allowance or provider credits.
+
+If something is wrong
+Tab to Cancel repair and press Space to stop an active request. Completed passages remain available.
+
+Step 4 of 5: Inspect the result and its gaps
+
+What to do
+F6: Read repair status, coverage and missing passages.
+Alt+O: Open the available repaired or provisional reading from the repair window.
+Compare the opening, a later passage and the ending with the original.
+
+What to expect
+A provisional reading keeps its reported gaps. Opening a result does not certify that every note was recovered.
+
+If something is wrong
+Keep the original and the coverage report so you can identify the passage needing another attempt.
+
+Step 5 of 5: Discuss or correct a remaining problem
+
+What to do
+F8: Focus Message to ChatGPT repair in the repair window.
+Describe the page, part and measure that differ from the original.
+Ctrl+Enter: Send a discussion message without changing the score.
+Ctrl+Shift+Enter: Request a corrected score using the original and available draft.
+F7: Read the repair conversation.
+
+What to expect
+A discussion reply is text. A correction request can produce another score for you to compare with the source.
+
+If something is wrong
+Ctrl+Shift+B: Prepare a bug report if a SpeakTab control fails. Review the report before sharing it.
+
+## 12 Read printed sheet music and PDFs
+
+A PDF can contain printed staves, TAB, letter-name or Nashville-number chords, lyrics, or a mixture. Compare every recovered page with the original. From the Reader, F2, then Tab to Read downloaded sheet music and Enter, opens local recognition of a saved PDF or image; connected repair is another choice when the result needs correction.
+
+Step 1 of 3: Choose a PDF method
+
+What to do
+Open the PDF with Open file. In PDF reading choices:
+Alt+T: Read available PDF text (limited).
+Alt+A: Open ChatGPT repair inside SpeakTab.
+Alt+W: Prepare ChatGPT website or Work prompts.
+A PNG, JPEG or TIFF image opened with Ctrl+O goes to in-app repair. For local staff reading, press F2 in the Reader, Tab to Read downloaded sheet music, press Enter, then Tab to Choose PDF, image or MusicXML and press Space. Open the file from wherever you saved it.
+
+What to expect
+Alt+T may recover PDF text, chord names or selectable tab; it does not recover printed staff notes. The separate local reader lets you review recognized staff notes and uncertain passages before saving MusicXML. Opening a repair choice does not send the file.
+
+If Choose PDF reading appears, Tab to Yes and press Enter for the named Nashville-number chart and supplied lyrics; its four-beat practice count is inferred. Tab to No and press Enter for the separately reported string/fret positions, or Tab to Cancel and press Enter to keep the previous reading. Check the position and page counts against the PDF.
+
+If something is wrong
+If the PDF reading misses pages or mistakes chart numbers for frets, return to the original. If This file needs help opens, Tab to Read printed sheet locally and press Enter to review the original PDF in the local reader. You can also choose connected repair and compare its result page by page.
+
+Step 2 of 3: Repair inside SpeakTab
+
+What to do
+After choosing in-app repair, check Music file to repair and What the AI should repair.
+Alt+E: Connect or reconnect ChatGPT in the repair window if needed.
+F5: Send the PDF from that window.
+F6: Read progress and the coverage report.
+Alt+O: Open the available repaired or provisional reading when a result is ready.
+
+What to expect
+The repaired file opens as a separate reading with navigable parts, measures and beats when the source supports them.
+
+If something is wrong
+Choose Open provisional reading only if you want to inspect a partial result with its missing passages. Lesson 11 covers a correction request.
+
+Step 3 of 3: Use website prompts
+
+What to do
+After choosing website prompts, select Convert original file. Tab to Copy request and open website, then press Enter.
+In the browser, sign in, attach the original PDF, paste the prepared request and send it.
+Save the returned music file. Back in SpeakTab's request window, Tab to Open returned file and press Space.
+
+What to expect
+The returned file opens for comparison with the PDF. Preparing the request does not attach or send the PDF.
+
+If something is wrong
+Choose Correct previous ChatGPT result in the request window for a follow-up, then compare the revised score with the original.
+
+## 13 Ask written ChatGPT questions
+
+Written questions can clarify a marking, chord or passage in the open reading. SpeakTab keeps the reply as text for speech or Braille; asking does not change the score.
+
+Step 1 of 4: Connect ChatGPT
+
+What to do
+F4: Open Connect ChatGPT for questions and repair.
+Complete sign-in and return to SpeakTab.
+Ctrl+Alt+C: Read the connection status.
+
+What to expect
+The same saved account connection can answer written questions and support default in-app repair.
+
+If something is wrong
+If no model is available after sign-in:
+Ctrl+Alt+M: Open model selection.
+You can continue local reading without connecting.
+
+Step 2 of 4: Ask about the open reading
+
+What to do
+Ctrl+Shift+C: Open written ChatGPT questions.
+F5: Focus the question field.
+Type your question and press Enter to send it.
+F6: Focus the full written answer.
+
+What to expect
+The answer remains readable as text. Include the part and measure when they matter to your question.
+
+If something is wrong
+Check the connection status from step 1. You can return to the score without changing the music.
+
+Step 3 of 4: Read or hear the answer
+
+What to do
+Read the answer with your screen reader or connected Braille display.
+F7: Replay the written answer.
+Ctrl+Alt+S: Switch automatic spoken answers on or off.
+
+What to expect
+The written answer stays available even when automatic speech is off.
+
+If something is wrong
+Ask a more specific follow-up and compare musical claims with the open score.
+
+Step 4 of 4: Check an answer about SpeakTab
+
+What to do
+Ctrl+Alt+P: Find the named command and its current key assignment.
+F1: Read help for the control with focus.
+Ctrl+Shift+U: Open the User guide for longer instructions.
+
+What to expect
+These local references tell you what the installed app can do. A question alone does not operate a control.
+
+If something is wrong
+Use the exact action name from the answer in Find a command, then check that control's help before using it.
+
+## 14 Assign your own keyboard shortcuts
+
+Make a shortcut for a command you use often. SpeakTab checks collisions within the app. Your screen reader and Windows may already use the same keys.
+
+Step 1 of 4: Open the shortcut editor
+
+What to do
+Press Alt+S, then K, then M. Tab to Find an action to customize, enter part of its name and Tab to Actions and assigned keyboard shortcuts. Select the action with the arrows.
+
+What to expect
+Read its name, menu route and current shortcut before making a change. Basic protected keys are identified in the editor.
+
+If something is wrong
+Escape closes the editor without saving staged changes.
+
+Step 2 of 4: Assign an optional key
+
+What to do
+Tab to New shortcut and press the combination. Tab to Assign and press Space. Read Shortcut assignment result.
+
+What to expect
+An accepted combination is staged. If it is reserved or already assigned inside SpeakTab, the result explains the conflict.
+
+If something is wrong
+SpeakTab cannot detect every shortcut intercepted by Windows, another app or your screen reader. Choose another key if it is already in use. Save and close commits the assignment.
+
+Step 3 of 4: Clear or save
+
+What to do
+To remove an optional key, select its action, Tab to Clear selected optional shortcut and press Space. To keep the staged assignments, Tab to Save and close and press Space.
+
+What to expect
+Menus and the command palette show the saved assignments. The printed reference gives the defaults.
+
+If something is wrong
+Escape or Cancel discards unconfirmed changes. Test the saved shortcut with the intended window and control focused.
+
+Step 4 of 4: Know the New score default
+
+What to do
+In the Reader press Ctrl+Shift+N for New score. Inspect the instrument templates.
+
+What to expect
+A template creates a new Composer project when you choose Create score.
+
+If something is wrong
+Escape leaves the chooser. If this shortcut does something else, check the active window and your saved assignment.
+
+## 15 Enter notes with selections
+
+Use the note-entry controls to add a passage directly to Score. Begin with a single instrument so you can hear each pitch and check where the next one will go.
+
+Step 1 of 7: Open note selection
+
+What to do
+In the Reader or Composer, press Ctrl+Shift+N. Choose an instrument in Parts. Tab through Time signature: beats per measure, Time signature: beat unit, and Key signature; leave 4/4 and no sharps or flats if they suit your music. Tab to Create score and press Space.
+In Composer, press Ctrl+E for Enter notes. You can also use Choose notes and rhythm on the Enter music tab or Add notes or rest on the Score tab.
+
+What to expect
+The window is Enter notes — SpeakTab composer. Piano starts at Pitch letter. Tab once reaches Pitch octave, and Ctrl+Alt+U reaches Duration. F11 focuses Next note position and reports the measure, beat, selected pitch, written value, what Enter will do and whether Advance is on. Enter on that report returns to the note selector without adding. Other instruments show the relevant pitch, string or sound selector.
+
+If something is wrong
+To continue a project, use these commands:
+Ctrl+O: Open the saved .speaktabscore project.
+Ctrl+E: Resume note entry. Read Notes entered in this window before adding to unfinished work.
+Ctrl+Shift+T: Open Time signature and key signature from any Composer page if you need to change the starting signatures later. Preview the change and apply it with Ctrl+Shift+Enter.
+
+Step 2 of 7: Choose where the first note belongs
+
+What to do
+Choose the instrument when creating the score. In Enter notes, Ctrl+M focuses Measure and Ctrl+Alt+B focuses Beat when you need a different starting place. Enter on either field returns to the note selector. Piano puts C4 or higher on the upper staff and lower pitches on the lower staff. Advance after entering each note or chord is checked by default; leave it checked for successive notes. F11 checks the current place before Enter.
+
+What to expect
+Measure 2, beat 3 places the onset on the third beat of the second bar. Duration determines where the next onset will fall.
+
+If something is wrong
+Press F11 to check your place. Ctrl+M changes Measure and Ctrl+Alt+B changes Beat. If each Enter stays at the same beat, check Advance after entering each note or chord under Show additional note options.
+
+Step 3 of 7: Choose a pitch and its length
+
+What to do
+On Piano, choose Pitch letter and Pitch octave for the note. Press Ctrl+Alt+U to focus Duration, choose its written value, then Tab back to Pitch letter. For a sharp or flat, open Show additional note options to reach Pitch accidental. Other pitched instruments show Pitch letter, Pitch accidental and Pitch octave. Ctrl+E inside Enter notes offers an optional Piano note or chord text box, where you can type C4 quarter or F#4 half. Name each typed value or choose Duration separately.
+
+What to expect
+In 4/4 a half note lasts two beats. A quarter lasts one beat, and a whole note lasts four.
+
+If something is wrong
+Changing a field prepares the note. Enter from the Piano selector, another instrument's pitch control, or the optional Piano text box adds it. Space on Add note to score (Enter) is another route. The note goes directly to Score unless Review before adding to score is checked.
+
+Step 4 of 7: Enter the note and continue
+
+What to do
+On Piano, choose Pitch letter, Pitch octave and written Duration, then press Enter. Focus stays at Pitch letter. The result announces what was added and the next measure and beat. Choose the next pitch and its Duration, then press Enter again. Other instruments use Enter from a pitch control or Space on Add note to score (Enter). In the optional Piano note or chord box, Enter adds the complete typed note or chord.
+
+What to expect
+Notes entered in this window marks a direct note In score. With Advance on in 4/4, a quarter at beat 1 puts the next note at beat 2; a whole at beat 1 puts it at the next measure, beat 1. Press F11 to repeat the next place.
+
+If something is wrong
+If the next place sounds wrong, press F11 and check Measure, Beat, Duration and Advance. Ctrl+Alt+Z removes the last entered note or chord. Enter on the F11 report returns to the selector without adding music.
+
+Step 5 of 7: Keep or change the entry position
+
+What to do
+Advance after entering each note or chord is checked by default. Leave it on to move by the written Duration. To keep the same position, Tab to Show additional note options, press Space, then Tab to Advance and press Space to clear it. Ctrl+M focuses Measure and Ctrl+Alt+B focuses Beat for a deliberate jump. Piano Staff override is under Show additional note options.
+
+What to expect
+The next position follows the full entered duration, including a note crossing a barline.
+
+If something is wrong
+To sound several pitches of equal length together, collect them as a chord. Give overlapping lines with different lengths separate rhythm-line numbers.
+
+Step 6 of 7: Read and play the added notes
+
+What to do
+While Enter notes is still open, press Ctrl+Alt+G to focus Applied score reading. Right and Left Arrow move between written positions; Up and Down Arrow move among simultaneous notes or staves. Ctrl+Page Down or Ctrl+Page Up moves one measure, even through an empty measure. Ctrl+P plays the applied score. Press Ctrl+E to return to the note selector. For the full Reader, press Ctrl+Alt+Enter; Ctrl+2 focuses Notes and chords there. To review a future group before adding it, check Review before adding to score first, then use Preview change and Ctrl+Shift+Enter to apply the reviewed group.
+
+What to expect
+Applied score reading shows all notes already on Score and refreshes after an addition. It announces empty measures. Reading does not move the next note's entry position; Enter on the reading list repeats the selected item without adding. Ctrl+Alt+R reads applied music as text. A complete tied or tuplet group adds together when valid; an incomplete linked group remains Waiting.
+
+If something is wrong
+F11 reports the next entry position while keeping the reading list focused. Ctrl+E returns to the note selector; F11 there checks before adding. Ctrl+Alt+Z in Enter notes removes the last entered note or chord, including a Waiting entry. In optional review mode, Discard proposal leaves the score as it was.
+
+Step 7 of 7: Save and return later
+
+What to do
+Press Ctrl+S in Enter notes or Composer and save the .speaktabscore project.
+Later, use these commands to continue unfinished entry:
+Ctrl+O: Open the .speaktabscore project.
+Ctrl+E: Resume note entry.
+
+What to expect
+The project retains applied music, any waiting notes, settings and unfinished wording. Ctrl+2 returns to the Reader while Composer remains open.
+Alt+W in the Reader returns to that same composition without opening New score.
+
+If something is wrong
+For a shareable score, finish any intended Waiting notes and choose File > Save as (Alt+F, then X), then MusicXML score in Save as type.
+
+## 16 Choose positions, note lengths and chords
+
+An onset tells you when a note starts. Its duration tells you how long it sounds. A chord gives several pitches the same onset and duration. Use an empty passage to try the choices that interest you.
+
+Step 1 of 9: Choose the measure and beat
+
+What to do
+Press Ctrl+E to open Enter notes. Ctrl+M focuses Measure; enter 2 and press Enter to return to the note selector. Ctrl+Alt+B focuses Beat; enter 1 and press Enter. Press F11 to confirm measure 2, beat 1 before adding.
+
+What to expect
+The next note will start at the opening of measure 2. Advance moves onward after entry when checked.
+
+If something is wrong
+Choose notes and rhythm on Enter music and Add notes or rest on Score both open Enter notes. To change an event that is already on the score, select it on Score and activate Edit selected event, which opens Edit musical event.
+
+Step 2 of 9: Choose the length
+
+What to do
+In Enter notes, press Ctrl+Alt+B, enter beat 2 and press Enter. Press Ctrl+Alt+U, choose half in Duration and Tab back to the note selector. Press F11 to check beat 2 and half before Enter. Choose Duration again whenever the next note has a different written value.
+
+What to expect
+It occupies beats 2 and 3. With Advance on the following note begins on beat 4. In 6/8 the numbered positions are eighth notes.
+
+If something is wrong
+For ordinary durations leave Use a tuplet unchecked. Choose Duration separately from the starting Beat.
+
+Step 3 of 9: Build notes that sound together
+
+What to do
+On Piano, choose Pitch letter C and Pitch octave 4, then press Ctrl+Alt+A to collect C4 without moving. Select E and press Ctrl+Alt+A; select G and press Ctrl+Alt+A. Press Ctrl+Alt+U to choose one Duration, Tab back to Pitch letter, then Enter once for the complete chord. Other pitched parts use Add this pitch to chord for each tone, then Enter once. For an optional typed route, press Ctrl+E inside Enter notes, type C4 E4 G4 quarter, then Enter once.
+
+What to expect
+C4, E4 and G4 form one chord. Each Ctrl+Alt+A collects a tone without moving. Enter adds the complete quarter-note chord and advances once; F11 reports the next place.
+
+If something is wrong
+Ctrl+Alt+Z removes a chord added in error. Enter successive melody notes separately. If using the optional typed route, correct Piano note or chord before pressing Enter.
+
+Step 4 of 9: Write a chord name
+
+What to do
+In Enter notes, Tab to Show additional note options and press Space, then Tab to Chord symbol and type a label such as Am. Supply the played note, chord or rest at that position and press Enter.
+
+What to expect
+The symbol appears above that event. You choose the pitches and voicing that should sound.
+
+If something is wrong
+If you intended three Piano pitches to sound, collect them with Ctrl+Alt+A and press Enter once, or use the optional typed Piano note or chord box. Leave Chord symbol empty when no printed label is needed.
+
+Step 5 of 9: Use automatic piano staff or override it
+
+What to do
+In Enter notes choose Piano. New notes C4 or higher use the upper staff; pitches below C4 use the lower staff. For an exception, Tab to Show additional note options and press Space, then Tab to Staff and choose Upper piano staff or Lower piano staff. Return to Automatic from pitch for ordinary entry.
+
+What to expect
+Staff 1 is upper and staff 2 is lower. A staff override changes notation, not sounding pitch. Imported MusicXML notes keep their written staff when edited.
+
+If something is wrong
+With Automatic from pitch, a Piano chord containing both C4 and G3 sounds together and is written across the two staves. Choose Staff override only when you deliberately want all pitches written on one staff. To change the clef, use Part settings on Score.
+
+Step 6 of 9: Leave the rhythm line at normal entry
+
+What to do
+Leave Rhythm line at its default of 1 for a single melody. For a second rhythm on the same staff, Tab to Show additional note options and press Space to check it. Tab to Rhythm line and choose 2. Set Measure and Beat to the start of that second line.
+
+What to expect
+A whole C can sustain in line 1 while four quarters move in line 2. Upper and lower piano staves each have their own line 1.
+
+If something is wrong
+If notes overlap unexpectedly, check their part, staff, onset and line before applying.
+
+Step 7 of 9: Use tuplets only when needed
+
+What to do
+Press Ctrl+E, show additional note options, then check Use a tuplet with Space. For eighth-note triplets choose eighth in Duration, 3 in Actual notes and 2 in Normal notes. Enter each of the three notes.
+
+What to expect
+Three eighth notes fill the time of two ordinary eighth notes. Advance follows the adjusted durations.
+
+If something is wrong
+Clear Use a tuplet before returning to ordinary notes. Turning it on alone creates no notes.
+
+Step 8 of 9: Use decimal lengths and alternative duration words
+
+What to do
+Describe music to add or change is the Composer text box for typed musical instructions. Press Escape to close Enter notes while keeping unfinished work. Press the Ctrl key and the letter D together, then let go. In Composer, this moves the cursor to the Describe music to add or change text box. It does not add a note or change its length. Type “C4 for 1.5 beats” in an empty 4/4 measure and press Ctrl+Enter to preview. You can try “C4 dotted quarter note” in a separate preview. Apply only after checking the review with Ctrl+Shift+Enter.
+
+What to expect
+Both spellings give one and a half beats. “beat 2.5” places an onset halfway through beat 2. “for 2.5 beats” gives a length. Appendix E lists the durations, abbreviations, British terms and quick entry.
+
+If something is wrong
+Discard the first preview before testing a different spelling at the same position. If the timing grid cannot represent a value, use a supported spelling or a simpler duration.
+
+Step 9 of 9: Choose a documented named chord
+
+What to do
+Press Ctrl+D in Composer to focus Describe music. For Piano, try “C4 major chord quarter”. For a particular inversion use “E4 plus G4 plus C5 quarter”. In a separate standard Guitar part, try “Am(add9) chord quarter”. Press Ctrl+Enter and read the resulting pitches or strings.
+
+What to expect
+A named chord supplies played notes. A slash bass specifies the bass pitch. Appendix E lists the 45 named guitar shapes and all piano chord qualities.
+
+If something is wrong
+With a guitar capo, request the physical shape explicitly, as in “G chord shape quarter”. For a different tuning or voicing enter the exact string-fret pairs.
+
+## 17 Write piano music on upper and lower staves
+
+A Piano part has an upper and a lower staff. Both start at measure 1, beat 1, and each remembers its next open place. Finish both hands of a measure before moving on if you want to work one measure at a time. After four upper-hand quarter notes, the upper hand is ready for measure 2, but the lower hand is still ready for measure 1. Switching hands takes you to the lower hand in measure 1 automatically; you do not have to move back. Ctrl+M chooses a different measure only when you want one, and F11 checks your place.
+
+Step 1 of 17: Start a Piano score
+
+What to do
+Press Ctrl+Shift+N. Choose Piano in Parts. Tab through Time signature: beats per measure, Time signature: beat unit, and Key signature. Leave 4/4 and no sharps or flats for this example. Tab to Create score and press Space.
+
+What to expect
+The new Piano score has upper and lower staves, four measures in 4/4, and no sharps or flats. These signatures begin in measure 1.
+
+If something is wrong
+To continue a saved project, press Ctrl+O and open its .speaktabscore file from wherever you saved it. Ctrl+Shift+T opens Time signature and key signature from any Composer page to change the starting signatures later; preview and apply the change.
+
+Step 2 of 17: Open the note selector
+
+What to do
+Press Ctrl+E. Pitch letter has focus. F11 reads your measure, beat, selected pitch, written Duration and what Enter will do. Enter from the F11 report returns to Pitch letter without adding.
+
+What to expect
+You are at measure 1, beat 1. Tab once from Pitch letter reaches Pitch octave. Ctrl+Alt+U reaches Duration. Advance is on, so each note moves its staff by its written value.
+
+If something is wrong
+F11 is your place check. Ctrl+M focuses Measure, and Ctrl+Alt+B focuses Beat for a deliberate change. Enter from either field returns to the selector without adding.
+
+Step 3 of 17: Choose a quarter note
+
+What to do
+Leave Pitch octave at 4. Press Ctrl+Alt+U, choose quarter in Duration, then Tab back to Pitch letter.
+
+What to expect
+The next selected note will be a quarter note. No note is added until you press Enter from Pitch letter.
+
+If something is wrong
+If Pitch octave is not 4, Tab once from Pitch letter to change it, then press Ctrl+Alt+U and choose quarter. Tab returns to Pitch letter. F11 checks the chosen pitch and value.
+
+Step 4 of 17: Enter C4
+
+What to do
+Choose C in Pitch letter and press Enter once.
+
+What to expect
+C4 quarter is added to the upper staff. The alert says the next place is measure 1, beat 2. Focus stays at Pitch letter.
+
+If something is wrong
+Ctrl+Alt+Z removes the last note; F11 repeats the next place.
+
+Step 5 of 17: Enter D4
+
+What to do
+Choose D in Pitch letter and press Enter once.
+
+What to expect
+D4 quarter is added. The alert says the next place is measure 1, beat 3.
+
+If something is wrong
+Ctrl+Alt+Z removes the last note; F11 repeats the next place.
+
+Step 6 of 17: Enter E4
+
+What to do
+Choose E in Pitch letter and press Enter once.
+
+What to expect
+E4 quarter is added. The alert says the next place is measure 1, beat 4.
+
+If something is wrong
+Ctrl+Alt+Z removes the last note; F11 repeats the next place.
+
+Step 7 of 17: Enter G4
+
+What to do
+Choose G in Pitch letter and press Enter once.
+
+What to expect
+G4 quarter finishes the upper hand in measure 1. The alert names measure 2, beat 1 as the place for its next upper-hand note. You have not entered any music in measure 2 yet. The lower hand of measure 1 is still empty.
+
+If something is wrong
+Ctrl+Alt+Z removes G4. F11 checks the upper-staff place before you switch hands.
+
+Step 8 of 17: Enter C3 under the first measure
+
+What to do
+Without changing Measure, Tab once to Pitch octave and choose 3. Press Ctrl+Alt+U, choose whole, then Tab back to Pitch letter. Choose C and press Enter once.
+
+What to expect
+Choosing octave 3 says, 'Lower hand ready: measure 1, beat 1.' Enter adds C3 whole to the same measure as the four upper-hand notes. Both hands are now ready for measure 2. No measure change was needed.
+
+If something is wrong
+F11 checks the lower-staff measure and beat. Enter from its report returns to Pitch letter without adding. Ctrl+Alt+Z removes a wrong C3.
+
+Step 9 of 17: Enter D4 in measure 2
+
+What to do
+Tab once to Pitch octave and choose 4. Press Ctrl+Alt+U, choose quarter, then Tab back to Pitch letter. Choose D and press Enter once.
+
+What to expect
+Choosing octave 4 says, 'Upper hand ready: measure 2, beat 1.' This is your first note in measure 2. Enter adds D4 quarter there, then announces upper measure 2, beat 2.
+
+If something is wrong
+F11 checks the upper-staff place. Ctrl+Alt+Z removes the last note.
+
+Step 10 of 17: Enter E4
+
+What to do
+Choose E in Pitch letter and press Enter once.
+
+What to expect
+E4 quarter is added in measure 2. The alert says the next place is measure 2, beat 3.
+
+If something is wrong
+Ctrl+Alt+Z removes the last note; F11 repeats the next place.
+
+Step 11 of 17: Enter F4
+
+What to do
+Choose F in Pitch letter and press Enter once.
+
+What to expect
+F4 quarter is added. The alert says the next place is measure 2, beat 4.
+
+If something is wrong
+Ctrl+Alt+Z removes the last note; F11 repeats the next place.
+
+Step 12 of 17: Enter G4
+
+What to do
+Choose G in Pitch letter and press Enter once.
+
+What to expect
+G4 quarter finishes the upper hand in measure 2. Its next open place is measure 3, beat 1. The lower hand of measure 2 is still empty; switching to it keeps you in measure 2.
+
+If something is wrong
+Ctrl+Alt+Z removes the last note; F11 repeats the upper-staff place.
+
+Step 13 of 17: Enter G3 under the second measure
+
+What to do
+Without changing Measure, Tab once to Pitch octave and choose 3. Press Ctrl+Alt+U, choose whole, then Tab back to Pitch letter. G is already selected; press Enter once.
+
+What to expect
+The lower hand is ready at measure 2, beat 1 automatically. G3 whole goes under the four upper-hand notes of measure 2. Both hands are then ready for measure 3. C3 and G3 are separate whole notes in separate measures.
+
+If something is wrong
+F11 checks lower staff, measure 2, beat 1 and whole before adding. Enter from the report returns to Pitch letter. Ctrl+Alt+Z removes a wrong G3.
+
+Step 14 of 17: Skip a hand or return to a measure later
+
+What to do
+Try this on a separate Piano score. At Pitch letter, press Ctrl+M, type 3 and press Enter. Press F11: upper staff, measure 3, beat 1. Set octave 4 and quarter, then add C and D with one Enter each. F11 now says upper measure 3, beat 3. Change Pitch octave to 3. SpeakTab says, 'Lower hand ready: measure 3, beat 1.' Set whole, press F11, then add C with Enter.
+
+Later, while the lower staff is selected, press Ctrl+M, type 1 and press Enter. F11 checks lower measure 1, beat 1. For a later beat, use Ctrl+Alt+B to set it before Enter. Choose the missing pitch and Duration, then press Enter. To resume upper measure 3, beat 3, change octave to 4, press Ctrl+M, type 3 and press Enter, then Ctrl+Alt+B, type 3 and press Enter. Press F11 before adding.
+
+What to expect
+Measures 1 and 2 stayed blank while you worked in measure 3. Switching hands kept the lower note in measure 3, beat 1. Returning later writes only the lower note you choose in measure 1. The other blank places stay blank.
+
+If something is wrong
+F11 checks the staff, measure, beat and written value before an Enter adds music. Enter from its report returns to Pitch letter without adding. Ctrl+Alt+Z removes only the last note you added.
+
+Step 15 of 17: Type individual notes instead
+
+What to do
+Start a fresh Piano score with Ctrl+Shift+N. Press Ctrl+E to open Enter notes, then Ctrl+E again inside that window to focus Piano note or chord. Type one value and press Enter after each: C4 quarter; D4 quarter; E4 quarter; G4 quarter; C3 whole; D4 quarter; E4 quarter; F4 quarter; G4 quarter; G3 whole.
+
+What to expect
+This is a separate way to enter the same two measures. Each typed value names its written length. After each Enter, the alert gives the next place; F11 repeats it if needed.
+
+If something is wrong
+C3 whole and G3 whole need separate Enter presses. Joining them with + makes a chord. Typed C3 goes to the lower staff when Staff is Automatic from pitch. If F11 reports the upper staff for C3, open Show additional note options and return Staff to Automatic from pitch before pressing Enter. Ctrl+Alt+Z removes the last entered note.
+
+Step 16 of 17: Describe the passage locally instead
+
+What to do
+Start another fresh Piano score with Ctrl+Shift+N. Stay in the main Composer; Ctrl+D focuses Describe music to add or change and does not open Enter notes. Type these four lines:
+measure 1 beat 1 right hand C4 D4 E4 G4 quarter notes
+measure 1 beat 1 left hand C3 whole note
+measure 2 beat 1 right hand D4 E4 F4 G4 quarter notes
+measure 2 beat 1 left hand G3 whole note
+Press Ctrl+Enter to preview, read Review changes, then press Ctrl+Shift+Enter to apply.
+
+What to expect
+The review shows four right-hand quarters and one left-hand whole in each measure. The description is processed locally. C4 qn also means one C4 quarter note at the selected Entry measure and beat; separate bare lines do not automatically advance.
+
+If something is wrong
+Give each independent line an explicit measure and beat, or use one phrase such as C4 D4 quarter notes for successive notes. Discard a wrong preview and correct the words. Optional ChatGPT (Alt+I) runs only when you choose it.
+
+Step 17 of 17: Save, read and play
+
+What to do
+Press Ctrl+S in Composer or Enter notes to save the project. While still entering notes, press Ctrl+Alt+G for Applied score reading. Right Arrow reads the next written position; Up or Down Arrow moves between the upper and lower notes at the same place; Ctrl+Page Down moves to the next measure, including an empty one; Ctrl+P plays. Ctrl+E returns to the note selector. For the full Reader, press Ctrl+Alt+Enter and then Ctrl+2 for Notes and chords.
+
+What to expect
+You can read and play all notes already added to Score without a preview after each note. Reading does not change where the next note will be entered. Enter on the reading list repeats the selected event without adding a note.
+
+If something is wrong
+Waiting notes are unfinished and do not appear in Applied score reading yet. Press F11 to check the next entry position, then Ctrl+E to return to the selector. If you opened Reader, close it with Alt+F4 to return to Composer.
+
+## 18 Write guitar notes and chords
+
+A guitar pitch can often be played in more than one place. To preserve the fingering, enter strings and frets. Set tuning and capo before trying a chord or playing technique.
+
+Step 1 of 8: Choose guitar settings
+
+What to do
+Press Ctrl+Shift+N, choose Guitar and activate Create score. On Enter music select Guitar in Entry part.
+Press Ctrl+Tab until Score is selected, press Ctrl+K, type Part settings, press Down Arrow, then Enter. Check the tuning and capo. If they are correct, press Escape.
+If you change them, Tab to Preview change and press Space; in Review changes press Ctrl+Shift+Enter to apply.
+
+What to expect
+In standard tuning the strings from 1 to 6 are E4, B3, G3, D3, A2 and E2. Capo 0 means no capo.
+
+If something is wrong
+To work on a saved project press Ctrl+O and select its .speaktabscore file. Check the six open pitches before relying on a fret number.
+
+Step 2 of 8: Enter a single string
+
+What to do
+Press Ctrl+E. Choose the guitar Part, Measure, Beat and Duration. Guitar uses one staff automatically. In Choose notes by select Guitar string and fret. Choose the string and fret, then press Enter from that selector to add the note directly.
+
+What to expect
+The added note retains the fingering. Fret 0 means open. With Advance on, the next position follows the duration.
+
+If something is wrong
+If Enter uses a pitch letter instead, change Choose notes by back to Guitar string and fret.
+
+Step 3 of 8: Build a guitar chord
+
+What to do
+In Enter notes, choose a string and fret. Tab to Add chosen string and fret and press Space for each string that sounds at this position. Review the fingerings in the Chord notes text field and select one Duration. Tab to Add note to score (Enter) and press Space once.
+
+What to expect
+The strings form one chord at one position. Only its final Enter advances the position.
+
+If something is wrong
+If one string appears twice, remove the unwanted fingering before entering the chord.
+
+Step 4 of 8: Read and play the guitar passage
+
+What to do
+Press Ctrl+S in Enter notes to save the project, then Ctrl+Alt+Enter to open the applied score in Reader. There, Ctrl+2 focuses Notes and chords, Tab reads the selected beat and Ctrl+P plays. For a future optional review, check Review before adding to score, then use Preview change and Ctrl+Shift+Enter.
+
+What to expect
+The guitar passage appears on Score and can be selected for further editing.
+
+If something is wrong
+Ctrl+Alt+Z in Enter notes removes the last direct addition. If Review before adding to score was checked, Discard proposal keeps the applied score unchanged. Ctrl+E resumes unfinished note entry.
+
+Step 5 of 8: Use a pattern when appropriate
+
+What to do
+On Score, press Ctrl+K, type Guitar or ukulele pattern, press Down Arrow, then Enter. Choose the guitar part and empty measures. Set Length of each pattern step, Played strings and frets and Pattern for one complete measure. Preview, then press Ctrl+Shift+Enter if it fits.
+
+What to expect
+The proposal lists the attacks, rests and fingerings the pattern will add over the selected range.
+
+If something is wrong
+For extra space use Measure tools on Score to insert empty measures first. Applying a pattern over occupied music is rejected.
+
+Step 6 of 8: Type string pairs and repeated strums
+
+What to do
+On Enter music choose Guitar. In an empty 4/4 measure type “measure 1 beat 1 downstroke 6-3, 5-2, 4-0, 3-0, 2-3, 1-3 for two and a half beats then upstroke repeat chord for one and a half beats”. Press Ctrl+Enter.
+
+What to expect
+The same six-string G chord has a downstroke at beat 1 and an upstroke at beat 3.5. Appendix E has a two-bar example with five attacks.
+
+If something is wrong
+Give the first chord’s pitches or fingerings in the same description. A repeated chord reattacks. A tie continues one attack.
+
+Step 7 of 8: Enter natural and artificial harmonics
+
+What to do
+Try “string 1 fret 0 natural harmonic touch fret 12 for 1.5 beats” on standard guitar. In another empty measure try “string 1 fret 3 artificial harmonic touch fret 15 for 1.5 beats”. Press Ctrl+Enter to compare. For named controls press Ctrl+K, type Add guitar harmonic, press Down Arrow, then Enter.
+
+What to expect
+The natural harmonic sounds E5. The artificial harmonic sounds G5. Both examples touch twelve frets above the base note.
+
+If something is wrong
+Supply type, base fret and touching fret. Check the calculated sounding pitch in Preview harmonic before applying. A quoted direction alone supplies words.
+
+Step 8 of 8: Link a hammer on pull off or slide
+
+What to do
+Try “string 1 fret 3 for 0.5 beats then hammer on to fret 5 for 0.5 beats”. To reverse it, start at fret 5 and use “pull off to fret 3”. For a slide use “slide up to fret 5” from fret 3. Press Ctrl+Enter.
+
+What to expect
+Each example has two timed notes on one string. The connection belongs to the second note. A slide changes pitch gradually in practice playback.
+
+If something is wrong
+For fields, use Ctrl+E, show additional note options and Tab to Connection from preceding guitar note. Check for adjacent ordinary notes on the same string, staff and rhythm line.
+
+## 19 Write vocal notes and lyrics
+
+A Voice part holds sounding pitches and lyrics aligned to those pitches. Start with a short melody, then give each note its word or syllable.
+
+Step 1 of 5: Choose a vocal part
+
+What to do
+Press Ctrl+Shift+N, choose Solo voice or a voice-and-accompaniment template in Parts and activate Create score.
+Press Ctrl+E and choose the singer in Part. Voice uses one staff automatically.
+
+What to expect
+The singer appears as a separate instrument part. Rhythm line 1 is suitable for an ordinary melody.
+
+If something is wrong
+Use Part to choose the singer. Changing the rhythm-line number selects another rhythm on the same staff.
+
+Step 2 of 5: Enter the melody
+
+What to do
+Set Measure, Beat, pitch and Duration in Enter notes. Check Advance for a succession of notes. Enter from a pitch control adds each note to Score. Press Ctrl+Alt+Enter to open the applied score in Reader; there, Ctrl+2 focuses Notes and chords and Ctrl+P plays. Optional Review before adding to score uses Preview change and Ctrl+Shift+Enter.
+
+What to expect
+Score now lists each applied note’s position, pitch and length.
+
+If something is wrong
+To hear the applied melody, press Ctrl+Alt+Enter in Enter notes to open Reader. Ctrl+Alt+Z in Enter notes removes the newest direct pitch. In optional review mode, Hear proposed score auditions the waiting group before Apply.
+
+Step 3 of 5: Attach words to a note
+
+What to do
+On Score, Tab to Applied score reading and select the note. Press Ctrl+L. Choose Verse, enter the Word or syllable and set Syllable within word.
+Tab to Preview change and press Space, then press Ctrl+Shift+Enter to apply.
+
+What to expect
+The word belongs to the selected note and verse. Begin, middle and end can divide a word across several notes.
+
+If something is wrong
+An empty word removes that verse’s text at this note. Check the pitch and verse in the review before applying.
+
+Step 4 of 5: Keep and export the work
+
+What to do
+Press Ctrl+S to save the project. To share the applied music, choose File > Save as (Alt+F, then X), select MusicXML score in Save as type and choose a filename.
+
+What to expect
+MusicXML contains the applied notes and lyrics. Local vocal playback uses a wordless sound.
+
+If something is wrong
+Keep the .speaktabscore file to resume unfinished entry. Complete or apply any Waiting notes before exporting if they belong in the shared score.
+
+Step 5 of 5: Give a singer lyrics and expressive dynamics
+
+What to do
+In Describe music to add or change on Enter music, try a four-beat Voice phrase. Give C4, D4, E4 and G4 one quarter note each, with “Sing”, “a”, “new” and “song” as their lyric words. Use p, mp, mf and sfz respectively. Appendix E gives the exact lines. Press Ctrl+Enter.
+
+What to expect
+The notes keep four separate words and markings. A quoted breathing direction remains visible to the singer.
+
+If something is wrong
+For a typed lyric use a straight-quoted word, as in C4 quarter dynamic piano lyric "Sing". For a gradual change across notes use Expression over passage on Score.
+
+## 20 Write several instrument parts
+
+Use separate parts when instruments play together. A piano can use two staves within one part. Start each additional instrument at the time where its own music enters.
+
+Step 1 of 4: Choose or add parts
+
+What to do
+Press Ctrl+Shift+N and choose a combined template, then activate Create score.
+To add a part to an existing score, press Ctrl+K, type Add part, press Down Arrow, then Enter. Choose the instrument and a distinct name, preview and press Ctrl+Shift+Enter.
+
+What to expect
+The new instrument appears in the Part lists. All instruments share the score’s measure numbers.
+
+If something is wrong
+If you need another instrument, add a part. Another rhythm line still belongs to its existing instrument.
+
+Step 2 of 4: Enter one instrument line
+
+What to do
+Press Ctrl+E. Choose the first instrument in Part and set Measure, Beat and each event's Duration. Choose Staff for a multi-staff part if needed. Enter each pitch with Enter.
+
+What to expect
+Next note position identifies the part, staff and place where entry will continue.
+
+If something is wrong
+Check Advance if a sequence keeps returning to one beat. The next position describes this part only.
+
+Step 3 of 4: Return to the start for another part
+
+What to do
+In Enter notes, Tab to Part and choose the next instrument. Set Measure and Beat explicitly to where it joins, then enter its line.
+
+What to expect
+The instruments can enter at the same time, or the second can enter later.
+
+If something is wrong
+Check Part and Staff before the first note. Changing parts does not copy any earlier music.
+
+Step 4 of 4: Read and play the ensemble
+
+What to do
+The direct notes are already on Score. In Enter notes, press Ctrl+Alt+Enter to open the applied score in Reader. There, Ctrl+2 focuses Notes and chords and Ctrl+P plays. For an optional group review, check Review before adding to score before entry, then use Preview change and Ctrl+Shift+Enter. On Score choose All parts or one named Playback part and set First playback measure and Last playback measure; Ctrl+P plays and Escape stops Composer playback.
+
+What to expect
+The listening choice affects what you hear. Export MusicXML still includes all applied parts.
+
+If something is wrong
+Use Ctrl+S to keep the project. Select an incorrect event on Score and activate Edit selected event to correct it.
+Ctrl+Shift+P is Stop in the Reader.
+
+## 21 Correct music, save work and export MusicXML
+
+First check whether the note is marked Waiting in Enter notes or In score. The correction route depends on where the note is.
+
+Step 1 of 6: Correct the newest entry
+
+What to do
+Press Ctrl+E for Enter notes. Press Ctrl+Alt+Z from any control to remove the last entered note or chord. At the restored position, choose the correct pitch or length and press Enter from a pitch control.
+
+What to expect
+In default direct mode, the corrected note appears on Score immediately. If Review before adding to score is checked, it waits for Preview change and Ctrl+Shift+Enter.
+
+If something is wrong
+Close entry keeps any Waiting notes and Ctrl+E resumes them.
+Ctrl+S saves unfinished entry if you need to stop.
+
+Step 2 of 6: Correct applied music
+
+What to do
+On Score, choose the applied event in Applied score reading. To change it, Tab to Edit selected event, press Space, change its fields in Edit musical event and activate Preview change. To remove the whole event, use Delete selected event. In Review changes, check the position and press Ctrl+Shift+Enter to apply.
+
+What to expect
+The review identifies the event being replaced or deleted. Editing one unwanted pitch within a chord preserves its other pitches.
+
+If something is wrong
+Discard proposal cancels the preview. Outside a text field:
+Ctrl+Z: Undo an applied edit.
+Ctrl+Y: Redo it.
+
+Step 3 of 6: Save work at any stage
+
+What to do
+Press Ctrl+S in Composer or Enter notes and select a project filename if asked.
+
+What to expect
+The .speaktabscore file stores applied music, any waiting notes, the current entry position, unfinished typing and any pending review.
+
+If something is wrong
+To make a MusicXML copy for another program, finish intended Waiting notes and choose File > Save as (Alt+F, then X), then MusicXML score.
+
+Step 4 of 6: Return to the project
+
+What to do
+Press Ctrl+O in Composer and select the saved .speaktabscore file.
+Ctrl+E resumes note selection. Enter music retains unfinished descriptions and Review changes retains a saved pending proposal.
+
+What to expect
+You can return to the stage where you left the piece.
+
+If something is wrong
+For outside partwise MusicXML, use the Reader first:
+Ctrl+O: Open the partwise MusicXML file.
+Alt+F, then 5: Inspect the import and choose Open editable copy.
+
+Step 5 of 6: Export an XML score
+
+What to do
+Direct selector notes are already applied. Finish any intended Waiting notes, then choose File > Save as (Alt+F, then X), select MusicXML score in Save as type and save the file.
+For playback data, choose File > Save as (Alt+F, then X) and MIDI playback in Save as type, or use File > Export music files (Alt+F, then 7).
+Ctrl+Alt+R reads the applied music as text for comparison.
+
+What to expect
+MusicXML carries the supported written notes, lyrics and markings. MIDI carries playback pitches and timing.
+
+If something is wrong
+If export warns about unfinished work, choose No, complete the review and export again. Keep the editable project.
+
+Step 6 of 6: Inspect a score copy
+
+What to do
+In Composer, press Ctrl+Alt+Enter to open the applied score in Reader.
+In the Reader window, Ctrl+T: Select a part.
+Ctrl+2: Focus the music.
+Tab: Read the selected position.
+For a Guitar Pro copy, use File > Save as (Alt+F, then X) with Guitar Pro score in Save as type, or choose File > Export music files (Alt+F, then 7) and select the Guitar Pro option.
+
+What to expect
+The applied score opens in a separate Reader window. Guitar Pro export also writes a MusicXML master and reports differences.
+
+If something is wrong
+Alt+F4 closes the Reader window and returns to Composer. After another edit, press Ctrl+Alt+Enter again for the updated score.
+
+## 22 Use rhythm and expression options
+
+Select the technique your passage needs. Independent rhythms, tuplets, ties, expression and changes of measure each solve a different musical problem.
+
+Step 1 of 7: Write two rhythms on one staff
+
+What to do
+In Ctrl+E note entry, activate Show additional note options and choose Rhythm line 1 for the first rhythm. For a second rhythm choose line 2 and reset Measure and Beat to its own start.
+
+What to expect
+A whole-note C4 on line 1 can sound under four quarter notes on line 2 of the same staff.
+
+If something is wrong
+For ordinary two-hand piano music, upper and lower notes choose their staves by pitch. Each staff can use rhythm line 1.
+
+Step 2 of 7: Use or turn off tuplets
+
+What to do
+In Enter notes show the additional options and check Use a tuplet. For a triplet set Actual notes to 3, Normal notes to 2 and choose the written Duration. Enter each note of the group.
+
+What to expect
+Three entered notes occupy the time of two of the same written value.
+
+If something is wrong
+Clear Use a tuplet before entering ordinary notes. With Advance checked the position follows the adjusted duration.
+
+Step 3 of 7: Continue one pitch with a tie
+
+What to do
+For Piano, type the first pitch followed by tie in Piano note or chord, such as “C4 tie”, then press Enter. Enter the continuation on the same staff and rhythm line at the same spelled pitch. For other pitched instruments, Chord notes can contain simultaneous pitches on separate lines.
+
+What to expect
+The two written notes sound as one held attack, even across a barline.
+
+If something is wrong
+If the tie is incomplete, check the next pitch and, for fretted music, its string. For a connected phrase with different pitches use a slur.
+
+Step 4 of 7: Change expression through a passage
+
+What to do
+On Score, press Ctrl+K, type Expression over passage, press Down Arrow, then Enter. Choose the effect, part, staff and start and end measures and beats. Preview and press Ctrl+Shift+Enter.
+
+What to expect
+A crescendo changes loudness across a range, a piano pedal sustains notes, and a slur connects the selected phrase.
+
+If something is wrong
+Apply the notes before setting the passage. Check the dynamic endpoints for a crescendo and the rhythm line for a slur.
+
+Step 5 of 7: Arrange measures
+
+What to do
+On Score, press Ctrl+K, type Measure tools, press Down Arrow, then Enter. Choose an operation, enter its range and destination or interval, then preview and press Ctrl+Shift+Enter.
+
+What to expect
+Insert and Delete change shared measures. Copy and Transpose can target a chosen part. Set measure directions or signature changes written instructions or meter.
+
+If something is wrong
+Read the affected measures and parts in the review. Ctrl+Z outside a text field undoes the applied operation.
+
+Step 6 of 7: Choose point dynamics articulations and written instructions
+
+What to do
+On Enter music try “C4 quarter staccato mf” or “C4 half wide vibrato”, then Ctrl+Enter.
+In Ctrl+E, show additional note options and Tab to Dynamic, Articulation or Vibrato. For a written instruction type C4 half direction "dolce e cantabile".
+
+What to expect
+The applied note can carry a dynamic, an articulation and written words. Slight and wide vibrato produce approximated pitch movement. Appendix E lists available point dynamics and passage controls.
+
+If something is wrong
+For a crescendo, diminuendo, pedal or slur across notes, use Expression over passage on Score. A quoted instruction such as “breathe” stays as text.
+
+Step 7 of 7: Read and answer an optional ChatGPT question
+
+What to do
+When Interpret with ChatGPT asks for clarification, F6: Read the conversation.
+F5: Focus Your reply to ChatGPT. Type the answer and press Enter.
+Shift+Enter inserts a new line.
+F4: Connect ChatGPT or load its models.
+Ctrl+Alt+M: Select a model.
+
+What to expect
+The answer stays with the request. Any proposed music still requires Review changes and Ctrl+Shift+Enter.
+
+If something is wrong
+If no question is pending, F5 goes to the description.
+Ctrl+S keeps the conversation with the project. Tab to Start a new composition request for a separate request.
+
+## 23 Choose parts, staves, lyrics and score information
+
+Choose one part from a score, then read its supplied staff, lyrics and score information. A piano part can contain two staves without becoming two separate parts.
+
+Step 1 of 4: Choose the musical part
+
+What to do
+Open a score that has several instruments or voices. Choose the part you want from the opening list.
+Ctrl+T: Change the musical part later while the original score is open.
+
+What to expect
+The Reader opens the chosen part. A saved Text reading resumes the part saved with it; the original score remains available for another part.
+
+If something is wrong
+Escape keeps the earlier reading or part. A one-part score opens directly.
+
+Step 2 of 4: Choose and follow a piano staff
+
+What to do
+Choose the piano part. If the Piano staff menu is hidden:
+Alt+S, then R, then S: Enable Show staff and voice labels under Settings > Reading, then apply.
+Ctrl+F1: Choose the upper piano staff.
+Ctrl+F2: Choose the lower piano staff.
+Ctrl+Alt+Page Down: Move to the next beat on the selected staff.
+Ctrl+Alt+Page Up: Move to the previous beat on the selected staff.
+Alt+N, then D, then A: Read the selected staff in this measure.
+
+What to expect
+The beat commands find the next supplied note attack or written rest on that staff, skipping events found only on the other staff. At the beginning or end, your place stays put.
+
+If something is wrong
+Alt+N, then D, then C: Choose from other staff labels supplied by the score.
+Ctrl+2: Return focus to Notes and chords.
+
+Step 3 of 4: Inspect lyrics and full context
+
+What to do
+Alt+Shift+L: Read printed lyrics at the selected beat.
+Tab from Notes and chords: Read full Beat attributes for the selected position.
+Ctrl+1: Read the retained source text or score summary.
+
+What to expect
+A short music-list cue may have a longer lyric in Beat attributes. The score determines which words and marks are available.
+
+If something is wrong
+If the selected beat has no lyric, try a sung note in the vocal part.
+Ctrl+2: Return to the music.
+
+Step 4 of 4: Read score information
+
+What to do
+Ctrl+Shift+I: Open Score information.
+Ctrl+4: Open Tuning for a fretted part if you want to enter a missing tuning note.
+
+What to expect
+Written key, time signature, tuning and capo appear when supplied. Entered tuning affects text-tab practice playback; for a structured fretted score, it remains a labelled note.
+
+If something is wrong
+Escape: Cancel an unconfirmed tuning entry.
+Ctrl+S: Save as Text to retain an entered tuning.
+Ctrl+Shift+D: Find the next written dynamic.
+Ctrl+Alt+D: Find the previous written dynamic.
+
+## 24 Bookmarks, practice notes and Markdown exchange
+
+A bookmark returns you to a position. A practice reminder records what you want to do there. Both can belong to the same beat, and deleting one leaves the other available.
+
+Step 1 of 4: Mark a place
+
+What to do
+Select a position and press Ctrl+B.
+Move away and press Ctrl+Shift+J for the most recent bookmark.
+Alt+Shift+K opens the list of saved bookmarks.
+
+What to expect
+The Reader returns to the bookmarked part and position.
+
+If something is wrong
+To remove only a bookmark, select it in the list, Tab to Delete selected bookmark, press Space and confirm Yes.
+
+Step 2 of 4: Write a practice comment
+
+What to do
+At the beat press Ctrl+Shift+Y. Type a reminder, Tab to Save note and press Space.
+
+What to expect
+The reminder is available next time you open this score and part on this computer. The original music file keeps its original contents.
+
+If something is wrong
+Escape cancels an edit. To remove the reminder, clear the field and choose Save note. A saved Text reading carries a snapshot if you want to take it elsewhere.
+
+Step 3 of 4: Review and navigate comments
+
+What to do
+Press Alt+R, then R to read the selected reminder.
+Alt+R, then I lists saved reminders and their locations.
+In that text window Ctrl+A then Ctrl+C copies the list.
+Ctrl+Alt+1 through Ctrl+Alt+9 jump to reminders 1 through 9.
+Ctrl+Alt+0 jumps to number 10.
+
+What to expect
+On first use the read command chooses a reminder at or before the selected position, or the first reminder if needed. Reading it again leaves your score position unchanged.
+
+If something is wrong
+If a numbered jump has no entry, open the list and check which reminders exist for this part.
+
+Step 4 of 4: Add practice notes from Markdown
+
+What to do
+Markdown is optional when you want to write several practice reminders in a text editor and bring them back to the score. For a reading you simply want to resume, save Text instead.
+Ctrl+S: Open Save reading; choose Markdown in Save as type, then save the .md copy where you want it.
+In the exported .md file, keep the actual measure, beat and position lines unchanged. Here is one note block; the ellipsis stands for the description already exported:
+    ## M1
+    ### B1: ...
+    <!-- speaktab-position: 0 -->
+    <!-- speaktab-note:start -->
+    Practise this beat slowly.
+    <!-- speaktab-note:end -->
+Replace only the reminder sentence between the start and end markers, then save the .md file.
+Keep the same unchanged score and part open in SpeakTab.
+Alt+R, then 0: Choose the edited .md file.
+Read Practice notes to import, then activate Import practice notes.
+
+What to expect
+New comments attach to matching positions. Existing comments, bookmarks and music stay in place. The original score is unchanged.
+
+If something is wrong
+A changed score or different part is rejected. Open the exact score version and part used for the Markdown export, then try again.
+
+## 25 Saved songs, reference files and textual Braille
+
+My readings resumes saved Text readings. A reference file can be a score, tab, chord sheet or lyric sheet. Written ChatGPT and the live teacher can compare it with your open reading. Textual Braille exports the reading's words.
+
+Step 1 of 3: Resume a saved song
+
+What to do
+Alt+F, then G: Open My readings.
+Alt+E: Resume the selected Text reading at its saved place.
+Alt+O: Start it from the beginning.
+Alt+1: Open its linked original score, when available.
+
+What to expect
+My readings lists saved Text readings from the folders you chose. The saved part and practice state reopen together.
+
+If something is wrong
+Alt+T: Copy the original score's recorded path if it has moved. The Text reading can still open without that original.
+
+Step 2 of 3: Add a reference file
+
+What to do
+A score, tab, chord sheet or lyric sheet can supply information missing from your main reading.
+Alt+F, then L: Open Manage reference file and choose Add reference file.
+Ctrl+Alt+F: Open Add reference file directly.
+Open the file you want to compare.
+
+What to expect
+SpeakTab keeps the reference beside the open reading for written ChatGPT or the live teacher. It does not replace the main score, align their measures or change its notes. Check key, capo, tuning, part and section order before relying on a difference.
+
+If something is wrong
+In Manage reference file, choose Remove reference to detach it; neither file is deleted.
+Ctrl+S: Save the reading as Text to remember the reference or its removal.
+
+Step 3 of 3: Export the reading's words as textual Braille
+
+What to do
+Ctrl+S: Open Save reading.
+In Save as type, choose contracted or uncontracted textual Braille. Choose a folder and .brf filename, then save.
+
+What to expect
+The BRF contains the reading's words in the chosen Braille grade. For experimental music notation from MusicXML, use a separate command:
+Alt+F, then 7: Open Export music files and choose Braille music from MusicXML.
+
+If something is wrong
+Open the .brf as already-translated Braille on your device. To change the grade, save another copy using the other textual Braille type.
+
+## 26 Instrument sounds, playback settings and practice drums
+
+Try a different sound for existing notes, then try standalone practice drums. The first changes what the score sounds like. The second starts a separate backing rhythm.
+
+Step 1 of 4: Choose how the written notes sound
+
+What to do
+Press Alt+S, then P, then S. Choose Instrument sound for this reading and activate Apply. Automatic follows the score’s instrument. For the sound bank, press Alt+S, then P, then R. Automatic uses the included Airfont when available. Built-in sounds enables the acoustic-guitar choices under Alt+S, then P, then B.
+
+What to expect
+Ctrl+P plays the existing notes with the selected sound. Enhanced acoustic guitar adds a room effect to compatible guitar playback.
+
+If something is wrong
+Ctrl+Shift+P stops playback.
+If an instrument seems missing, choose the appropriate part with Ctrl+T and check the music before changing sounds.
+
+Step 2 of 4: Adjust playback settings
+
+What to do
+For this reading’s speed, tempo or guitar sound use Alt+S, then P, then S. For defaults for future readings use Alt+S, then P, then D. Tab through the controls, enter values or select with the arrows, then activate Apply or Save defaults.
+
+What to expect
+The settings affect practice playback. Ctrl+Shift+F11 reports the current music speed without changing it.
+
+If something is wrong
+Escape cancels unconfirmed changes. If only spoken answers are too fast, adjust the speech setting for the voice you are using.
+
+Step 3 of 4: Start practice drums
+
+What to do
+Press Alt+R, then D for Practice drums. Choose the rhythm and tempo, Tab to Start / apply and press Space.
+
+What to expect
+A backing rhythm plays, even when no song is open.
+
+If something is wrong
+Tab to Stop and press Space, or use Alt+R, then J in the Reader to stop the drums.
+
+Step 4 of 4: Read percussion or write a percussion part
+
+What to do
+Open a percussion score and choose a part if needed:
+Ctrl+O: Open the score.
+Ctrl+T: Select its drum part.
+Ctrl+2 and Tab let you inspect a supplied hit.
+To write new percussion, press Ctrl+Shift+N and choose Drum kit or unpitched percussion, or Timpani.
+
+What to expect
+Imported kit notes use supplied sound names. An authored kit uses named hits. Timpani uses pitches. The standalone backing pattern creates no score events.
+
+If something is wrong
+If an imported name or sticking is unclear, consult Score information with Ctrl+Shift+I and compare the original.
+
+## 27 Set up the AI teacher, voice replies and lesson memory
+
+The live AI teacher needs its own provider key and microphone. Choose a voice and decide what context to share before starting a spoken lesson.
+
+Step 1 of 4: Set up the key, voice and microphone
+
+What to do
+Press Ctrl+Shift+K for AI teacher voice and key setup. Enter your teacher key in the masked field. Choose whether to remember it, then choose a voice, microphone and speech speed.
+Tab to Save and press Space, or press Ctrl+Alt+K in setup.
+
+What to expect
+A remembered key belongs to this Windows account. With Remember clear the key lasts for the session. Saving setup leaves the microphone idle. The provider may charge for use.
+
+If something is wrong
+Escape cancels. Ctrl+Alt+O: Open setup at the key.
+Ctrl+Alt+V: Open setup at the voice. The written ChatGPT account connection uses separate settings.
+
+Step 2 of 4: Choose lesson context
+
+What to do
+Open the piece. Ctrl+Alt+F adds an optional lesson reference.
+To set learning preferences, press Alt+S, then A, then T. Choose whether to remember lesson conversation for each piece locally and activate Save.
+
+What to expect
+The profile and reference can provide lesson context. With memory on, recognized conversation can be retained locally with the piece.
+
+If something is wrong
+If the reference belongs to another piece, replace it. Save keeps the profile. Spoken onboarding is a separate live-session choice.
+
+Step 3 of 4: Start and stop deliberately
+
+What to do
+F8: Begin a configured AI teacher lesson.
+Ctrl+Alt+I: Read teacher status.
+F9: End the lesson and stop its microphone.
+
+What to expect
+Status reports whether the teacher is active. Its conversation can continue while the score is open.
+
+If something is wrong
+F12 silences or resumes automatic note, beat and measure announcements during playback; music and the teacher continue.
+Ctrl+Alt+L controls the separate local command listener.
+
+Step 4 of 4: Control teacher speech
+
+What to do
+Press Ctrl+Alt+V to select a teacher voice.
+Ctrl+Alt+Up: Increase its supported speech rate.
+Ctrl+Alt+Down: Decrease its supported speech rate.
+Ctrl+Alt+T tests the output without starting the microphone.
+
+What to expect
+These choices affect spoken replies. Music playback speed stays as set in Playback. A voice test may use provider credits.
+
+If something is wrong
+If you hear a second voice reading written answers, check Settings, ChatGPT (Alt+S, then C).
+Ctrl+Alt+O reopens teacher setup to check the selected devices.
+
+## 28 Convert complete PDFs with ChatGPT and check the result
+
+Use this lesson to check the completeness of a score recovered from a PDF. A file can open successfully even when its printed source contains passages the conversion missed.
+
+Step 1 of 4: Prepare the full source
+
+What to do
+Choose File > Open (Ctrl+O or Alt+F, then O) and open the original PDF.
+In Read or repair PDF with ChatGPT, choose a repair route:
+Alt+A: Repair inside SpeakTab.
+Alt+W: Prepare website prompts. The default request covers the whole score. For a narrower request, name the pages, part or measures in What the AI should repair inside SpeakTab, or Score repair request in the website window.
+
+What to expect
+The request asks for readable parts, staves, notes, rests, lyrics, markings and directions throughout the selected range.
+
+If something is wrong
+If you have the edition in MusicXML or Guitar Pro, open it directly with Ctrl+O and compare it with the printed source.
+
+Step 2 of 4: Choose in-app or prepared website repair
+
+What to do
+Review the selected source and range before starting. In-app, press F5 to send the file for repair. For website prompts, choose Copy request and open website, attach the PDF and send there.
+From the Reader, Ctrl+Shift+R also opens the prepared website prompts.
+
+What to expect
+The request aims to recover the written music as a MusicXML score. If suitable, a checked Guitar Pro copy may also be available.
+
+If something is wrong
+If in-app work is slow, activate Cancel repair to keep received passages. To use the website, copy the prepared request, attach the PDF and send it there.
+
+Step 3 of 4: Review the returned reading
+
+What to do
+Open the returned score with Ctrl+O.
+Use Ctrl+T to select each part.
+Ctrl+2 focuses the notes.
+Left and Right Arrow move by written position, Ctrl+Page Up and Ctrl+Page Down by measure, and Tab reads Beat attributes.
+
+What to expect
+You can check the opening and ending measures, rests, written words and independent lines. Ctrl+3 reads the beat in your preferred style.
+
+If something is wrong
+Compare any missing or doubtful measures with the PDF. For a true chord or lyric chart the Text option may fit better than note recovery.
+
+Step 4 of 4: Keep progress and return to the score
+
+What to do
+In repair, choose Continue unfinished repair for more passages, Rebuild saved reading to reconstruct locally, or Repair flagged passages for unresolved groups. From the Reader, Alt+F, then 9, then 1 opens saved PDF repair.
+
+What to expect
+F8: Focus a concern.
+Ctrl+Enter: Send discussion.
+F7: Read replies.
+Ctrl+Shift+Enter: Request a corrected score. Open repaired score in reader lets you inspect the saved result.
+
+If something is wrong
+Ctrl+2 returns to the Reader while work continues.
+Alt+Tab returns. Cancel preserves received work. Use the coverage report to identify the range requiring another attempt.
+
+## 29 Help, updates, reports and safe exit
+
+Choose local help when a control is unfamiliar. A problem report lets you describe a reproducible issue in your own words.
+
+Step 1 of 4: Choose the right reference
+
+What to do
+Press F1 for the focused control.
+Ctrl+Shift+U opens User guide and its Open full Word manual button.
+Ctrl+Shift+H opens Guided tutorials and its Checked practice exercises.
+Ctrl+Alt+P: Find a command.
+Alt+H, then K, then C: Open the keyboard reference.
+
+What to expect
+Each opens the relevant help window. In Guided tutorials you can read one activity or the whole lesson. Read displayed text starts local speech when selected.
+
+If something is wrong
+Stop audio interrupts tutorial speech. Escape closes the reference and Ctrl+2 focuses the music.
+
+Step 2 of 4: Prepare a useful report
+
+What to do
+Press Ctrl+Shift+B. Describe what you did, what you expected and what happened. Tab to Save problem report and press Space.
+
+What to expect
+Problem report status confirms where the local report was saved. Saving leaves it available to inspect.
+
+If something is wrong
+Before choosing to share it, review any paths or score information and include only what is needed to explain the problem.
+
+Step 3 of 4: Check an update
+
+What to do
+In version 1.0.68 or later press Alt+H, then E for Check for updates. Review the installed and offered versions. The updater prompts about open work before installing.
+
+What to expect
+The updater reports whether a newer public Windows release is available. If you choose to install one, it downloads the complete Windows package and verifies it before installation.
+
+If something is wrong
+For 1.0.67 or earlier, download the complete Windows ZIP from the SpeakTab website, extract it into a new folder and run SpeakTab.exe there. Leave existing music and reading folders in place. Alt+S, then S, then F selects the saved-readings folder again.
+
+Step 4 of 4: Keep the appropriate working file
+
+What to do
+Press Ctrl+S in the Reader for a saved reading or in Composer for its editable project.
+Once saved, press Alt+F4 to close the active window.
+
+What to expect
+A Reader Text file keeps the part and practice state. A Composer project keeps applied music and unfinished entry.
+
+If something is wrong
+Reopen the relevant file to resume. Keep the editable project when you send a separate exported MusicXML copy to another musician.
+
+## 30 Search written score collections
+
+Find notation (Ctrl+Shift+F) searches written score collections for MusicXML, MuseScore or PDF editions. Results may not include the part you need.
+Open the file, then use Ctrl+T to inspect its available parts.
+For a file you already have, use Ctrl+O.
+
+Step 1 of 4: Open the score search
+
+What to do
+In the Reader press Ctrl+Shift+F, or choose File > Other music commands > Find notation (Alt+F, then 8, then Q). Enter a composer or artist, title and instrument when known. Choose a Source such as MuseScore or an OpenScore collection.
+
+What to expect
+The selected source determines whether Search on website opens your browser or Search collection lists files. Instrument keywords narrow website listings but do not verify a score's parts.
+
+If something is wrong
+Escape closes the search. Open a score you already have with Ctrl+O.
+
+Step 2 of 4: Choose a website score
+
+What to do
+For MuseScore or another website source, choose Search on website. Check the score edition and whether it offers a file you can download. Save an offered MusicXML, MuseScore or PDF file, then choose Open downloaded file or return to the Reader and press Ctrl+O.
+
+What to expect
+A website search does not import music by itself. The downloaded file opens through the Reader; a PDF opens its conversion choices.
+
+If something is wrong
+If the site offers only playback or protected viewing, look for an edition with a permitted file download.
+
+Step 3 of 4: Choose a collection file
+
+What to do
+For OpenScore, choose a collection and Search collection. Select a piece, choose its actual file in File to download, then activate Download and open.
+
+What to expect
+SpeakTab saves the selected file and opens it in the Reader. A full score and a PDF of one printed part can contain different music.
+
+If something is wrong
+Try fewer search words or use Browse selected source to inspect the available files.
+
+Step 4 of 4: Read the part you need
+
+What to do
+Press Ctrl+T to choose an available instrument or singer in an original multipart score.
+Read the score with these commands:
+Ctrl+2: Focus its positions.
+Ctrl+Page Down: Move to the next measure.
+Ctrl+Page Up: Move to the previous measure.
+
+What to expect
+The Reader describes the selected part. Ctrl+1 identifies the source and parts.
+
+If something is wrong
+If the part is absent or a converted PDF seems incomplete, compare the file with its source and choose another edition.
+
+## 31 Enter and edit composer lyrics
+
+Enter a lyric at the note where the syllable starts. Later you can add another verse or change an individual word while keeping the rhythm.
+
+Step 1 of 5: Enter a word with its note
+
+What to do
+In the Voice part press Ctrl+E. Choose the note, starting position and duration. Tab to Lyric word or syllable, type the word, keep verse 1 and select single for a complete word. Press Enter from a note-entry control.
+
+What to expect
+In direct mode, the note and word join Score together; in optional review mode, they wait together. The lyric field clears for the next note. A chord takes the word once.
+
+If something is wrong
+Leave the lyric field empty for instrumental notes and rests. If a rest is rejected, clear its word or choose the intended pitched note.
+
+Step 2 of 5: Split a word across notes
+
+What to do
+In Enter notes, put one syllable on each note. Tab to Word or syllable type and choose begin for the first syllable, middle for an interior one and end for the last. For “Hello”, try “Hel” then “lo”.
+
+What to expect
+MusicXML preserves the syllable sequence so a notation reader can show that the notes share one word.
+
+If something is wrong
+Finish the note’s pitch, position and duration before pressing Enter. Changing the syllable type alone keeps the note in preparation.
+
+Step 3 of 5: Hold one syllable over later notes
+
+What to do
+On the first note of a held syllable, Tab to This lyric continues over following notes and press Space to check it. Enter the following pitches with their lyric fields empty.
+
+What to expect
+The lyric receives an extender. Each pitch still has its own attack and duration. The checkbox clears after entering the note.
+
+If something is wrong
+A tie sustains the same pitch. For a held syllable across different notes use the extender and enter each intended note separately.
+
+Step 4 of 5: Add another verse or correct applied words
+
+What to do
+Finish any linked Waiting notes or apply notes held by optional Review before adding to score. On Score select the note in Applied score reading and press Ctrl+L. Choose the verse, word or syllable, syllable type and any extender.
+Preview and press Ctrl+Shift+Enter.
+
+What to expect
+The chosen verse changes at that note. Other verses and pitches remain available.
+
+If something is wrong
+Empty text removes the selected verse’s word there. Discard cancels the preview and Ctrl+Z outside a text field undoes an applied edit.
+
+Step 5 of 5: Save unfinished lyrics and export
+
+What to do
+Press Ctrl+S to save the project.
+Press Ctrl+O and select its .speaktabscore file to resume it.
+Ctrl+E restores unfinished selection entry. To share the applied music, choose File > Save as (Alt+F, then X) and MusicXML score in Save as type.
+
+What to expect
+The project keeps drafts. MusicXML contains applied verses and syllable information. Playback uses a wordless sound, so read the notes to check the text.
+
+If something is wrong
+If export warns of unfinished notes, complete a linked group or apply a group held by Review before adding to score.
+
+## 32 Compose for violin and harp
+
+A violin has one staff. A harp can use upper and lower staves, and a pedal harp can carry diagrams. Apply the notes before attaching bowing, fingering or pedal settings to them.
+
+Step 1 of 6: Create the parts
+
+What to do
+Press Ctrl+Shift+N. Choose Violin, Harp or a template combining the instruments in Parts. Tab to Create score and press Space. To extend an existing score, use Add part on Score.
+
+What to expect
+The named parts appear separately. A harp part offers upper and lower staves.
+
+If something is wrong
+Use distinct names for multiple violin or harp parts. Save the current project before starting another.
+
+Step 2 of 6: Write violin notes or both harp staves
+
+What to do
+Press Ctrl+E. Choose Part, Measure, Beat and each note's Duration; for Harp, also choose Staff. Enter from a pitch control adds each ordinary sounding pitch directly to Score. For a lower harp line, choose Lower harp staff and reset the starting position. Press Ctrl+Alt+Enter to check both staves in Reader; Ctrl+2 focuses Notes and chords and Ctrl+P plays. Optional Review before adding to score uses Preview change and Ctrl+Shift+Enter.
+
+What to expect
+The two harp lines can start together. Upper and lower identify staves. Each can use rhythm line 1 for ordinary writing.
+
+If something is wrong
+Check the octave explicitly. C4 means middle C. Add this pitch to chord collects pitches that share an onset and duration.
+
+Step 3 of 6: Add violin bowing and fingering
+
+What to do
+Select an applied violin event on Score. Press Ctrl+K, type String or harp markings, press Down Arrow, then Enter. Choose Bow direction. For a chord, use Pitch to mark in this note or chord before assigning a finger and string. Tab to Preview change and press Space, then press Ctrl+Shift+Enter to apply.
+
+What to expect
+The bow mark applies once to the event. Each marked pitch keeps its individual finger and string. Violin strings 1–4 are E, A, D and G.
+
+If something is wrong
+Finger 0 means an open string. To omit fingering choose Unspecified. Check physical playability on the instrument.
+
+Step 4 of 6: Write harp pedal settings
+
+What to do
+Select an applied harp note, activate String or harp markings and check Write a seven-pedal setting at this position. Set D, C, B, E, F, G and A in that order. Enter −1 for flat, 0 for natural or 1 for sharp. Tab to Preview change and press Space, then press Ctrl+Shift+Enter to apply.
+
+What to expect
+The score records a seven-pedal diagram at that event. D, C and B are the left-foot pedals. E, F, G and A are the right-foot pedals.
+
+If something is wrong
+The diagram leaves written notes at their entered pitches. For lever harp use a written direction. A piano sustain pedal is a separate expression.
+
+Step 5 of 6: Add playing directions and expression
+
+What to do
+On an applied note, reopen String or harp markings. Select Optional written playing direction or edit Written direction. Tab to Preview change and press Space, then press Ctrl+Shift+Enter to apply. For a slur or crescendo use Expression over passage on Score.
+
+What to expect
+Bow marks, fingering and harp pedal diagrams export as structured markings. A written playing direction exports as words.
+
+If something is wrong
+A preset replaces the existing direction in that field, so read it before applying. For a glissando you want to hear, enter the intended pitches.
+
+Step 6 of 6: Save and inspect the instrument score
+
+What to do
+Save with Ctrl+S while in Composer. Use File > Save as (Alt+F, then X) with MusicXML score in Save as type for the written score. Press Ctrl+Alt+Enter in Composer to open Reader.
+Use Ctrl+T there to choose the instrument.
+
+What to expect
+The exported score contains the applied staves and markings. The practice sound follows the chosen instrument and entered pitches.
+
+If something is wrong
+Keep the project for revision. Reopen the Reader window after an edit and compare the affected note or diagram.
+
+## 33 Write SATB or barbershop vocal parts
+
+A quartet template gives each singer a separate part. Write the notes first, then give each line its own words or copy a verse where the singers’ rhythms match.
+
+Step 1 of 5: Choose the vocal template
+
+What to do
+Press Ctrl+Shift+N. Choose SATB choir or Barbershop quartet in Parts, then activate Create score. Choose an accompanied variant if you also want a piano part.
+
+What to expect
+SATB creates Soprano, Alto, Tenor and Bass. Barbershop creates Tenor, Lead, Baritone and Bass. Each starts on its own staff.
+
+If something is wrong
+If you need a singer, select that named Part. Rhythm-line numbers are for independent rhythms within a staff.
+
+Step 2 of 5: Enter each singer at the intended octave
+
+What to do
+Press Ctrl+E and select the first singer in Part. Set the starting measure and beat, then enter sounding pitches and durations. Choose the next singer and reset Measure and Beat to where that part begins.
+
+What to expect
+The parts can sing different rhythms at the same time. Pitch C4 means middle C in every part.
+
+If something is wrong
+A change of clef preserves the entered octave. Check Part settings if a line is written in an unexpected clef.
+
+Step 3 of 5: Enter common or independent words
+
+What to do
+Type one lyric word or syllable for the selected singer before entering its note. Keep verse 1 for the first verse. Enter from a pitch control adds each note and its lyric directly to Score. On Score press Ctrl+L on an applied note to edit its words; the lyric edit opens Review changes, where Ctrl+Shift+Enter applies it.
+
+What to expect
+The singers can share text or place syllables differently. A second verse is another lyric line for the same part.
+
+If something is wrong
+If words landed on the wrong singer, select that note and part on Score and use Ctrl+L to correct it.
+
+Step 4 of 5: Optionally copy words to aligned notes
+
+What to do
+Apply the source lyric and destination notes. On Score Tab to Copy lyrics to aligned voices and press Space. Choose the source singer, destination and verse. Leave Replace existing words clear unless replacement is intended. Tab to Preview change and press Space, then press Ctrl+Shift+Enter to apply.
+
+What to expect
+A destination note on rhythm line 1 receives a syllable when measure, beat and duration match. The review identifies matches and skipped notes.
+
+If something is wrong
+Enter words individually where rhythms differ. If existing words were replaced in error, use Ctrl+Z outside a text field.
+
+Step 5 of 5: Save the vocal arrangement
+
+What to do
+Press Ctrl+S. For a MusicXML copy, choose File > Save as (Alt+F, then X), then MusicXML score in Save as type.
+To inspect the result, press Ctrl+Alt+Enter in Composer to open Reader, then choose each singer with Ctrl+T.
+
+What to expect
+MusicXML carries the four named parts and their words. The practice preview uses wordless vocal sounds.
+
+If something is wrong
+For a condensed or engraved score, keep the editable project and inspect the exported parts in the notation software you plan to use.
+
+## 34 Compose for four string ukulele
+
+High-G and low-G ukuleles have the same string names but a different octave on string 4. Set the tuning before entering a fingering or choosing a picking pattern.
+
+Step 1 of 5: Choose the ukulele template
+
+What to do
+Press Ctrl+Shift+N and select Ukulele, Voice and ukulele, or Ukulele and piano in Parts. Tab to Create score and press Space.
+
+What to expect
+A Ukulele part starts with four strings. Its default high-G tuning, string 1 first, is A4, E4, C4 and G4.
+
+If something is wrong
+To add ukulele without starting a new piece, use Add part on Score in the current project.
+
+Step 2 of 5: Choose high G or low G explicitly
+
+What to do
+Use Ctrl+Tab to reach Enter music and select the ukulele in Entry part. On Score, press Ctrl+K, type Part settings, press Down Arrow, then Enter. Choose High G or Low G in Ukulele tuning preset, or enter four custom pitches. Tab to Preview change and press Space, then press Ctrl+Shift+Enter to apply.
+
+What to expect
+String 4 sounds G4 for high G and G3 for low G. With high G, string 4 sounds higher than string 3.
+
+If something is wrong
+Read all four pitches and the capo setting before applying. If you change tuning after entering notes, their existing fingerings must still agree.
+
+Step 3 of 5: Enter pitches or actual strings and frets
+
+What to do
+Press Ctrl+E, choose Ukulele and set the starting position. In Choose notes by select Pitch letter and octave or Ukulele string and fret. Set Duration. Enter from a pitch or string selector adds an ordinary note directly to Score; the first Enter on Next note position only moves focus to the selector. For a chord, collect each chosen string and fret, then use Enter from a selector or Space on Add note to score (Enter) to add the chord. Press Ctrl+Alt+Enter to open the applied score in Reader; there, Ctrl+2 focuses Notes and chords and Ctrl+P plays. Optional Review before adding to score uses Preview change and Ctrl+Shift+Enter.
+
+What to expect
+The entry keeps the actual sounds and fingerings. Two strings playing the same pitch remain distinct when both fingerings are specified.
+
+If something is wrong
+For tablature, supply a string and fret for each pitch. To add a word, type it in Lyric word or syllable before entering its note.
+
+Step 4 of 5: Optionally fill empty measures with a pattern
+
+What to do
+On Score open Guitar or ukulele pattern with Tab and Space. Choose the ukulele and an empty range. For eight eighth notes in 4/4, try “4 3 2 1 4 3 2 1” with an appropriate four-string voicing. Tab to Preview change and press Space, then press Ctrl+Shift+Enter to apply.
+
+What to expect
+Each number selects the string played in that slot. The review shows the actual notes before the pattern is written.
+
+If something is wrong
+If the target is occupied, select empty measures or insert measures first with Measure tools. Add lyrics on notes separately.
+
+Step 5 of 5: Save and export the ukulele score
+
+What to do
+Press Ctrl+S for the project. For an applied MusicXML copy, choose File > Save as (Alt+F, then X) and MusicXML score in Save as type.
+In the Reader, Ctrl+O opens a supplied ukulele MusicXML example.
+To edit its matching project, press Ctrl+O and select the .speaktabscore file. Choose File > Save as (Alt+F, then X) with Editable SpeakTab project in Save as type to make a working copy.
+
+What to expect
+The ukulele export uses sounding octaves. Comparing the high-G and low-G samples lets you hear the different fourth string.
+
+If something is wrong
+Keep the project alongside the export and check the written tuning and pitches before sharing.
+
+## 35 Try the free original practice scores
+
+The Samples folder supplies short pieces in several instrument combinations. Open MusicXML to read a piece. Open its matching SpeakTab project when you want to change it.
+
+Step 1 of 5: Choose an instrument for reading or composing
+
+What to do
+Press Ctrl+Shift+F. In notation lookup, Tab to Source guide – which is useful for what and press Space. Read the instrument guide for the Reader and Composer, then press Escape to return to lookup.
+
+What to expect
+You can compare supported instruments and templates before choosing a sample. Vocal quartets have separate singer parts.
+
+If something is wrong
+After you open a score, press Ctrl+1 to read its source summary.
+Press Ctrl+T to inspect the available instrument and vocal parts.
+
+Step 2 of 5: Read a sample as supplied
+
+What to do
+In notation lookup activate Try included practice samples with Tab and Space. Open a .musicxml file from Samples. You can also use Ctrl+O in the Reader and open it directly from Samples.
+
+What to expect
+The score opens with supplied notes and rhythms. The examples cover solo instruments, accompanied voice, quartets, drum kit and timpani.
+
+If something is wrong
+If Samples is missing, extract the complete SpeakTab Windows ZIP or download the published sample bundle.
+
+Step 3 of 5: Inspect each supplied part
+
+What to do
+Press Ctrl+T and select a supplied part.
+Press Ctrl+2 for the music, use the arrows to choose a position and Tab for Beat attributes.
+On a sung note Alt+Shift+L reads the lyric.
+
+What to expect
+The quartet examples offer four named singers. The piano and harp examples include two staves.
+
+If something is wrong
+Ctrl+2 returns from an explanation. A silent or instrumental passage may have no lyric to read.
+
+Step 4 of 5: Edit the sample in the composer
+
+What to do
+In Composer press Ctrl+O, or choose File > Open with Alt+F, then O. From Samples choose the matching .speaktabscore file. Choose File > Save as (Alt+F, then X) with Editable SpeakTab project in Save as type to make a working copy before editing.
+
+What to expect
+The project contains editable notes, markings and parts. Direct notes apply on Enter. For a proposed edit, Tab to Preview change and press Space, then press Ctrl+Shift+Enter to apply. Use File > Save as (Alt+F, then X) with MusicXML score in Save as type for a shareable score.
+
+If something is wrong
+For other supported partwise MusicXML, use these commands in the Reader:
+Ctrl+O: Open the partwise MusicXML file.
+Alt+F, then 5: Check the import review and choose Open editable copy.
+
+Step 5 of 5: Understand the matching PDFs
+
+What to do
+Save and return with separate commands:
+Ctrl+S: Save your project.
+Alt+Tab: Return to the Reader.
+Use Ctrl+O to open the sample’s PDF or its MusicXML.
+
+What to expect
+The PDF is a printed version of the same music. The MusicXML supplies a direct reading of the notes and gives you a reference for a conversion.
+
+If something is wrong
+If a PDF conversion omits part of a measure, compare it with the supplied MusicXML. The sample licence explains how the examples may be used or changed.
+
+## 36 Compose for viola cello or string quartet
+
+Choose an individual viola or cello part, or work with all four instruments in a string quartet. Use sounding octaves and apply notes before attaching bow or finger marks.
+
+Step 1 of 5: Choose a part or quartet
+
+What to do
+Press Ctrl+Shift+N, choose Viola, Cello or String quartet, then Tab to Create score and press Space. In an existing project use Add part on Score and apply the preview.
+
+What to expect
+Viola starts in alto clef and cello in bass. String quartet creates Violin 1, Violin 2, Viola and Cello.
+
+If something is wrong
+Save the current project if needed before starting another. A new quartet contains empty parts ready for your music.
+
+Step 2 of 5: Enter sounding notes and choose clefs
+
+What to do
+Choose Entry part on Enter music. If the part needs another clef, use Part settings on Score, choose the clef and apply its preview. Press Ctrl+E and choose notes at their sounding pitches. Enter from a pitch control, or Space on Add note to score (Enter), adds each ordinary note directly to Score. Press Ctrl+Alt+Enter to inspect the applied score in Reader; Ctrl+2 focuses Notes and chords and Ctrl+P plays. Optional Review before adding to score uses Preview change and Ctrl+Shift+Enter.
+
+What to expect
+Changing clef changes written placement. C4 still means middle C. A cello can use a part-wide tenor clef if desired.
+
+If something is wrong
+Check the part, staff, octave and next-position message before adding a direct note. A part-wide clef setting uses Preview change and Apply and affects more than the selected measure.
+
+Step 3 of 5: Write bow finger or string markings
+
+What to do
+On Score select the applied event in Applied score reading. Press Ctrl+K, type String or harp markings, press Down Arrow, then Enter and choose Bow direction. For each pitch in a chord, choose Pitch to mark in this note or chord before setting its finger and string. Tab to Preview change and press Space, then press Ctrl+Shift+Enter to apply.
+
+What to expect
+The bow mark belongs to the event. Each marked pitch carries its own finger and string. Viola strings 1–4 are A4, D4, G3, C3. Cello uses A3, D3, G2, C2.
+
+If something is wrong
+For an open string use finger 0. Use Unspecified to omit a fingering. A written direction such as “pizzicato” leaves physical technique to the player.
+
+Step 4 of 5: Use expression and save a working project
+
+What to do
+On Score activate Expression over passage for a slur, crescendo or diminuendo. Choose the part and range. Tab to Preview change and press Space; in Review changes press Ctrl+Shift+Enter to apply.
+For one note’s vibrato, use Ctrl+E, Show additional note options, Vibrato, then choose slight or wide.
+Ctrl+S saves the project.
+
+What to expect
+The applied expression is available for export. A note with explicit vibrato has approximated pitch movement in playback.
+
+If something is wrong
+A quoted direction alone supplies written words. Discard an incorrect preview or press Ctrl+Z outside a text field after Apply. File > Save as (Alt+F, then X) with MusicXML score in Save as type writes applied music.
+
+Step 5 of 5: Read or edit the supplied examples
+
+What to do
+Save the project, return to the Reader and open the supplied MusicXML:
+Alt+Tab: Return to the Reader.
+Ctrl+O: Open the viola, cello or quartet file.
+Choose a part with Ctrl+T.
+To edit its matching SpeakTab project press Ctrl+O and select its .speaktabscore file.
+
+What to expect
+The supplied score can be read as it stands. File > Save as (Alt+F, then X) with Editable SpeakTab project gives you a separate working copy of a supplied project.
+
+If something is wrong
+To edit supported downloaded partwise MusicXML, open it in the Reader, press Alt+F, then 5, read the import review and choose Open editable copy. A PDF needs conversion first.
+
+## 37 Compose drum kit unpitched percussion or timpani
+
+Kit instruments have named hits at written times. Timpani has sounding pitches. Choose the matching kind of part before entering the percussion line.
+
+Step 1 of 6: Choose drum kit or timpani
+
+What to do
+Press Ctrl+Shift+N and choose Drum kit or unpitched percussion, Piano and drum kit, or Timpani. Activate Create score. Add part on Score also offers Percussion and Timpani.
+
+What to expect
+A kit part uses unpitched sound names and percussion clef. Timpani uses pitched notes and bass clef.
+
+If something is wrong
+Use separate parts for pitched and unpitched percussion. Changing an existing instrument checks its events before accepting the change.
+
+Step 2 of 6: Choose the part and enter its sound or pitch
+
+What to do
+Press Ctrl+E. Choose the percussion Part, starting Measure and Beat, and Duration. For a kit choose a Percussion sound such as Acoustic Snare and press Enter from that selector to add it directly. For Timpani enter a pitch such as D2 with its octave, then press Enter from the pitch selector to add it directly.
+
+What to expect
+The named hit or pitched note appears on Score in default direct mode. With Advance on, the next position follows its duration.
+
+If something is wrong
+The combined piano-and-kit template can begin with Piano selected. Check Part if Percussion sound is absent. Choose This is a rest for silence.
+
+Step 3 of 6: Gather simultaneous kit hits
+
+What to do
+Choose Bass Drum 1, Tab to Add this percussion sound to simultaneous hits and press Space. Add Closed Hi-Hat the same way. Choose one Duration and press Enter once.
+
+What to expect
+The bass drum and hi-hat start together. Enter advances once for the complete group.
+
+If something is wrong
+Remove a duplicate sound before adding the chord. Separate rhythm lines are needed only for independently overlapping durations. Skip this activity for pitched timpani.
+
+Step 4 of 6: Read and play the entered passage
+
+What to do
+In Enter notes, press Ctrl+Alt+Enter to open the applied score in Reader. There, Ctrl+2 focuses Notes and chords and Ctrl+P plays. For optional Review before adding to score, use Preview change and Ctrl+Shift+Enter.
+
+What to expect
+Score shows the named percussion events or sounding timpani notes as entered.
+
+If something is wrong
+Press Ctrl+Alt+Z in Enter notes to remove an incorrect direct hit; discard an optional reviewed proposal if needed. For separately audible strokes in a roll or rudiment, enter the individual attacks.
+
+Step 5 of 6: Save review and export
+
+What to do
+Press Ctrl+S to save the editable project. Choose File > Save as (Alt+F, then X) and MusicXML score in Save as type.
+
+What to expect
+Applied kit hits retain individual sound assignments. Timpani retains its pitches and written durations.
+
+If something is wrong
+If some hits are missing, check for unfinished entry, apply the intended changes, and export again. Keep the editable project.
+
+Step 6 of 6: Read an example or imported drum score
+
+What to do
+Open a supplied or other drum MusicXML in the Reader with Ctrl+O.
+Use these commands to inspect a hit:
+Ctrl+T: Choose its part.
+Ctrl+2: Focus the music and move to a hit.
+Tab: Read that hit's attributes.
+Ctrl+Shift+I: Open Score information.
+Ctrl+1: Read the source summary.
+
+What to expect
+The selected beat can report its sound, duration, tuplet ratio and articulation. The score report gives the supplied meter and any evidence for sticking. Ctrl+F11 distinguishes written from practice tempo.
+
+If something is wrong
+If no right- or left-hand marks are supplied, the reading cannot establish the sticking. A tuplet such as 5:4 does not change a written 4/4 meter. Compare doubtful hits with the original.
+
+## 38 Compose a four-string bass part
+
+Write a one-bar bass line using its four open strings. The entry controls use sounding pitch even when the staff export writes bass one octave higher.
+
+Step 1 of 5: Create the bass score
+
+What to do
+Press Ctrl+Shift+N, choose Bass (four-string instrument) in Parts and activate Create score. Bass and piano and Voice and bass create additional separate parts.
+
+What to expect
+The new bass instrument uses bass clef and four strings. A bass singer would be a Voice part.
+
+If something is wrong
+Save the current project before starting another. Escape cancels the template chooser.
+
+Step 2 of 5: Understand pitch and strings
+
+What to do
+On Score, press Ctrl+K, type Part settings, press Down Arrow, then Enter. Check the open strings, string 1 first, and the capo. For this exercise use G2, D2, A1, E1 and capo 0. Press Escape if those settings are already present. If you changed them, Tab to Preview change and press Space; in Review changes press Ctrl+Shift+Enter to apply.
+
+What to expect
+The lowest sounding string is string 4, E1. Staff export writes it one octave higher with octave-down transposition. Tablature records its string and fret.
+
+If something is wrong
+Use four tuning pitches for the Bass template. Set tuning before entering fingerings.
+
+Step 3 of 5: Enter the four open strings
+
+What to do
+Press Ctrl+E, choose Bass in Part and Bass string and fret in Choose notes by. Set measure 1, beat 1, quarter duration and check Advance. Enter from the string or fret selector to add string 4 fret 0, then strings 3, 2 and 1 at fret 0, pressing once per note. The first Enter on Next note position only moves focus to the selector.
+
+What to expect
+The four beats contain E1, A1, D2 and G2 in that order.
+
+If something is wrong
+Read Notes entered in this window. Add chosen string and fret collects notes for a chord. To enter a bass line, press Enter from the string or fret control for each successive note.
+
+Step 4 of 5: Read and play the bass
+
+What to do
+The direct notes are already on Score. Press Ctrl+Alt+Enter to open the applied score in Reader. There, Ctrl+2 focuses Notes and chords, Tab reads the selected beat's strings and frets, and Ctrl+P plays. For a future optional group review, check Review before adding to score before entry, then use Preview change and Ctrl+Shift+Enter.
+
+What to expect
+The applied line plays at its sounding octave with the bass practice sound.
+
+If something is wrong
+Ctrl+Alt+Z in Enter notes removes an incorrect direct note. Discard proposal applies only to optional review.
+
+Step 5 of 5: Save and export
+
+What to do
+Press Ctrl+S.
+To write tablature, activate Part settings on Score, check Write fretted instrument as tablature, preview and press Ctrl+Shift+Enter. Then choose File > Save as (Alt+F, then X) and MusicXML score in Save as type.
+
+What to expect
+The exported bass part retains its four-string tuning and supplied fingering. The project preserves unfinished work.
+
+If something is wrong
+If TAB export reports a missing string or fret, check every played note. Use explicit ordinary notes for a bass line you want to hear.
+
+## 39 Read and follow a score in Braille music
+
+Ordinary Reader text reaches a connected Braille display through your screen reader without any SpeakTab or JAWS setup. Its keyboard emulation can send the normal Reader commands. The optional Braille music panel translates supported MusicXML into experimental music Braille.
+
+Step 1 of 4: Open the Braille music panel
+
+What to do
+Open a supported MusicXML score and choose its piano part.
+Alt+Shift+B: Open the Braille music panel at the selected measure.
+
+What to expect
+The panel presents translated lines for the selected measure.
+
+If something is wrong
+The panel needs MusicXML. A measure with unsupported notation may give a translation warning.
+
+Step 2 of 4: Read another measure
+
+What to do
+Read the translated line with your normal screen-reader or Braille display panning commands.
+Ctrl+Left: Show the previous measure in this panel.
+Ctrl+Right: Show the next measure in this panel.
+Those measure commands apply to the optional panel. A connected display can send the normal Reader measure keys through keyboard emulation:
+Ctrl+Page Up: Move to the previous measure in the Reader.
+Ctrl+Page Down: Move to the next measure in the Reader.
+
+What to expect
+The panel shows the selected measure's translated lines.
+
+If something is wrong
+If experimental music cells look wrong, check Use computer Braille display. With JAWS 2026 or 2027, Set up Braille for JAWS (Alt+S, then B) is optional for this panel; reopen SpeakTab after running it. It is not required for ordinary Reader text on a display. NVDA users can check their Braille output table.
+
+Step 3 of 4: Follow playback and switch views
+
+What to do
+Alt+S, then P, then F: Open Follow playback. Enable it and apply.
+Ctrl+P: Play from your place.
+Ctrl+Shift+P: Stop playback.
+
+What to expect
+The panel advances by measure when the Reader follows playback.
+
+If something is wrong
+Clear Follow playback to hold the displayed measure.
+Ctrl+2: Return to the score; the panel stays open.
+Alt+Shift+B: Return focus to the open panel.
+Escape: Close the panel while it has focus.
+
+Step 4 of 4: Save Braille music to read later
+
+What to do
+With a supported MusicXML score open:
+Alt+F, then 7: Open Export music files.
+Choose Braille music from MusicXML. Read the translation report, then choose Save translated music as BRF and name the file.
+
+What to expect
+The BRF contains translated music cells. Textual Braille from Save reading contains the reading's words instead.
+
+If something is wrong
+If a passage is reported as unsupported, compare the named measure with the original and preserve that qualification when sharing it.
+
+## 40 Enter and check a passage in Braille music
+
+Enter two short piano lines as numbered dots. Listen to the passage before adding it to a composition. Braille music checked exercises in Guided tutorials let you practise recognizing and entering signs.
+
+Step 1 of 4: Create a piano score
+
+What to do
+Press Ctrl+Shift+N, select Piano in Parts and activate Create score. Use the default 4/4 time and start at measure 1, beat 1.
+Press Ctrl+K, type “Braille”, press Down Arrow and choose Braille music with Enter.
+
+What to expect
+The Braille music window opens with Compose with Braille selected in its lesson list. If you select an exercise, choose Compose with Braille again to return to your own passage.
+
+If something is wrong
+If a project is already open, save it first. The Braille music button is also reachable with Tab on Enter music.
+
+Step 2 of 4: Enter two hands in numbered dots
+
+What to do
+Leave Use six-key Braille input and Use computer Braille input clear for numbered dots. Tab to Braille music cells or numbered dots. On the first line type “46 345 5 1456 156 1246 12456 / 5 1256 1246 156 1456”. Press Enter. On the second type “456 345 456 13456 35 / 456 13456 346”.
+
+What to expect
+The upper staff plays four quarter notes in each measure. Below them, C3 with G3 holds through the first measure, then C3 with E3 through the second.
+
+If something is wrong
+Spaces separate numbered cells and a slash separates measures. For six-key entry, enable its checkbox and use F, D, S, J, K, L for dots 1–6. For a display sending computer Braille, select its input option.
+
+Step 3 of 4: Hear, review and save the passage
+
+What to do
+Tab to Hear passage and press Space. If you want the exact cells you typed, activate Show entered Braille cells to inspect them, or Save entered music as BRF to keep them. Then activate Preview Braille passage. It closes the editor and opens Review changes. Compare both hands.
+Ctrl+Shift+Enter: Apply the reviewed passage.
+Ctrl+S: Save the project. File > Save as (Alt+F, then X) with MusicXML score in Save as type writes a separate score.
+
+What to expect
+The two hands sound together. Open the MusicXML in the Reader and press Alt+Shift+B to follow the experimental score translation.
+
+If something is wrong
+If the preview fails, check the hand signs, octave signs and measure separators. If you need to translate an exported MusicXML score later, open it in the Reader and choose File > Export music files (Alt+F, then 7), then Braille music from MusicXML.
+
+Step 4 of 4: Work through the Braille music course
+
+What to do
+In Guided tutorials, choose Braille music reading lessons to study the worked examples. Choose Braille music checked exercises to enter the requested cells and use Check exercise. Closing either returns to this tutorial.
+
+What to expect
+Braille music feedback identifies the first difference. Show example answer gives worked dots for comparison.
+
+If something is wrong
+Correct the first reported difference and check again. Use Compose with Braille in Composer when you want to write independent music.
+
+## 41 Read a ten-hole harmonica tab
+
+A ten-hole diatonic harmonica tab identifies the hole and whether to blow or draw. The key marked on the instrument determines its sounding pitches. A mention of harmonica in a chord chart can be only a cue. In Reader, press Ctrl+N, enter the tab, then Ctrl+Enter to import it.
+
+Step 1 of 4: Read a short hole tab
+
+What to do
+
+Read the example “+4 -4 4 -4 | +5 r -5”. A plus sign or no sign means blow. A minus sign means draw. The vertical bar begins a new measure and r is a rest.
+
+What to expect
+
+The first measure contains four attacks on hole 4 with alternating breath direction. The second has a blow, a rest and a draw on hole 5.
+
+If something is wrong
+
+The tab does not specify exact durations. A slash by itself can be ambiguous. An apostrophe or b indicates a bend only on supported holes.
+
+Step 2 of 4: Import the tab in Reader
+
+What to do
+
+In the Reader press Ctrl+N, type “+4 -4 4 -4 | +5 r -5” and press Ctrl+Enter. In Key printed on the harmonica, use Up or Down Arrow to choose the letter on your instrument. Tab to Import and read and press Space. For actual tab copied from a page, Ctrl+Shift+V pastes and detects it.
+
+What to expect
+
+The Harmonica reading keeps the source text and instrument key. Each supported symbol receives one inferred practice beat.
+
+If something is wrong
+
+If SpeakTab asks for a key, dismiss the message, choose a key in Key printed on the harmonica, then Tab to Import and read and press Space again. If no hole notes are found, check the symbols. The File clipboard submenu also offers New tab, Paste and Read at Alt+F, then 0, then N, P or B respectively.
+
+Step 3 of 4: Read and hear what was imported
+
+What to do
+
+Press Ctrl+2. Left and Right Arrow move through attacks and rests, Ctrl+Page Down and Ctrl+Page Up by measure, and Tab reads Beat attributes. Ctrl+1 shows the original tab and key. Ctrl+P plays, Ctrl+Shift+P stops.
+
+What to expect
+
+Each supported symbol identifies its hole, breath direction and sounding pitch. The timing is identified as inferred.
+
+If something is wrong
+
+Check the original text for an unsupported symbol. Supported draw bends are on holes 1, 2, 3, 4 and 6, and blow bends on 8, 9 and 10. Use written notation if exact rhythm matters.
+
+Step 4 of 4: Distinguish a cue from written harmonica music
+
+What to do
+
+Read a cue such as “Intro (w/harmonica)” as text. For a written harmonica part press Ctrl+O and choose it with Ctrl+T. To begin a composition, press Ctrl+Shift+N and select Harmonica or Guitar and harmonica.
+
+What to expect
+
+An actual harmonica part provides notes. Choosing Harmonica in Instrument sound (Alt+S, then P, then S) changes the sound of notes already in a reading.
+
+If something is wrong
+
+To import hole numbers use Ctrl+N and Ctrl+Enter or paste the tab with Ctrl+Shift+V. For a .txt file, “Harmonica tab” and “Harmonica key: C” can identify the format and key before the symbols.
+
