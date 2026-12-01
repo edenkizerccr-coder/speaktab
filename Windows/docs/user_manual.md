@@ -1015,9 +1015,9 @@ From Composer, press Ctrl+Alt+Enter to open the applied music in a separate Read
 
 For detailed work with parts, lyrics, chords and playing marks, see this chapter and section:
 
-[Appendix E](#STRef05)
+[Appendix E](#appendix-e-composition-lessons-and-phrase-reference)
 
-[Arranging parts and marking a score](#STRef08)
+[Arranging parts and marking a score](#arranging-parts-and-marking-a-score)
 
 ## Making an editable copy of MusicXML
 
@@ -1361,7 +1361,7 @@ Recall Score, created by Chris (Chessel85), inspired SpeakTab’s pitch-only rea
 
 These are SpeakTab's menus in the Windows Reader. Each entry gives the keys for reaching an action through the menu bar. An action that needs a score or particular part becomes available when you open one. For direct keys, see:
 
-[Appendix B](#STRef10)
+[Appendix B](#appendix-b-windows-keyboard-shortcuts)
 
 The Reader and Composer share the menu bar, but Composer's File menu has its own Save project and Save as commands. In the Reader, press Alt to focus File. Right Arrow moves to the next top-level menu, and Down Arrow opens its commands. Press Alt again to close the menu and focus Notes and chords. Alt+F opens File directly.
 
@@ -1953,7 +1953,7 @@ Read the applied notes with your usual screen-reader or Braille display commands
 
 These are SpeakTab's direct keys on Windows. Start with the Reader list for keys used while reading a score. Later sections cover Composer and repair windows, where a key may mean something else. If you changed a key, Find a command shows its current assignment. For menu routes, see:
 
-[Appendix A](#STRef11)
+[Appendix A](#appendix-a-windows-menus)
 
 ## File commands in the Reader
 
@@ -8130,7 +8130,7 @@ beat 4 G4 quarter sfz lyric "song"
 
 Alternative vocal markings use the same complete symbol list, including pppppp, ffffff, sfpp, rfz, fp, pf and n. For example A4 half pp lyric "Stay", or A4 half fortissimo lyric "Stay". Use a new event for a new syllable or new attack; do not give several different lengths to a single chord event. The complete list is in:
 
-[Loudness, articulation, pedal and written directions](#STDynamicsReference)
+[Loudness, articulation, pedal and written directions](#loudness-articulation-pedal-and-written-directions)
 
 ### Four-string bass
 
