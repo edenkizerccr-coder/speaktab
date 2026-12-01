@@ -1,0 +1,25 @@
+name: Windows build
+
+on:
+  pull_request:
+    paths:
+      - 'Windows/**'
+      - '.github/workflows/windows-build.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Windows/**'
+      - '.github/workflows/windows-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile SpeakTab
+        shell: powershell
+        run: .\Windows\src\Build.ps1 -CompileOnly

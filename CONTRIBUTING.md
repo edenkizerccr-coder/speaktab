@@ -12,7 +12,7 @@ The repository owner can invite a collaborator who needs to push directly: open 
 
 ## Build inputs
 
-See [BUILDING.md](BUILDING.md) for the tools you need and how to build and check each app.
+See [BUILDING.md](BUILDING.md) for the tools you need and how to build and check each app. GitHub compiles the Windows app automatically for every pull request that changes `Windows/`. It does not run the checks, so run `Check.ps1` yourself before proposing a change.
 
 - [Windows source and build inputs](Windows/) are all versioned here. A clone of this repository builds the Windows app.
 - [Android main beta source and build notes](Android/) are versioned here. The [complete Android beta 5 source ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/android-v0.6.12-beta5/SpeakTab-Android-Source-0.6.12-beta5.zip) contains its large libraries and assets. Android 12–14 has a separate compatibility source package in Releases.
