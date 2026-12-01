@@ -6,6 +6,12 @@ Windows/src/SpeakTab.compile.rsp
 # Windows check output (written by Windows/Check.ps1)
 Windows/PrivateDesktopLauncher.exe
 Windows/CheckOutput/
+Windows/work/
+Windows/src/Saved Readings/
+
+# Runtime components copied beside a developer build for local testing
+Windows/src/MusicRecognition/
+Windows/src/SoundFonts/
 
 # Android build output (written by Android/build.py)
 Android/out/

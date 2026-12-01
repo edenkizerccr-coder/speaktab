@@ -1015,9 +1015,9 @@ From Composer, press Ctrl+Alt+Enter to open the applied music in a separate Read
 
 For detailed work with parts, lyrics, chords and playing marks, see this chapter and section:
 
-[Appendix E](#STRef05)
+[Appendix E](#appendix-e-composition-lessons-and-phrase-reference)
 
-[Arranging parts and marking a score](#STRef08)
+[Arranging parts and marking a score](#arranging-parts-and-marking-a-score)
 
 ## Making an editable copy of MusicXML
 
@@ -1361,7 +1361,7 @@ Recall Score, created by Chris (Chessel85), inspired SpeakTab’s pitch-only rea
 
 These are SpeakTab's menus in the Windows Reader. Each entry gives the keys for reaching an action through the menu bar. An action that needs a score or particular part becomes available when you open one. For direct keys, see:
 
-[Appendix B](#STRef10)
+[Appendix B](#appendix-b-windows-keyboard-shortcuts)
 
 The Reader and Composer share the menu bar, but Composer's File menu has its own Save project and Save as commands. In the Reader, press Alt to focus File. Right Arrow moves to the next top-level menu, and Down Arrow opens its commands. Press Alt again to close the menu and focus Notes and chords. Alt+F opens File directly.
 
@@ -1953,7 +1953,7 @@ Read the applied notes with your usual screen-reader or Braille display commands
 
 These are SpeakTab's direct keys on Windows. Start with the Reader list for keys used while reading a score. Later sections cover Composer and repair windows, where a key may mean something else. If you changed a key, Find a command shows its current assignment. For menu routes, see:
 
-[Appendix A](#STRef11)
+[Appendix A](#appendix-a-windows-menus)
 
 ## File commands in the Reader
 
@@ -2599,7 +2599,7 @@ The selected position names its measure and beat. It may hold one note, several 
 
 ##### If something is wrong
 
-#### If the arrows read characters, press Ctrl+2 to put focus back in Notes and chords.
+If the arrows read characters, press Ctrl+2 to put focus back in Notes and chords.
 
 #### Step 3 of 5: Read the selected position
 
@@ -2697,7 +2697,7 @@ In Beat attributes, the arrows read text. Moving through its words preserves the
 
 ##### If something is wrong
 
-#### Press Ctrl+2 before trying to move to a new note.
+Press Ctrl+2 before trying to move to a new note.
 
 * Use Alt+Tab if another work window has focus.
 
@@ -2735,7 +2735,7 @@ A position can contain a chord or a rest, including a rest between numbered beat
 
 ##### If something is wrong
 
-#### If the arrows read text, press Ctrl+2. At the end of the score, move in the opposite direction.
+If the arrows read text, press Ctrl+2. At the end of the score, move in the opposite direction.
 
 #### Step 2 of 4: Inspect this position and find your place
 
@@ -2759,7 +2759,7 @@ Ctrl+F11 reports the written or practice tempo and the effective playback tempo.
 
 ##### What to do
 
-#### Press Ctrl+G or Ctrl+M, type a measure number and press Enter.
+Press Ctrl+G or Ctrl+M, type a measure number and press Enter.
 
 Alt+Right Arrow: Move to the next change of chord.
 
@@ -2972,7 +2972,7 @@ The same notes take longer or shorter to play. Their written values stay the sam
 
 * Press Ctrl+Alt+Shift+5 for normal speed.
 
-#### Alt+P, then C reports the current speed in Reader status.
+Alt+P, then C reports the current speed in Reader status.
 
 #### Step 3 of 5: Prepare to play along
 
@@ -3042,7 +3042,7 @@ The entire measure repeats. Ctrl+Shift+P stops the music and retains the range f
 
 * If you hear the wrong bar, stop, select the intended measure and press Ctrl+Shift+L again.
 
-#### Ctrl+Shift+0 clears the loop.
+Ctrl+Shift+0 clears the loop.
 
 #### Step 2 of 4: Repeat a range of whole measures
 
@@ -3644,7 +3644,7 @@ The next position follows the full entered duration, including a note crossing a
 
 ##### If something is wrong
 
-#### To sound several pitches of equal length together, collect them as a chord. Give overlapping lines with different lengths separate rhythm-line numbers.
+To sound several pitches of equal length together, collect them as a chord. Give overlapping lines with different lengths separate rhythm-line numbers.
 
 #### Step 6 of 7: Read and play the added notes
 
@@ -3658,7 +3658,7 @@ The next position follows the full entered duration, including a note crossing a
 
 ##### If something is wrong
 
-#### F11 reports the next entry position while keeping the reading list focused. Ctrl+E returns to the note selector; F11 there checks before adding. Ctrl+Alt+Z in Enter notes removes the last entered note or chord, including a Waiting entry. In optional review mode, Discard proposal leaves the score as it was.
+F11 reports the next entry position while keeping the reading list focused. Ctrl+E returns to the note selector; F11 there checks before adding. Ctrl+Alt+Z in Enter notes removes the last entered note or chord, including a Waiting entry. In optional review mode, Discard proposal leaves the score as it was.
 
 #### Step 7 of 7: Save and return later
 
@@ -3739,7 +3739,7 @@ The symbol appears above that event. You choose the pitches and voicing that sho
 
 ##### If something is wrong
 
-#### If you intended three Piano pitches to sound, collect them with Ctrl+Alt+A and press Enter once, or use the optional typed Piano note or chord box. Leave Chord symbol empty when no printed label is needed.
+If you intended three Piano pitches to sound, collect them with Ctrl+Alt+A and press Enter once, or use the optional typed Piano note or chord box. Leave Chord symbol empty when no printed label is needed.
 
 #### Step 5 of 9: Use automatic piano staff or override it
 
@@ -3767,7 +3767,7 @@ A whole C can sustain in line 1 while four quarters move in line 2. Upper and lo
 
 ##### If something is wrong
 
-#### If notes overlap unexpectedly, check their part, staff, onset and line before applying.
+If notes overlap unexpectedly, check their part, staff, onset and line before applying.
 
 #### Step 7 of 9: Use tuplets only when needed
 
@@ -3827,7 +3827,7 @@ The new Piano score has upper and lower staves, four measures in 4/4, and no sha
 
 ##### If something is wrong
 
-#### To continue a saved project, press Ctrl+O and open its .speaktabscore file from wherever you saved it. Ctrl+Shift+T opens Time signature and key signature from any Composer page to change the starting signatures later; preview and apply the change.
+To continue a saved project, press Ctrl+O and open its .speaktabscore file from wherever you saved it. Ctrl+Shift+T opens Time signature and key signature from any Composer page to change the starting signatures later; preview and apply the change.
 
 #### Step 2 of 17: Open the note selector
 
@@ -4033,12 +4033,12 @@ C3 whole and G3 whole need separate Enter presses. Joining them with + makes a c
 
 Start another fresh Piano score with Ctrl+Shift+N. Stay in the main Composer; Ctrl+D focuses Describe music to add or change and does not open Enter notes. Type these four lines:
 
-#### measure 1 beat 1 right hand C4 D4 E4 G4 quarter notes
-
-* measure 1 beat 1 left hand C3 whole note
-* measure 2 beat 1 right hand D4 E4 F4 G4 quarter notes
-
+```text
+measure 1 beat 1 right hand C4 D4 E4 G4 quarter notes
+measure 1 beat 1 left hand C3 whole note
+measure 2 beat 1 right hand D4 E4 F4 G4 quarter notes
 measure 2 beat 1 left hand G3 whole note
+```
 
 * Press Ctrl+Enter to preview, read Review changes, then press Ctrl+Shift+Enter to apply.
 
@@ -4341,7 +4341,7 @@ First check whether the note is marked Waiting in Enter notes or In score. The c
 
 * Close entry keeps any Waiting notes and Ctrl+E resumes them.
 
-#### Ctrl+S saves unfinished entry if you need to stop.
+Ctrl+S saves unfinished entry if you need to stop.
 
 #### Step 2 of 6: Correct applied music
 
@@ -4373,7 +4373,7 @@ The .speaktabscore file stores applied music, any waiting notes, the current ent
 
 ##### If something is wrong
 
-#### To make a MusicXML copy for another program, finish intended Waiting notes and choose File > Save as (Alt+F, then X), then MusicXML score.
+To make a MusicXML copy for another program, finish intended Waiting notes and choose File > Save as (Alt+F, then X), then MusicXML score.
 
 #### Step 4 of 6: Return to the project
 
@@ -4391,7 +4391,7 @@ You can return to the stage where you left the piece.
 
 * For outside partwise MusicXML, use the Reader first:
 
-#### Ctrl+O: Open the partwise MusicXML file.
+* Ctrl+O: Open the partwise MusicXML file.
 
 * Alt+F, then 5: Inspect the import and choose Open editable copy.
 
@@ -4443,7 +4443,7 @@ A whole-note C4 on line 1 can sound under four quarter notes on line 2 of the sa
 
 ##### If something is wrong
 
-#### For ordinary two-hand piano music, upper and lower notes choose their staves by pitch. Each staff can use rhythm line 1.
+For ordinary two-hand piano music, upper and lower notes choose their staves by pitch. Each staff can use rhythm line 1.
 
 #### Step 2 of 7: Use or turn off tuplets
 
@@ -4686,6 +4686,7 @@ Markdown is optional when you want to write several practice reminders in a text
 
 In the exported .md file, keep the actual measure, beat and position lines unchanged. Here is one note block; the ellipsis stands for the description already exported:
 
+```markdown
 ## M1
 
 ### B1: ...
@@ -4697,6 +4698,7 @@ In the exported .md file, keep the actual measure, beat and position lines uncha
 Practise this beat slowly.
 
 <!-- speaktab-note:end -->
+```
 
 Replace only the reminder sentence between the start and end markers, then save the .md file.
 
@@ -4792,7 +4794,7 @@ Ctrl+P plays the existing notes with the selected sound. Enhanced acoustic guita
 
 * Ctrl+Shift+P stops playback.
 
-#### If an instrument seems missing, choose the appropriate part with Ctrl+T and check the music before changing sounds.
+If an instrument seems missing, choose the appropriate part with Ctrl+T and check the music before changing sounds.
 
 #### Step 2 of 4: Adjust playback settings
 
@@ -5340,7 +5342,7 @@ The singers can share text or place syllables differently. A second verse is ano
 
 ##### If something is wrong
 
-#### If words landed on the wrong singer, select that note and part on Score and use Ctrl+L to correct it.
+If words landed on the wrong singer, select that note and part on Score and use Ctrl+L to correct it.
 
 #### Step 4 of 5: Optionally copy words to aligned notes
 
@@ -5464,7 +5466,7 @@ You can compare supported instruments and templates before choosing a sample. Vo
 
 * After you open a score, press Ctrl+1 to read its source summary.
 
-#### Press Ctrl+T to inspect the available instrument and vocal parts.
+Press Ctrl+T to inspect the available instrument and vocal parts.
 
 #### Step 2 of 5: Read a sample as supplied
 
@@ -5766,7 +5768,7 @@ The applied line plays at its sounding octave with the bass practice sound.
 
 ##### If something is wrong
 
-#### Ctrl+Alt+Z in Enter notes removes an incorrect direct note. Discard proposal applies only to optional review.
+Ctrl+Alt+Z in Enter notes removes an incorrect direct note. Discard proposal applies only to optional review.
 
 #### Step 5 of 5: Save and export
 
@@ -6497,17 +6499,17 @@ Timpani plays D2 at beat 1 and A2 at beat 2.
 
 ## Reading lessons
 
-### These 22 reading lessons assume six-dot Braille literacy and teach music signs through worked examples. Reading a lesson does not check your work. Open Help > Braille music course (Alt+H, then 8), Tab to Read 22 Braille music lessons and press Space. The first lesson opens in Current Braille music lesson. Ctrl+L focuses Braille music lessons; Ctrl+Page Down and Ctrl+Page Up move between lessons. Alt+N and Alt+P activate Next lesson and Previous lesson; Alt+I reads the introduction.
+These 22 reading lessons assume six-dot Braille literacy and teach music signs through worked examples. Reading a lesson does not check your work. Open Help > Braille music course (Alt+H, then 8), Tab to Read 22 Braille music lessons and press Space. The first lesson opens in Current Braille music lesson. Ctrl+L focuses Braille music lessons; Ctrl+Page Down and Ctrl+Page Up move between lessons. Alt+N and Alt+P activate Next lesson and Previous lesson; Alt+I reads the introduction.
 
 For optional entry, press Alt+E for Checked practice exercises. Choose one of 23 exercises. Alt+R opens Read selected practice lesson without checking; Alt+S starts checked practice and focuses Braille music cells or numbered dots. Tab to Check exercise and press Space when you want feedback. Enter in that entry field begins a second hand.
 
 The references in these lessons refer to the Braille Authority of North America (BANA), Music Braille Code, 2015.
 
-#### https://brailleauthority.org/music/music.html
+<https://brailleauthority.org/music/music.html>
 
 ### 1 Read C4 notes and a quarter rest
 
-#### Music Braille combines pitch and written length in a note cell. Dot 5, written 5 here, sets octave 4, which begins at middle C. Dots 1456 are C quarter; dots 1236 are a quarter rest. In 4/4, each takes one beat. The octave sign takes no time.
+Music Braille combines pitch and written length in a note cell. Dot 5, written 5 here, sets octave 4, which begins at middle C. Dots 1456 are C quarter; dots 1236 are a quarter rest. In 4/4, each takes one beat. The octave sign takes no time.
 
 #### Read the first worked bar
 
@@ -6927,7 +6929,7 @@ Choose Braille music checked exercises in Guided tutorials (Ctrl+Shift+H), or op
 
 ### 1 Read C4 notes and a quarter rest
 
-### Start with three music signs: octave 4 is dot 5, C quarter is dots 1456, and quarter rest is dots 1236. In numbered entry, put a space between cells. This lesson uses one 4/4 measure, with each note or rest taking one quarter-note beat. Read the worked example, then enter the different order requested below.
+Start with three music signs: octave 4 is dot 5, C quarter is dots 1456, and quarter rest is dots 1236. In numbered entry, put a space between cells. This lesson uses one 4/4 measure, with each note or rest taking one quarter-note beat. Read the worked example, then enter the different order requested below.
 
 #### Worked example
 
@@ -8130,7 +8132,7 @@ beat 4 G4 quarter sfz lyric "song"
 
 Alternative vocal markings use the same complete symbol list, including pppppp, ffffff, sfpp, rfz, fp, pf and n. For example A4 half pp lyric "Stay", or A4 half fortissimo lyric "Stay". Use a new event for a new syllable or new attack; do not give several different lengths to a single chord event. The complete list is in:
 
-[Loudness, articulation, pedal and written directions](#STDynamicsReference)
+[Loudness, articulation, pedal and written directions](#loudness-articulation-pedal-and-written-directions)
 
 ### Four-string bass
 

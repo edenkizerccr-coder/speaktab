@@ -26,7 +26,15 @@ public static class ScoreLookupCatalog {
         string legacy=System.IO.Path.Combine(appFolder,"Samples");
         if(System.IO.Directory.Exists(legacy))return legacy;
         string source=System.IO.Path.GetFullPath(System.IO.Path.Combine(appFolder,"..","Samples"));
-        return System.IO.Directory.Exists(source)?source:legacy;
+        if(System.IO.Directory.Exists(source))return source;
+        string appDirectory=System.IO.Path.GetFullPath(appFolder).TrimEnd(System.IO.Path.DirectorySeparatorChar,System.IO.Path.AltDirectorySeparatorChar);
+        string parent=System.IO.Path.GetDirectoryName(appDirectory);
+        if(String.Equals(System.IO.Path.GetFileName(appDirectory),"src",StringComparison.OrdinalIgnoreCase)
+            && String.Equals(System.IO.Path.GetFileName(parent),"Windows",StringComparison.OrdinalIgnoreCase)) {
+            string repositorySamples=System.IO.Path.GetFullPath(System.IO.Path.Combine(appDirectory,"..","..","Samples"));
+            if(System.IO.Directory.Exists(repositorySamples))return repositorySamples;
+        }
+        return legacy;
     }
     public static readonly string[] Sources = { "MuseScore — website search", "OpenScore songs — MusicXML and MuseScore files", "OpenScore string quartets — MusicXML, MuseScore and PDFs", "IMSLP — classical editions and parts (website search)", "Mutopia — classical PDFs (website search)", "MusicXML example library — browse sample scores", "CPDL ChoralWiki — choir and vocal PDFs (website search)" };
     public static readonly string[] Instruments = { "Any instrument", "Piano", "Violin", "Viola", "Cello", "Double bass", "Harp", "Voice", "Choir", "Flute", "Oboe", "Clarinet", "Bassoon", "Saxophone", "Trumpet", "Horn", "Trombone", "Tuba", "Organ", "Guitar", "Ukulele", "Mandolin", "Bass guitar", "Percussion", "String quartet", "Orchestra", "Chamber ensemble" };
