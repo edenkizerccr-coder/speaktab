@@ -545,13 +545,14 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
     {
         var main=Owner as ReaderForm;if(main==null||main.MainMenuStrip==null||MainMenuStrip!=null)return;
         var menu=new MenuStrip();foreach(ToolStripItem source in main.MainMenuStrip.Items){var item=source as ToolStripMenuItem;if(item!=null)menu.Items.Add(CopyMenu(item));}
-        var file=menu.Items.OfType<ToolStripMenuItem>().FirstOrDefault(item=>item.Text.Replace("&","")=="File");
+        var file=menu.Items.OfType<ToolStripMenuItem>().FirstOrDefault(item=>Loc.MenuOriginalText((ToolStripMenuItem)item.Tag).Replace("&","")=="File");
         if(file!=null)
         {
-            var save=file.DropDownItems.OfType<ToolStripMenuItem>().FirstOrDefault(item=>item.Text.Replace("&","").StartsWith("Save reading",StringComparison.Ordinal));
+            var save=file.DropDownItems.OfType<ToolStripMenuItem>().FirstOrDefault(item=>Loc.MenuOriginalText((ToolStripMenuItem)item.Tag).Replace("&","").StartsWith("Save reading",StringComparison.Ordinal));
             if(save!=null)
             {
                 save.Text=Loc.T("&Save project...");
+                Loc.SeedMenuOriginal(save,"&Save project...");
                 save.AccessibleName=Loc.T("Save project, shortcut Ctrl+S");
                 save.AccessibleDescription=Loc.T("Menu keys Alt F, then S. Save the editable composition and unfinished entry. Ctrl+S opens the same command.");
                 var saveAs=new ToolStripMenuItem(Loc.T("Save as... (&X)")){
@@ -559,7 +560,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
                     AccessibleName=Loc.T("Save as, shortcut Ctrl+Shift+S"),
                     AccessibleDescription=Loc.T("Menu keys Alt F, then X. Choose editable project, MusicXML, Guitar Pro or MIDI in Save as type. Ctrl+Shift+S opens this command.")
                 };
-                saveAs.Click+=delegate{Try(SaveAs);};file.DropDownItems.Insert(file.DropDownItems.IndexOf(save)+1,saveAs);
+                saveAs.Click+=delegate{Try(SaveAs);};Loc.SeedMenuOriginal(saveAs,"Save as... (&X)");file.DropDownItems.Insert(file.DropDownItems.IndexOf(save)+1,saveAs);
             }
         }
         MainMenuStrip=menu;Controls.Add(menu);menu.Dock=DockStyle.Top;Controls.SetChildIndex(menu,Controls.Count-1);
