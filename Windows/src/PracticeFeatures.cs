@@ -169,7 +169,7 @@ namespace AccessibleGuitarTabReader
             practice.DropDownItems.Add(NewMenuItem("Read saved practice note",Keys.None,delegate{RunOfflineMenuCommand("read practice note",false);}));
             practice.DropDownItems.Add(NewMenuItem("Review saved pract&ice notes...",Keys.None,delegate{ShowPracticeNotesReview();}));
             practice.DropDownItems.Add(NewMenuItem("Save c&urrent practice position",Keys.None,delegate{SavePracticePosition();Loc.SetText(statusBox,"Practice position saved for this file, if available.");}));
-            var concise=new ToolStripMenuItem(Loc.T("Concise explanations")){CheckOnClick=true};
+            var concise=new ToolStripMenuItem("Concise explanations"){CheckOnClick=true};
             practice.DropDownOpening+=delegate{concise.Checked=conciseReading;};
             concise.Click+=delegate{SetReadingStyle(concise.Checked,false);};practice.DropDownItems.Add(concise);
             var compact=compactReadingMenu=new ToolStripMenuItem("Compact string-fret pairs (2-0 = string 2 open)"){CheckOnClick=true,Visible=CompactPairsAvailable(),Enabled=CompactPairsAvailable()};
@@ -259,7 +259,7 @@ namespace AccessibleGuitarTabReader
         {
             string inferred = ChordHelpForPosition(index).Trim();
             return inferred.Length > 0 ? inferred :
-                "Chord: not identified from the parsed notes in this measure. No chord name is attached to this tab reading.";
+                Loc.T("Chord: not identified from the parsed notes in this measure. No chord name is attached to this tab reading.");
         }
         private string PracticeLocationLabel(int index)
         {
@@ -278,24 +278,24 @@ namespace AccessibleGuitarTabReader
                 original=String.IsNullOrWhiteSpace(correction)?item.SpokenText:correction;
                 if(!String.IsNullOrWhiteSpace(correction))PracticeAppendUnique(extra,PracticeQuietDetail(correction));
                 else {
-                    foreach(string line in item.ReadingNotes)PracticeAppendUnique(lines,line);
-                    if(lines.Count==0&&item.Frets!=null)for(int s=0;s<Math.Min(6,item.Frets.Length);s++)if(item.Frets[s]>=0)PracticeAppendUnique(lines,"String "+(s+1)+", fret "+item.Frets[s]);
+                    foreach(string line in item.ReadingNotes)PracticeAppendUnique(lines,Loc.IsChinese?TranslateTabReadingNote(line):line);
+                    if(lines.Count==0&&item.Frets!=null)for(int s=0;s<Math.Min(6,item.Frets.Length);s++)if(item.Frets[s]>=0)PracticeAppendUnique(lines,PracticeFretLine(s+1,item.Frets[s]));
                     if(!item.IsRest)PracticeAppendUnique(extra,TabChordExplanation(index));
                 }
             }else{
                 var step=beatChart.Beats[index];original=step.Detail??String.Empty;
-                foreach(string cue in WrittenPatterns.StrokeCues(step.WrittenStroke))PracticeAppendUnique(extra,cue+".");
+                foreach(string cue in WrittenPatterns.StrokeCues(step.WrittenStroke))PracticeAppendUnique(extra,Loc.IsChinese?WrittenPatterns.ChineseStrokeCue(cue)+"。":cue+".");
                 if(String.IsNullOrWhiteSpace(original))original=step.SpokenText??String.Empty;
                 original=WrittenPatterns.WithoutStrokeLabel(original,step.WrittenStroke);
                 string sourceNotes=step.WrittenSourceNotes??String.Empty;
                 var dynamic=Regex.Match(sourceNotes,@"^Dynamics: [^.\r\n]+\.");
                 if(dynamic.Success)
                 {
-                    PracticeAppendUnique(extra,dynamic.Value);
+                    PracticeAppendUnique(extra,Loc.IsChinese?dynamic.Value.Replace("Dynamics: ","力度："):dynamic.Value);
                     sourceNotes=sourceNotes.Substring(dynamic.Length).TrimStart();
                     original=original.Replace(" "+dynamic.Value,String.Empty);
                 }
-                if(!String.IsNullOrWhiteSpace(sourceNotes))PracticeAppendUnique(extra,"Source notes: "+sourceNotes);
+                if(!String.IsNullOrWhiteSpace(sourceNotes))PracticeAppendUnique(extra,(Loc.IsChinese?"来源备注：":"Source notes: ")+sourceNotes);
                 suggested=original.IndexOf("Suggested standard-tuning fingering:",StringComparison.OrdinalIgnoreCase)>=0;
                 held=original.IndexOf("Written held position:",StringComparison.OrdinalIgnoreCase)>=0;
                 bool hasFrets=false;if(step.Frets!=null)foreach(int fret in step.Frets)if(fret>=0){hasFrets=true;break;}
@@ -310,17 +310,19 @@ namespace AccessibleGuitarTabReader
                     // A textual correction may change a fret without changing
                     // the older playback projection. Do not put that stale
                     // fret back beside the supplied reading for the string.
-                    bool present=false;foreach(string line in lines)if(Regex.IsMatch(line,@"^String "+(s+1)+@",",RegexOptions.IgnoreCase)){present=true;break;}
-                    if(!present)PracticeAppendUnique(lines,"String "+(s+1)+(step.Frets[s]<0?", muted":", fret "+step.Frets[s]));
+                    // Lines are still English here (Chinese is applied at the
+                    // end of FormatPracticePosition), so check both forms.
+                    bool present=false;foreach(string line in lines)if(Regex.IsMatch(line,@"^String "+(s+1)+@",",RegexOptions.IgnoreCase)||Regex.IsMatch(line,@"^"+(s+1)+@"弦，")){present=true;break;}
+                    if(!present)PracticeAppendUnique(lines,step.Frets[s]<0?String.Format(Loc.T("String {0}, muted"),s+1):PracticeFretLine(s+1,step.Frets[s]));
                 }
                 bool unchangedPracticeBeat=beatChart.TimingIsInferred &&
                     beatChart.ChordLyricCueVersion>=1 && step.Beat>1 && !step.IsChange;
-                if(!unchangedPracticeBeat&&!String.IsNullOrWhiteSpace(step.ChordName)&&!Regex.IsMatch(original,@"\b(?:Change to|Hold|Keep|Printed chord|Chord:)\s+"+Regex.Escape(step.ChordName)+@"(?=$|[\s.;,])",RegexOptions.IgnoreCase))PracticeAppendUnique(extra,"Chord: "+step.ChordName);
+                if(!unchangedPracticeBeat&&!String.IsNullOrWhiteSpace(step.ChordName)&&!Regex.IsMatch(original,@"\b(?:Change to|Hold|Keep|Printed chord|Chord:)\s+"+Regex.Escape(step.ChordName)+@"(?=$|[\s.;,])",RegexOptions.IgnoreCase))PracticeAppendUnique(extra,(Loc.IsChinese?"和弦：":"Chord: ")+step.ChordName);
                 if(!unchangedPracticeBeat&&!String.IsNullOrWhiteSpace(step.ChordName) && nashvilleChoice>0)
-                    PracticeAppendUnique(extra,"Printed chord: "+step.ChordName+NashvilleForChord(index,step.ChordName)+".");
+                    PracticeAppendUnique(extra,(Loc.IsChinese?"书面和弦：":"Printed chord: ")+step.ChordName+NashvilleForChord(index,step.ChordName)+(Loc.IsChinese?"。":"."));
                 if(!unchangedPracticeBeat)PracticeAppendUnique(extra,ChordHelpForPosition(index));
-                if(!String.IsNullOrWhiteSpace(step.LyricText))PracticeAppendUnique(extra,(step.LyricIsVocal?"Lyrics: ":"Text beneath notes: ")+QuietSingleVerseLyrics(step,step.LyricText));
-                else if(!String.IsNullOrWhiteSpace(step.LyricCue))PracticeAppendUnique(extra,(step.LyricIsVocal?"Lyric cue: ":"Text beneath note: ")+step.LyricCue);
+                if(!String.IsNullOrWhiteSpace(step.LyricText))PracticeAppendUnique(extra,(Loc.IsChinese?(step.LyricIsVocal?"歌词：":"音符下方的文字："):(step.LyricIsVocal?"Lyrics: ":"Text beneath notes: "))+QuietSingleVerseLyrics(step,step.LyricText));
+                else if(!String.IsNullOrWhiteSpace(step.LyricCue))PracticeAppendUnique(extra,(Loc.IsChinese?(step.LyricIsVocal?"歌词提示：":"音符下方的文字提示："):(step.LyricIsVocal?"Lyric cue: ":"Text beneath note: "))+step.LyricCue);
             }
             if(CompactPairsActive)for(int i=0;i<lines.Count;i++)lines[i]=Regex.Replace(lines[i],@"^String (\d+), (?:fret (\d+)|harmonic at fret (\d+)|(muted))",m=>m.Groups[1].Value+"-"+(m.Groups[4].Success?"x":m.Groups[2].Success?m.Groups[2].Value:m.Groups[3].Value)+(m.Groups[3].Success?" harmonic":""));
             string beatLabel;
@@ -350,15 +352,28 @@ namespace AccessibleGuitarTabReader
                 else beatLabel="practice beat "+beatChart.Beats[index].Beat+"";
             }
             beatLabel=StaffNotation.NumericBeatLabel(beatLabel);
-            string header="Measure "+measure+(PositionHasNewAttack(index)?", "+beatLabel:"")+".";
+            string header;
+            if(Loc.IsChinese)
+            {
+                string beatNumber=BeatNumberFromTiming(beatLabel);
+                header=PositionHasNewAttack(index)
+                    ?String.Format(Loc.T("Measure {0}, beat {1}"),measure,beatNumber)+"。"
+                    :String.Format(Loc.T("Measure {0}"),measure)+"。";
+            }
+            else header="Measure "+measure+(PositionHasNewAttack(index)?", "+beatLabel:"")+".";
 
             var result=new StringBuilder(header);
             if(staffNotes)lines=GroupStaffDescriptions(lines);
-            if(lines.Count>0)result.Append("\r\n").Append(suggested?"Suggested fingering:\r\n":held?"Written held position:\r\n":"").Append(String.Join("\r\n",lines.ToArray()));
+            // English-only processing above (grouping, compact pairs, the
+            // "written rest" check) has finished. Translate the finished
+            // rows now, so no English regex downstream sees Chinese text.
+            if(Loc.IsChinese)for(int i=0;i<lines.Count;i++)lines[i]=TranslateScoreDetailRow(lines[i]);
+            if(lines.Count>0)result.Append("\r\n").Append(suggested?(Loc.IsChinese?"建议指法：\r\n":"Suggested fingering:\r\n"):held?(Loc.IsChinese?"书面保持位置：\r\n":"Written held position:\r\n"):"").Append(String.Join("\r\n",lines.ToArray()));
             foreach(string detail in extra)result.Append("\r\n").Append(detail);
             string formatted=result.ToString().TrimEnd();
             if(beatChart!=null&&!PositionHasNewAttack(index)&&lines.Count==0&&extra.Count==0&&TechniqueHelp(original).Length==0)return header;
-            return ShortExpandedReading(formatted);
+            string expanded=ShortExpandedReading(formatted);
+            return Loc.IsChinese?TranslateBeatChartDisplay(expanded):expanded;
         }
         private object readerContextDocument;
         private int readerContextMeasure=-1,readerContextPosition=-1;
@@ -435,10 +450,15 @@ namespace AccessibleGuitarTabReader
                 readerContextDocument=reading;readerContextMeasure=measure;readerContextPosition=index;
             }
             string description=FormatReadingOutputPosition(index);
-            if(!readerMeasureEntry){description=AppLocale.Language=="it-IT"
-                ?Regex.Replace(description,@"^Battuta \d+,\s*",String.Empty)
-                :Regex.Replace(description,@"^Measure \d+(?:, |\.\s*)","");
-                if(AppLocale.Language!="it-IT")description=Regex.Replace(description,@"^beat ","Beat ");}
+            if(!readerMeasureEntry){
+                if(AppLocale.Language=="it-IT")description=Regex.Replace(description,@"^Battuta \d+,\s*",String.Empty);
+                else if(Loc.IsChinese){
+                    // "第X小节第Y拍。" -> "第Y拍。"; "第X小节。" -> "" (same rule as the English form).
+                    description=Regex.Replace(description,@"^第\d+小节第([0-9.]+)拍","第$1拍");
+                    description=Regex.Replace(description,@"^第\d+小节。\s*","");
+                }
+                else{description=Regex.Replace(description,@"^Measure \d+(?:, |\.\s*)","");description=Regex.Replace(description,@"^beat ","Beat ");}
+            }
             string staffs=readerBeforeStaffs,voices=readerBeforeVoices;
             readerPositionDescription=VerticalStaffLabels(description,ref staffs,ref voices);
             readerSeenStaffs=staffs;readerSeenVoices=voices;
@@ -642,6 +662,146 @@ namespace AccessibleGuitarTabReader
             if(text.Contains("slide"))help.AppendLine("Slide: keep contact with the string while moving to the indicated fret.");
             if(text.Contains("bend"))help.AppendLine("Bend: push or pull the string sideways to raise its pitch; follow the written bend amount when supplied.");
             return help.Length==0?"":"\r\nTechnique help:\r\n"+help;
+        }
+        // Fret 0 is the open string. English keeps the stored "fret 0" wording;
+        // Chinese says 空弦, matching the StringAtTime Chinese branch.
+        private static string PracticeFretLine(int s,int fret){
+            if(Loc.IsChinese&&fret==0)return String.Format(Loc.T("String {0}, open"),s+1);
+            return String.Format(Loc.T("String {0}, fret {1}"),s+1,fret);
+        }
+        // Display-time Chinese for parser-built tab reading notes. TabParser
+        // stores English ("String N, "+Phrase); the stored strings are never
+        // changed, only the copy handed to the reader. Phrase shapes come from
+        // TabParser.TryReadNote/TechniqueName: "fret F" | "muted" |
+        // "harmonic at fret F", then ", <technique>[ to fret G]" suffixes and
+        // ", vibrato". Unknown shapes pass through in English.
+        private static string TranslateTabReadingNote(string line){
+            if(String.IsNullOrWhiteSpace(line))return line;
+            string text=line.Trim();
+            if(String.Equals(text,"Written rest; duration not encoded",StringComparison.OrdinalIgnoreCase))return "书面休止；未标时值";
+            var rest=Regex.Match(text,@"^string (\d+) rest, duration not encoded$",RegexOptions.IgnoreCase);
+            if(rest.Success)return rest.Groups[1].Value+"弦休止；未标时值";
+            var m=Regex.Match(text,@"^String (\d+), (.+)$",RegexOptions.IgnoreCase);
+            if(!m.Success)return text;
+            string head=m.Groups[1].Value+"弦";
+            string[] parts=m.Groups[2].Value.Split(new[]{", "},StringSplitOptions.None);
+            var translated=new List<string>();
+            for(int i=0;i<parts.Length;i++){
+                string part=parts[i].Trim();
+                if(i==0){
+                    if(String.Equals(part,"muted",StringComparison.OrdinalIgnoreCase))translated.Add("闷音");
+                    else if(String.Equals(part,"open",StringComparison.OrdinalIgnoreCase))translated.Add("空弦");
+                    else{
+                        var harmonic=Regex.Match(part,@"^harmonic at fret (\d+)$",RegexOptions.IgnoreCase);
+                        if(harmonic.Success)translated.Add(harmonic.Groups[1].Value+"品泛音");
+                        else{
+                            var fret=Regex.Match(part,@"^fret (\d+)$",RegexOptions.IgnoreCase);
+                            if(fret.Success)translated.Add(fret.Groups[1].Value=="0"?"空弦":fret.Groups[1].Value+"品");
+                            else translated.Add(part);
+                        }
+                    }
+                    continue;
+                }
+                translated.Add(TranslateTabTechnique(part));
+            }
+            return head+String.Join("，",translated.ToArray());
+        }
+        private static string TranslateTabTechnique(string part){
+            if(String.Equals(part,"vibrato",StringComparison.OrdinalIgnoreCase))return "颤音";
+            var m=Regex.Match(part,@"^(hammer on|pull off|bend|release|slide up|slide down|slide|tap)(?: to fret (\d+))?$",RegexOptions.IgnoreCase);
+            if(!m.Success)return part;
+            string action=m.Groups[1].Value.ToLowerInvariant();
+            string name=action=="hammer on"?"击弦":action=="pull off"?"勾弦":action=="bend"?"推弦":action=="release"?"释放":action=="slide up"?"上滑音":action=="slide down"?"下滑音":action=="slide"?"滑音":"点弦";
+            return m.Groups[2].Success?name+"到"+m.Groups[2].Value+"品":name;
+        }
+        // Display-time Chinese for finished PracticeScoreDetail rows (and the
+        // rest/fret lines beside them). Runs after grouping and compact-pair
+        // processing, so no English regex downstream sees Chinese text. Rows
+        // already Chinese (Loc.T fret lines) have no English pattern and pass
+        // through unchanged; unknown tails (author directions) stay English.
+        private static string TranslateScoreDetailRow(string row){
+            if(String.IsNullOrWhiteSpace(row))return row;
+            string text=row;
+            text=StaffNotation.ChineseLabel(text);
+            var head=Regex.Match(text,@"^String (\d+), (harmonic at fret (\d+)|fret (\d+)|open|muted)(.*)$",RegexOptions.IgnoreCase);
+            if(head.Success){
+                string fretText;
+                if(head.Groups[2].Value.StartsWith("harmonic",StringComparison.OrdinalIgnoreCase))fretText=head.Groups[3].Value+"品泛音";
+                else if(head.Groups[2].Value.StartsWith("fret",StringComparison.OrdinalIgnoreCase))fretText=head.Groups[4].Value=="0"?"空弦":head.Groups[4].Value+"品";
+                else if(String.Equals(head.Groups[2].Value,"open",StringComparison.OrdinalIgnoreCase))fretText="空弦";
+                else fretText="闷音";
+                text=head.Groups[1].Value+"弦，"+fretText+head.Groups[5].Value;
+            }
+            text=Regex.Replace(text,@"(?<=：)(Hold|Grace) ",m=>m.Groups[1].Value=="Hold"?"保持 ":"装饰音 ",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@"^Hold ","保持 ",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@"^Grace ","装饰音 ",RegexOptions.IgnoreCase);
+            text=StaffNotation.ChineseDurationPhrase(text);
+            text=Regex.Replace(text,@", tied hold\b","，连音保持",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@", tied\b","，连音",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@", hold from previous note\b","，自前一音保持",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@", ([A-G](?: sharp| flat)?) string\b","，$1弦",RegexOptions.IgnoreCase);
+            text=Regex.Replace(text,@"\bwritten ","书面",RegexOptions.IgnoreCase);
+            if(!String.Equals(text,row,StringComparison.Ordinal)&&text.EndsWith(".",StringComparison.Ordinal))text=text.Substring(0,text.Length-1)+"。";
+            return text;
+        }
+        // Display-time Chinese for the leftover generated prose in a finished
+        // beat reading (BeatChart Detail/SpokenText prefixes and fixed labels).
+        // Runs after ShortExpandedReading, whose English regexes have already
+        // run. Chord names, pitches, lyrics and author directions are untouched.
+        private static string TranslateBeatChartDisplay(string text){
+            if(String.IsNullOrWhiteSpace(text))return text;
+            string result=text;
+            result=Regex.Replace(result,@"(?m)^(Bar|Measure) (\d+), beat ([0-9.]+)","第$2小节第$3拍");
+            result=Regex.Replace(result,@"End of chart\.","读谱结束。");
+            result=Regex.Replace(result,@"\bPrinted chord ([A-G][^\s.;,]*)","书面和弦 $1");
+            result=Regex.Replace(result,@"Fingering not determined from this file\.","未能从此文件确定指法。");
+            result=Regex.Replace(result,@"Suggested standard-tuning fingering:","建议的标准调弦指法：");
+            result=Regex.Replace(result,@"(?m)^Suggested fingering:","建议指法：");
+            result=Regex.Replace(result,@"(?m)^Source notes: ","来源备注：");
+            result=Regex.Replace(result,@"Written held position:","书面保持位置：");
+            result=Regex.Replace(result,@"Written instruction:","书面指示：");
+            result=Regex.Replace(result,@"Written stroke: ","书面扫弦：");
+            result=Regex.Replace(result,@"\bDownstroke\b","下扫",RegexOptions.IgnoreCase);
+            result=Regex.Replace(result,@"\bUpstroke\b","上扫",RegexOptions.IgnoreCase);
+            result=Regex.Replace(result,@"\bDownstrum\b","下扫弦",RegexOptions.IgnoreCase);
+            result=Regex.Replace(result,@"\bUpstrum\b","上扫弦",RegexOptions.IgnoreCase);
+            result=Regex.Replace(result,@"(?m)^Chord: ","和弦：");
+            result=Regex.Replace(result,@"Additional written techniques:\s*((?:string \d+: [^.]+\.\s*)+)",m=>{
+                var items=new StringBuilder("附加书面技巧：");
+                foreach(Match item in Regex.Matches(m.Groups[1].Value,@"string (?<n>\d+): (?<marks>[^.]+)\.")){
+                    items.Append("第").Append(item.Groups["n"].Value).Append("弦：");
+                    var marks=new List<string>();
+                    foreach(string raw in item.Groups["marks"].Value.Split(',')){
+                        string mark=raw.Trim();
+                        mark=Regex.Replace(mark,@"\bhammer-on\b","击弦",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\bpull-off\b","勾弦",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\bslide\b","滑音",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\bbend\b","推弦",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\brelease\b","释放",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\btap\b","点弦",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\bvibrato\b","颤音",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\bharmonic\b","泛音",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\bpalm muted\b","手掌闷音",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\bghost note\b","幽灵音",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\bstaccato\b","断音",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\baccent\b","重音",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"\blet ring\b","延音",RegexOptions.IgnoreCase);
+                        mark=Regex.Replace(mark,@"to fret (\d+)","到$1品",RegexOptions.IgnoreCase);
+                        marks.Add(mark);
+                    }
+                    items.Append(String.Join("，",marks.ToArray())).Append("。");
+                }
+                return items.ToString();
+            },RegexOptions.IgnoreCase);
+            // ShortExpandedReading rewrites the block above into
+            // "Mark: string 1." / "Mark: strings 1, 2." form.
+            result=Regex.Replace(result,@"\b(Hammer-on|Pull-off|Slide|Bend|Let ring|Harmonic|Vibrato|Tap|Palm muted|Ghost note|Staccato|Accent): strings? ([\d, ]+)\.",m=>{
+                string mark=m.Groups[1].Value.ToLowerInvariant();
+                string name=mark=="hammer-on"?"击弦":mark=="pull-off"?"勾弦":mark=="slide"?"滑音":mark=="bend"?"推弦":mark=="let ring"?"延音":mark=="harmonic"?"泛音":mark=="vibrato"?"颤音":mark=="tap"?"点弦":mark=="palm muted"?"手掌闷音":mark=="ghost note"?"幽灵音":mark=="staccato"?"断音":"重音";
+                string[] numbers=m.Groups[2].Value.Split(new[]{',',' '},StringSplitOptions.RemoveEmptyEntries);
+                return name+"：第"+String.Join("、",numbers)+"弦。";
+            });
+            return result;
         }
         private void ChooseBookmark()
         {

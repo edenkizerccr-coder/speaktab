@@ -91,7 +91,7 @@ namespace AccessibleGuitarTabReader
             foreach (var command in pitchChoices) MoveToSettings(command);
             pitchSource.Owner.Items.Remove(pitchSource);
             Disposed += delegate { pitchSource.Dispose(); };
-            AddSetting(reading, practice, Loc.T("Concise explanations"), () => conciseReading);
+            AddSetting(reading, practice, "Concise explanations", () => conciseReading);
             AddSetting(reading, practice, "Compact string-fret pairs (2-0 = string 2 open)",
                 () => CompactPairsActive, Loc.T("Compact string-fret pairs"));
             AddSetting(reading, practice, "Skip empty measures during navigation", () => skipEmptyMeasures);

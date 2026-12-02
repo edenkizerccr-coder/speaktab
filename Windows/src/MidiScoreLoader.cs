@@ -300,8 +300,8 @@ namespace AccessibleGuitarTabReader
                         });
                 string names = String.Join(", ", step.PlaybackNotes.Select(note =>
                     note.IsPercussion ? "Percussion " + note.Midi : ScoreComposer.PitchName(note.Midi).Replace("#", " sharp ")));
-                step.SpokenText = "Measure " + bar + ", beat " + at.ToString("0.###", CultureInfo.InvariantCulture) +
-                    ". " + (names.Length == 0 ? "Rest." : names + ".");
+                step.SpokenText = String.Format(Loc.T("Measure {0}, beat {1}. "), bar, at.ToString("0.###", CultureInfo.InvariantCulture)) +
+                    (names.Length == 0 ? Loc.T("Rest.") : names + ".");
                 step.Detail = step.SpokenText;
                 chart.Beats.Add(step);
             }

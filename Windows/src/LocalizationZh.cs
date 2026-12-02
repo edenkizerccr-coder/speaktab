@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace AccessibleGuitarTabReader
 {
@@ -25,6 +25,7 @@ namespace AccessibleGuitarTabReader
             { "Playback", "播放(&P)" },
             { "Practice", "练习(&R)" },
             { "ChatGPT", "ChatGPT(&C)" },
+            { "ChatGPT, Claude and Gemini", "ChatGPT、Claude 和 Gemini" },
             { "AI teacher", "AI 教师(&A)" },
             { "Voice control", "语音控制(&V)" },
             { "Settings", "设置(&S)" },
@@ -62,6 +63,7 @@ namespace AccessibleGuitarTabReader
             { "Export Guitar Pro as MusicXML (6)...", "将 Guitar Pro 导出为 MusicXML (6)..." },
             { "Export music files... (7)", "导出音乐文件... (7)" },
             { "Other music commands (8)", "其他音乐命令 (8)" },
+            { "Find tabs or notation; import web music (8)", "查找六线谱或乐谱；导入网络音乐 (8)" },
             { "PDF and score repair (9)", "PDF 与乐谱修复 (9)" },
             { "Use tabs and chord charts from the clipboard (0)", "使用剪贴板中的谱与和弦谱 (0)" },
             { "Manage reference file...", "管理参考文件..." },
@@ -94,6 +96,9 @@ namespace AccessibleGuitarTabReader
             { "Next position (Right Arrow in score)", "下一个位置（乐谱中按右方向键）" },
             { "First note group (Ctrl+Home in score)", "第一组音符（乐谱中按 Ctrl+Home）" },
             { "Last note group (Ctrl+End in score)", "最后一组音符（乐谱中按 Ctrl+End）" },
+            { "Move by beat across all staves", "按拍移动（跨所有谱表）" },
+            { "Next beat", "下一拍" },
+            { "Previous beat", "上一拍" },
             { "Previous chord change", "上一个和弦变化" },
             { "Next chord change", "下一个和弦变化" },
             { "Measure chords and lyrics...", "小节和弦与歌词..." },
@@ -103,7 +108,9 @@ namespace AccessibleGuitarTabReader
             { "Go to Beat attributes", "转到拍属性" },
             { "Find a marking...", "查找记号..." },
             { "Written picking and strumming", "谱面拨弦与扫弦" },
+            { "Written picking and strumming (Z)", "书面拨弦与扫弦 (Z)" },
             { "Score information (key, time, capo and tuning)", "乐谱信息（调、拍号、变调夹与调弦）" },
+            { "Score information (K)", "乐谱信息 (K)" },
             { "Pitch-only reading (7)", "仅读音高 (7)" },
             { "Show staff and voice labels (8)", "显示谱表与声部标注 (8)" },
             { "Pitch labels (9)", "音高标注 (9)" },
@@ -121,6 +128,7 @@ namespace AccessibleGuitarTabReader
             { "Read selected staff in this measure", "读本小节所选谱表" },
             { "Current selected staff", "当前所选谱表" },
             { "Read position and musical details", "读位置与音乐细节" },
+            { "Read position and musical details (G)", "读取位置与音乐细节 (G)" },
             { "Move through sections", "按段落移动" },
             { "Where am I", "我在哪里" },
             { "Explain this beat", "讲解这一拍" },
@@ -150,6 +158,7 @@ namespace AccessibleGuitarTabReader
             { "Next string at this beat", "这一拍的下一根弦" },
             { "Last string at this beat", "这一拍的最后一根弦" },
             { "Loop current measure", "循环当前小节" },
+            { "Return to open Composer (W)", "返回打开的作曲器 (W)" },
 
             // ---- Playback menu ----
             { "Play or pause", "播放或暂停" },
@@ -219,15 +228,21 @@ namespace AccessibleGuitarTabReader
 
             // ---- ChatGPT menu ----
             { "Open or hide written ChatGPT questions", "打开或隐藏 ChatGPT 文字提问" },
+            { "Open or hide written AI questions", "打开或隐藏书面 AI 提问" },
+            { "Choose answer service (J)", "选择回答服务 (J)" },
             { "Connect ChatGPT", "连接 ChatGPT" },
             { "Refresh models", "刷新模型" },
             { "Focus written question", "聚焦文字提问" },
             { "Read full written answer", "朗读完整书面回答" },
             { "Choose model", "选择模型" },
             { "ChatGPT connection status", "ChatGPT 连接状态" },
+            { "Answer service status (N)", "回答服务状态 (N)" },
             { "Temporarily silence ChatGPT speech", "暂时静音 ChatGPT 语音" },
+            { "Temporarily silence written answer speech", "暂时静默书面回答语音" },
             { "Resume ChatGPT speech", "恢复 ChatGPT 语音" },
+            { "Resume written answer speech", "恢复书面回答语音" },
             { "Replay written answer", "重播书面回答" },
+            { "Interpret with ChatGPT (optional, Alt+I)", "用 ChatGPT 解读（可选，Alt+I）" },
 
             // ---- AI teacher menu ----
             { "Start continuous AI teacher", "启动连续 AI 教师" },
@@ -295,18 +310,24 @@ namespace AccessibleGuitarTabReader
             { "Built-in acoustic guitar sound", "内置原声吉他音色" },
             { "SoundFont acoustic guitar...", "SoundFont 原声吉他..." },
             { "Original acoustic guitar...", "原始录音原声吉他..." },
+            { "MIDI foot pedal control...", "MIDI 脚踏板控制..." },
 
             // ---- Settings > ChatGPT ----
             { "Speak ChatGPT answers on/off...", "朗读 ChatGPT 回答开/关..." },
+            { "Speak written answers on/off...", "朗读书面回答开/关..." },
             { "Restart ChatGPT dictation after replies...", "回复后重启 ChatGPT 听写..." },
+            { "Restart written question dictation after replies...", "回答后重启书面提问听写..." },
             { "Choose ChatGPT model...", "选择 ChatGPT 模型..." },
+            { "Choose written answer model...", "选择书面回答模型..." },
             { "Connect ChatGPT for questions and repair...", "连接 ChatGPT 提问与修复..." },
             { "Refresh ChatGPT models...", "刷新 ChatGPT 模型..." },
+            { "Refresh selected answer models...", "刷新选定的回答模型..." },
 
             // ---- Settings > AI teacher ----
             { "AI teacher voice and key setup...", "AI 教师语音与密钥设置..." },
             { "Teacher profile and spoken onboarding...", "教师简介与语音引导..." },
             { "Add reference file...", "添加参考文件..." },
+            { "Add lesson reference file...", "添加课程参考文件..." },
 
             // ---- Settings > Voice control ----
             { "Local voice command settings...", "本地语音命令设置..." },
@@ -3147,6 +3168,104 @@ namespace AccessibleGuitarTabReader
             { "Listening. Ask any question or follow up on the last answer. Pause when finished. F9 ends conversation; microphone pauses while the guide answers.", "正在监听。可以问任何问题或追问上一个答案。说完请停顿。按 F9 结束对话；指南回答时麦克风会暂停。" },  // R4-P
             { "Could not start conversation: ", "无法开始对话：" },  // R4-P
             { " Start dictation explicitly to begin. Stop ChatGPT ends written question dictation. F9 stops the separate AI teacher. Voice control is separate.", " 要开始，请明确启动听写。停止 ChatGPT 结束书面问题听写。按 F9 停止单独的 AI 教师。语音控制是独立的。" },  // R4-P
+
+            // ---- Note reading (Measure/beat and string/fret templates) ----
+            { "Measure {0}, beat {1}", "第{0}小节第{1}拍" },
+            { "Measure {0}", "第{0}小节" },
+            { "Beat {0}", "第{0}拍" },
+            { "Measure {0}, beat {1}: ", "第{0}小节第{1}拍：" },
+            { "Measure {0}, beat {1}. ", "第{0}小节第{1}拍。" },
+            { "Bar {0}, beat {1}: ", "第{0}小节第{1}拍：" },
+            { "String {0}, fret {1}", "{0}弦，{1}品" },
+            { "String {0}, muted", "{0}弦，闷音" },
+            { "String {0}: no pitched note is supplied at this position.", "{0}弦：此位置没有提供的音高。" },
+            { "String {0}: {1}, open.", "{0}弦{1}，空弦。" },
+            { "String {0}: {1}, fret {2}.", "{0}弦{1}，{2}品。" },
+            { "No later written or inferred chord change.", "没有更晚的书面或推断的和弦变化。" },
+            { "No earlier written or inferred chord change.", "没有更早的书面或推断的和弦变化。" },
+            { "Rest.", "休止。" },
+            { " Ctrl+S saves the project. F11 repeats this help.", " 按 Ctrl+S 保存工程。按 F11 重复此帮助。" },  // fix4
+            { " page. ", "页。" },  // fix4
+            { "Account and model settings are under Settings > ChatGPT, Claude and Gemini.", "帐户与模型设置在“设置 > ChatGPT、Claude 和 Gemini”下。" },  // fix4
+            { "Alt+C opens this menu.", "按 Alt+C 打开此菜单。" },  // fix4
+            { "Alt+W brings the same open composition to the front without starting a new score.", "按 Alt+W 把同一份已打开的作曲带到前台，不新建乐谱。" },  // fix4
+            { "Applied score reading is first in the Tab order. Ctrl+Alt+G focuses it. Left and Right Arrow move through written positions; Up and Down Arrow choose simultaneous notes or staves; Ctrl+Page Up and Ctrl+Page Down move by measure. Enter edits the selected event. Ctrl+G chooses a measure. Ctrl+Shift+T opens Time and key signature. Tab twice from Applied score reading reaches Score tools. Ctrl+E opens note entry.", "已应用乐谱朗读在 Tab 顺序里排在第一位。按 Ctrl+Alt+G 聚焦它。左与右方向键在书面位置之间移动；上与下方向键选择同时出现的音符或谱表；Ctrl+Page Up 与 Ctrl+Page Down 按小节移动。按 Enter 编辑所选事件。Ctrl+G 选择小节。Ctrl+Shift+T 打开“拍号与调号”。从“已应用乐谱朗读”按两次 Tab 到达“乐谱工具”。Ctrl+E 打开音符输入。" },  // fix4
+            { "At least one part must be checked for OK.", "至少勾选一个声部才能按“确定”。" },  // fix4
+            { "Choose Do, Re, Mi or C, D, E for note names in descriptions.", "为描述中的音名选择 Do、Re、Mi 或 C、D、E。" },  // fix4
+            { "Choose English or Italian controls and music reading.", "选择英文或意大利文控件与音乐读谱。" },  // fix4
+            { "Choose Off, Use written major key, or an explicit major tonic for Nashville numbers in this reading.", "为本次读谱的纳什维尔数字谱选择“关”、“使用书面大调调号”或一个明确的大调主音。" },  // fix4
+            { "Choose a MIDI input, select an action, then press Learn selected action and the pedal.", "选择 MIDI 输入并选定动作，然后按“学习所选动作”并踩下踏板。" },  // fix4
+            { "Choose an available model for the selected ChatGPT, Claude or Gemini written-question service.", "为所选 ChatGPT、Claude 或 Gemini 文字提问服务选择可用模型。" },  // fix4
+            { "Choose one and press Enter.", "选择一项并按 Enter。" },  // fix4
+            { "Choose parts first with Settings > Playback and practice > Playback parts (Alt+S, then P, then L), then confirm OK; if no mix has been chosen, the chooser opens first and Play checked parts confirms it.", "先在“设置 > 播放与练习 > 播放声部”（Alt+S，然后按 P，再按 L）选声部并确认“确定”；若尚未选择混音，先打开选择器，再由“播放勾选的声部”确认。" },  // fix4
+            { "Choose the instruments for a checked-parts mix.", "为勾选声部的混音选择乐器。" },  // fix4
+            { "Choose whether SpeakTab reads written ChatGPT, Claude or Gemini replies aloud.", "选择 SpeakTab 是否朗读 ChatGPT、Claude 或 Gemini 的文字回复。" },  // fix4
+            { "Chord candidates from notes: {0} (not printed)", "根据音符推断的候选和弦：{0}（未印出）" },  // fix4
+            { "Chord candidates from notes: {0}. The tab does not name one.", "根据音符推断的候选和弦：{0}。六线谱未给出和弦名。" },  // fix4
+            { "Chord change to {0}", "和弦改为{0}" },  // fix4
+            { "Chord: not identified from the parsed notes in this measure. No chord name is attached to this tab reading.", "和弦：根据本小节解析出的音符，未能确定和弦名。此六线谱读谱未附和弦名。" },  // fix4
+            { "Connect ChatGPT or choose Claude or Gemini in the question window, choose a written-answer model, and set written-answer speech or dictation preferences.", "在提问窗口连接 ChatGPT，或选择 Claude 或 Gemini，选择书面回答模型，并设置书面回答朗读或听写偏好。" },  // fix4
+            { "Ctrl+Alt+C does the same.", "Ctrl+Alt+C 作用相同。" },  // fix4
+            { "Ctrl+Alt+F opens it directly.", "Ctrl+Alt+F 直接打开它。" },  // fix4
+            { "Ctrl+Alt+F7 opens this setting directly.", "Ctrl+Alt+F7 直接打开此设置。" },  // fix4
+            { "Ctrl+Alt+J in the question window changes service; Ctrl+Alt+M focuses its model list.", "在提问窗口按 Ctrl+Alt+J 切换服务；按 Ctrl+Alt+M 聚焦模型列表。" },  // fix4
+            { "Ctrl+Alt+J opens the question window and chooses the answer service.", "Ctrl+Alt+J 打开提问窗口并选择回答服务。" },  // fix4
+            { "Ctrl+E opens note selection. Ctrl+D focuses local music description; Tab once from Describe reaches Applied score reading on this page. Left and Right Arrow move through written positions; Ctrl+Page Up and Ctrl+Page Down move by measure. Ctrl+Alt+G opens the editable Score-page list. Ctrl+Enter previews the description and Ctrl+Shift+Enter applies it. From Describe, Shift+Tab reaches Starting position and options; Space opens the measure, beat, staff, rhythm line and default duration controls. Optional ChatGPT starts only with Alt+I.", "Ctrl+E 打开音符选择。Ctrl+D 聚焦本地音乐描述；从“描述”按一次 Tab 到达本页的“已应用乐谱朗读”。左与右方向键在书面位置之间移动；Ctrl+Page Up 与 Ctrl+Page Down 按小节移动。Ctrl+Alt+G 打开可编辑的“乐谱”页列表。Ctrl+Enter 预览描述，Ctrl+Shift+Enter 应用它。从“描述”按 Shift+Tab 到达“起始位置与选项”；按空格键打开小节、拍、谱表、节奏线与默认时值控件。可选的 ChatGPT 只在按 Alt+I 时启动。" },  // fix4
+            { "Ctrl+P pauses or resumes an active mix.", "Ctrl+P 暂停或恢复当前混音。" },  // fix4
+            { "Ctrl+Shift+Down moves to the next beat across all supplied staves.", "Ctrl+Shift+Down 移到下一个拍，跨越所有提供的谱表。" },  // fix4
+            { "Ctrl+Shift+M plays it; Ctrl+P plays the reading part or pauses and resumes an active mix.", "Ctrl+Shift+M 播放它；Ctrl+P 播放读谱声部，或暂停或恢复当前混音。" },  // fix4
+            { "Ctrl+Shift+Up moves to the previous beat across all supplied staves.", "Ctrl+Shift+Up 移到上一个拍，跨越所有提供的谱表。" },  // fix4
+            { "Ctrl+T chooses the part you read.", "Ctrl+T 选择你要读的声部。" },  // fix4
+            { "Default shortcut: Ctrl+P.", "默认快捷键：Ctrl+P。" },  // fix4
+            { "Default shortcut: Ctrl+Shift+M; if customized, use the shortcut shown with this action.", "默认快捷键：Ctrl+Shift+M；若已自定义，用此操作旁显示的快捷键。" },  // fix4
+            { "Enter opens a highlighted Settings group; Reading then selects Pitch-only reading.", "按 Enter 打开高亮的设置分组；在“阅读”里接着选“仅读音高”。" },  // fix4
+            { "Escape cancels the chooser in one step.", "按 Esc 一步取消选择器。" },  // fix4
+            { "F5 focuses the question and F6 reads the answer.", "F5 聚焦提问，F6 读回答。" },  // fix4
+            { "F6 focuses the answer so you can read it with your screen reader or Braille display.", "按 F6 聚焦回答，可用读屏软件或盲文显示器阅读。" },  // fix4
+            { "Help > Find a command is Alt+H, then F, or Ctrl+Alt+P.", "“帮助 > 查找命令”是 Alt+H 然后按 F，或 Ctrl+Alt+P。" },  // fix4
+            { "Help and tutorials remain in English in this preview.", "在此预览版中，帮助与教程仍为英文。" },  // fix4
+            { "If none is found, your place stays the same.", "若未找到，你的位置保持不变。" },  // fix4
+            { "Inferred chord {0} (not printed)", "推断和弦{0}（未印出）" },  // fix4
+            { "Inferred chord: {0}. The tab does not print this name.", "推断和弦：{0}。六线谱未印出此和弦名。" },  // fix4
+            { "Keyboard shortcuts stay available.", "键盘快捷键仍可使用。" },  // fix4
+            { "Match copied chord changes to a timed six-string Guitar Pro score.", "把复制的和弦变化匹配到一份带时序的六弦 Guitar Pro 乐谱。" },  // fix4
+            { "Move one beat across every supplied staff, even while Left and Right follow one selected staff.", "一次移动一拍，跨越每一个提供的谱表，即使左/右方向键只跟随一个选中的谱表。" },  // fix4
+            { "OK saves the mix without playing.", "按“确定”保存混音，不播放。" },  // fix4
+            { "Open a list of next or previous bends, slides, trills, vibrato and dynamics.", "打开下一个或上一个推弦、滑音、颤音、揉弦与力度的列表。" },  // fix4
+            { "Open practice demo is a separate File action.", "打开练习演示是“文件”菜单中单独的操作。" },  // fix4
+            { "Open the same reference file picker as File > Manage reference file > Add reference file.", "打开与“文件 > 管理参考文件 > 添加参考文件”相同的参考文件选择器。" },  // fix4
+            { "Open written questions with ChatGPT, Claude or Gemini, read answers and control their audio.", "打开 ChatGPT、Claude 或 Gemini 的文字提问，阅读回答并控制其音频。" },  // fix4
+            { "Optional ChatGPT conversation. F6 reads its latest question or reply; F5 focuses your reply. Ctrl+D returns to local music description.", "可选的 ChatGPT 对话。F6 读它最新的问题或回复；F5 聚焦你的回复。Ctrl+D 回到本地音乐描述。" },  // fix4
+            { "Play the checked mix immediately.", "立即播放勾选的混音。" },  // fix4
+            { "Play the reading part, or all channels in MIDI.", "播放读谱声部，或播放 MIDI 的全部通道。" },  // fix4
+            { "Possible change to {0} (inferred from notes)", "可能改为{0}（根据音符推断）" },  // fix4
+            { "Possible chord {0} from the score notes, not printed.", "可能和弦{0}，根据乐谱音符推断，未印出。" },  // fix4
+            { "Printed chord names remain beside the numbers.", "印刷和弦名保留在数字旁边。" },  // fix4
+            { "Printed chord {0}", "书面和弦{0}" },  // fix4
+            { "Read the applied score here, or press Ctrl+Alt+Enter for Reader. Ctrl+Alt+G returns to applied notes.", "在这里读已应用的乐谱，或按 Ctrl+Alt+Enter 打开读谱器。Ctrl+Alt+G 回到已应用的音符。" },  // fix4
+            { "Read the current selected answer service status.", "阅读当前所选回答服务的状态。" },  // fix4
+            { "Read the proposed change. Ctrl+Shift+Enter applies it. Tab to Discard proposal and press Space to cancel.", "读出提议的更改。Ctrl+Shift+Enter 应用它。按 Tab 到“丢弃提议”，按空格键取消。" },  // fix4
+            { "Read with text navigation keys in NVDA, JAWS, or another screen reader.", "用 NVDA、JAWS 或其他读屏软件的文本导航键阅读。" },  // fix4
+            { "Reload models for the selected ChatGPT account, Claude API key or Gemini API key in the written-question window.", "在文字提问窗口中，为所选 ChatGPT 帐户、Claude API 密钥或 Gemini API 密钥重新加载模型。" },  // fix4
+            { "Right Arrow on the first-level Settings list opens Help, the next top-level menu.", "在第一级设置列表上按右方向键打开“帮助”，即下一个顶级菜单。" },  // fix4
+            { "Save to enable or disable pedal control.", "保存以启用或禁用踏板控制。" },  // fix4
+            { "Score", "乐谱" },  // fix4
+            { "Search song tabs or notation separately, or import a tab from its web address.", "分开搜索歌曲谱或记谱，或从网址导入谱。" },  // fix4
+            { "Shift+F11 opens the latest reader status message as selectable text.", "Shift+F11 以可选文本打开最新读谱状态消息。" },  // fix4
+            { "SpeakTab searches the selected structured part, wrapping at its end.", "SpeakTab 在所选结构化声部中搜索，到末尾会绕回开头。" },  // fix4
+            { "String {0}, open", "{0}弦空弦" },  // fix4
+            { "Tab reaches All parts, Other parts, Solo highlighted part, Mute highlighted part, Clear all, OK and Cancel; press Space on a named button.", "按 Tab 可到“全部声部”、“其他声部”、“独奏高亮声部”、“静音高亮声部”、“全部清除”、“确定”与“取消”；在具名按钮上按空格。" },  // fix4
+            { "The Open Composer tab appears while a composition is open.", "打开作曲期间会出现“打开作曲”标签页。" },  // fix4
+            { "The in-app repair window has its own model choice.", "应用内修复窗口有自己的模型选择。" },  // fix4
+            { "The new language takes effect next time SpeakTab opens.", "新语言在下次打开 SpeakTab 时生效。" },  // fix4
+            { "This does not attach a reference file.", "这不会附加参考文件。" },  // fix4
+            { "This does not send a question or change the AI teacher.", "这不会发送提问，也不会更改 AI 教师。" },  // fix4
+            { "This is independent of interface language.", "这与界面语言无关。" },  // fix4
+            { "This keeps the selected staff for Left and Right.", "这会为左/右方向键保留选中的谱表。" },  // fix4
+            { "Use Up or Down Arrow to highlight a part and Space to check it.", "用上/下方向键高亮一个声部，用空格勾选它。" },  // fix4
+            { "Use a chosen tonic when the source has no written major key.", "源文件没有书面大调调号时，使用选定的主音。" },  // fix4
+            { "While a checked-parts mix is playing, pause or resume it.", "播放勾选声部混音时，暂停或恢复它。" },  // fix4
+            { "Written questions and score repair with ChatGPT, Claude or Gemini.", "用 ChatGPT、Claude 或 Gemini 进行文字提问与乐谱修复。" },  // fix4
 
         };
     }

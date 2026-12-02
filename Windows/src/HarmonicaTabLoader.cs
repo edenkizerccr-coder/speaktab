@@ -149,7 +149,7 @@ namespace AccessibleGuitarTabReader
                     bool rest = IsRest(symbol);
                     bool playable = TryPitch(symbol, semitones, out pitch, out description);
                     var step = new BeatStep { Bar = bar + 1, Beat = beat + 1, PlaybackQuarter = quarter,
-                        Section = "Harmonica tab", SpokenText = "Measure " + (bar + 1) + ", beat " + (beat + 1) + ": " + description,
+                        Section = "Harmonica tab", SpokenText = String.Format(Loc.T("Measure {0}, beat {1}: "), bar + 1, beat + 1) + description,
                         Detail = "Original symbol: " + symbol + ". " + description + " One inferred practice beat; original timing was not supplied.",
                         WrittenSourceNotes = "Harmonica tab symbol: " + symbol + "." };
                     if (playable)

@@ -21,6 +21,20 @@ namespace AccessibleGuitarTabReader
             public string StringNumber { get { return Inner(Child(Technical,"string")); } }
             public string Describe(bool includeMeasure = true)
             {
+                if (Loc.IsChinese)
+                {
+                    string zhSound = Child(Element,"rest") != null ? "休止" :
+                        FirstNonEmpty(PitchName(Child(Element,"pitch")), "无音高音符");
+                    string zhFingering = StringNumber.Length == 0 ? "" :
+                        "，" + StringNumber + "弦，" + Inner(Child(Technical,"fret")) + "品";
+                    string zhTies = HasTie(Element,"start") ? "，连音向前" : "";
+                    if (HasTie(Element,"stop")) zhTies += "，自前一音连音";
+                    string zhLocation = (includeMeasure ? "第" + Measure + "小节，第" : "第") +
+                        Beat.ToString("0.########",CultureInfo.InvariantCulture) + "拍";
+                    return zhLocation + "。" + zhSound + zhFingering + "，" +
+                        Duration.ToString("0.########",CultureInfo.InvariantCulture) + "拍" + zhTies +
+                        "，第" + Staff + "谱表，第" + Voice + "声部。";
+                }
                 string sound = Child(Element,"rest") != null ? "Rest" :
                     FirstNonEmpty(PitchName(Child(Element,"pitch")), "Unpitched note");
                 string fingering = StringNumber.Length == 0 ? "" :

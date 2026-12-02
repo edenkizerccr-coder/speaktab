@@ -33,6 +33,8 @@ namespace AccessibleGuitarTabReader {
       text=Regex.Replace(text,@"^String (\d+):\s*","S$1 ");
       text=Regex.Replace(text,@"\bfret (\d+)\b","F$1");
       text=Regex.Replace(text,@"(?<=^S\d )open\b","F0");
+      text=Regex.Replace(text,@"^(\d+)弦(\d+)品","S$1 F$2");
+      text=Regex.Replace(text,@"^(\d+)弦空弦","S$1 F0");
       text+=actualWords;
      }
      if(sourceString>=1000)text=Regex.Replace(text,@"^(?:Voice|voice) (\d+):","V$1:");
@@ -41,8 +43,11 @@ namespace AccessibleGuitarTabReader {
     }
    }
    heading=Regex.Replace(firstHeading,@"^Measure (\d+), beat ([0-9.]+)","M$1 B$2");
+   heading=Regex.Replace(heading,@"^第(\d+)小节第([0-9.]+)拍","M$1 B$2");
    heading=Regex.Replace(heading,@"^Measure (\d+)","M$1");
+   heading=Regex.Replace(heading,@"^第(\d+)小节","M$1");
    heading=Regex.Replace(heading,@"^Beat ([0-9.]+)","B$1");
+   heading=Regex.Replace(heading,@"^第([0-9.]+)拍","B$1");
    GroupSharedNoteLength(lines,noteRows,lengths,fretted);
    return heading+".\r\n"+String.Join("\r\n",lines.ToArray());
   }
@@ -98,6 +103,7 @@ namespace AccessibleGuitarTabReader {
     if(measure!=previousMeasure)result.AppendLine().AppendLine("## M"+measure);
     text=Regex.Replace(text,@"^M\d+ (?=B\d)","");
     text=Regex.Replace(text,@"^Measure \d+, beat ","Beat ");
+    text=Regex.Replace(text,@"^第\d+小节(第[0-9.]+拍)","$1");
     result.AppendLine(PracticeExchangeDocument.InlineBeat(text));previousMeasure=measure;
    }
   }

@@ -24,6 +24,7 @@ namespace AccessibleGuitarTabReader {
   private string FullBeatDescription(int index) {
    if(index<0||index>=PositionCount())return String.Empty;
    bool italian=AppLocale.Language=="it-IT";
+   bool chinese=Loc.IsChinese;
    bool concise=conciseReading,compact=compactReading;
    var lines=new List<string>();
    try {
@@ -34,7 +35,7 @@ namespace AccessibleGuitarTabReader {
      if(beatChart!=null && String.IsNullOrEmpty(beatChart.Beats[i].LyricWordContext) &&
         (IsGuitarProPath(currentPath??"") || IsGuitarProPath("score"+savedSourceExtension))){
       string word=GuitarProLyricWords.Infer(beatChart,i);
-      string probable=(italian?"Parola probabile: ":"Likely word: ")+word+".";
+      string probable=(italian?"Parola probabile: ":chinese?"可能词语：":"Likely word: ")+word+(chinese?"。":".");
       if(word!=null && !lines.Contains(probable))lines.Add(probable);
      }
      if(beatChart!=null&&!String.IsNullOrWhiteSpace(beatChart.Beats[i].LyricWordContext))
@@ -56,11 +57,11 @@ namespace AccessibleGuitarTabReader {
    var current=beatChart.Beats[index];double now=current.PlaybackQuarter;
    var through=beatChart.Beats.Take(TimeEnd(index)+1).ToList();
    var pedal=through.LastOrDefault(b=>!String.IsNullOrWhiteSpace(b.PedalState));
-   if(pedal!=null)text.Append(italian?"\r\nPedale corrente: ":"\r\nCurrent pedal: ").Append(italian?ItalianPedalState(ReaderNotation(pedal.PedalState)):ReaderNotation(pedal.PedalState)).Append(".");
+   if(pedal!=null)text.Append(italian?"\r\nPedale corrente: ":chinese?"\r\n当前延音踏板：":"\r\nCurrent pedal: ").Append(italian?ItalianPedalState(ReaderNotation(pedal.PedalState)):chinese?ChinesePedalState(ReaderNotation(pedal.PedalState)):ReaderNotation(pedal.PedalState)).Append(chinese?"。":".");
    var notation=beatChart.Beats.Skip(TimeStart(index)).Take(TimeEnd(index)-TimeStart(index)+1)
-    .Select(b => italian?ItalianNotationContext(ReaderNotation(b.NotationContext),b.CurrentWrittenKeySignature):ReaderNotation(b.NotationContext))
+    .Select(b => italian?ItalianNotationContext(ReaderNotation(b.NotationContext),b.CurrentWrittenKeySignature):chinese?ChineseNotationContext(ReaderNotation(b.NotationContext),b.CurrentWrittenKeySignature):ReaderNotation(b.NotationContext))
     .Where(s=>!String.IsNullOrWhiteSpace(s)).Distinct().ToArray();
-   if(notation.Length>0)text.Append(italian?"\r\nContesto scritto: ":"\r\nWritten context: ").Append(String.Join("; ",notation)).Append(".");
+   if(notation.Length>0)text.Append(italian?"\r\nContesto scritto: ":chinese?"\r\n书面上下文：":"\r\nWritten context: ").Append(String.Join(chinese?"；":"; ",notation)).Append(chinese?"。":".");
    var tuplets=beatChart.Beats.Skip(TimeStart(index)).Take(TimeEnd(index)-TimeStart(index)+1)
     .SelectMany(b=>b.PlaybackNotes.Where(n=>n.TupletActual>0&&n.TupletNormal>0&&n.TupletActual!=n.TupletNormal)
      .Select(n=>n.TupletActual+":"+n.TupletNormal)
@@ -68,10 +69,10 @@ namespace AccessibleGuitarTabReader {
       .Select(r=>r.TupletActual+":"+r.TupletNormal)))
     .Distinct().ToArray();
    foreach(string ratio in tuplets)
-    if(!lines.Any(line=>line.IndexOf(italian?"gruppo irregolare "+ratio:"tuplet "+ratio,StringComparison.OrdinalIgnoreCase)>=0))
-     text.Append(italian?"\r\nGruppo irregolare: ":"\r\nTuplet context: ").Append(ratio).Append(".");
+    if(!lines.Any(line=>line.IndexOf(italian?"gruppo irregolare "+ratio:chinese?"连音组："+ratio:"tuplet "+ratio,StringComparison.OrdinalIgnoreCase)>=0))
+     text.Append(italian?"\r\nGruppo irregolare: ":chinese?"\r\n连音组：":"\r\nTuplet context: ").Append(ratio).Append(chinese?"。":".");
    if(beatChart.TimingIsInferred||now<0) {
-    text.Append(italian?"\r\nLa scansione ritmica non è verificata; non si deducono note o pause prolungate.":"\r\nTiming is unverified; continuing notes and rests are not inferred.");
+    text.Append(italian?"\r\nLa scansione ritmica non è verificata; non si deducono note o pause prolungate.":chinese?"\r\n节奏时值未核实；持续音与休止不作推断。":"\r\nTiming is unverified; continuing notes and rests are not inferred.");
     AppendBeatPerformance(text,index);
     AppendOpeningSourcePatterns(text,index);
     return text.ToString();
@@ -87,13 +88,17 @@ namespace AccessibleGuitarTabReader {
      if(beatChart.Beats.Any(b=>b.PlaybackQuarter>earlier.PlaybackQuarter+0.000001&&b.PlaybackQuarter<=now+0.000001&&b.PlaybackNotes.Any(n=>!n.Tie&&SameContextNote(n,note))))continue;
      string key=note.Midi+"|"+note.SourceStaff+"|"+note.SourceVoice+"|"+note.StringIndex;
      if(!seen.Add(key))continue;
-     string label=note.StringIndex>=0?(italian?"Corda ":"String ")+(note.StringIndex+1)+": ":italian?ItalianContextStaffLabel(note.SourceStaff,note.SourceVoice):StaffNotation.Label(beatChart,current.Bar,note.SourceStaff,note.SourceVoice);
+     string label=note.StringIndex>=0?(italian?"Corda "+(note.StringIndex+1)+": ":chinese?(note.StringIndex+1)+"弦：":"String "+(note.StringIndex+1)+": "):italian?ItalianContextStaffLabel(note.SourceStaff,note.SourceVoice):StaffNotation.Label(beatChart,current.Bar,note.SourceStaff,note.SourceVoice);
      string fingering="";
      if(note.StringIndex>=0&&earlier.Frets!=null&&note.StringIndex<earlier.Frets.Length&&earlier.Frets[note.StringIndex]>=0)
-      fingering=earlier.Frets[note.StringIndex]==0?(italian?", a vuoto":", open"):(italian?", tasto ":", fret ")+earlier.Frets[note.StringIndex];
+      fingering=earlier.Frets[note.StringIndex]==0
+       ?(italian?", a vuoto":chinese?"，空弦":", open")
+       :(italian?", tasto "+earlier.Frets[note.StringIndex]:chinese?"，"+earlier.Frets[note.StringIndex]+"品":", fret "+earlier.Frets[note.StringIndex]);
      bool writtenTie=beatChart.Beats.Skip(TimeStart(index)).Take(TimeEnd(index)-TimeStart(index)+1).Any(b=>b.PlaybackNotes.Any(n=>n.Tie&&SameContextNote(n,note)));
      continuing.Add(italian
       ?label+ItalianMusicReadout.PitchLabel(ReadingPitch(note))+", "+ItalianMusicReadout.Duration(note)+fingering+", tenuta dalla battuta "+earlier.Bar+", durata sonora totale "+ItalianQuarterUnits(duration)+(writtenTie?", con legatura di valore":"")+"."
+      :chinese
+      ?label+ReadingPitch(note,true)+fingering+"，自第"+earlier.Bar+"小节保持，共"+duration.ToString("0.###",CultureInfo.InvariantCulture)+"拍"+(writtenTie?"，连音":"")+"。"
       :label+ReadingPitch(note,true)+fingering+", held from measure "+earlier.Bar+", "+duration.ToString("0.###",CultureInfo.InvariantCulture)+" beats total"+(writtenTie?", tied":"")+".");
     }
     foreach(var rest in earlier.PlaybackRests) {
@@ -101,20 +106,22 @@ namespace AccessibleGuitarTabReader {
      string key="rest|"+rest.SourceStaff+"|"+rest.SourceVoice;
      if(seen.Add(key))continuing.Add(italian
       ?ItalianContextStaffLabel(rest.SourceStaff,rest.SourceVoice)+ItalianMusicReadout.Duration(rest)+" che continua dalla battuta "+earlier.Bar+"; durata totale "+ItalianQuarterUnits(rest.Duration)+"."
+      :chinese
+      ?StaffNotation.ChineseLabel(StaffNotation.Label(beatChart,current.Bar,rest.SourceStaff,rest.SourceVoice))+"书面休止自第"+earlier.Bar+"小节继续；共"+rest.Duration.ToString("0.###",CultureInfo.InvariantCulture)+"拍。"
       :StaffNotation.Label(beatChart,current.Bar,rest.SourceStaff,rest.SourceVoice)+"written rest continuing from measure "+earlier.Bar+"; total "+rest.Duration.ToString("0.###",CultureInfo.InvariantCulture)+" quarter-note beats.");
     }
    }
    if(continuing.Count>0) {
     string heldText=String.Join("\r\n",continuing.ToArray());
-    text.Append(italian?"\r\nAncora in corso in questa posizione:\r\n":"\r\nStill in progress at this position:\r\n")
+    text.Append(italian?"\r\nAncora in corso in questa posizione:\r\n":chinese?"\r\n在此位置仍在继续：\r\n":"\r\nStill in progress at this position:\r\n")
      .Append(italian?heldText:ReaderBeatText(heldText));
    }
    bool currentChord=beatChart.Beats.Skip(TimeStart(index)).Take(TimeEnd(index)-TimeStart(index)+1).Any(b=>!String.IsNullOrWhiteSpace(b.ChordName));
    if(!currentChord) {
     var chord=beatChart.Beats.Take(TimeStart(index)).LastOrDefault(b=>!String.IsNullOrWhiteSpace(b.ChordName));
-    if(chord!=null)text.Append(italian?"\r\nUltimo accordo scritto: ":"\r\nLast written chord: ").Append(chord.ChordName)
+    if(chord!=null)text.Append(italian?"\r\nUltimo accordo scritto: ":chinese?"\r\n上一个书面和弦：":"\r\nLast written chord: ").Append(chord.ChordName)
      .Append(NashvilleForChord(beatChart.Beats.IndexOf(chord),chord.ChordName))
-     .Append(italian?" (battuta ":" (measure ").Append(chord.Bar).Append(").");
+     .Append(chinese?"（第":italian?" (battuta ":" (measure ").Append(chord.Bar).Append(chinese?"小节）。":").");
    }
    AppendBeatPerformance(text,index);
    AppendOpeningSourcePatterns(text,index);
@@ -138,11 +145,14 @@ namespace AccessibleGuitarTabReader {
    if(!String.IsNullOrWhiteSpace(sourcePatternSummary))
     text.Append(AppLocale.Language=="it-IT"
       ?"\r\nSchema scritto nella fonte, mostrato all'inizio: la fonte non assegna questa indicazione al battito o alla parte selezionati.\r\n"
+      :Loc.IsChinese
+      ?"\r\n书面来源模式，显示在开头位置：来源未将此指引指定给所选拍或声部。\r\n"
       :"\r\nWritten source pattern, shown at the opening position: The source has not assigned this guidance to the selected beat or part.\r\n")
      .Append(sourcePatternSummary);
   }
   private void AppendBeatPerformance(StringBuilder text,int index) {
    if(AppLocale.Language=="it-IT"){AppendItalianBeatPerformance(text,index);return;}
+   if(Loc.IsChinese){AppendChineseBeatPerformance(text,index);return;}
    var step=beatChart.Beats[index];
    var performance=new List<string>();
    string existing=text.ToString();
@@ -243,6 +253,88 @@ namespace AccessibleGuitarTabReader {
    foreach(var term in terms)result=Regex.Replace(result,term[0],term[1],RegexOptions.IgnoreCase);
    if(!String.IsNullOrWhiteSpace(keySignature))result=result.Replace(keySignature,ItalianMusicReadout.KeySignature(keySignature));
    return result;
+  }
+  private static string ChinesePedalState(string value) {
+   if(String.Equals(value,"pedal released",StringComparison.OrdinalIgnoreCase))return "踏板已松开";
+   if(String.Equals(value,"sustain pedal held",StringComparison.OrdinalIgnoreCase))return "延音踏板踩下";
+   if(String.Equals(value,"Pedal continuing",StringComparison.OrdinalIgnoreCase))return "踏板继续踩下";
+   var match=Regex.Match(value??String.Empty,@"^Pedal continuing on staff (.+)$",RegexOptions.IgnoreCase);
+   return match.Success?"踏板在第"+match.Groups[1].Value+"谱表上继续踩下":ChineseNotationContext(value);
+  }
+  private static string ChineseKeySignature(string source) {
+   string raw=(source??"").Trim();
+   if(raw.Length==0)return "未注明";
+   if(String.Equals(raw,"no sharps or flats",StringComparison.OrdinalIgnoreCase))return "无升降号";
+   var match=Regex.Match(raw,@"^(?<step>[A-Ga-g])(?<acc> flat| sharp|b|#|♭|♯)? (?<mode>major|minor)$",RegexOptions.IgnoreCase);
+   if(!match.Success)return raw;
+   string pitch=match.Groups["step"].Value.ToUpperInvariant();
+   string acc=match.Groups["acc"].Value.Trim().ToLowerInvariant();
+   if(acc=="flat"||acc=="b"||acc=="♭")pitch+="b";
+   else if(acc=="sharp"||acc=="#"||acc=="♯")pitch+="#";
+   bool minor=match.Groups["mode"].Value.Equals("minor",StringComparison.OrdinalIgnoreCase);
+   return pitch+(minor?"小调":"大调");
+  }
+  private static string ChineseNotationContext(string value,string keySignature=null) {
+   if(String.IsNullOrWhiteSpace(value))return value;
+   string result=value;
+   var terms=new[]{
+    new[]{@"\bContinuing crescendo on staff (\d+)","第$1谱表上的渐强继续"},
+    new[]{@"\bContinuing diminuendo on staff (\d+)","第$1谱表上的渐弱继续"},
+    new[]{@"\bContinuing dynamic on staff (\d+)","第$1谱表上的力度继续"},
+    new[]{@"\bContinuing trill on staff (\d+)","第$1谱表上的颤音继续"},
+    new[]{@"\bkey signature\b","调号"},
+    new[]{@"\blast written dynamic\b","上一个书面力度"},
+    new[]{@"\bprinted octave shift up, size (\d+) on staff (\d+)","书面八度上移，幅度$1，第$2谱表"},
+    new[]{@"\bprinted octave shift down, size (\d+) on staff (\d+)","书面八度下移，幅度$1，第$2谱表"},
+    new[]{@"\bhairpin in progress\b","渐强渐弱记号进行中"},
+    new[]{@"\bStaff (\d+)\b","第$1谱表"},
+    new[]{@"\bstaff (\d+)\b","第$1谱表"},
+    new[]{@"\bvoice (\d+)\b","第$1声部"},
+    new[]{@"\bdynamic\b","力度"},
+    new[]{@"\btrill begins\b","颤音开始"},
+    new[]{@"\btrill ends\b","颤音结束"},
+    new[]{@"\bornament notes are not synthesized\b","装饰音符不合成发声"},
+    new[]{@"\bin progress\b","进行中"},
+    new[]{@"\bbegins\b","开始"},
+    new[]{@"\bends\b","结束"},
+    new[]{@"\binstrument transposition\b","乐器移调"},
+    new[]{@"\binstrument\b","乐器"}
+   };
+   foreach(var term in terms)result=Regex.Replace(result,term[0],term[1],RegexOptions.IgnoreCase);
+   if(!String.IsNullOrWhiteSpace(keySignature))result=result.Replace(keySignature,ChineseKeySignature(keySignature));
+   return result;
+  }
+  private void AppendChineseBeatPerformance(StringBuilder text,int index) {
+   var step=beatChart.Beats[index];var performance=new List<string>();string existing=text.ToString();
+   if(!String.IsNullOrWhiteSpace(step.CurrentWrittenKeySignature)&&existing.IndexOf("调号",StringComparison.OrdinalIgnoreCase)<0)
+    performance.Add("调号："+ChineseKeySignature(step.CurrentWrittenKeySignature)+"。");
+   if(step.WrittenMeterNumerator>0&&step.WrittenMeterDenominator>0) {
+    string meter=step.WrittenMeterNumerator+"/"+step.WrittenMeterDenominator;
+    if(existing.IndexOf("拍号："+meter,StringComparison.OrdinalIgnoreCase)<0)
+     performance.Add("拍号："+meter+"。");
+   }
+   if(!beatChart.TimingIsInferred&&step.PlaybackQuarter>=0) {
+    var tempo=beatChart.PlaybackTempos.Where(t=>t.Bpm>0&&t.Quarter>=0&&t.Quarter<=step.PlaybackQuarter+0.000001)
+     .OrderBy(t=>t.Quarter).LastOrDefault();
+    if(tempo!=null)performance.Add("本位置乐谱速度："+tempo.Bpm.ToString("0.##",CultureInfo.InvariantCulture)+" BPM。");
+   }
+   var measure=beatChart.PlaybackMeasures.FirstOrDefault(m=>m.FirstStep<=index&&index<m.AfterStep);
+   if(measure!=null) {
+    if(measure.RepeatStart)performance.Add("反复从本小节开始。");
+    if(measure.RepeatEnd)performance.Add("反复在本小节后结束。反复段落演奏"+measure.RepeatCount+"遍。");
+    if(measure.EndingPasses.Count>0)performance.Add("替代结尾，适用于第"+String.Join("、",measure.EndingPasses)+"遍。");
+    var form=measure.Form;
+    if(form!=null) {
+     if(form.Segno!=null)performance.Add("本小节有Segno记号。");
+     if(form.Coda!=null)performance.Add("本小节有Coda记号。");
+     if(form.DaCapo)performance.Add("本小节有Da Capo。");
+     if(form.DalSegno!=null)performance.Add("本小节有Dal Segno。");
+     if(form.ToCoda!=null)performance.Add("本小节有To Coda。");
+     if(form.Fine)performance.Add("本小节有Fine。");
+     if(form.Unresolved)performance.Add("书面跳跃需人工判断。");
+    }
+   }
+   if(performance.Count>0)text.Append("\r\n演奏信息：\r\n").Append(String.Join("\r\n",performance));
   }
   private void AppendItalianBeatPerformance(StringBuilder text,int index) {
    var step=beatChart.Beats[index];var performance=new List<string>();string existing=text.ToString();

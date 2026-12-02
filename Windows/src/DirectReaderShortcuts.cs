@@ -8,7 +8,7 @@ using System.Windows.Forms;
 namespace AccessibleGuitarTabReader
 {
     public static class VoiceControlNames {
-        private static readonly Dictionary<string,string> Captions=new Dictionary<string,string>{{"Show or hide chat panel","Open or close ChatGPT window"},{"Silence speech","Temporarily silence ChatGPT speech"},{"Resume speech","Resume ChatGPT speech"},{"Speak answers on/off","Speak ChatGPT answers on/off"},{"Read sheet music PDF","Import PDF or scanned music"},{"Repair score in ChatGPT window",Loc.T("Prepare repair on ChatGPT website")},{"Find classical and instrument scores (Q)...","Find notation (Q)..."},{"Find classical and instrument scores","Find notation"},{"Report a bug / email Eden","Report a bug / email the developer"},{"Free reader microphone on/off","Voice control on/off"},{"Navigation voice commands","Voice control window"},{"Reader microphone settings","Voice control settings"},{"Exact microphone phrases","Voice control phrases"},{"Free reader replies: screen reader only","Voice control feedback: screen reader only"},{"Stop spoken reader reply; keep microphone on","Stop Voice control feedback; keep listening"},{"Open tab","Open music file"},{"Which tab files work?","Supported music files"},{"Remediate current file with AI","Repair current file with AI in app"},{"Remediate another file with AI","Repair another file with AI in app"},{"Ask or fix reading","Ask about or correct reading text"},{"Write or edit a note at this position...","Write or edit a practice reminder..."},{"Remember voice key on/off","Remember AI teacher access key on/off"},{"Voice API key","AI teacher API access key"},{"Use Windows or AI voice","Explain conversation speech routing"},{"Continue listening on/off","Restart ChatGPT dictation after replies"},{"Playback speed","Automatic speed-increase status"},{"Which voice mode? Start, stop and setup help","Voice control, AI teacher and speech help"},};
+        private static readonly Dictionary<string,string> Captions=new Dictionary<string,string>{{"Show or hide chat panel","Open or close ChatGPT window"},{"Silence speech","Temporarily silence ChatGPT speech"},{"Resume speech","Resume ChatGPT speech"},{"Speak answers on/off","Speak ChatGPT answers on/off"},{"Read sheet music PDF","Import PDF or scanned music"},{"Repair score in ChatGPT window","Prepare repair on ChatGPT website"},{"Find classical and instrument scores (Q)...","Find notation (Q)..."},{"Find classical and instrument scores","Find notation"},{"Report a bug / email Eden","Report a bug / email the developer"},{"Free reader microphone on/off","Voice control on/off"},{"Navigation voice commands","Voice control window"},{"Reader microphone settings","Voice control settings"},{"Exact microphone phrases","Voice control phrases"},{"Free reader replies: screen reader only","Voice control feedback: screen reader only"},{"Stop spoken reader reply; keep microphone on","Stop Voice control feedback; keep listening"},{"Open tab","Open music file"},{"Which tab files work?","Supported music files"},{"Remediate current file with AI","Repair current file with AI in app"},{"Remediate another file with AI","Repair another file with AI in app"},{"Ask or fix reading","Ask about or correct reading text"},{"Write or edit a note at this position...","Write or edit a practice reminder..."},{"Remember voice key on/off","Remember AI teacher access key on/off"},{"Voice API key","AI teacher API access key"},{"Use Windows or AI voice","Explain conversation speech routing"},{"Continue listening on/off","Restart ChatGPT dictation after replies"},{"Playback speed","Automatic speed-increase status"},{"Which voice mode? Start, stop and setup help","Voice control, AI teacher and speech help"},};
         private static readonly Dictionary<string,string> CurrentRoutes=new Dictionary<string,string>{
             {"File > Open tab...", "File > Open..."},
             {"File > Read sheet music PDF...", "File > Open... (alternate shortcut)"},
@@ -253,7 +253,7 @@ namespace AccessibleGuitarTabReader
             {"Go to most recent bookmark", Keys.Control | Keys.Shift | Keys.J},
             {"Choose a saved bookmark...", Keys.Alt | Keys.Shift | Keys.K},
             {"Write or edit a note at this position...", Keys.Control | Keys.Shift | Keys.Y},
-            {Loc.T("Concise explanations"), Keys.Alt | Keys.Shift | Keys.Q},
+            {"Concise explanations", Keys.Alt | Keys.Shift | Keys.Q},
             {"Pitch-only reading (7)", Keys.Alt | Keys.Shift | Keys.N},
             {"Skip Beat attributes", Keys.F3},
             {"Compact string-fret pairs (2-0 = string 2 open)", Keys.Alt | Keys.Shift | Keys.F},
@@ -261,7 +261,7 @@ namespace AccessibleGuitarTabReader
             {"Guided tutorials...", Keys.Control | Keys.Shift | Keys.H},
             {"User guide", Keys.Control | Keys.Shift | Keys.U},
             {"Exact microphone phrases", Keys.Control | Keys.Shift | Keys.X},
-            {Loc.T("Open saved reading"), Keys.Alt | Keys.Shift | Keys.O},
+            {"Open saved reading", Keys.Alt | Keys.Shift | Keys.O},
             {"Normal speed (100%)", Keys.Control | Keys.Alt | Keys.Shift | Keys.D5},
             {"Current playback speed", Keys.Control | Keys.Shift | Keys.F11},
             {"Play checked parts (M)", Keys.Control | Keys.Shift | Keys.M},

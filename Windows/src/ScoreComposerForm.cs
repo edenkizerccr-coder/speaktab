@@ -84,7 +84,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
     Button scoreHarmonic, frettedPattern, stringMarkings, lyricAtSelected, copyLyrics;
     readonly TextBox writtenMusic=new TextBox();readonly ComposerAppliedScoreList events=new ComposerAppliedScoreList(),entryApplied=new ComposerAppliedScoreList();readonly TextBox request=new TextBox(),review=new TextBox();readonly ComposerStatusBox status=new ComposerStatusBox();readonly CheckBox showEntryOptions=new CheckBox(),showScoreTools=new CheckBox();
     readonly ComboBox part=new ComboBox(),duration=new ComboBox(),model=new ComboBox(),playPart=new ComboBox(),staff=new ComboBox(),voice=new ComboBox();readonly NumericUpDown measure=new NumericUpDown(),playFrom=new NumericUpDown(),playTo=new NumericUpDown();readonly TextBox beat=new TextBox();
-    readonly Button apply=new Button(),discard=new Button(),local=new Button(),ai=new Button();readonly TabControl tabs=new TabControl();readonly TabPage composerConversationPage=new TabPage("ChatGPT conversation");readonly AudioPlayer audio=new AudioPlayer();readonly ChatGptPlanClient connection;
+    readonly Button apply=new Button(),discard=new Button(),local=new Button(),ai=new Button();readonly TabControl tabs=new TabControl();readonly TabPage composerConversationPage=new TabPage("ChatGPT conversation"){Name="ChatGPT conversation"};readonly AudioPlayer audio=new AudioPlayer();readonly ChatGptPlanClient connection;
     SpeechRecognitionEngine dictation;readonly Button dictate=new Button();CancellationTokenSource pending;string path="",proposalBase="",clarificationContext="";bool dirty,refreshing,playing,closing,entryReaderRequested;int immediateEntryCount;readonly List<ComposerEvent> shown=new List<ComposerEvent>();
     public Func<string,string,CancellationToken,Task<string>> InterpretationOverride;
     internal ComposerEntryDraft EntryDraft; bool candidateUsesEntry,candidateUsesDescription,candidateUsesBraille;
@@ -117,7 +117,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         entryLayout.Controls.Add(entryExample);entryLayout.RowStyles.Clear();entryLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));entryLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));entryLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));entryLayout.RowStyles.Add(new RowStyle(SizeType.Percent,55));entryLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));entryLayout.RowStyles.Add(new RowStyle(SizeType.Percent,45));entryLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));entryLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         var reviewLayout=Column(proposal);review.Multiline=true;review.ReadOnly=true;review.ScrollBars=ScrollBars.Both;review.WordWrap=true;review.Dock=DockStyle.Fill;review.AccessibleName="Exact proposed score changes";reviewLayout.Controls.Add(review);var confirm=Flow();reviewLayout.Controls.Add(confirm);apply.Text="Apply reviewed changes (Ctrl+Shift+Enter)";apply.AutoSize=true;apply.Enabled=false;apply.Click+=delegate{Try(ApplyProposal);};confirm.Controls.Add(apply);discard.Text="Discard proposal";discard.AutoSize=true;discard.Enabled=false;discard.Click+=delegate{ClearProposal("Proposed changes discarded. Your score is unchanged.");};confirm.Controls.Add(discard);Button(confirm,"Hear proposed score",async()=>await PlayAsync(true));reviewLayout.RowStyles.Clear();reviewLayout.RowStyles.Add(new RowStyle(SizeType.Percent,100));reviewLayout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         status.ReadOnly=true;status.Multiline=true;status.ScrollBars=ScrollBars.Vertical;status.Dock=DockStyle.Fill;status.AccessibleName="Composer status";shell.Controls.Add(status,0,2);
-        var writtenTab=new TabPage("Written music text");writtenTab.AccessibleDescription="Read-only applied music. Ctrl+Alt+G returns to the note list; Ctrl+Alt+Enter opens Reader.";tabs.TabPages.Add(writtenTab);writtenMusic.Multiline=true;writtenMusic.ReadOnly=true;writtenMusic.ScrollBars=ScrollBars.Both;writtenMusic.WordWrap=true;writtenMusic.Dock=DockStyle.Fill;writtenMusic.AccessibleName="Notes already added, normal text view, Ctrl+Alt+R";writtenTab.Controls.Add(writtenMusic);
+        var writtenTab=new TabPage("Written music text"){Name="Written music text"};writtenTab.AccessibleDescription="Read-only applied music. Ctrl+Alt+G returns to the note list; Ctrl+Alt+Enter opens Reader.";tabs.TabPages.Add(writtenTab);writtenMusic.Multiline=true;writtenMusic.ReadOnly=true;writtenMusic.ScrollBars=ScrollBars.Both;writtenMusic.WordWrap=true;writtenMusic.Dock=DockStyle.Fill;writtenMusic.AccessibleName="Notes already added, normal text view, Ctrl+Alt+R";writtenTab.Controls.Add(writtenMusic);
         tabs.SelectedIndexChanged+=delegate{if(tabs.SelectedIndex!=1)StopDictation();};FormClosing+=Closing;FormClosed+=delegate{closing=true;Stop();audio.Dispose();if(composerTutorials!=null&&!composerTutorials.IsDisposed)composerTutorials.Close();};part.SelectedIndexChanged+=delegate{if(!refreshing){RefreshEntryStaff();RefreshScoreActions();}};Shown+=delegate{InstallMenus();if(!String.IsNullOrEmpty(path)){if(candidate!=null)review.Focus();else request.Focus();}else if(openedImport){tabs.SelectedIndex=0;events.Focus();}else{tabs.SelectedIndex=1;request.Focus();if(chooseTemplate)Try(NewScore);}};RefreshScore();status.Text=Loc.T("New piano score: 4/4, no sharps or flats, 88 quarter notes per minute, four measures. Use New score to choose parts, time signature and key signature. Ctrl+Shift+T changes time and key in an existing score. Composer commands (Ctrl+K) explains other actions.");
     }
     void RefreshScoreActions(){
@@ -169,7 +169,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
     static FlowLayoutPanel Flow(){return new FlowLayoutPanel{AutoSize=true,Dock=DockStyle.Top,WrapContents=true};}
     static void SetupNumber(NumericUpDown n,int min,int max,int value,string accessible){n.Minimum=min;n.Maximum=max;n.Value=value;n.Width=70;n.AccessibleName=accessible;}
     static TableLayoutPanel Column(Control host){var panel=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=0,Padding=new Padding(5)};panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));host.Controls.Add(panel);return panel;}
-    TabPage Page(string name){var p=new TabPage(name);tabs.TabPages.Add(p);return p;}
+    TabPage Page(string name){var p=new TabPage(name){Name=name};tabs.TabPages.Add(p);return p;}
     Button Button(Control host,string text,Action action){var b=new Button{Text=text,AutoSize=true,AccessibleName=text,Margin=new Padding(3)};b.Click+=delegate{StopDictation();Try(action);};host.Controls.Add(b);return b;}
     void Try(Action action){try{action();}catch(Exception e){status.Text=e.GetBaseException().Message;status.Focus();status.Select(0,0);}}
     ComposerPart SelectedPart(){return score.Parts[Math.Max(0,part.SelectedIndex)];}
@@ -653,20 +653,29 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
     void Stop(){StopDictation();if(pending!=null)pending.Cancel();audio.Stop();playing=false;if(!closing)Loc.SetText(status,"Playback and dictation stopped; any pending interpretation is cancelling.");}
     void Closing(object sender,FormClosingEventArgs e){StopDictation();try{if(!CanLeave()){e.Cancel=true;return;}closing=true;if(pending!=null)pending.Cancel();}catch(Exception ex){e.Cancel=true;status.Text=ex.GetBaseException().Message;}}
     void ReportCurrentPage(){
+        // page = display text (translated when zh-CN); key = English TabPage.Name,
+        // which Loc.ApplyToForm never rewrites, so the branch below still matches
+        // after the tab title is translated (fix4: "Score" -> "乐谱").
         string page=tabs.SelectedTab==null?"Composer":tabs.SelectedTab.Text;
-        string guidance=page=="Score"?"Applied score reading is first in the Tab order. Ctrl+Alt+G focuses it. Left and Right Arrow move through written positions; Up and Down Arrow choose simultaneous notes or staves; Ctrl+Page Up and Ctrl+Page Down move by measure. Enter edits the selected event. Ctrl+G chooses a measure. Ctrl+Shift+T opens Time and key signature. Tab twice from Applied score reading reaches Score tools. Ctrl+E opens note entry.":
-            page=="Enter music"?"Ctrl+E opens note selection. Ctrl+D focuses local music description; Tab once from Describe reaches Applied score reading on this page. Left and Right Arrow move through written positions; Ctrl+Page Up and Ctrl+Page Down move by measure. Ctrl+Alt+G opens the editable Score-page list. Ctrl+Enter previews the description and Ctrl+Shift+Enter applies it. From Describe, Shift+Tab reaches Starting position and options; Space opens the measure, beat, staff, rhythm line and default duration controls. Optional ChatGPT starts only with Alt+I.":
-            page=="Review changes"?"Read the proposed change. Ctrl+Shift+Enter applies it. Tab to Discard proposal and press Space to cancel.":
-            page=="Written music text"?"Read the applied score here, or press Ctrl+Alt+Enter for Reader. Ctrl+Alt+G returns to applied notes.":
-            "Optional ChatGPT conversation. F6 reads its latest question or reply; F5 focuses your reply. Ctrl+D returns to local music description.";
-        status.Focus();status.SelectAll();status.Announce(page+" page. "+guidance+" Ctrl+S saves the project. F11 repeats this help.");
+        string key=tabs.SelectedTab==null?"":(tabs.SelectedTab.Name??"");
+        if(key.Length==0)key=page;
+        string guidance=key=="Score"?Loc.T("Applied score reading is first in the Tab order. Ctrl+Alt+G focuses it. Left and Right Arrow move through written positions; Up and Down Arrow choose simultaneous notes or staves; Ctrl+Page Up and Ctrl+Page Down move by measure. Enter edits the selected event. Ctrl+G chooses a measure. Ctrl+Shift+T opens Time and key signature. Tab twice from Applied score reading reaches Score tools. Ctrl+E opens note entry."):
+            key=="Enter music"?Loc.T("Ctrl+E opens note selection. Ctrl+D focuses local music description; Tab once from Describe reaches Applied score reading on this page. Left and Right Arrow move through written positions; Ctrl+Page Up and Ctrl+Page Down move by measure. Ctrl+Alt+G opens the editable Score-page list. Ctrl+Enter previews the description and Ctrl+Shift+Enter applies it. From Describe, Shift+Tab reaches Starting position and options; Space opens the measure, beat, staff, rhythm line and default duration controls. Optional ChatGPT starts only with Alt+I."):
+            key=="Review changes"?Loc.T("Read the proposed change. Ctrl+Shift+Enter applies it. Tab to Discard proposal and press Space to cancel."):
+            key=="Written music text"?Loc.T("Read the applied score here, or press Ctrl+Alt+Enter for Reader. Ctrl+Alt+G returns to applied notes."):
+            Loc.T("Optional ChatGPT conversation. F6 reads its latest question or reply; F5 focuses your reply. Ctrl+D returns to local music description.");
+        status.Focus();status.SelectAll();status.Announce(page+Loc.T(" page. ")+guidance+Loc.T(" Ctrl+S saves the project. F11 repeats this help."));
     }
     void ReturnFromPageReport(){
-        string page=tabs.SelectedTab==null?"":tabs.SelectedTab.Text;
-        if(page=="Score")events.Focus();
-        else if(page=="Review changes")review.Focus();
-        else if(page=="Written music text")writtenMusic.Focus();
-        else if(page=="ChatGPT conversation"&&composerReply.Visible)composerReply.Focus();
+        // Compare TabPage.Name (English, never translated), not Text: after the
+        // fix4 tab-title translation Text is Chinese and the old comparison
+        // would have missed every branch and always fallen through to request.
+        string key=tabs.SelectedTab==null?"":(tabs.SelectedTab.Name??"");
+        if(key.Length==0&&tabs.SelectedTab!=null)key=tabs.SelectedTab.Text;
+        if(key=="Score")events.Focus();
+        else if(key=="Review changes")review.Focus();
+        else if(key=="Written music text")writtenMusic.Focus();
+        else if(key=="ChatGPT conversation"&&composerReply.Visible)composerReply.Focus();
         else request.Focus();
     }
     protected override bool ProcessCmdKey(ref Message msg,Keys key){

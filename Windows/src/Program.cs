@@ -443,7 +443,7 @@ namespace AccessibleGuitarTabReader
             Loc.SetAccessibleDescription(detailBox, "Full details of the selected beat. F1 explains the reading styles.");
             detailBox.AccessibleRole = AccessibleRole.Text;
             detailBox.Enter += OnExplanationEntered;
-            detailBox.AccessibleDescription += " Read with text navigation keys in NVDA, JAWS, or another screen reader.";
+            detailBox.AccessibleDescription += " " + Loc.T("Read with text navigation keys in NVDA, JAWS, or another screen reader.");
             detailBox.TabIndex = 8;
             layout.Controls.Add(detailBox, 0, 8);
 
@@ -662,7 +662,7 @@ namespace AccessibleGuitarTabReader
             file.DropDownItems.Add(NewMenuItem("&Save reading...", Keys.Control | Keys.S, OnExportClick));
             file.DropDownItems.Add(NewMenuItem("Open sa&ved reading", Keys.None, OnOpenSavedClick));
             var showSaved = NewMenuItem("Show saved reading in folder", Keys.None, OnShowSavedFolderClick);
-            var copySaved = NewMenuItem(Loc.T("Copy saved reading path"), Keys.None, OnCopySavedPathClick);
+            var copySaved = NewMenuItem("Copy saved reading path", Keys.None, OnCopySavedPathClick);
             file.DropDownItems.Add(NewMenuItem("Review repair notes (&K)...", Keys.None, delegate { ShowRepairNotesDialog(); }));
             file.DropDownItems.Add(new ToolStripSeparator());
             file.DropDownItems.Add(NewMenuItem("Ex&it", Keys.Alt | Keys.F4, delegate { Close(); }));
@@ -673,7 +673,7 @@ namespace AccessibleGuitarTabReader
             navigate.DropDownItems.Add(NewMenuItem("&Tuning", Keys.Control | Keys.D4, delegate { FocusCurrentTuning(); }));
             navigate.DropDownItems.Add(NewMenuItem("Reader status",Keys.None,delegate{ShowReaderStatus();}));
             navigate.DropDownItems.Add(NewMenuItem("Saved text file path", Keys.Control | Keys.D5, delegate { FocusSavedFilePath(); }));
-            var markings=new ToolStripMenuItem(Loc.T("Find musical markings"));
+            var markings=new ToolStripMenuItem("Find musical markings");
             foreach(string kind in new[]{"Bends","Slides","Trills","Vibrato","Dynamics"}) {
                 var section=new ToolStripMenuItem(kind);
                 string selectedKind=kind;
@@ -2004,9 +2004,9 @@ namespace AccessibleGuitarTabReader
             string inference = String.IsNullOrEmpty(chord) && !String.IsNullOrEmpty(candidate) && !alreadySaid
                 ? (beatChart == null
                     ? (candidate.IndexOf(" or ", StringComparison.OrdinalIgnoreCase) >= 0
-                        ? " Chord candidates from notes: " + candidate + ". The tab does not name one. "
-                        : " Inferred chord: " + candidate + ". The tab does not print this name. ")
-                    : " Possible chord " + candidate + " from the score notes, not printed. ") : "";
+                        ? " " + String.Format(Loc.T("Chord candidates from notes: {0}. The tab does not name one."), candidate) + " "
+                        : " " + String.Format(Loc.T("Inferred chord: {0}. The tab does not print this name."), candidate) + " ")
+                    : " " + String.Format(Loc.T("Possible chord {0} from the score notes, not printed."), candidate) + " ") : "";
             string shape = beatChart==null||StaffNotation.DisplayInstrument(beatChart)=="Guitar" ? MusicReadingHelp.EasierShape(String.IsNullOrEmpty(chord) ? candidate : chord, openMidiNotes) : String.Empty;
             return inference + (shape.Length > 0 ? " " + shape : "");
         }
@@ -2077,7 +2077,11 @@ namespace AccessibleGuitarTabReader
             {
                 voiceStringIndex=command=="first string"?0:command=="last string"?5:Math.Max(0,Math.Min(5,voiceStringIndex+(command=="next string"?1:-1)));
                 int[] frets=beatChart!=null?beatChart.Beats[selected].Frets:document.Events[selected].Frets;
-                string result="String "+(voiceStringIndex+1)+": "+(frets[voiceStringIndex]<0?"no pitched note is supplied at this position.":MusicReadingHelp.Note(openMidiNotes[voiceStringIndex]+frets[voiceStringIndex])+", "+(frets[voiceStringIndex]==0?"open.":"fret "+frets[voiceStringIndex]+"."));detailBox.Text=result;return result;
+                string result=frets[voiceStringIndex]<0
+                    ?String.Format(Loc.T("String {0}: no pitched note is supplied at this position."),voiceStringIndex+1)
+                    :frets[voiceStringIndex]==0
+                    ?String.Format(Loc.T("String {0}: {1}, open."),voiceStringIndex+1,MusicReadingHelp.Note(openMidiNotes[voiceStringIndex]+frets[voiceStringIndex]))
+                    :String.Format(Loc.T("String {0}: {1}, fret {2}."),voiceStringIndex+1,MusicReadingHelp.Note(openMidiNotes[voiceStringIndex]+frets[voiceStringIndex]),frets[voiceStringIndex]);detailBox.Text=result;return result;
             }
             int target=-1;
             if(command=="start over" || command=="first measure")target=NavigationStart(0);
@@ -2088,7 +2092,7 @@ namespace AccessibleGuitarTabReader
             else if(command.StartsWith("go to measure ") || command.StartsWith("go to bar ") || command.StartsWith("measure ") || command.StartsWith("bar "))
             { int number=VoiceNavigationForm.MeasureNumber(command);foreach(var choice in measureChoices)if(choice.Number==number){target=choice.PositionIndexes[0];break;}if(target<0)return "Measure "+number+" is not present in this reading."; }
             else if(command=="next chord" || command=="previous chord")
-            { int direction=command=="next chord"?1:-1;target=FindChordChange(selected,direction);if(target<0)return direction>0?"No later written or inferred chord change.":"No earlier written or inferred chord change."; }
+            { int direction=command=="next chord"?1:-1;target=FindChordChange(selected,direction);if(target<0)return direction>0?Loc.T("No later written or inferred chord change."):Loc.T("No earlier written or inferred chord change."); }
             else if(command=="next section" || command=="previous section")
             { if(beatChart==null)return "This tab has no named sections.";int direction=command=="next section"?1:-1;string current=beatChart.Beats[selected].Section;for(int i=selected+direction;i>=0&&i<beatChart.Beats.Count;i+=direction)if(beatChart.Beats[i].Section.Length>0&&beatChart.Beats[i].Section!=current){target=i;while(target>0&&beatChart.Beats[target-1].Section==beatChart.Beats[target].Section)target--;break;}if(target<0)return "No further named section in that direction."; }
             else if(command.StartsWith("go to "))
@@ -3142,7 +3146,7 @@ namespace AccessibleGuitarTabReader
             int target = FindChordChange(SelectedGlobalIndex(), direction);
             if (target >= 0) { GoToGlobalPosition(target, true); return; }
             FocusScore();
-            string boundary = direction > 0 ? "No later written or inferred chord change." : "No earlier written or inferred chord change.";
+            string boundary = direction > 0 ? Loc.T("No later written or inferred chord change.") : Loc.T("No earlier written or inferred chord change.");
             statusBox.Text = boundary;
             MessageBox.Show(this, boundary, Loc.T("Chord changes"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }

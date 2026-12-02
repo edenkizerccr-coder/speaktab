@@ -835,9 +835,8 @@ namespace AccessibleGuitarTabReader
                         events.Add("Time signature: " + position.Meter);
                         previousSpokenMeter = position.Meter;
                     }
-                    step.SpokenText = "Bar " + bar + ", beat " +
-                        beatNumber.ToString("0.##", CultureInfo.InvariantCulture) +
-                        ": " + String.Join(". ", events.ToArray()) + ".";
+                    step.SpokenText = String.Format(Loc.T("Bar {0}, beat {1}: "), bar, beatNumber.ToString("0.##", CultureInfo.InvariantCulture)) +
+                        String.Join(". ", events.ToArray()) + ".";
                     step.Detail = step.SpokenText;
                     foreach (string grace in position.NotationCues)
                         if (grace.StartsWith("Written grace note ", StringComparison.Ordinal))

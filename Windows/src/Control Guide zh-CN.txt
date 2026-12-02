@@ -1405,15 +1405,15 @@ Composer|Describe music to add or change
 描述不对时编辑它再预览。保存未完成的文本不会解读或应用它。
 
 @@ENTRY 108
-Composer|Preview direct entry
-预览直接输入
-检查“描述要添加或改动的音乐”里的文字，在本地构建一个提议的编辑。该按钮不播放音乐，也不把它加入乐谱。
+Composer|Preview described music
+预览描述的音乐
+检查“描述要添加或更改的音乐”里的文字，在本地构建一个提议的编辑。该按钮不播放音乐，也不把它加入乐谱。
 @@USE
-读声部与输入默认值，输入请求的音符，再激活此按钮或按 Ctrl+Enter。
+读声部与输入默认值，输入描述，再按 Ctrl+Enter，或按空格键激活此按钮。
 @@CHOICES
 一个完整短语示例是 measure 1 beat 1 right hand C4 half note。它的简写是 m1 b1 RH C4 hn。小写 b 是拍；大写 B1 是 1 八度的 B 音。
 @@RESULT
-检查成功打开“检查改动”，显示确切提议的音符与位置。出错时你已应用的乐谱保持不变。
+检查成功打开“审核更改”，显示确切提议的音符与位置。出错时你已应用的乐谱保持不变。
 @@RECOVERY
 纠正措辞或使用选择器表单。“放弃提议”放弃一次成功的预览。“应用检查过的改动”是另外的应用操作。
 
@@ -1578,17 +1578,17 @@ Composer|Save project
 取消保存对话框继续编辑。导出 MusicXML 是另外的操作，导出包含已应用音乐的 XML 乐谱。
 
 @@ENTRY 121
-Composer|Save project as
-工程另存为
-把作曲与未完成的工作以另一个工程名或保存到另一个文件夹。
+Composer|Save as...
+另存为…
+保存第二个可编辑工程，或把已应用的音乐导出成另一种文件类型。
 @@USE
-激活“工程另存为”，选择文件夹与新文件名，再在正常文件对话框里确认“保存”。
+选择作曲器“文件 > 另存为…”(Alt+F，再按 X)。在“保存类型”里选择“可编辑的 SpeakTab 工程 (.speaktabscore)”、“MusicXML 乐谱 (.musicxml)”、“Guitar Pro 乐谱 (.gp)”或“MIDI 播放 (.mid)”。选择文件夹与文件名，再按“保存”。
 @@CHOICES
-新的 .speaktabscore 文件包括已应用的乐谱与未完成的工作区。用它保存一个编曲的不同版本。
+只有 .speaktabscore 选择保留未完成的工作，并成为当前可编辑的工程。MusicXML、Guitar Pro 与 MIDI 导出已应用的音乐，不改变可编辑工程的路径。Guitar Pro 还会写一个 MusicXML 主文件。
 @@RESULT
-作曲器继续使用新命名的工程。之前保存的文件仍可用。
+所选文件已写入。读状态，了解导出差异或失败。
 @@RECOVERY
-取消文件对话框，保留现有工程路径。不要覆盖你仍需要的文件。
+取消文件对话框，保留现有工程。在导出之前，完成你想导出的待定音符。
 
 @@ENTRY 122
 Composer|Open...
@@ -1656,6 +1656,19 @@ Composer|Guided tutorials
 按 Esc 关闭教程，回到作曲工作。打开帮助不做任何音乐改动。
 
 @@ENTRY 127
+Composer|Time and key signature
+拍号与调号
+打开乐谱的拍号与调号，不打开其他乐谱工具。
+@@USE
+在作曲器的任何位置按 Ctrl+Shift+T，或在“乐谱”页上选择“拍号与调号”。设置“拍号：每小节拍数”、“拍号：拍单位”与“调号”。按 Tab 到“预览更改”，按空格键；读提议，再按 Ctrl+Shift+Enter 应用。
+@@CHOICES
+4/4 选 4 拍、拍单位 4。调的选择写明书面升号或降号，以及对应的大调与小调。
+@@RESULT
+新的拍号与调应用到乐谱，除非某一小节有自己的后续更改。现有音符保持它们的小节与拍位置。预览会写明任何小节专属的覆盖。
+@@RECOVERY
+“取消”或“放弃提议”保持乐谱不变。如果现有音符不再适合，用旧拍号，或先纠正那些音符。
+
+@@ENTRY 128
 Composer|Interpret with ChatGPT
 用 ChatGPT 解读
 通过你保存的 ChatGPT 连接发送描述与当前创作的乐谱，请求提议的音乐或编辑。
@@ -1668,7 +1681,7 @@ Composer|Interpret with ChatGPT
 @@RECOVERY
 用“停止”取消待处理的请求。已更改或已取消的请求不能应用迟到的回应。联网服务的使用可能产生费用。
 
-@@ENTRY 128
+@@ENTRY 129
 Composer|Load available models
 加载可用模型
 获取或选择可选作曲解读可用的回答模型。这不选择乐器音色。
@@ -1681,7 +1694,7 @@ Composer|Load available models
 @@RECOVERY
 如果不想发联网请求，离开列表，使用直接输入或选择器。
 
-@@ENTRY 129
+@@ENTRY 130
 Composer|Start or stop local dictation
 开始或停止本地听写
 开始或停止本地 Windows 识别，把你说的话写进描述框。
@@ -1694,7 +1707,7 @@ Composer|Start or stop local dictation
 @@RECOVERY
 停止保留这些词。打字纠正错误，或语音识别不可用时使用选择器。
 
-@@ENTRY 130
+@@ENTRY 131
 Composer|Exact proposed score changes
 确切的提议乐谱改动
 显示等待你决定的临时音乐改动。用这段文字检查预览实际提议了什么。
@@ -1707,7 +1720,7 @@ Composer|Exact proposed score changes
 @@RECOVERY
 如需纠正音符或描述再预览。保存工程可以保留待处理的检查而不应用。MusicXML 导出只包括已应用的音乐。
 
-@@ENTRY 131
+@@ENTRY 132
 Composer|Composer status
 作曲器状态
 报告上一次作曲操作、验证问题或正在运行的活动。它是对状态的说明，不是音乐指令字段。
@@ -1720,7 +1733,7 @@ Composer|Composer status
 @@RECOVERY
 纠正指定的问题再试一次。对想离开的阶段使用“取消”、“放弃”或“撤销”。
 
-@@ENTRY 132
+@@ENTRY 133
 Fields|Title
 标题
 给作曲或乐器声线命名，以便以后识别。
@@ -1733,20 +1746,20 @@ Fields|Title
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 133
-Fields|Beats in each measure
-每小节拍数
-这两个字段一起设置书面拍号，也叫拍号。
-@@USE
-作为可选示例，选择 4 拍、拍单位 4。使用你的曲子需要的书面拍号；示例用 4/4。
-@@CHOICES
-4/4 里，每小节数 1、2、3、4，四分音符持续一拍。6/8 里有六个八分音符拍位置，所以四分音符持续两个位置。
-@@RESULT
-选择“预览改动”检查这些选择。预览成功会关闭本对话框，打开“检查改动”。读或听该提议，再选择“应用检查过的改动”，把它加入作曲。预览不保存文件。
-@@RECOVERY
-在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
-
 @@ENTRY 134
+Fields|Time signature: beats per measure
+拍号：每小节拍数
+这是书面拍号的上方与下方数字。
+@@USE
+在“新建乐谱”里，在“声部”之后选择上方数字与拍单位。4/4 选 4 与 4；6/8 选 6 与 8。在已有乐谱里，Ctrl+Shift+T 直接打开这些字段与“调号”。
+@@CHOICES
+4/4 里，每小节数四个四分音符拍。6/8 里，每小节数六个八分音符位置。
+@@RESULT
+新建乐谱在创建乐谱时使用这些选择。对于已有乐谱，按 Tab 到“预览更改”，按空格键，再读“审核更改”，按 Ctrl+Shift+Enter 应用。
+@@RECOVERY
+“取消”保持已有乐谱不变。如果新拍号放不下现有音符，保留旧拍号，或先编辑冲突的音符再试。
+
+@@ENTRY 135
 Fields|Key signature
 调号
 选择书面调号：一段音乐显示的升号或降号。
@@ -1759,7 +1772,7 @@ Fields|Key signature
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 135
+@@ENTRY 136
 Fields|Quarter notes per minute
 每分钟四分音符数
 设置作曲播放的拍速，即音乐数拍的速度。
@@ -1772,7 +1785,7 @@ Fields|Quarter notes per minute
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 136
+@@ENTRY 137
 Fields|Number of measures
 小节数
 设置作曲以小节（也叫拍子）计的总长度。
@@ -1785,7 +1798,7 @@ Fields|Number of measures
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 137
+@@ENTRY 138
 Fields|Part
 声部
 选择该提议事件或操作适用的乐器声部。
@@ -1798,7 +1811,7 @@ Fields|Part
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 138
+@@ENTRY 139
 Fields|Measure where the next note begins
 下一音符开始的小节
 选择哪一小节接收该音符的开始。
@@ -1811,7 +1824,7 @@ Fields|Measure where the next note begins
 @@RECOVERY
 如果错了，在按 Enter 前改数字。输入音符后自动前进可以改动它。
 
-@@ENTRY 139
+@@ENTRY 140
 Fields|Beat where the next note begins
 下一音符开始的拍
 选择所选小节的哪一拍接收该音符的开始。
@@ -1824,7 +1837,7 @@ Fields|Beat where the next note begins
 @@RECOVERY
 在按 Enter 前纠正位置。同一行里已占用此时段的音符必须编辑、并入一个和弦，或放到另一条打算用的节奏行。
 
-@@ENTRY 140
+@@ENTRY 141
 Fields|Staff
 谱表
 选择该音符或乐段的书面谱表。
@@ -1837,7 +1850,7 @@ Fields|Staff
 @@RECOVERY
 应用前，“放弃提议”保持工作乐谱不变。应用后，撤销撤销该改动。在选择窗口中，“关闭输入”保留未完成的音符；Ctrl+E 恢复它们。保存工程保留未完成的输入以便以后重新打开。
 
-@@ENTRY 141
+@@ENTRY 142
 Fields|Rhythm line — normally 1
 节奏行——通常为 1
 在一个谱表上分开重叠的节奏。
@@ -1850,7 +1863,7 @@ Fields|Rhythm line — normally 1
 @@RECOVERY
 不需要另一节奏时保持 1。应用前检查谱表与行。
 
-@@ENTRY 142
+@@ENTRY 143
 Fields|Duration — how long the note or rest lasts
 时值——音符或休止符持续多久
 选择输入的音符、和弦或休止符持续多久。
@@ -1863,7 +1876,20 @@ Fields|Duration — how long the note or rest lasts
 @@RECOVERY
 在输入前选择另一个时值，或删除最后输入的音符重新正确输入。
 
-@@ENTRY 143
+@@ENTRY 144
+Fields|Piano note or chord
+钢琴音符或和弦
+输入一个钢琴音符，或几个同时发声的音符。
+@@USE
+按 Ctrl+E 打开“输入音符”。输入一个带八度的音符，例如 C4 或 F#4。要输入和弦，输入用空格分开的音高，例如 C4 E4 G4。按 Shift+Tab 到达“时值”；为这个事件选择书面时值。按一次 Enter。
+@@CHOICES
+钢琴从 C4 往上用高音谱表，C4 以下用低音谱表。从这个字段按两次 Tab 到“显示更多音符选项”，再按空格键设置“谱表覆盖”。跨越两个范围的和弦需要那个选择。
+@@RESULT
+整个和弦一次加入，位置按所选时值前进，这个字段清空并重新获得焦点。它的无障碍描述会报下一个小节、拍与时值。
+@@RECOVERY
+如果和弦错了，按 Tab 到“删除最后输入的音符”，按空格键。之后每个旋律音符分开输入。
+
+@@ENTRY 145
 Fields|Tuplet actual notes
 连音组实际音符数
 只在请求连音组时设置连音组比例。
@@ -1876,7 +1902,7 @@ Fields|Tuplet actual notes
 @@RECOVERY
 普通音符取消勾选“使用连音组”。关闭时不需要填比例字段。
 
-@@ENTRY 144
+@@ENTRY 146
 Fields|This is a rest
 这是休止符
 让该事件成为一段静默，而不是演奏的音符。
@@ -1889,7 +1915,7 @@ Fields|This is a rest
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 145
+@@ENTRY 147
 Fields|Chord notes — optional; all play together
 和弦音——可选；全部同时演奏
 收集一个和弦的音高，而不是旋律。
@@ -1902,7 +1928,7 @@ Fields|Chord notes — optional; all play together
 @@RECOVERY
 在按 Enter 前删除不需要的音高行。输入连续的旋律音符时，把和弦框留空，逐个输入每个音符。
 
-@@ENTRY 146
+@@ENTRY 148
 Fields|Pitch letter
 音高字母
 选择要加入该事件的音名：C、D、E、F、G、A 或 B。
@@ -1915,7 +1941,7 @@ Fields|Pitch letter
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 147
+@@ENTRY 149
 Fields|Pitch accidental
 音高变音记号
 选择所选音符是自然音、升音、降音、重升音还是重降音。
@@ -1928,7 +1954,7 @@ Fields|Pitch accidental
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 148
+@@ENTRY 150
 Fields|Pitch octave
 音高八度
 选择所选音高字母听起来多高或多低。
@@ -1941,7 +1967,7 @@ Fields|Pitch octave
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 149
+@@ENTRY 151
 Fields|Add this pitch to chord
 把该音高加入和弦
 把所选音高加入在当前位置构建的和弦。
@@ -1954,7 +1980,7 @@ Fields|Add this pitch to chord
 @@RECOVERY
 从和弦框里删除写错的行。不要两次加入同一个音高。
 
-@@ENTRY 150
+@@ENTRY 152
 Fields|Chosen guitar string
 所选吉他弦
 选择一个明确的吉他或尤克里里弦与品，加入该事件。
@@ -1967,7 +1993,7 @@ Fields|Chosen guitar string
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 151
+@@ENTRY 153
 Fields|Add chosen guitar string and fret to notes sounding together
 把所选吉他弦与品加入同时发声的音符
 把所选吉他或尤克里里弦与品加入这一个音符或和弦事件。
@@ -1980,7 +2006,7 @@ Fields|Add chosen guitar string and fret to notes sounding together
 @@RECOVERY
 在预览前编辑音高列表或取消。已应用的指法用“编辑所选事件”改动。
 
-@@ENTRY 152
+@@ENTRY 154
 Fields|Chord symbol — optional, such as C or Am
 和弦符号——可选，如 C 或 Am
 在该位置的音乐上方写一个和弦名。
@@ -1993,7 +2019,7 @@ Fields|Chord symbol — optional, such as C or Am
 @@RECOVERY
 在按 Enter 前清除或纠正标签。已应用的符号用“编辑所选事件”改动。
 
-@@ENTRY 153
+@@ENTRY 155
 Fields|Dynamic
 力度
 选择该事件的书面响度标记。
@@ -2006,7 +2032,7 @@ mp 与 mf 指中弱与中强。pp 与 ff 更弱与更强。本地预览近似这
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 154
+@@ENTRY 156
 Fields|Articulation
 演奏法
 选择该音符如何起音或保持的书面指示。
@@ -2019,7 +2045,7 @@ Fields|Articulation
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 155
+@@ENTRY 157
 Fields|Guitar stroke
 吉他扫弦
 给提供的弦添加支持的书面吉他扫弦方向或掌闷近似。
@@ -2032,7 +2058,7 @@ Fields|Guitar stroke
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 156
+@@ENTRY 158
 Fields|Written direction or note
 书面指示或注释
 保留附在该事件上的一段文字音乐指示。
@@ -2045,7 +2071,7 @@ Fields|Written direction or note
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 157
+@@ENTRY 159
 Fields|Instrument
 乐器
 选择作曲声部支持的乐器类型。
@@ -2058,7 +2084,7 @@ Fields|Instrument
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 158
+@@ENTRY 160
 Fields|Upper or single staff clef
 上谱表或单谱表谱号
 选择该声部上谱表或单谱表使用的书面谱号。
@@ -2071,7 +2097,7 @@ Fields|Upper or single staff clef
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 159
+@@ENTRY 161
 Fields|Write fretted instrument as tablature
 把拨弦乐器写成六线谱
 为吉他或尤克里里声部选择六线谱记谱，而不是标准五线谱记谱。
@@ -2084,7 +2110,7 @@ Fields|Write fretted instrument as tablature
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 160
+@@ENTRY 162
 Fields|Fretted instrument capo
 拨弦乐器变调夹
 设置吉他或尤克里里声部明确的变调夹与空弦调弦。
@@ -2097,7 +2123,7 @@ Fields|Fretted instrument capo
 @@RECOVERY
 在设置或编辑对话框中，“取消”放弃未确认的改动。在“输入音符”中，“关闭输入”保留未完成的音符，Ctrl+E 恢复它们。“放弃提议”保持已应用的乐谱不变；应用后撤销恢复之前的乐谱。
 
-@@ENTRY 161
+@@ENTRY 163
 Fields|Preview change
 预览改动
 打开提议音符或设置的检查。
@@ -2110,7 +2136,33 @@ Fields|Preview change
 @@RECOVERY
 应用前，“放弃提议”保持工作乐谱不变。应用后，撤销撤销该改动。在选择窗口中，“关闭输入”保留未完成的音符；Ctrl+E 恢复它们。保存工程保留未完成的输入以便以后重新打开。
 
-@@ENTRY 162
+@@ENTRY 164
+Fields|Review before adding to score
+添加到乐谱前审核
+选择在所选音符改变乐谱之前，是否对它们做可选审核。
+@@USE
+在“输入音符”里，按 Tab 到“添加到乐谱前审核”，在输入这组音符之前按空格键勾选它。再对每个音符用音高控件按 Enter，或在“把音符加入乐谱 (Enter)”上按空格。准备好时按 Tab 到“预览更改”，按空格键；Ctrl+Shift+Enter 应用一个有效的提议。
+@@CHOICES
+不勾选是默认：普通音符直接加入，不用“预览更改”。重新打开的、带有待定音符的已保存草稿自动使用审核模式，那些音符就不会意外应用。
+@@RESULT
+“本窗口已输入的音符”把排队的音符标为“待定”，直到审核并应用。
+@@RECOVERY
+这组审核过的音符完成之后，清除这个复选框，后面的音符直接输入。“放弃提议”保持已应用的乐谱不变。
+
+@@ENTRY 165
+Fields|Read and play applied score in SpeakTab
+在 SpeakTab 中读乐谱并播放
+为已应用到乐谱的音乐打开普通读谱器。
+@@USE
+在“输入音符”里，按 Tab 到“在 SpeakTab 中读乐谱并播放”，按空格键。在读谱器里，Ctrl+2 聚焦“音符与和弦”，左与右方向键在位置之间移动，Ctrl+Page Up 与 Ctrl+Page Down 按小节移动，按 Tab 读“拍属性”，Ctrl+P 播放。
+@@CHOICES
+这个按钮关闭“输入音符”，打开已应用音乐的读谱器副本。待定音符在完成或审核应用之前不包括在内。
+@@RESULT
+读谱器导航与播放可用，不用另外做“预览更改”。
+@@RECOVERY
+按 Alt+F4 关闭读谱器，回到作曲器；按 Ctrl+E 恢复音符输入。
+
+@@ENTRY 166
 Reader|Notes and chords
 音符与和弦
 主读谱器的音乐位置列表。用它了解所选声部当前时刻写了什么。
@@ -2123,7 +2175,7 @@ Reader|Notes and chords
 @@RECOVERY
 在其他读谱控件之后，Ctrl+2 回到这里。Ctrl+Home 回到第一个可用的音符组；Ctrl+G 跳到提供的小节。
 
-@@ENTRY 163
+@@ENTRY 167
 Reader|Music source or score summary
 音乐来源或乐谱摘要
 显示保留的来源文字或导入乐谱的信息。用它把无障碍读谱与提供的内容对照。
@@ -2136,7 +2188,7 @@ Reader|Music source or score summary
 @@RECOVERY
 用 Ctrl+2 回到乐谱。识别或 AI 恢复不确定时保留原始内容。
 
-@@ENTRY 164
+@@ENTRY 168
 Reader|Beat attributes
 拍属性
 以文字收集所选读谱位置的详情，供你按自己的节奏检查。
@@ -2149,7 +2201,7 @@ Reader|Beat attributes
 @@RECOVERY
 按 Ctrl+2 聚焦音符，再用左/右移到另一个音乐位置。Ctrl+3 改用当前读谱样式。缺失的详情不能靠按 Tab 重建。对于可疑的打击乐拍号或击法，按 Ctrl+Shift+I 打开“乐谱信息”，按 Ctrl+1 查看保留的来源文字，再对照原始内容。
 
-@@ENTRY 165
+@@ENTRY 169
 Reader|Measure selector
 小节选择器
 选择要在读谱器里检查的提供来源小节。这是导航，不是给作曲加小节。
@@ -2162,7 +2214,7 @@ Reader|Measure selector
 @@RECOVERY
 选择另一小节，或按 Ctrl+2 回到乐谱。作曲器的“乐谱设置”是改动新曲子长度的另外控件。
 
-@@ENTRY 166
+@@ENTRY 170
 Reader|Reader status
 读谱器状态
 报告上一次读谱操作的结果或一个重要问题。
@@ -2175,7 +2227,7 @@ Reader|Reader status
 @@RECOVERY
 Ctrl+2 回到乐谱。纠正报告的问题，或保留原始内容，选择另一条支持的路径。
 
-@@ENTRY 167
+@@ENTRY 171
 Tutorials|Using tutorials
 使用教程
 说明如何使用教程窗口。
@@ -2188,7 +2240,7 @@ Tutorials|Using tutorials
 @@RECOVERY
 按 Esc 或选择“确定”回到教程。
 
-@@ENTRY 168
+@@ENTRY 172
 Tutorials|Tutorial topics
 教程主题
 列出学习任务。选择一个显示它的第一步，不改动你的音乐。
@@ -2201,7 +2253,7 @@ Tutorials|Tutorial topics
 @@RECOVERY
 选择另一个主题，或按 Esc 关闭教程，回到你的工作。
 
-@@ENTRY 169
+@@ENTRY 173
 Tutorials|Braille music reading lessons
 盲文音乐读谱课程
 直接从“引导教程”打开 22 课书面盲文音乐课程。
@@ -2214,7 +2266,7 @@ Tutorials|Braille music reading lessons
 @@RECOVERY
 关闭读谱课程，回到“引导教程”。
 
-@@ENTRY 170
+@@ENTRY 174
 Tutorials|Braille music checked exercises
 盲文音乐带检查练习
 直接从“引导教程”打开 23 个交互式盲文音乐练习。
@@ -2227,7 +2279,7 @@ Tutorials|Braille music checked exercises
 @@RECOVERY
 关闭练习，回到“引导教程”。
 
-@@ENTRY 171
+@@ENTRY 175
 Tutorials|Tutorial steps
 教程步骤
 显示所选课程与步骤的说明。它是只读参考文字，不是输入音乐的地方。
@@ -2240,7 +2292,7 @@ Tutorials|Tutorial steps
 @@RECOVERY
 “上一步”重复前一个说明。Esc 关闭参考窗口。
 
-@@ENTRY 172
+@@ENTRY 176
 Tutorials|Next step
 下一步
 在当前教程任务内向前或向后移动。
@@ -2253,7 +2305,7 @@ Tutorials|Next step
 @@RECOVERY
 用“上一步”回去。想换主题时使用“下一课”或主题列表。
 
-@@ENTRY 173
+@@ENTRY 177
 Tutorials|Show whole lesson
 显示整课
 在一节一节指导与完整课程文字之间切换。
@@ -2266,7 +2318,7 @@ Tutorials|Show whole lesson
 @@RECOVERY
 取消勾选回到当前步骤。关闭教程不改动你的音乐。
 
-@@ENTRY 174
+@@ENTRY 178
 Tutorials|Read displayed text with local Windows voice
 用本地 Windows 语音朗读显示的文字
 用本地 Windows 语音朗读本参考窗口当前显示的文字。
@@ -2279,7 +2331,7 @@ Tutorials|Read displayed text with local Windows voice
 @@RECOVERY
 使用“停止音频”。音频结束后书面说明仍可用。
 
-@@ENTRY 175
+@@ENTRY 179
 Tutorials|Next tutorial
 下一教程
 选择下一个或上一个教程主题，从它的第一步开始。
@@ -2292,7 +2344,7 @@ Tutorials|Next tutorial
 @@RECOVERY
 选择上一课，或直接从列表里选择一个主题。
 
-@@ENTRY 176
+@@ENTRY 180
 Fields|Next note position
 下一音符位置
 报告下一个输入的音符将从哪里开始。
@@ -2305,7 +2357,7 @@ Fields|Next note position
 @@RECOVERY
 如果打算用另一个位置，改动“小节”、“拍”、“谱表”或“声部”。
 
-@@ENTRY 177
+@@ENTRY 181
 Fields|Advance after entering each note or chord
 输入每个音符或和弦后前进
 控制输入一个音符是否移到下一个位置。
@@ -2318,20 +2370,20 @@ Fields|Advance after entering each note or chord
 @@RECOVERY
 再次勾选恢复自动前进。一行里的分开音符不能重叠；使用一个和弦或打算用的另一行。
 
-@@ENTRY 178
-Fields|Add note and continue (Enter)
-添加音符并继续（Enter）
-在该输入窗口里记录所选音符、和弦或休止符。
+@@ENTRY 182
+Fields|Add note to score (Enter)
+把音符加入乐谱 (Enter)
+默认直接把所选的普通音符、和弦或休止符加入乐谱。
 @@USE
-选择音高控件后，按 Enter，或激活这个按钮。选择下一个音高，重复。
+按 Ctrl+E 打开“输入音符”。钢琴：在“钢琴音符或和弦”里输入 C4 或 C4 E4 G4，选择“时值”，按一次 Enter。也可以按 Tab 到“把音符加入乐谱 (Enter)”，按空格键。其他声部用它们可见的音高、音色或品格控件。
 @@CHOICES
-Tab 只在控件间移动。一次检查前可以输入好几小节。
+勾选“前进”时，每个直接事件按所选时值移到下一个拍或小节。如果勾选了“添加到乐谱前审核”，音符等待“预览更改”与 Ctrl+Shift+Enter。链接的连音线或连音组可以等完整了再一起加入。
 @@RESULT
-输入的音符列表增长，位置消息获得焦点。已应用的乐谱在检查与应用之前保持不变。
+“本窗口已输入的音符”把直接音符标为“已入谱”，把未完成或已审核的音符标为“待定”。钢琴输入在 Enter 之后清空音符字段，并重新聚焦它。
 @@RECOVERY
-“删除最后输入的音符”纠正最后一次输入。Ctrl+S 保存未完成的工作。
+“删除最后输入的音符”撤销最新的直接音符或完整组，或删除最新的待定音符。Ctrl+S 保存已应用的音乐与未完成的工作。
 
-@@ENTRY 179
+@@ENTRY 183
 Fields|Remove last entered note
 删除最后输入的音符
 从该输入窗口删除最近输入的音符。
@@ -2344,7 +2396,7 @@ Fields|Remove last entered note
 @@RECOVERY
 作曲器里的撤销是针对已应用改动的另外操作。
 
-@@ENTRY 180
+@@ENTRY 184
 Fields|Save project including unfinished entry
 保存工程（含未完成的输入）
 把未完成的音符输入会话与工程一起保存。
@@ -2357,7 +2409,7 @@ Fields|Save project including unfinished entry
 @@RECOVERY
 取消文件对话框，不保存继续编辑。导出 MusicXML 之前先检查并应用，如果那些音符应导出。
 
-@@ENTRY 181
+@@ENTRY 185
 Fields|Close entry — keep unfinished notes
 关闭输入——保留未完成的音符
 回到作曲器，同时保留未完成的选择输入。
@@ -2370,7 +2422,7 @@ Ctrl+E 恢复该输入。保存工程把它保留到以后的会话。
 @@RECOVERY
 重新打开输入纠正它，或准备好时检查它。
 
-@@ENTRY 182
+@@ENTRY 186
 Fields|Show additional note options
 显示更多音符选项
 显示更复杂记谱需要的选项。
@@ -2383,7 +2435,7 @@ Fields|Show additional note options
 @@RECOVERY
 音乐不需要时，把打算用的选项保持在普通值。
 
-@@ENTRY 183
+@@ENTRY 187
 Fields|Use a tuplet, such as a triplet
 使用连音组，如三连音
 打开或关闭可选的连音组时值。
@@ -2396,7 +2448,7 @@ Fields|Use a tuplet, such as a triplet
 @@RECOVERY
 取消勾选回到普通音符值。
 
-@@ENTRY 184
+@@ENTRY 188
 Fields|Choose notes by
 按什么选择音符
 选择 Enter 为单个音符使用哪种选择器。
@@ -2409,20 +2461,20 @@ Fields|Choose notes by
 @@RECOVERY
 输入吉他音符前检查方法。吉他与尤克里里支持弦与品输入。
 
-@@ENTRY 185
-Fields|Notes entered in this window — waiting for review
-本窗口已输入的音符——等待检查
-列出应用到乐谱之前正在输入的一组。
+@@ENTRY 189
+Fields|Notes entered in this window
+本窗口已输入的音符
+列出本次输入的音符与它们当前的状态。
 @@USE
-在这里读音符与它们的位置。“预览改动”打开整组供检查。
+读每个音符与位置。“已入谱”表示已经应用；“待定”表示一个未完成的链接组，或被“添加到乐谱前审核”留住的音符。
 @@CHOICES
-列表可以包括好几小节与声部。它与已应用的乐谱列表不同。
+列表可以包括好几小节与声部。普通直接加入不需要“预览更改”或“应用”。
 @@RESULT
-“应用检查过的改动”把检查过的一组加入乐谱。
+“在 SpeakTab 中读乐谱并播放”为“已入谱”的音符打开普通读谱器导航。一个待定组在完成或应用之前不包括在内。
 @@RECOVERY
-“关闭输入”保留该组；保存工程把它保留到以后。
+“删除最后输入的音符”纠正最新的输入。Ctrl+S 保留已应用的音乐与待定音符。
 
-@@ENTRY 186
+@@ENTRY 190
 Fields|How to enter notes
 如何输入音符
 解释附近的音乐控件。
@@ -2435,7 +2487,7 @@ Fields|How to enter notes
 @@RECOVERY
 单个字段的 F1 提供它更具体的说明。
 
-@@ENTRY 187
+@@ENTRY 191
 Fields|Notes in selected note or chord
 所选音符或和弦中的音符
 列出正在编辑的音符或和弦里已有的音高。
