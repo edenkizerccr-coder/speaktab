@@ -133,7 +133,7 @@ namespace AccessibleGuitarTabReader
             reason = String.Empty;
             if (String.IsNullOrEmpty(path))
             {
-                reason = "No Guitar Pro file path was provided.";
+                reason = Loc.T("No Guitar Pro file path was provided.");
                 return false;
             }
             try
@@ -141,12 +141,12 @@ namespace AccessibleGuitarTabReader
                 FileInfo info = new FileInfo(path);
                 if (!info.Exists)
                 {
-                    reason = "The Guitar Pro file does not exist.";
+                    reason = Loc.T("The Guitar Pro file does not exist.");
                     return false;
                 }
                 if (info.Length > MaxFileBytes)
                 {
-                    reason = "The Guitar Pro file exceeds the 25 MB import limit.";
+                    reason = Loc.T("The Guitar Pro file exceeds the 25 MB import limit.");
                     return false;
                 }
                 if (!TryParse(File.ReadAllBytes(path), out song, out reason))
@@ -157,7 +157,7 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception exception)
             {
-                reason = "Could not open the Guitar Pro file: " + exception.Message;
+                reason = String.Format(Loc.T("Could not open the Guitar Pro file: {0}"), exception.Message);
                 return false;
             }
         }
@@ -169,12 +169,12 @@ namespace AccessibleGuitarTabReader
             reason = String.Empty;
             if (data == null || data.Length == 0)
             {
-                reason = "The Guitar Pro file is empty.";
+                reason = Loc.T("The Guitar Pro file is empty.");
                 return false;
             }
             if (data.Length > MaxFileBytes)
             {
-                reason = "The Guitar Pro file exceeds the 25 MB import limit.";
+                reason = Loc.T("The Guitar Pro file exceeds the 25 MB import limit.");
                 return false;
             }
 
@@ -183,12 +183,12 @@ namespace AccessibleGuitarTabReader
                 Score score = ScoreLoader.LoadScoreFromBytes(new Uint8Array(data), null);
                 if (score == null || score.Tracks == null || score.Tracks.Count == 0)
                 {
-                    reason = "The file contains no instrument tracks.";
+                    reason = Loc.T("The file contains no instrument tracks.");
                     return false;
                 }
                 if (score.Tracks.Count > MaxTracks || score.MasterBars.Count > MaxMeasures)
                 {
-                    reason = "The score exceeds the 64-track or 5,000-measure import limit.";
+                    reason = Loc.T("The score exceeds the 64-track or 5,000-measure import limit.");
                     return false;
                 }
 
@@ -315,18 +315,16 @@ namespace AccessibleGuitarTabReader
 
                 if (result.Tracks.Count == 0)
                 {
-                    reason = "The file contains no readable instrument staves.";
+                    reason = Loc.T("The file contains no readable instrument staves.");
                     return false;
                 }
                 song = result;
-                reason = "Loaded " + result.Tracks.Count + " tracks and " +
-                         result.MeasureCount + " measures from " +
-                         result.Format + ".";
+                reason = String.Format(Loc.T("Loaded {0} tracks and {1} measures from {2}."), result.Tracks.Count, result.MeasureCount, result.Format);
                 return true;
             }
             catch (Exception exception)
             {
-                reason = "Could not read the Guitar Pro score: " + exception.Message;
+                reason = String.Format(Loc.T("Could not read the Guitar Pro score: {0}"), exception.Message);
                 return false;
             }
         }
@@ -370,7 +368,7 @@ namespace AccessibleGuitarTabReader
             reason = String.Empty;
             if (song == null)
             {
-                reason = "No parsed Guitar Pro score was provided.";
+                reason = Loc.T("No parsed Guitar Pro score was provided.");
                 return false;
             }
 
@@ -422,7 +420,7 @@ namespace AccessibleGuitarTabReader
             }
             if (track == null || !track.Measures.Any(m => m.Beats.Count > 0))
             {
-                reason = "The selected instrument part has no supplied score events.";
+                reason = Loc.T("The selected instrument part has no supplied score events.");
                 return false;
             }
 
@@ -497,8 +495,7 @@ namespace AccessibleGuitarTabReader
                         String.IsNullOrWhiteSpace(gpBeat.Text) && gpBeat.Notation.Length==0) continue;
                     if (result.Beats.Count >= MaxDisplayedBeats)
                     {
-                        reason = "The selected track exceeds the 10,000-item " +
-                                 "beat-list limit.";
+                        reason = Loc.T("The selected track exceeds the 10,000-item beat-list limit.");
                         return false;
                     }
                     BeatStep step = new BeatStep();
@@ -590,13 +587,12 @@ namespace AccessibleGuitarTabReader
             result.SourceText = source.ToString();
             if (result.Beats.Count == 0)
             {
-                reason = "The selected instrument part has no score events.";
+                reason = Loc.T("The selected instrument part has no score events.");
                 return false;
             }
             NormalizeVocalChart(result);
             chart = result;
-            reason = "Loaded " + result.Beats.Count + " score beats from " +
-                     track.Name + ".";
+            reason = String.Format(Loc.T("Loaded {0} score beats from {1}."), result.Beats.Count, track.Name);
             return true;
         }
 
@@ -609,7 +605,7 @@ namespace AccessibleGuitarTabReader
             bool lyrics=chart.Beats.Any(b=>!String.IsNullOrWhiteSpace(b.LyricCue));
             summary.AppendLine(lyrics?"Supplied lyric syllables are retained at their source positions.":"No lyric syllables were supplied for this part in the decoded score. Vocal notes remain readable.");
             foreach(var beat in chart.Beats){beat.Frets=new[]{-1,-1,-1,-1,-1,-1};beat.LyricIsVocal=true;foreach(var note in beat.PlaybackNotes){note.StringIndex=-1;note.SourceInstrumentName="Voice";}
-                double vocalBeat=beat.Beat;if(beat.Bar>=1&&beat.Bar<=chart.PlaybackMeasures.Count)vocalBeat=1+(beat.PlaybackQuarter-chart.PlaybackMeasures[beat.Bar-1].StartQuarter)*Math.Max(1,beat.WrittenMeterDenominator)/4.0;beat.SpokenText="Measure "+beat.Bar+", beat "+vocalBeat.ToString("0.###",CultureInfo.InvariantCulture)+": "+(beat.PlaybackNotes.Count==0?"Rest":String.Join(" plus ",beat.PlaybackNotes.Select(n=>MusicReadingHelp.Note(n.Midi)+", "+StaffNotation.WrittenDuration(n))))+".";
+                double vocalBeat=beat.Beat;if(beat.Bar>=1&&beat.Bar<=chart.PlaybackMeasures.Count)vocalBeat=1+(beat.PlaybackQuarter-chart.PlaybackMeasures[beat.Bar-1].StartQuarter)*Math.Max(1,beat.WrittenMeterDenominator)/4.0;beat.SpokenText="Measure "+beat.Bar+", beat "+vocalBeat.ToString("0.###",CultureInfo.InvariantCulture)+": "+(beat.PlaybackNotes.Count==0?"Rest.":String.Join(" plus ",beat.PlaybackNotes.Select(n=>MusicReadingHelp.Note(n.Midi)+", "+StaffNotation.WrittenDuration(n)))+".");
                 beat.Detail=beat.SpokenText+(String.IsNullOrWhiteSpace(beat.LyricCue)?"":" Lyrics: "+beat.LyricCue)+" "+beat.WrittenSourceNotes;summary.AppendLine(beat.Detail);
             }chart.SourceText=summary.ToString();
         }

@@ -43,7 +43,7 @@ namespace AccessibleGuitarTabReader
             {
                 if (!(ex is IOException || ex is InvalidDataException ||
                     ex is UnauthorizedAccessException || ex is OverflowException)) throw;
-                error = "Could not read the MIDI file. " + ex.Message;
+                error = String.Format(Loc.T("Could not read the MIDI file. {0}"), ex.Message);
                 return false;
             }
         }
@@ -62,20 +62,20 @@ namespace AccessibleGuitarTabReader
         private static BeatChart[] ReadParts(Stream stream, string title, int? selectedPart, CancellationToken token)
         {
             if (stream.Length > 25 * 1024 * 1024)
-                throw new InvalidDataException("The MIDI file exceeds 25 MB.");
+                throw new InvalidDataException(Loc.T("The MIDI file exceeds 25 MB."));
             using (var reader = new BinaryReader(stream, Encoding.UTF8, true))
             {
                 if (Encoding.ASCII.GetString(reader.ReadBytes(4)) != "MThd")
-                    throw new InvalidDataException("Expected a Standard MIDI File header.");
+                    throw new InvalidDataException(Loc.T("Expected a Standard MIDI File header."));
                 long headerLength = BigEndian(reader, 4);
                 if (headerLength < 6 || headerLength > stream.Length - stream.Position)
-                    throw new InvalidDataException("The MIDI header is incomplete.");
+                    throw new InvalidDataException(Loc.T("The MIDI header is incomplete."));
                 long afterHeader = stream.Position + headerLength;
                 int format = (int)BigEndian(reader, 2);
                 int tracks = (int)BigEndian(reader, 2);
                 int division = (int)BigEndian(reader, 2);
                 if (format > 1 || tracks == 0 || (format == 0 && tracks != 1) || division == 0 || division >= 32768)
-                    throw new InvalidDataException("Open a format 0 or 1 MIDI file with ticks-per-quarter timing.");
+                    throw new InvalidDataException(Loc.T("Open a format 0 or 1 MIDI file with ticks-per-quarter timing."));
                 stream.Position = afterHeader;
 
                 var messages = new List<Message>();
@@ -89,7 +89,7 @@ namespace AccessibleGuitarTabReader
                     string tag = Encoding.ASCII.GetString(reader.ReadBytes(4));
                     long size = BigEndian(reader, 4);
                     if (size > stream.Length - stream.Position)
-                        throw new InvalidDataException("A MIDI track is truncated.");
+                        throw new InvalidDataException(Loc.T("A MIDI track is truncated."));
                     long end = stream.Position + size;
                     if (tag == "MTrk")
                     {
@@ -99,7 +99,7 @@ namespace AccessibleGuitarTabReader
                     stream.Position = end;
                 }
                 var notes = PairNotes(messages, lastTick);
-                if (notes.Count == 0) throw new InvalidDataException("The MIDI file contains no playable notes.");
+                if (notes.Count == 0) throw new InvalidDataException(Loc.T("The MIDI file contains no playable notes."));
                 var channels = notes.GroupBy(note => note.Channel).OrderBy(channel => channel.Key).ToArray();
                 string[] instruments = channels.Select(channel => ChannelInstrument(channel)).ToArray();
                 var names = new List<string> { "All MIDI channels" };
@@ -107,7 +107,7 @@ namespace AccessibleGuitarTabReader
                     for (int channel = 0; channel < channels.Length; channel++)
                         names.Add(instruments[channel] + ", channel " + (channels[channel].Key + 1));
                 if (selectedPart.HasValue && (selectedPart.Value < 0 || selectedPart.Value >= names.Count))
-                    throw new InvalidDataException("The MIDI channel list changed. Reopen the file to choose a part.");
+                    throw new InvalidDataException(Loc.T("The MIDI channel list changed. Reopen the file to choose a part."));
                 double scoreEnd = (double)notes.Max(note => note.End) / division;
                 var parts = selectedPart.HasValue ? new[] { selectedPart.Value } : Enumerable.Range(0, names.Count).ToArray();
                 return parts.Select(part =>
@@ -139,7 +139,7 @@ namespace AccessibleGuitarTabReader
                 {
                     first = status;
                     status = running;
-                    if (status == 0) throw new InvalidDataException("Missing MIDI running status.");
+                    if (status == 0) throw new InvalidDataException(Loc.T("Missing MIDI running status."));
                 }
                 if (status == 255 || status == 240 || status == 247)
                 {
@@ -147,7 +147,7 @@ namespace AccessibleGuitarTabReader
                     int type = status == 255 ? Take(reader, end) : -1;
                     int size = Variable(reader, end);
                     long next = reader.BaseStream.Position + size;
-                    if (next > end) throw new InvalidDataException("A MIDI event exceeds its track.");
+                    if (next > end) throw new InvalidDataException(Loc.T("A MIDI event exceeds its track."));
                     if (type == 0x51 && size == 3)
                     {
                         int tempo = (int)BigEndian(reader, 3);
@@ -169,17 +169,17 @@ namespace AccessibleGuitarTabReader
                     if (type == 0x2f) break;
                     continue;
                 }
-                if (status < 128 || status >= 240) throw new InvalidDataException("Unsupported MIDI message.");
+                if (status < 128 || status >= 240) throw new InvalidDataException(Loc.T("Unsupported MIDI message."));
                 running = status;
                 int command = status & 240;
                 int a = first >= 0 ? first : Take(reader, end);
                 int b = command == 192 || command == 208 ? 0 : Take(reader, end);
-                if (a >= 128 || b >= 128) throw new InvalidDataException("Invalid MIDI channel data.");
+                if (a >= 128 || b >= 128) throw new InvalidDataException(Loc.T("Invalid MIDI channel data."));
                 if (command == 128 || command == 144 || command == 192 ||
                     (command == 176 && (a == 64 || a == 120 || a == 123)))
                     messages.Add(new Message { Tick = tick, Status = status, A = a, B = b });
                 if (messages.Count + tempos.Count + meters.Count + keys.Count > MaximumEvents)
-                    throw new InvalidDataException("The MIDI file contains too many events.");
+                    throw new InvalidDataException(Loc.T("The MIDI file contains too many events."));
             }
             return tick;
         }
@@ -300,8 +300,10 @@ namespace AccessibleGuitarTabReader
                         });
                 string names = String.Join(", ", step.PlaybackNotes.Select(note =>
                     note.IsPercussion ? "Percussion " + note.Midi : ScoreComposer.PitchName(note.Midi).Replace("#", " sharp ")));
-                step.SpokenText = "Measure " + bar + ", beat " + at.ToString("0.###", CultureInfo.InvariantCulture) +
-                    ". " + (names.Length == 0 ? "Rest." : names + ".");
+                // Stored reading text stays in the canonical English form;
+                // the reading display localizes it at composition time.
+                step.SpokenText = "Measure " + bar + ", beat " + at.ToString("0.###", CultureInfo.InvariantCulture) + ". " +
+                    (names.Length == 0 ? "Rest." : names + ".");
                 step.Detail = step.SpokenText;
                 chart.Beats.Add(step);
             }
@@ -316,7 +318,7 @@ namespace AccessibleGuitarTabReader
 
         private static int Take(BinaryReader reader, long end)
         {
-            if (reader.BaseStream.Position >= end) throw new InvalidDataException("A MIDI event is truncated.");
+            if (reader.BaseStream.Position >= end) throw new InvalidDataException(Loc.T("A MIDI event is truncated."));
             return reader.ReadByte();
         }
         private static long BigEndian(BinaryReader reader, int size)
@@ -334,7 +336,7 @@ namespace AccessibleGuitarTabReader
                 value = (value << 7) | (b & 127);
                 if (b < 128) return value;
             }
-            throw new InvalidDataException("A MIDI variable-length value exceeds four bytes.");
+            throw new InvalidDataException(Loc.T("A MIDI variable-length value exceeds four bytes."));
         }
     }
 }

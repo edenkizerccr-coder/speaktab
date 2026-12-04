@@ -162,7 +162,7 @@ namespace AccessibleGuitarTabReader
                 text.AppendLine("Title: "+chart.Title+". Part: "+chart.SelectedPartName+". Recovered positions: "+chart.Beats.Count+".");
                 text.AppendLine("Importer open-string MIDI settings, high to low: "+String.Join(",",chart.OpenMidiNotes??new int[0])+". These are importer settings, not independent confirmation of tuning/capo.");
                 text.AppendLine("Timing: "+(chart.TimingIsInferred?"inferred for practice; exact song rhythm unverified.":"depends on the supplied score/import; verify repeats and note durations."));
-                if(chart.PdfTotalPages>0)text.AppendLine("PDF page coverage: "+chart.PdfReadPages+" of "+chart.PdfTotalPages+". Recovered pages do not prove every note is correct.");
+                if(chart.PdfTotalPages>0)text.AppendLine("PDF page coverage: "+chart.PdfReadPages+Loc.T(" of ")+chart.PdfTotalPages+". Recovered pages do not prove every note is correct.");
                 if(!String.IsNullOrWhiteSpace(chart.ImportNotice))text.AppendLine("Importer notice: "+chart.ImportNotice);
             }
             else if(tab!=null)

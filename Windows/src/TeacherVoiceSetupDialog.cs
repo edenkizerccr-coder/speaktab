@@ -43,13 +43,13 @@ namespace AccessibleGuitarTabReader
             var choiceRow = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, WrapContents = true };
             choiceRow.Controls.Add(new Label { Text = "AI voice:", AutoSize = true });
             voice = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 120,
-                AccessibleName = "AI teacher voice" };
+                AccessibleName = "AI teacher voice", Tag = "LocNoTranslate" };
             voice.Items.AddRange(new object[] { "marin", "cedar", "coral", "sage", "nova", "ash" });
             voice.SelectedIndex = Math.Max(0, voice.Items.IndexOf(preferences == null ? "marin" : preferences.Voice));
             choiceRow.Controls.Add(voice);
             choiceRow.Controls.Add(new Label { Text = "Teacher microphone:", AutoSize = true });
             microphone = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 220,
-                AccessibleName = "AI teacher microphone" };
+                AccessibleName = "AI teacher microphone", Tag = "LocNoTranslate" };
             microphone.Items.Add("Windows default microphone");
             try { foreach (string name in LiveVoiceAudio.Microphones()) microphone.Items.Add(name); }
             catch { }
@@ -58,7 +58,7 @@ namespace AccessibleGuitarTabReader
             choiceRow.Controls.Add(microphone);
             choiceRow.Controls.Add(new Label { Text = "Speech speed:", AutoSize = true });
             speed = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 95,
-                AccessibleName = "AI teacher speech speed" };
+                AccessibleName = "AI teacher speech speed", Tag = "LocNoTranslate" };
             speed.Items.AddRange(new object[] { "1.0x", "1.25x", "1.5x", "1.75x", "2.0x" });
             speed.SelectedIndex = Math.Max(0, Math.Min(speed.Items.Count - 1,
                 preferences == null ? 1 : preferences.Speed));
@@ -73,7 +73,7 @@ namespace AccessibleGuitarTabReader
             save = new Button { Text = "Save", AutoSize = true };
             save.Click += delegate {
                 if (remember.Checked && KeyText.Length == 0) {
-                    status.Text = "Enter the AI teacher key, or uncheck Remember before saving.";
+                    status.Text = Loc.T("Enter the AI teacher key, or uncheck Remember before saving.");
                     key.Focus(); return;
                 }
                 DialogResult = DialogResult.OK;
@@ -91,6 +91,9 @@ namespace AccessibleGuitarTabReader
                 else if (focusTarget == "microphone") microphone.Focus();
                 else key.Focus();
             };
+            // Voice/microphone/speed items are programmatic keys (see the
+            // LocNoTranslate tags above); only labels and buttons translate.
+            Loc.ApplyToForm(this);
         }
 
         protected override bool ProcessCmdKey(ref Message message, Keys keyData)

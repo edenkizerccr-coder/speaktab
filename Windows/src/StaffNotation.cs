@@ -60,6 +60,84 @@ public static string WrittenDuration(ScoreRest rest){
  string name=!String.IsNullOrWhiteSpace(rest.WrittenDurationName)?rest.WrittenDurationName:NumericDuration(rest.Duration);
  return name.StartsWith("measured length:",StringComparison.OrdinalIgnoreCase)?"rest, "+name:name;
 }
+// Display-layer Chinese for written durations. The stored English value is
+// never changed: loaders, saved readings and the Italian readout all parse
+// the English form, so translate only the string handed to the reader.
+public static string ChineseDuration(string english){
+ if(String.IsNullOrWhiteSpace(english))return english;
+ string text=english.Trim();
+ if(String.Equals(text,"grace note",StringComparison.OrdinalIgnoreCase))return "装饰音";
+ if(String.Equals(text,"duration not supplied",StringComparison.OrdinalIgnoreCase))return "未提供时值";
+ var measured=System.Text.RegularExpressions.Regex.Match(text,@"^(?:rest, )?measured length:\s*(?<n>\d+(?:\.\d+)?)\s*quarter-note beats?$",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+ if(measured.Success)return (text.StartsWith("rest,",StringComparison.OrdinalIgnoreCase)?"休止，":"")+"实测长度："+measured.Groups["n"].Value+"拍";
+ return ChineseDurationPhrase(text);
+}
+public static string ChineseKeySignatureText(string source){
+ string raw=(source??"").Trim();
+ if(raw.Length==0)return "未注明";
+ if(String.Equals(raw,"no sharps or flats",StringComparison.OrdinalIgnoreCase))return "无升降号";
+ var match=System.Text.RegularExpressions.Regex.Match(raw,@"^(?<step>[A-Ga-g])(?<acc> flat| sharp|b|#|♭|♯)? (?<mode>major|minor)$",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+ if(!match.Success)return raw;
+ string pitch=match.Groups["step"].Value.ToUpperInvariant();
+ string acc=match.Groups["acc"].Value.Trim().ToLowerInvariant();
+ if(acc=="flat"||acc=="b"||acc=="♭")pitch+="b";
+ else if(acc=="sharp"||acc=="#"||acc=="♯")pitch+="#";
+ bool minor=match.Groups["mode"].Value.Equals("minor",StringComparison.OrdinalIgnoreCase);
+ return pitch+(minor?"小调":"大调");
+}
+public static string ChineseDurationPhrase(string text){
+ if(String.IsNullOrWhiteSpace(text))return text;
+ string result=text;
+ result=System.Text.RegularExpressions.Regex.Replace(result,@"measured length:\s*(?<n>\d+(?:\.\d+)?)\s*quarter-note beats?",m=>"实测长度："+m.Groups["n"].Value+"拍",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+ result=System.Text.RegularExpressions.Regex.Replace(result,@"(?<n>\d+(?:\.\d+)?)\s*quarter-note beats?",m=>m.Groups["n"].Value+"拍",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+ result=System.Text.RegularExpressions.Regex.Replace(result,@"\bgrace note\b","装饰音",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+ result=System.Text.RegularExpressions.Regex.Replace(result,@"\bwith (?<n>\d+) dots?\b",m=>"带"+m.Groups["n"].Value+"个附点",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+ result=System.Text.RegularExpressions.Regex.Replace(result,@"\btuplet (?<a>\d+):(?<b>\d+)",m=>"连音组"+m.Groups["a"].Value+":"+m.Groups["b"].Value,System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+ result=System.Text.RegularExpressions.Regex.Replace(result,@"in a (?<a>\d+)-to-(?<b>\d+) tuplet",m=>m.Groups["a"].Value+"比"+m.Groups["b"].Value+"连音组",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+ result=System.Text.RegularExpressions.Regex.Replace(result,
+  @"\b(?:(?<d>triple[ -]dotted|double[ -]dotted|dotted)\s+)?(?<v>quadruple whole|double whole|breve|whole|half|quarter|eighth|sixteenth|16th|thirtysecond|thirty second|32nd|sixtyfourth|sixty fourth|64th|128th|256th)(?:\s+(?<k>note|rest))?",
+  m=>{
+   string v=m.Groups["v"].Value.ToLowerInvariant().Replace(" ","").Replace("-","");
+   string name;
+   switch(v){
+    case "quadruplewhole":name="四倍全";break;
+    case "doublewhole":case "breve":name="倍全";break;
+    case "whole":name="全";break;
+    case "half":name="二分";break;
+    case "quarter":name="四分";break;
+    case "eighth":name="八分";break;
+    case "sixteenth":case "16th":name="十六分";break;
+    case "thirtysecond":case "32nd":name="三十二分";break;
+    case "sixtyfourth":case "64th":name="六十四分";break;
+    case "128th":name="一百二十八分";break;
+    case "256th":name="二百五十六分";break;
+    default:return m.Value;
+   }
+   string dots=m.Groups["d"].Value.ToLowerInvariant();
+   string dotText=dots.StartsWith("triple")?"三重附点":dots.StartsWith("double")?"二重附点":dots.Length>0?"附点":"";
+   return dotText+name+(m.Groups["k"].Value.Equals("rest",StringComparison.OrdinalIgnoreCase)?"休止符":"音符");
+  },System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+ return result;
+}
+// Display-layer Chinese for generated staff/voice labels ("Staff 1, voice 2: ",
+// "Staff 1: ", "Voice 2: ", "Treble staff 1", "Bass staff 1 (clef G, line 2)").
+// The stored English label is never changed; translate only the displayed copy.
+public static string ChineseLabel(string englishLabel){
+ if(String.IsNullOrWhiteSpace(englishLabel))return englishLabel;
+ string text=englishLabel;
+ var clef=System.Text.RegularExpressions.Regex.Match(text,@"^(?<head>(?:Treble|Bass) staff|Staff) (?<s>\d+)(?:, voice (?<v>\d+))?(?<c> \(clef (?<sign>[A-G]), line (?<line>\d+)\))?(?<colon>: )?");
+ if(clef.Success){
+  string staff=clef.Groups["head"].Value=="Treble staff"?"高音谱表"+clef.Groups["s"].Value:clef.Groups["head"].Value=="Bass staff"?"低音谱表"+clef.Groups["s"].Value:"第"+clef.Groups["s"].Value+"谱表";
+  if(!String.IsNullOrEmpty(clef.Groups["v"].Value))staff+="，第"+clef.Groups["v"].Value+"声部";
+  if(clef.Groups["c"].Success)staff+="（谱号"+clef.Groups["sign"].Value+"，第"+clef.Groups["line"].Value+"线）";
+  return staff+(clef.Groups["colon"].Success?"：":String.Empty)+text.Substring(clef.Length);
+ }
+ var voice=System.Text.RegularExpressions.Regex.Match(text,@"^Voice (?<v>\d+): ");
+ if(voice.Success)return "第"+voice.Groups["v"].Value+"声部："+text.Substring(voice.Length);
+ if(text=="Staff")return "谱表";
+ if(text.StartsWith("Staff: ",StringComparison.Ordinal))return "谱表："+text.Substring(7);
+ return text;
+}
 private static string ReadableWrittenPitch(string name){
  if(String.IsNullOrWhiteSpace(name))return name;
  var match=System.Text.RegularExpressions.Regex.Match(name.Trim(),@"^([A-Ga-g])(bb|##|b|#)?(-?\d+)$");
@@ -117,6 +195,11 @@ public static string NumericBeatLabel(string label){
   value+=part=="e"?0.25:part=="and"?0.5:part=="a"?0.75:0;
   return "beat "+value.ToString("0.###",CultureInfo.InvariantCulture);
  },System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+}
+// Display-layer Chinese beat label ("第1.5拍") for an English timing
+// label; the stored English label is never changed.
+public static string ChineseBeatLabel(string label){
+ return ChineseNarrationText.BeatLabel(label);
 }
 public static string Label(string staff,string voice){
  if(String.IsNullOrWhiteSpace(staff))return String.IsNullOrWhiteSpace(voice)?"":"Voice "+voice+": ";

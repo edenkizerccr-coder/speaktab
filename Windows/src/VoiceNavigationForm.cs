@@ -51,6 +51,7 @@ namespace AccessibleGuitarTabReader
         {
             get
             {
+                if (Loc.IsChinese) return ChineseExactPhraseHelp();
                 var help = new System.Text.StringBuilder();
                 help.Append("VOICE CONTROL: EXACT PHRASES\r\nSay one complete phrase at a time. The following examples are instructions you can use, not new commands.\r\n\r\nHOW TO GO TO A MEASURE BY VOICE\r\nWith your music open and Voice control listening, say:\r\ngo to measure twelve\r\nReplace twelve with the original measure number you want. Do not say the word NUMBER. Numbers one through nine hundred ninety nine are accepted, and that measure must exist in the reading. You can also say go to bar twelve, measure twelve, or bar twelve.\r\n\r\nHOW TO LOOP CERTAIN MEASURES BY VOICE\r\nloop measures four through eight\r\nplay\r\nThe first phrase sets an inclusive range; play starts it. Replace four and eight with existing first and last measure numbers. Say stop looping or clear loop to remove the range. Stop music stops playback while keeping the range.\r\n\r\nHOW TO CHANGE MUSIC SPEED BY VOICE\r\nslower\r\nfaster\r\nnormal speed\r\nSlower reduces playback by ten percentage points, for example 100 to 90 percent. Faster raises it by ten points. Normal speed restores 100 percent. These change music playback, not answer speech rate, and disable automatic gradual increases. Current playback speed reports the percentage. Read tempo reports practice BPM and playback percentage; Settings > Playback and practice > Speed, tempo and instrument sound (Alt+S, then P, then S) explains written versus effective tempo. The fixed microphone does not have a set exact BPM or set exact percentage phrase. Use that Settings dialog for exact values, or loop settings for the combined loop and optional gradual-speed window. Say play to hear the result.\r\n\r\nRETURN TO YOUR MUSIC WITHOUT STOPPING LISTENING\r\nEscape, Ctrl+2, Return to music, or closing this Voice control window returns to the score and keeps the microphone state. Keep speaking reader commands while navigating with the keyboard. Stop listening, Ctrl+Alt+L, or the spoken stop listening deliberately turns it off. Exiting SpeakTab also stops it.\r\n\r\nTURN THE VOICE CONTROL ON\r\nCtrl+Alt+L toggles it. Voice > Voice control on/off is the same command. Voice > Voice control window opens its window without starting it; choose Start listening if it is off. The window's Exact phrases button and Voice > Voice control phrases show this reference. Windows English speech recognition and microphone permission are needed. No AI account or key is needed for these reader commands.\r\n\r\nWAKE WORD AND LISTENING\r\nVoice control settings has Require SpeakTab wake word, off by default. When off, say go to measure twelve. When on, say SpeakTab go to measure twelve, SpeakTab loop measures four through eight, or SpeakTab slower. The microphone must already be listening. A microphone that is off cannot hear a command to turn itself on. Say stop speaking to interrupt a local spoken reply while keeping the microphone on. Say stop listening to turn this listener off. During an active live teacher lesson, ordinary reader requests go to the teacher; the local listener keeps teacher start/stop and listening/reply controls to avoid moving twice.\r\n\r\nCOMMANDS IN MENU ORDER\r\nThe groups follow File, Navigate, Playback, Practice, ChatGPT, Voice and Help. Accepted alternatives appear beside their main phrase.\r\n");
                 help.Append("\r\nSHORT SPOKEN SUGGESTIONS\r\nwhat can I say\r\nnext\r\nstop help\r\nSay what can I say for four useful commands. After the reply finishes, say next for another short group. Next only pages suggestions; next measure still moves in your score. Stop help leaves suggestions. Any ordinary reader command also leaves suggestions. Wake-word settings apply. Suggestions are text announced by your screen reader; Voice control commands add no separate app voice.\r\n");
@@ -75,6 +76,37 @@ namespace AccessibleGuitarTabReader
                 foreach(string phrase in new string[] { "voice help", "list commands", "keyboard help", "user guide" }) { help.Append(phrase).Append("\r\n"); foreach(var alternative in AlternativePhrases.Where(p=>p.Value==phrase).OrderBy(p=>p.Key)) help.Append("Also accepted:\r\n").Append(alternative.Key).Append("\r\n"); }
                 help.Append("\r\nFile commands open normal keyboard dialogs. Finish or cancel the dialog before another reader command. Escape leaves a dialog. Ctrl+Alt+L toggles the Voice control; exact optional shortcut assignments are shown in the live menus.\r\n"); return help.ToString();
             }
+        }
+        // Chinese framing for the exact-phrase reference. The spoken
+        // phrases themselves stay in English verbatim because the
+        // recognizer matches English; section headings keep their
+        // English "##" markers. "Also accepted:" introduces an
+        // alternative accepted wording.
+        private static string ChineseExactPhraseHelp()
+        {
+            var help = new System.Text.StringBuilder();
+            help.Append("语音控制：确切短语\r\n一次说一个完整短语。以下示例是你可以使用的指令，不是新命令。语音命令本身是英文短语，请按原文说出。\r\n\r\n如何用语音转到某小节\r\n在音乐打开且语音控制聆听时，说：\r\ngo to measure twelve\r\n把 twelve 换成你想要的原始小节号。不要说 NUMBER 一词。一到九百九十九的数字可接受，且该小节必须存在于读谱中。你也可以说 go to bar twelve、measure twelve 或 bar twelve。\r\n\r\n如何用语音循环某些小节\r\nloop measures four through eight\r\nplay\r\n第一句设置包含两端的范围；play 开始它。把 four 与 eight 换成存在的首末小节号。说 stop looping 或 clear loop 移除范围。stop music 停止播放但保留范围。\r\n\r\n如何用语音改变音乐速度\r\nslower\r\nfaster\r\nnormal speed\r\nslower 把播放降低十个百分点，例如 100 到 90 percent。faster 提高十个百分点。normal speed 恢复 100 percent。这些改变音乐播放，不是答题语音速率，并禁用自动渐进加速。current playback speed 报告百分比。read tempo 报告练习 BPM 与播放百分比；设置 > 播放与练习 > 速度、节拍与乐器声音（Alt+S，然后 P，然后 S）解释书面与有效节拍。固定麦克风没有 set exact BPM 或 set exact percentage 短语。用该设置对话框设置确切值，或用循环设置打开合并的循环与可选渐进速度窗口。说 play 听结果。\r\n\r\n不停止聆听地返回音乐\r\nEscape、Ctrl+2、Return to music，或关闭此语音控制窗口，返回乐谱并保持麦克风状态。在用键盘导航时继续说读谱器命令。Stop listening、Ctrl+Alt+L 或说出的 stop listening 有意将其关闭。退出 SpeakTab 也会停止它。\r\n\r\n打开语音控制\r\nCtrl+Alt+L 切换它。语音 > 语音控制开/关是同一命令。语音 > 语音控制窗口打开其窗口而不启动它；如果它关着，选择 Start listening。窗口的 Exact phrases 按钮与语音 > 语音控制短语显示此参考。需要 Windows 英文语音识别与麦克风权限。这些读谱器命令不需要 AI 账号或密钥。\r\n\r\n唤醒词与聆听\r\n语音控制设置有“要求 SpeakTab 唤醒词”，默认关。关时说 go to measure twelve。开时说 SpeakTab go to measure twelve、SpeakTab loop measures four through eight 或 SpeakTab slower。麦克风必须已经在聆听。关着的麦克风听不到让它自己打开的命令。说 stop speaking 中断本地语音回复但保持麦克风开。说 stop listening 关闭此聆听器。在活动实时教师课程期间，普通读谱请求转给教师；本地聆听器保留教师开始/停止与聆听/回复控件，以免移动两次。\r\n\r\n按菜单顺序的命令\r\n各组遵循文件、导航、播放、练习、ChatGPT、语音与帮助。可接受的替代说法出现在其主短语旁，标有 Also accepted:。\r\n");
+            help.Append("\r\n简短语音建议\r\nwhat can I say\r\nnext\r\nstop help\r\n说 what can I say 获取四个有用命令。回复结束后，说 next 获取另一简短组。next 只翻建议页；next measure 仍在你的乐谱中移动。stop help 离开建议。任何普通读谱器命令也离开建议。唤醒词设置适用。建议是由你的读屏播报的文本；语音控制命令不添加单独的应用语音。\r\n");
+            help.Append("\r\n## File voice commands\r\n");
+            foreach(string phrase in new string[] { "open file", "save reading" }) { help.Append(phrase).Append("\r\n"); foreach(var alternative in AlternativePhrases.Where(p=>p.Value==phrase).OrderBy(p=>p.Key)) help.Append("Also accepted:\r\n").Append(alternative.Key).Append("\r\n"); }
+            help.Append("\r\n## Navigate voice commands\r\n");
+            help.Append("转到特定小节\r\n示例：go to measure twelve\r\n模式：go to measure NUMBER; go to bar NUMBER; measure NUMBER; bar NUMBER。把 NUMBER 换成一到九百九十九；不要说 NUMBER。原始小节必须存在。\r\n\r\n");
+            foreach(string phrase in new string[] { "next staff", "previous staff", "first staff", "last staff", "which staff", "next note on staff", "previous note on staff", "read staff", "next played note", "where am I", "read details", "read all notes here", "next note in chord", "previous note in chord", "explain this", "explain current beat", "explain next beat", "explain previous beat", "explain next measure", "explain previous measure", "explain next chord", "explain previous chord", "read strings", "which strings are played this beat", "read measure strings", "read source", "read lyrics", "read tempo", "read tuning", "next beat", "previous beat", "next measure", "previous measure", "next bar", "previous bar", "next note", "previous note", "next string", "previous string", "first string", "last string", "next chord", "previous chord", "next section", "previous section", "start over", "first measure", "last measure", "go to the chorus", "go to chorus", "go to the verse", "go to verse", "go to the bridge", "go to bridge", "go to the intro", "go to the outro", "read notes", "read measure", "what chord", "read chord suggestions", "repeat", "repeat that" }) { help.Append(phrase).Append("\r\n"); foreach(var alternative in AlternativePhrases.Where(p=>p.Value==phrase).OrderBy(p=>p.Key)) help.Append("Also accepted:\r\n").Append(alternative.Key).Append("\r\n"); }
+            help.Append("\r\n一个位置上的和弦音高\r\n说 read all notes here 听在此位置一起发声的每个所给音高。说 next note in chord 或 previous note in chord 由低到高或由高到低检查那些音高。这些命令不在音乐时间中移动。next note 移到下一个可导航的书面位置，它可以是休止；next played note 跳到所给的有音高攻击。\r\n");
+            help.Append("\r\n编号钢琴谱表命令\r\n示例：go to staff two; next note on staff two; previous note on staff two; read staff two。\r\n模式：go to staff NUMBER; staff NUMBER; next note on staff NUMBER; previous note on staff NUMBER; read staff NUMBER。一到十六的谱表号需要所给的数字谱表标签。read staff two 阅读而不移动。其他所给标签使用谱表选择器或 next/previous staff 命令。谱表号不是手分配。\r\n段落跳转需要音乐中的段落标签。\r\n");
+            help.Append("\r\n## Playback voice commands\r\n");
+            foreach(string phrase in new string[] { "play", "play music", "pause", "resume", "slower", "faster", "normal speed", "current playback speed", "stop", "stop music" }) { help.Append(phrase).Append("\r\n"); foreach(var alternative in AlternativePhrases.Where(p=>p.Value==phrase).OrderBy(p=>p.Key)) help.Append("Also accepted:\r\n").Append(alternative.Key).Append("\r\n"); }
+            help.Append("\r\n## Practice voice commands\r\n");
+            help.Append("循环小节范围\r\n示例：loop measures four through eight，然后说 play。\r\n模式：loop measures FIRST through LAST; loop measures FIRST to LAST; loop measure FIRST through LAST; loop measure FIRST to LAST。每个数字是一到九百九十九且必须构成有效的存在范围。不要说 FIRST 或 LAST。\r\n\r\n");
+            foreach(string phrase in new string[] { "read practice note", "next practice note", "previous practice note", "loop settings", "loop this measure", "stop looping", "clear loop", "count in on", "count in off", "bookmark here", "go to bookmark" }) { help.Append(phrase).Append("\r\n"); foreach(var alternative in AlternativePhrases.Where(p=>p.Value==phrase).OrderBy(p=>p.Key)) help.Append("Also accepted:\r\n").Append(alternative.Key).Append("\r\n"); }
+            help.Append("\r\n## ChatGPT voice commands\r\n");
+            help.Append("语音控制处理固定说出命令。对于书面 AI 问题，用 Alt+C 打开 ChatGPT、Claude 与 Gemini。Ctrl+Shift+C 打开问题窗口；那里的 Ctrl+Alt+J 选择 ChatGPT、Claude 或 Gemini。F4 连接 ChatGPT；Claude 与 Gemini 使用单独的 API 密钥。F5 聚焦问题，Enter 发送，F6 阅读答案。talk to guide 打开书面问题字段而不启动教师。\r\n");
+            help.Append("\r\n## Speech and live teacher commands\r\n");
+            foreach(string phrase in new string[] { "silence speech", "resume speech", "start teacher", "stop teacher", "talk to guide", "stop listening", "stop speaking", "speak replies on", "speak replies off" }) { help.Append(phrase).Append("\r\n"); foreach(var alternative in AlternativePhrases.Where(p=>p.Value==phrase).OrderBy(p=>p.Key)) help.Append("Also accepted:\r\n").Append(alternative.Key).Append("\r\n"); }
+            help.Append("start teacher 连接已配置的实时课程，实时模式及其语音 API 密钥已设置好。stop teacher 结束该课程并保留已打开的语音控制聆听器。talk to guide 打开书面 AI 问题字段；只有明确的 start teacher 命令启动付费教师连接。voice help 显示此参考；它不会悄悄打开麦克风。\r\n");
+            help.Append("\r\n## Help voice commands\r\n");
+            foreach(string phrase in new string[] { "voice help", "list commands", "keyboard help", "user guide" }) { help.Append(phrase).Append("\r\n"); foreach(var alternative in AlternativePhrases.Where(p=>p.Value==phrase).OrderBy(p=>p.Key)) help.Append("Also accepted:\r\n").Append(alternative.Key).Append("\r\n"); }
+            help.Append("\r\n文件命令打开普通键盘对话框。在另一读谱器命令之前完成或取消对话框。Escape 离开对话框。Ctrl+Alt+L 切换语音控制；确切的可选快捷键分配显示在实时菜单中。\r\n"); return help.ToString();
         }
         public static string NumberWords(int number)
         {
@@ -108,7 +140,7 @@ namespace AccessibleGuitarTabReader
             speakResults = new CheckBox { Text = "&Speak command replies with Windows voice (off: screen reader only)", Checked = false, Visible = false, Enabled = false, AutoSize = true, AccessibleName = "Voice control feedback uses the screen reader only" }; buttons.Controls.Add(speakResults);
             speakResults.CheckedChanged += delegate { if(!speakResults.Checked)CancelReply(); };
             wakeWord = new CheckBox { Text = "Require SpeakTab &wake word before reader commands", Checked = ReaderMicrophoneSettings.Load().RequireWakeWord, AutoSize = true, AccessibleName = "Require SpeakTab wake word before reader commands" }; buttons.Controls.Add(wakeWord);
-            wakeWord.CheckedChanged += delegate { try { new ReaderMicrophoneSettings { RequireWakeWord=wakeWord.Checked }.Save(); status.Text = WakeWordStatus; } catch(Exception ex) { status.Text="Wake word changed for this session; could not save: "+ex.Message; } };
+            wakeWord.CheckedChanged += delegate { try { new ReaderMicrophoneSettings { RequireWakeWord=wakeWord.Checked }.Save(); status.Text = WakeWordStatus; } catch(Exception ex) { status.Text=Loc.T("Wake word changed for this session; could not save: ")+ex.Message; } };
             var phrases = new Button { Text = "&Exact phrases", AutoSize = true, AccessibleName = "Exact voice command phrases" }; phrases.Click += delegate { ShowExactPhrases(); }; buttons.Controls.Add(phrases);
             listen = new Button { Text = "&Start listening", AutoSize = true }; listen.Click += delegate { if (engine == null) { Start(); if(IsListening) ReturnToMusic(); } else Stop(); }; buttons.Controls.Add(listen);
             var close = new Button { Text = "&Return to music (keep microphone state)", AutoSize = true }; close.Click += delegate { ReturnToMusic(); }; buttons.Controls.Add(close); close.DialogResult = DialogResult.None;
@@ -142,7 +174,7 @@ namespace AccessibleGuitarTabReader
             base.OnFormClosing(e);
         }
         public bool RequireWakeWord { get { return wakeWord.Checked; } set { wakeWord.Checked=value; } }
-        public string WakeWordStatus { get { return RequireWakeWord ? "Wake word on. Start each Voice control command with SpeakTab, for example SpeakTab next beat." : "Wake word off. Say ordinary reader commands such as next beat; no SpeakTab prefix required."; } }
+        public string WakeWordStatus { get { return RequireWakeWord ? Loc.T("Wake word on. Start each Voice control command with SpeakTab, for example SpeakTab next beat.") : Loc.T("Wake word off. Say ordinary reader commands such as next beat; no SpeakTab prefix required."); } }
         public void FocusMicrophoneSettings() { wakeWord.Focus(); }
         public static string AcceptedCommand(string spoken, bool requireWakeWord)
         {
@@ -157,10 +189,10 @@ namespace AccessibleGuitarTabReader
             string command=AcceptedCommand(spoken,RequireWakeWord);
             if(command==null)return null;
             if(command=="silence speech"||command=="resume speech")return SpeechMute==null?"Speech control unavailable.":SpeechMute(command=="silence speech");
-            if(command=="stop listening") { Stop();return "Voice control off. Use Ctrl+Alt+L or Start listening to turn it on again."; }
+            if(command=="stop listening") { Stop();return Loc.T("Voice control off. Use Ctrl+Alt+L or Start listening to turn it on again."); }
             if(command=="stop speaking") { CancelReply();return "Voice control returns text only. Its listening state is unchanged; use your screen reader controls to stop reading its text."; }
             if(command=="speak replies off") { CancelReply();speakResults.Checked=false;return "Voice control feedback uses your screen reader only. Replies remain as text. Voice control state is unchanged."; }
-            if(command=="speak replies on") { speakResults.Checked=false;return "Command replies use your screen reader."; }
+            if(command=="speak replies on") { speakResults.Checked=false;return Loc.T("Command replies use your screen reader."); }
             if(command=="start teacher"||command=="stop teacher")
             {
                 CancelReply();int request=++teacherCommandVersion;
@@ -199,13 +231,13 @@ namespace AccessibleGuitarTabReader
         public void SetSpeakReplies(bool enabled)
         {
             if(IsDisposed)return;CancelReply();speakResults.Checked=false;
-            status.Text="Command replies use your screen reader.";status.Focus();
+            status.Text=Loc.T("Command replies use your screen reader.");status.Focus();
         }
         public void StopSpokenReply()
         {
             if (IsDisposed) return;
             CancelReply();
-            status.Text = "Voice control feedback is text only; use your screen reader controls to stop reading. Voice control remains " + (IsListening ? "on." : "off.");
+            status.Text = Loc.T("Voice control feedback is text only; use your screen reader controls to stop reading. Voice control remains ") + (IsListening ? Loc.T("on.") : Loc.T("off."));
             status.Focus();
         }
         private void Start()
@@ -213,14 +245,14 @@ namespace AccessibleGuitarTabReader
             try
             {
                 var info = SpeechRecognitionEngine.InstalledRecognizers().FirstOrDefault(r => r.Culture.TwoLetterISOLanguageName == "en");
-                if (info == null) throw new InvalidOperationException("Windows has no English speech recognizer installed. Add English speech recognition in Windows language settings. Typed and keyboard controls still work.");
+                if (info == null) throw new InvalidOperationException(Loc.T("Windows has no English speech recognizer installed. Add English speech recognition in Windows language settings. Typed and keyboard controls still work."));
                 engine = new SpeechRecognitionEngine(info); engine.LoadGrammar(CommandGrammar(info.Culture));
                 var currentEngine=engine;
                 engine.RecognizeCompleted += delegate(object sender, RecognizeCompletedEventArgs e) {
                     if(IsDisposed||!IsHandleCreated)return;
                     try { BeginInvoke((MethodInvoker)delegate {
                         if(!Object.ReferenceEquals(engine,currentEngine))return;
-                        Stop();status.Text="Voice control listening ended. "+(e.Error==null?"Use Start listening or Ctrl+Alt+L to restart.":e.Error.Message);
+                        Stop();status.Text=Loc.T("Voice control listening ended. ")+(e.Error==null?Loc.T("Use Start listening or Ctrl+Alt+L to restart."):e.Error.Message);
                     }); } catch(InvalidOperationException) { }
                 };
                 engine.SpeechRecognized += delegate(object sender, SpeechRecognizedEventArgs e)
@@ -231,14 +263,14 @@ namespace AccessibleGuitarTabReader
                         try {
                             string result = await ProcessSpokenCommandAsync(e.Result.Text);
                             if(IsDisposed||result==null)return;
-                            status.Text = "Heard: " + e.Result.Text + ".\r\n" + result;
+                            status.Text = Loc.T("Heard: ") + e.Result.Text + ".\r\n" + result;
                             if(AnnounceReply!=null && !String.IsNullOrWhiteSpace(result) && !result.StartsWith("Speech silenced.") && !result.StartsWith("Speech resumed"))AnnounceReply(result);
                             // Avoid sending our local spoken confirmation into the live teacher's input.
                             if (speakResults.Checked && !(LiveTeacherActive!=null&&LiveTeacherActive()) && !String.IsNullOrWhiteSpace(result)) await SpeakReplyAsync(result);
-                        } catch (Exception ex) { if(!IsDisposed)status.Text = "Could not perform that command. " + ex.Message; }
+                        } catch (Exception ex) { if(!IsDisposed)status.Text = Loc.T("Could not perform that command. ") + ex.Message; }
                     }); } catch (InvalidOperationException) { }
                 };
-                engine.SetInputToDefaultAudioDevice(); engine.RecognizeAsync(RecognizeMode.Multiple); listen.Text = "S&top listening"; status.Text = "Voice control is listening for supported spoken commands. "+WakeWordStatus+" Say "+(RequireWakeWord?"SpeakTab stop listening":"stop listening")+" or use this button to turn the microphone off.";
+                engine.SetInputToDefaultAudioDevice(); engine.RecognizeAsync(RecognizeMode.Multiple); Loc.SetText(listen,"Stop listening"); status.Text = Loc.T("Voice control is listening for supported spoken commands. ")+WakeWordStatus+Loc.T(" Say ")+(RequireWakeWord?"SpeakTab stop listening":"stop listening")+Loc.T(" or use this button to turn the microphone off.");
             }
             catch (Exception ex) { Stop(); status.Text = ex.Message; }
         }
@@ -247,7 +279,7 @@ namespace AccessibleGuitarTabReader
             CancelReply();
             suggestionPage=-1;
             var old = engine; engine = null; if (old != null) { try { old.RecognizeAsyncCancel(); } catch (InvalidOperationException) { } finally { old.Dispose(); } }
-            if (!IsDisposed) { listen.Text = "&Start listening"; status.Text = "Voice control off."; }
+            if (!IsDisposed) { Loc.SetText(listen,"Start listening"); status.Text = Loc.T("Voice control off."); }
         }
         public bool IsListening { get { return engine != null; } }
         public void StartListening() { if (engine == null) Start(); }
@@ -279,7 +311,7 @@ namespace AccessibleGuitarTabReader
                 }
             }
             catch (OperationCanceledException) { }
-            catch (Exception ex) { if (!IsDisposed) status.Text += "\r\nWindows voice could not speak this reply: " + ex.Message; }
+            catch (Exception ex) { if (!IsDisposed) status.Text += "\r\n" + String.Format(Loc.T("Windows voice could not speak this reply: {0}"), ex.Message); }
             finally { if (Object.ReferenceEquals(replySpeech, current)) { replySpeech = null; replySpeaking = false; } current.Dispose(); }
         }
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)

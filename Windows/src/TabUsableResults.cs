@@ -57,13 +57,13 @@ namespace AccessibleGuitarTabReader {
   private void PastePageText(){
    if(downloadPending!=null)return;
    var selected=linksBox.SelectedItem as TabLink;
-   if(selected!=null && IsKnownIncompleteSource(selected.Url)){statusBox.Text="That page is marked as an excerpt or preview. Open a complete score before pasting it as a full reading.";statusBox.Focus();return;}
+   if(selected!=null && IsKnownIncompleteSource(selected.Url)){statusBox.Text=Loc.T("That page is marked as an excerpt or preview. Open a complete score before pasting it as a full reading.");statusBox.Focus();return;}
    using(var paste=new PasteSongTextForm()){
     if(paste.ShowDialog(this)!=DialogResult.OK)return;
     try{
      var page=new SongDownloadPage{Url=selected==null?"Text pasted by user":selected.Url,ChartText=paste.NormalizedText,Material="User-pasted tab or chord chart"};
      DownloadedFilePath=SongDownloads.Save(page,selected==null?CurrentQuery():selected.Title,SongDownloads.LibraryFolder,true);DialogResult=DialogResult.OK;Close();
-    }catch(Exception ex){statusBox.Text="Could not save pasted text: "+ex.Message;}
+    }catch(Exception ex){statusBox.Text=Loc.T("Could not save pasted text: ")+ex.Message;}
    }
   }
  }

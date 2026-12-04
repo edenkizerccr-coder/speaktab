@@ -36,15 +36,15 @@ namespace AccessibleGuitarTabReader {
  }
  public sealed partial class ReaderForm {
   private async void ExportTextualBraille() {
-   if(!HasReading()){statusBox.Text="Open a reading before exporting textual braille.";return;}
-   using(var save=new SaveFileDialog{Title="Export textual braille — contracted by default",Filter="Contracted English textual braille, UEB grade 2 (*.brf)|*.brf|Uncontracted English textual braille, UEB grade 1 (*.brf)|*.brf",DefaultExt="brf",AddExtension=true,FileName=SafeReadingStem()+"-textual-reading.brf"}) {
+   if(!HasReading()){statusBox.Text=Loc.T("Open a reading before exporting textual braille.");return;}
+   using(var save=new SaveFileDialog{Title=Loc.T("Export textual braille — contracted by default"),Filter="Contracted English textual braille, UEB grade 2 (*.brf)|*.brf|Uncontracted English textual braille, UEB grade 1 (*.brf)|*.brf",DefaultExt="brf",AddExtension=true,FileName=SafeReadingStem()+"-textual-reading.brf"}) {
     if(save.ShowDialog(this)!=DialogResult.OK)return;
     await ExportTextualBrailleToPathAsync(save.FileName,save.FilterIndex==1);
    }
   }
   private async Task ExportTextualBrailleToPathAsync(string path,bool contracted) {
-   try {string prose=TextualBraille.Prose(BuildExportText());statusBox.Text="Translating the prose reading to "+(contracted?"contracted":"uncontracted")+" English braille locally.";string brf=await Task.Run(()=>TextualBraille.Translate(prose,contracted));File.WriteAllText(path,brf,Encoding.ASCII);statusBox.Text="Textual BRF exported: "+path+". UEB "+(contracted?"contracted":"uncontracted")+"; 40 cells, 25 lines per page. Prose descriptions, not braille music or aligned tab. Review on your braille device; disable a second literary translation.";}
-   catch(Exception ex){statusBox.Text="Textual braille export failed: "+ex.Message;}
+   try {string prose=TextualBraille.Prose(BuildExportText());statusBox.Text=Loc.T("Translating the prose reading to ")+(contracted?Loc.T("contracted"):Loc.T("uncontracted"))+Loc.T(" English braille locally.");string brf=await Task.Run(()=>TextualBraille.Translate(prose,contracted));File.WriteAllText(path,brf,Encoding.ASCII);statusBox.Text=Loc.T("Textual BRF exported: ")+path+Loc.T(". UEB ")+(contracted?Loc.T("contracted"):Loc.T("uncontracted"))+Loc.T("; 40 cells, 25 lines per page. Prose descriptions, not braille music or aligned tab. Review on your braille device; disable a second literary translation.");}
+   catch(Exception ex){statusBox.Text=Loc.T("Textual braille export failed: ")+ex.Message;}
   }
  }
 }

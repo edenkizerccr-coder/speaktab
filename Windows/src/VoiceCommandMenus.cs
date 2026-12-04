@@ -145,7 +145,7 @@ namespace AccessibleGuitarTabReader
         {
             int before = SelectedGlobalIndex();
             string result = HandleVoiceCommand(command);
-            statusBox.Text = String.IsNullOrWhiteSpace(result) ? "No reading is available for that command." : result;
+            statusBox.Text = String.IsNullOrWhiteSpace(result) ? Loc.T("No reading is available for that command.") : result;
             if (focusScoreAfterMove && SelectedGlobalIndex() != before && eventList.Items.Count > 0)
             {
                 eventList.Focus();

@@ -11,11 +11,11 @@ namespace AccessibleGuitarTabReader
     {
         internal static void Install(IWin32Window owner)
         {
-            const string caption = "Set up Braille for JAWS";
+            string caption = Loc.T("Set up Braille for JAWS");
             string app = Path.GetFileNameWithoutExtension(Application.ExecutablePath);
             if (app != "SpeakTab" && app != "SpeakTabBrailleMusic")
             {
-                MessageBox.Show(owner, "Open SpeakTab.exe from the Windows package to set up Braille.",
+                MessageBox.Show(owner, Loc.T("Open SpeakTab.exe from the Windows package to set up Braille."),
                     caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -50,19 +50,19 @@ namespace AccessibleGuitarTabReader
                 }
                 var message = new List<string>();
                 if (ready.Count > 0)
-                    message.Add("Braille setup is ready for " + String.Join(" and ", ready) +
-                        ". Reopen SpeakTab and press Alt+Shift+B from the score.");
+                    message.Add(Loc.T("Braille setup is ready for ") + String.Join(" and ", ready) +
+                        Loc.T(". Reopen SpeakTab and press Alt+Shift+B from the score."));
                 if (custom.Count > 0)
-                    message.Add("Existing SpeakTab scripts are installed for " + String.Join(" and ", custom) +
-                        ". Ask the author of those scripts to integrate SpeakTab's Braille support.");
+                    message.Add(Loc.T("Existing SpeakTab scripts are installed for ") + String.Join(" and ", custom) +
+                        Loc.T(". Ask the author of those scripts to integrate SpeakTab's Braille support."));
                 if (message.Count == 0)
-                    message.Add("Start JAWS 2026 or 2027 with this Windows account, then run this setup again.");
+                    message.Add(Loc.T("Start JAWS 2026 or 2027 with this Windows account, then run this setup again."));
                 MessageBox.Show(owner, String.Join(Environment.NewLine + Environment.NewLine, message),
                     caption, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception error)
             {
-                MessageBox.Show(owner, "Braille setup could not be completed. " + error.Message,
+                MessageBox.Show(owner, Loc.T("Braille setup could not be completed. ") + error.Message,
                     caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

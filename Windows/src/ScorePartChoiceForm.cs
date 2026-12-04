@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -17,7 +17,7 @@ namespace AccessibleGuitarTabReader
         {
             if (parts == null) throw new ArgumentNullException("parts");
             Text = (openingChoice ? "Choose a part for the opened score - " : "Choose musical part - ") + title;
-            AccessibleName = "Choose musical part";
+            Loc.SetAccessibleName(this, "Choose musical part");
             StartPosition = FormStartPosition.CenterParent;
             ShowInTaskbar = false;
             FormBorderStyle = FormBorderStyle.Sizable;
@@ -34,9 +34,9 @@ namespace AccessibleGuitarTabReader
             heading.Text = parts.Length == 1
                 ? "This score has one readable musical part."
                 : openingChoice
-                  ? "This score has " + parts.Length + " readable musical parts. " +
-                    "Choose a part with Up or Down Arrow and press Enter. Escape cancels opening."
-                  : "This score has " + parts.Length + " readable musical parts. Choose one to read.";
+                  ? Loc.T("This score has ") + parts.Length + Loc.T(" readable musical parts. ") +
+                    Loc.T("Choose a part with Up or Down Arrow and press Enter. Escape cancels opening.")
+                  : Loc.T("This score has ") + parts.Length + Loc.T(" readable musical parts. ") + Loc.T("Choose one to read.");
             Controls.Add(heading);
 
             partList = new ListBox();

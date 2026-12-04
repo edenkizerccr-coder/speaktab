@@ -57,5 +57,6 @@
   "CleanNoteEntryProbe",
   "ExtendedChordReleaseProbe",
   "TextualBrailleProbe",
-  "ComposerImportProbe"
+  "ComposerImportProbe",
+  "ChineseNarrationProbe"
 ]

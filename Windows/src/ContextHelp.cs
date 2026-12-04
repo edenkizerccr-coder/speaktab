@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 namespace AccessibleGuitarTabReader
 {
@@ -9,15 +10,21 @@ namespace AccessibleGuitarTabReader
         {
             Control focused = Focused(root);
             string controlGuide=ControlGuide.TextFor(root,focused);
-            if(controlGuide!=null)return controlGuide+"\r\n\r\nPress Escape to close help and return to the same control.";
+            if(controlGuide!=null)return controlGuide+"\r\n\r\n"+(Loc.IsChinese?"按 Esc 关闭帮助，返回同一控件。":"Press Escape to close help and return to the same control.");
             string name = focused.AccessibleName ?? "";
             string kind = root.GetType().Name;
             string topic = (name + " " + kind).ToLowerInvariant();
-            if(topic.Contains("sheetmusicreader"))return "LOCAL PDF RECOGNITION\r\nLocal recognition is optional for short, simple files of roughly two or three pages. Direct AI repair can map staff measures without it. The activity bar shows work; Tab to Local recognition progress and Local recognition elapsed time for readable page/stage and duration information. Page counts and stages come from the engine. Quiet activity does not establish a stall, and no completion percentage is invented. Cancel recognition stops this attempt. Separate saved movements are not one verified full-score reading. Keep the original for comparison. Fix reading with AI in SpeakTab prepares connected repair; nothing is sent until Send file to AI for repair.";
-            if(topic.Contains("savedpdfrepairpicker"))return "CONTINUE A SAVED PDF REPAIR\r\nWhen all passages arrive, the app joins and checks them automatically. A bounded MusicXML range or duration failure triggers one correction request for that passage. If all passages were received, Rebuild saved reading joins retained replies locally without contacting an AI service. If passages remain, connection interruptions are retried up to twice for the current passage before pausing. Choose the music filename with Up/Down. The details give saved progress and the next original page or measures. Open saved repair loads it without sending music, recognition or model requests. The repair window restores the file, request, model and effort and waits for Continue unfinished repair or Rebuild saved reading. Cancel or Escape returns to the reader.";
-            if(topic.Contains("remediationform"))return "AI REPAIR\r\nThis window normally uses the saved ChatGPT account connection from F4 for written questions and in-app repair. Alt+E reconnects ChatGPT here when needed. Session-only OpenAI, Claude or Gemini provider API key modes are separate from that account and from the live teacher's OpenAI API key. F5 here sends the selected file for repair; in the main reader F5 focuses a written question. Alt+T chooses Repaired score format; leave Automatic when unsure. After recovered MusicXML is ready, Alt+Z saves it in the selected format locally without sending an AI request. F6 reads repair status/details. In this repair window F8 focuses your repair message; in the main reader F8 starts the live teacher. Ctrl+Enter sends a discussion and F7 reads the conversation as ordinary text. Ctrl+Shift+Enter requests an actual score correction using the original and available current draft. Discussion replies do not change your score. For a PDF or existing score, the assisted repair request identifies each actual part, including drums in a mixed score, and checks source meter, rhythm, marks and repeats plus relevant percussion, fretted, keyboard and vocal details. It reports unreadable page/measure/part details instead of inventing them; compare the returned file with the original. Ctrl+2 returns to the main score keeping repair open and running; Alt+Tab returns here. Tab to Cancel repair and Space stops outstanding work retaining received passages. Tab to Open repaired score in reader and Space opens a saved result without closing this window. If in-app repair is slow, use prepared ChatGPT website prompts with Ctrl+Shift+R; that may be quicker.\r\n";
-            if(topic.Contains("updateform"))return "SPEAKTAB UPDATES\r\nHelp > Check for updates (Alt+H, then E) in SpeakTab 1.0.68 or later checks for newer public Windows releases. The updater downloads and verifies the complete Windows package. It prompts about open work before installing.\r\n\r\nA 1.0.67 or older installed updater cannot recognize the public 1.x release tags. For this one transition, open official downloads, get the complete SpeakTab-Windows.zip, extract every file into a new folder and run SpeakTab.exe there. Keep your old extracted folder as a recovery copy, including personal Saved Readings and My Music. Do not replace only the executable. In the new app, Settings > Saved readings > Choose saved readings folder (Alt+S, then S, then F) can point to your existing readings; if they are inside the old folder, keep that folder or copy them to a permanent location before removing it. Press Escape to close this help, then Escape again in the updater to leave without installing.";
-            if(topic.Contains("pastesongtextform"))return "PASTE PAGE TEXT\r\nIf a webpage contains only the tab or chord chart, Ctrl+A then Ctrl+C copies it. On a mixed page, select only the music text and press Ctrl+C. In this window, Alt+A activates Paste clipboard. Tab to Import text and press Space. F5 remains the written question command in the Reader.";
+            string early = null;
+            if(topic.Contains("sheetmusicreader"))early = "LOCAL PDF RECOGNITION\r\nLocal recognition is optional for short, simple files of roughly two or three pages. Direct AI repair can map staff measures without it. The activity bar shows work; Tab to Local recognition progress and Local recognition elapsed time for readable page/stage and duration information. Page counts and stages come from the engine. Quiet activity does not establish a stall, and no completion percentage is invented. Cancel recognition stops this attempt. Separate saved movements are not one verified full-score reading. Keep the original for comparison. Fix reading with AI in SpeakTab prepares connected repair; nothing is sent until Send file to AI for repair.";
+            else if(topic.Contains("savedpdfrepairpicker"))early = "CONTINUE A SAVED PDF REPAIR\r\nWhen all passages arrive, the app joins and checks them automatically. A bounded MusicXML range or duration failure triggers one correction request for that passage. If all passages were received, Rebuild saved reading joins retained replies locally without contacting an AI service. If passages remain, connection interruptions are retried up to twice for the current passage before pausing. Choose the music filename with Up/Down. The details give saved progress and the next original page or measures. Open saved repair loads it without sending music, recognition or model requests. The repair window restores the file, request, model and effort and waits for Continue unfinished repair or Rebuild saved reading. Cancel or Escape returns to the reader.";
+            else if(topic.Contains("remediationform"))early = "AI REPAIR\r\nThis window normally uses the saved ChatGPT account connection from F4 for written questions and in-app repair. Alt+E reconnects ChatGPT here when needed. Session-only OpenAI, Claude or Gemini provider API key modes are separate from that account and from the live teacher's OpenAI API key. F5 here sends the selected file for repair; in the main reader F5 focuses a written question. Alt+T chooses Repaired score format; leave Automatic when unsure. After recovered MusicXML is ready, Alt+Z saves it in the selected format locally without sending an AI request. F6 reads repair status/details. In this repair window F8 focuses your repair message; in the main reader F8 starts the live teacher. Ctrl+Enter sends a discussion and F7 reads the conversation as ordinary text. Ctrl+Shift+Enter requests an actual score correction using the original and available current draft. Discussion replies do not change your score. For a PDF or existing score, the assisted repair request identifies each actual part, including drums in a mixed score, and checks source meter, rhythm, marks and repeats plus relevant percussion, fretted, keyboard and vocal details. It reports unreadable page/measure/part details instead of inventing them; compare the returned file with the original. Ctrl+2 returns to the main score keeping repair open and running; Alt+Tab returns here. Tab to Cancel repair and Space stops outstanding work retaining received passages. Tab to Open repaired score in reader and Space opens a saved result without closing this window. If in-app repair is slow, use prepared ChatGPT website prompts with Ctrl+Shift+R; that may be quicker.\r\n";
+            else if(topic.Contains("updateform"))early = "SPEAKTAB UPDATES\r\nHelp > Check for updates (Alt+H, then E) in SpeakTab 1.0.68 or later checks for newer public Windows releases. The updater downloads and verifies the complete Windows package. It prompts about open work before installing.\r\n\r\nA 1.0.67 or older installed updater cannot recognize the public 1.x release tags. For this one transition, open official downloads, get the complete SpeakTab-Windows.zip, extract every file into a new folder and run SpeakTab.exe there. Keep your old extracted folder as a recovery copy, including personal Saved Readings and My Music. Do not replace only the executable. In the new app, Settings > Saved readings > Choose saved readings folder (Alt+S, then S, then F) can point to your existing readings; if they are inside the old folder, keep that folder or copy them to a permanent location before removing it. Press Escape to close this help, then Escape again in the updater to leave without installing.";
+            else if(topic.Contains("pastesongtextform"))early = "PASTE PAGE TEXT\r\nIf a webpage contains only the tab or chord chart, Ctrl+A then Ctrl+C copies it. On a mixed page, select only the music text and press Ctrl+C. In this window, Alt+A activates Paste clipboard. Tab to Import text and press Space. F5 remains the written question command in the Reader.";
+            if (early != null)
+            {
+                if (Loc.IsChinese) { string zhEarly = ChineseFor(KeyFor(topic)); if (zhEarly != null) return zhEarly; }
+                return early;
+            }
             string text;
             if (topic.Contains("tutorial")) text = "GUIDED TUTORIALS\r\nCtrl+Shift+H opens this window in Reader or Composer. The topic list contains written reading and composing lessons. Choose a topic and read its current step, or Tab to Show whole lesson and press Space to read every step. These lessons explain what to try and expect; they do not check your work. Tab to Checked practice exercises and press Space for a task. Choose a Practice lesson with Up or Down. Alt+E opens Read whole practice lesson without checking or changing progress; Escape returns to the same step. For guided checking, Alt+O opens the current task and Alt+K checks your result when you want feedback. Use Alt+Tab to return from the task. Read displayed text starts optional local Windows speech; Stop audio interrupts it. Escape closes tutorials.";
             else if (topic.Contains("voicenavigation")) text = "VOICE CONTROL\r\nVoice control listens through your microphone for supported spoken app commands. Use it to move through music, play, stop, loop or request a description while your hands are on your instrument. Results are text for your screen reader or Braille display, with no separate Voice control app voice.\r\n\r\nCtrl+Alt+L toggles Voice control; read its status to confirm on or off. Help > Voice control phrases (Ctrl+Shift+X) opens the accepted phrases without changing listening. With listening on, say go to measure twelve, play or stop music. At a simultaneous chord, say read all notes here, next note in chord or previous note in chord to inspect pitches without moving in time. Replace measure numbers with existing ones. Say stop listening or press Ctrl+Alt+L while on to stop. Return to music, Ctrl+2 or Escape keeps its listening state.\r\n\r\nAI teacher is a separate conversational session using your configured provider access key: F8 starts it, F9 ends it and its microphone. Written AI questions use F5 for the question, Enter to send and F6 for the answer. Optional read-aloud speaks existing text. F12 silences or resumes automatic note, beat and measure announcements during playback; music, manual navigation, teacher speech and both listeners continue. Voice control needs Windows English speech recognition and microphone permission, with the Windows default input device; it needs no AI account.";
@@ -44,8 +51,68 @@ namespace AccessibleGuitarTabReader
             else if (topic.Contains("tuning")) text = "TUNING\r\nCtrl+4 opens Tuning. First read its source-status text. If the selected fretted part or text tab has no known source tuning, press Tab once to reach User-provided tuning, high to low. For text tab, type Standard, Drop D, DADGAD, half step down, or six high-to-low note names such as E B G D A E; octaves may be omitted and are then inferred near standard guitar tuning. Press Enter to use the entry for text-tab practice playback. For an imported fretted score, type the tuning name or string notes you know and press Enter to keep a user note; score playback pitches do not change. Invalid text-tab entries show a correction message and keep the earlier setting. Escape or Close cancels. To retain the entry after reopening, press Ctrl+S, choose Text in Save as type, and save the reading. The original score stays unchanged. When the source supplies tuning, Ctrl+4 reports it separately from any playback setting. Staff-only piano and vocal parts do not require a guitar tuning.";
             else if (topic.Contains("saved")) text = "SAVE AND REOPEN\r\nFile > Save file (Ctrl+S) opens the Windows Save dialog when a reading is open. Choose Text (.txt) in Save as type to save a reopenable reading with the chosen part, reading changes and practice state. Use Ctrl+O to reopen that saved Text file from wherever you saved it. With that reading open, Alt+1 opens its linked playable score when available to choose another part. Word, Markdown, HTML and textual Braille make separate readable copies; they do not update the saved Text reading. Opening music does not create a saved reading beside its source. Closing or switching asks Save, Leave without saving or Keep reading open when changes need saving. For existing users, Alt+F, then G still opens My readings, although the File menu no longer lists it; that library can show the saved Text file and linked original in their folders, or copy either recorded path. A saved Text reading reopens even if its original file is unavailable. The File > Export music files chooser is for MusicXML, MIDI and Braille music; it does not save a reading. Do not overwrite the original music when choosing a destination.";
             else text = "SPEAKTAB COMMANDS\r\nCtrl+O: Open a score or saved reading in the Reader. A SpeakTab project opens in Composer.\r\nCtrl+2: Focus Notes and chords. Left and Right move through musical positions; Up and Down inspect notes sounding together.\r\nTab from Notes and chords: Read full Beat attributes.\r\nCtrl+3: Open the explanation in your chosen reading style.\r\nCtrl+P: Play the reading part or pause or resume.\r\nAlt+S, then P, then L: Choose playback parts and confirm OK.\r\nCtrl+Shift+M: Play checked parts.\r\nCtrl+Shift+P: Stop playback.\r\nCtrl+S: Save a reading.\r\nF2: Find tabs and chord charts.\r\nAlt+F, then F: Find tabs, chord charts and written scores.\r\nF1: Explain the focused control.\r\nCtrl+Shift+H: Open Guided tutorials.\r\nCtrl+Shift+U: Open the User guide.\r\nEscape in chat: Stop voice and return to the score.";
+            string helpKey = KeyFor(topic);
+            if (Loc.IsChinese && helpKey != null) { string zh = ChineseFor(helpKey); if (zh != null) text = zh; }
             if (root is ReaderForm) text += "\r\n\r\n" + ReaderForm.SettingsHelp;
-            return text + "\r\n\r\nPress Escape to close this help and return to the control you were using.";
+            return text + "\r\n\r\n" + (Loc.IsChinese ? "按 Esc 关闭本帮助，返回你正在使用的控件。" : "Press Escape to close this help and return to the control you were using.");
+        }
+        // Branch key for the topic conditions in TextFor, in the same order.
+        static string KeyFor(string topic)
+        {
+            if(topic.Contains("sheetmusicreader"))return "sheetmusicreader";
+            if(topic.Contains("savedpdfrepairpicker"))return "savedpdfrepairpicker";
+            if(topic.Contains("remediationform"))return "remediationform";
+            if(topic.Contains("updateform"))return "updateform";
+            if(topic.Contains("pastesongtextform"))return "pastesongtextform";
+            if(topic.Contains("tutorial"))return "tutorial";
+            if(topic.Contains("voicenavigation"))return "voicenavigation";
+            if(topic.Contains("shortcutssettings") || topic.Contains("shortcutsettings"))return "shortcutssettings";
+            if(topic.Contains("model"))return topic.Contains("gemini")?"modelgemini":topic.Contains("claude")?"modelclaude":"model";
+            if(topic.Contains("gemini"))return "gemini";
+            if(topic.Contains("claude"))return "claude";
+            if(topic.Contains("voice") || topic.Contains("microphone") || topic.Contains("practiceguide") || topic.Contains("chatgpt") || topic.Contains("conversation"))return "voice";
+            if(topic.Contains("scorelookup"))return "scorelookup";
+            if(topic.Contains("tabsearch") || topic.Contains("songsearch"))return "tabsearch";
+            if(topic.Contains("patterns") || topic.Contains("written picking") || topic.Contains("written strumming"))return "patterns";
+            if(topic.Contains("remediat") || topic.Contains("importrecovery"))return "remediat";
+            if(topic.Contains("readingreview"))return "readingreview";
+            if(topic.Contains("loop"))return "loop";
+            if(topic.Contains("playbacksettings"))return "playbacksettings";
+            if(topic.Contains("trackchoice"))return "trackchoice";
+            if(topic.Contains("source") || topic.Contains("tab text"))return "source";
+            if(topic.Contains("explanation") || topic.Contains("details") || topic.Contains("beat attributes") || topic.Contains("full description of current beat") || topic.Contains("full description of beat"))return "explanation";
+            if((topic.Contains("notes and chords") || topic.Contains("beat") || topic.Contains("measure") || topic.Contains("position")) && !topic.Contains("strings used in this measure") && !topic.Contains("current chord or suggestions"))return "move";
+            if(topic.Contains("strings used in this measure"))return "strings";
+            if(topic.Contains("current chord or suggestions"))return "currentchord";
+            if(topic.Contains("tuning"))return "tuning";
+            if(topic.Contains("saved"))return "saved";
+            return "default";
+        }
+        static Dictionary<string, string> zhHelp;
+        static string ChineseFor(string key)
+        {
+            if (zhHelp == null)
+            {
+                zhHelp = new Dictionary<string, string>();
+                string text = SpeakTabAppGuide.LocalizedResourceText("SpeakTabHelp.context_help");
+                if (text != null)
+                {
+                    string current = null;
+                    var body = new System.Text.StringBuilder();
+                    foreach (string raw in text.Replace("\r", "").Split('\n'))
+                    {
+                        if (raw.StartsWith("@@KEY ", StringComparison.Ordinal))
+                        {
+                            if (current != null) zhHelp[current] = body.ToString().Trim();
+                            current = raw.Substring(6).Trim(); body.Clear();
+                        }
+                        else if (current != null) body.AppendLine(raw);
+                    }
+                    if (current != null) zhHelp[current] = body.ToString().Trim();
+                }
+            }
+            string value;
+            return zhHelp.TryGetValue(key, out value) ? value : null;
         }
         public static void Show(Form owner) { using (var help = new HelpForm(TextFor(owner), "SpeakTab - Help for this screen", "Help for this screen")) help.ShowDialog(owner); }
     }

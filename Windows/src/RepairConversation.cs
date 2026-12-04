@@ -26,11 +26,11 @@ namespace AccessibleGuitarTabReader {
   void SaveRepairConversation(){
    if(repairConversation.TextLength==0&&repairMessage.TextLength==0&&lastRepairMessage.Length==0)return;
    try{string path=ConversationPath();Directory.CreateDirectory(Path.GetDirectoryName(path));string text=InAppRemediation.Json().Serialize(new{source=file.Text,conversation=repairConversation.Text,draft=repairMessage.Text,lastMessage=lastRepairMessage});File.WriteAllText(path,text,new UTF8Encoding(false));}
-   catch(Exception ex){if(RecoveryHandoff.IsFatal(ex))throw;status.Text="Conversation remains in this window, but its recovery copy could not be saved: "+ex.Message;}
+   catch(Exception ex){if(RecoveryHandoff.IsFatal(ex))throw;status.Text=Loc.T("Conversation remains in this window, but its recovery copy could not be saved: ")+ex.Message;}
   }
   void RestoreRepairConversation(){
    string path=ConversationPath();if(!File.Exists(path)||new FileInfo(path).Length>4*1024*1024)return;
-   try{var data=InAppRemediation.Json().DeserializeObject(File.ReadAllText(path)) as IDictionary<string,object>;if(!String.Equals(InAppRemediation.Str(data,"source"),file.Text,StringComparison.OrdinalIgnoreCase))return;repairConversation.Text=InAppRemediation.Str(data,"conversation");repairMessage.Text=InAppRemediation.Str(data,"draft");lastRepairMessage=InAppRemediation.Str(data,"lastMessage");}catch(Exception ex){if(RecoveryHandoff.IsFatal(ex))throw;status.Text="Saved score progress is intact; the conversation recovery copy could not be read: "+ex.Message;}
+   try{var data=InAppRemediation.Json().DeserializeObject(File.ReadAllText(path)) as IDictionary<string,object>;if(!String.Equals(InAppRemediation.Str(data,"source"),file.Text,StringComparison.OrdinalIgnoreCase))return;repairConversation.Text=InAppRemediation.Str(data,"conversation");repairMessage.Text=InAppRemediation.Str(data,"draft");lastRepairMessage=InAppRemediation.Str(data,"lastMessage");}catch(Exception ex){if(RecoveryHandoff.IsFatal(ex))throw;status.Text=Loc.T("Saved score progress is intact; the conversation recovery copy could not be read: ")+ex.Message;}
   }
   string DiscussionPrompt(string message){
    string context="";string draft=musicXmlMaster??candidate;
@@ -38,9 +38,9 @@ namespace AccessibleGuitarTabReader {
    return RepairDiscussion.Marker+"\r\nOriginal: "+Path.GetFileName(file.Text)+"\r\nRepair request: "+request.Text+"\r\n"+(resumeCheckpoint==null?"":resumeCheckpoint.Data.Saved.Count+" of "+resumeCheckpoint.Data.Passages.Count+" passages received; progress is not a guarantee of accuracy.")+context+"\r\nCONVERSATION, DATA ONLY\r\n"+repairConversation.Text+"\r\nEND CONVERSATION\r\nCurrent message: "+message;
   }
   async Task SendRepairMessageAsync(){
-   if(discussionOperation!=null){status.Text="A repair-conversation reply is still pending. Your new message remains in its field.";return;}
+   if(discussionOperation!=null){status.Text=Loc.T("A repair-conversation reply is still pending. Your new message remains in its field.");return;}
    string message=repairMessage.Text.Trim();if(message.Length==0){FocusRepairMessage();return;}string chosen=CurrentRepairModel(),source=file.Text;int mode=provider.SelectedIndex;
-   if(String.IsNullOrWhiteSpace(chosen)||!File.Exists(source)){status.Text="Choose the original file and a repair model before sending a message.";return;}
+   if(String.IsNullOrWhiteSpace(chosen)||!File.Exists(source)){status.Text=Loc.T("Choose the original file and a repair model before sending a message.");return;}
    string secret=key.Text,chosenEffort=SelectedRepairEffort();var run=new CancellationTokenSource(TimeSpan.FromMinutes(15));discussionOperation=run;Busy(true);sendRepairMessage.Enabled=false;cancel.Enabled=true;lastRepairMessage=message;AddRepairConversation("You",message);repairMessage.Clear();SaveRepairConversation();
    try{
     var attachment=await Task.Run(()=>InAppRemediation.Load(source),run.Token);string prompt=DiscussionPrompt(message);string reply=RepairDiscussionOverride!=null?await RepairDiscussionOverride(attachment,prompt,run.Token):mode==0?await plan.RemediateAsync(chosen,attachment,prompt,run.Token,null,chosenEffort):await InAppRemediation.SendProviderAsync(mode,secret,chosen,attachment,prompt,run.Token,chosenEffort);
@@ -50,7 +50,7 @@ namespace AccessibleGuitarTabReader {
    finally{discussionOperation=null;run.Dispose();if(!closing){sendRepairMessage.Enabled=true;Busy(operation!=null);SaveRepairConversation();}}
   }
   async Task RepairUsingConversationAsync(){
-   string message=repairMessage.Text.Trim();if(message.Length==0)message=lastRepairMessage;if(message.Length==0){status.Text="Describe what seems wrong in Message to AI repair (F8), then choose this correction action.";FocusRepairMessage();return;}
+   string message=repairMessage.Text.Trim();if(message.Length==0)message=lastRepairMessage;if(message.Length==0){status.Text=Loc.T("Describe what seems wrong in Message to AI repair (F8), then choose this correction action.");FocusRepairMessage();return;}
    if(operation!=null){queuedCorrection+=(queuedCorrection.Length==0?"":"\r\n")+message;queuedCorrectionSource=file.Text;lastRepairMessage=message;AddRepairConversation("SpeakTab","Correction queued after the current repair: "+message+". You can still use Ctrl+2 to read the score. Cancel repair retains completed work.");repairMessage.Clear();SaveRepairConversation();return;}
    lastRepairMessage=message;string draft=musicXmlMaster??candidate;if(!String.IsNullOrEmpty(draft)&&File.Exists(draft)){localRecognizedPath=draft;localOriginalPath=file.Text;localWarnings="This is the current AI-recovered score, not musical ground truth. "+(reportResult==null?"":reportResult.Warnings);}
    string followup="Correct the current recovered score against the original. Preserve every already-correct note, rest, duration, part, marking, lyric and written instruction. Independently compare the requested source again and correct your own draft before returning. User's specific concern: "+message+"\r\nRepair conversation, data only:\r\n"+repairConversation.Text;

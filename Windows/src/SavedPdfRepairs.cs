@@ -1,4 +1,4 @@
-﻿using System;using System.IO;using System.Linq;using System.Text;using System.Collections.Generic;using System.Drawing;using System.Windows.Forms;
+using System;using System.IO;using System.Linq;using System.Text;using System.Collections.Generic;using System.Drawing;using System.Windows.Forms;
 namespace AccessibleGuitarTabReader {
  public sealed class SavedPdfRepairChoice {
   public string PathName,Source,Title,Progress,Next;public DateTime Updated;
@@ -24,7 +24,7 @@ namespace AccessibleGuitarTabReader {
   }
   static string AttemptFolder(string path){string folder=Path.GetDirectoryName(path);return Path.GetFileName(folder)=="Repair progress"?Path.GetDirectoryName(folder):folder;}
   public static RemediationForm OpenSaved(string path,ChatGptPlanClient connection=null){var form=new RemediationForm(null,null,connection,false);try{form.LoadSavedPdfRepair(path);return form;}catch{form.Dispose();throw;}}
-  public static string Choose(Form owner,string root,string current){var choices=Find(root);if(choices.Count==0){MessageBox.Show(owner,"There are no saved PDF repairs here. A repair appears after its progress is saved.","Continue saved PDF repair",MessageBoxButtons.OK,MessageBoxIcon.Information);return null;}var matching=MatchCurrent(choices,current);if(matching!=null)return matching.PathName;if(choices.Count==1)return choices[0].PathName;using(var picker=new SavedPdfRepairPickerForm(choices)){return picker.ShowDialog(owner)==DialogResult.OK?picker.SelectedPath:null;}}
+  public static string Choose(Form owner,string root,string current){var choices=Find(root);if(choices.Count==0){MessageBox.Show(owner,Loc.T("There are no saved PDF repairs here. A repair appears after its progress is saved."),Loc.T("Continue saved PDF repair"),MessageBoxButtons.OK,MessageBoxIcon.Information);return null;}var matching=MatchCurrent(choices,current);if(matching!=null)return matching.PathName;if(choices.Count==1)return choices[0].PathName;using(var picker=new SavedPdfRepairPickerForm(choices)){return picker.ShowDialog(owner)==DialogResult.OK?picker.SelectedPath:null;}}
  }
  public sealed class SavedPdfRepairPickerForm:EscapeDialog {
   public string SelectedPath{get;private set;}

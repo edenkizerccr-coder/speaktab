@@ -155,8 +155,26 @@ public sealed class ComposerEntrySession {
         ScoreComposer.Apply(original, result);
         return result;
     }
+    public static string PositionEnglish(ComposerDocument score, ComposerContext context) {
+        var part = score.Parts.First(p => p.Id == context.PartId);
+        string staffName = ComposerInstruments.StaffNames(part)[Math.Min(context.Staff-1,ComposerInstruments.StaffNames(part).Length-1)];
+        return part.Name + ", measure " + context.Measure + ", beat " +
+            context.Beat.ToString("0.########", CultureInfo.InvariantCulture) + ", " +
+            staffName + ", rhythm line " + context.Voice;
+    }
+
     public static string Position(ComposerDocument score, ComposerContext context) {
         var part = score.Parts.First(p => p.Id == context.PartId);
+        if (AppLocale.Language == "zh-CN") {
+            string staffName = !ComposerInstruments.GrandStaff(part)
+                ? "单谱表（第1谱表）"
+                : part.Kind == "Harp"
+                    ? (context.Staff == 2 ? "竖琴低音谱表（第2谱表）" : "竖琴高音谱表（第1谱表）")
+                    : (context.Staff == 2 ? "钢琴低音谱表（第2谱表）" : "钢琴高音谱表（第1谱表）");
+            return part.Name + "，第" + context.Measure + "小节，第" +
+                context.Beat.ToString("0.########", CultureInfo.InvariantCulture) + "拍，" +
+                staffName + "，第" + context.Voice + "节奏线";
+        }
         if (AppLocale.Language == "it-IT") {
             string staffName = !ComposerInstruments.GrandStaff(part)
                 ? AppLocale.Text("composer.staff.single.choice", "Single staff (staff 1)")

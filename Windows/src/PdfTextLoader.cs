@@ -64,21 +64,21 @@ namespace AccessibleGuitarTabReader
             {
                 if (String.IsNullOrWhiteSpace(path) || !File.Exists(path))
                 {
-                    error = "The PDF file was not found.";
+                    error = Loc.T("The PDF file was not found.");
                     return false;
                 }
 
                 FileInfo info = new FileInfo(path);
                 if (info.Length == 0 || info.Length > MaxPdfBytes)
                 {
-                    error = "The PDF is empty or too large for the built-in reader.";
+                    error = Loc.T("The PDF is empty or too large for the built-in reader.");
                     return false;
                 }
 
                 byte[] bytes = File.ReadAllBytes(path);
                 if (bytes.Length < 8 || Latin1.GetString(bytes, 0, 8).IndexOf("%PDF-", StringComparison.Ordinal) != 0)
                 {
-                    error = "The selected file is not a PDF.";
+                    error = Loc.T("The selected file is not a PDF.");
                     return false;
                 }
 
@@ -91,7 +91,7 @@ namespace AccessibleGuitarTabReader
                 List<int> pageIds = ReadPageOrder(objects);
                 if (pageIds.Count == 0)
                 {
-                    error = "The PDF has no readable pages.";
+                    error = Loc.T("The PDF has no readable pages.");
                     return false;
                 }
 
@@ -104,7 +104,7 @@ namespace AccessibleGuitarTabReader
                     Match reference = ContentsReference.Match(page.Source);
                     if (!reference.Success)
                     {
-                        error = "A PDF page has no supported text stream.";
+                        error = Loc.T("A PDF page has no supported text stream.");
                         return false;
                     }
                     int contentId = Int32.Parse(reference.Groups["id"].Value,
@@ -112,7 +112,7 @@ namespace AccessibleGuitarTabReader
                     PdfObject content;
                     if (!byId.TryGetValue(contentId, out content))
                     {
-                        error = "A PDF page's text stream is missing.";
+                        error = Loc.T("A PDF page's text stream is missing.");
                         return false;
                     }
 
@@ -126,7 +126,7 @@ namespace AccessibleGuitarTabReader
 
                 if (pages.Count == 0)
                 {
-                    error = "No selectable text was found in this PDF. A scanned image needs OCR.";
+                    error = Loc.T("No selectable text was found in this PDF. A scanned image needs OCR.");
                     return false;
                 }
                 text = String.Join(Environment.NewLine, pages.ToArray());
@@ -134,17 +134,17 @@ namespace AccessibleGuitarTabReader
             }
             catch (IOException ex)
             {
-                error = "Could not read the PDF: " + ex.Message;
+                error = String.Format(Loc.T("Could not read the PDF: {0}"), ex.Message);
                 return false;
             }
             catch (UnauthorizedAccessException ex)
             {
-                error = "Could not open the PDF: " + ex.Message;
+                error = String.Format(Loc.T("Could not open the PDF: {0}"), ex.Message);
                 return false;
             }
             catch (Exception ex)
             {
-                error = "This PDF's text format is not supported: " + ex.Message + " " + libraryError;
+                error = String.Format(Loc.T("This PDF's text format is not supported: {0}"), ex.Message + " " + libraryError);
                 return false;
             }
         }
@@ -157,13 +157,13 @@ namespace AccessibleGuitarTabReader
             {
                 if (String.IsNullOrWhiteSpace(path) || !File.Exists(path))
                 {
-                    error = "The PDF file was not found.";
+                    error = Loc.T("The PDF file was not found.");
                     return false;
                 }
                 FileInfo file = new FileInfo(path);
                 if (file.Length == 0 || file.Length > MaxPdfBytes)
                 {
-                    error = "The PDF is empty or larger than 25 MB.";
+                    error = Loc.T("The PDF is empty or larger than 25 MB.");
                     return false;
                 }
                 StringBuilder result = new StringBuilder();
@@ -176,7 +176,7 @@ namespace AccessibleGuitarTabReader
                         pageCount++;
                         if (pageCount > 300)
                         {
-                            error = "This PDF has more than 300 pages. Split it into smaller files.";
+                            error = Loc.T("This PDF has more than 300 pages. Split it into smaller files.");
                             return false;
                         }
                         string pageText = ContentOrderTextExtractor.GetText(page);
@@ -184,7 +184,7 @@ namespace AccessibleGuitarTabReader
                             requiresOcr = true;
                         if (result.Length + pageText.Length > 1000000)
                         {
-                            error = "The PDF contains too much text. Split it into smaller files.";
+                            error = Loc.T("The PDF contains too much text. Split it into smaller files.");
                             return false;
                         }
                         if (pageText.Trim().Length > 0) result.AppendLine(pageText);
@@ -194,7 +194,7 @@ namespace AccessibleGuitarTabReader
                     return PdfOcrLoader.TryExtract(path, out text, out error);
                 if (result.Length == 0)
                 {
-                    error = "No selectable text was found. A scanned image PDF needs OCR.";
+                    error = Loc.T("No selectable text was found. A scanned image PDF needs OCR.");
                     return false;
                 }
                 text = result.ToString();
@@ -203,7 +203,7 @@ namespace AccessibleGuitarTabReader
             catch (Exception ex)
             {
                 if (ex is OutOfMemoryException || ex is StackOverflowException) throw;
-                error = "Could not extract PDF text: " + ex.Message;
+                error = String.Format(Loc.T("Could not extract PDF text: {0}"), ex.Message);
                 return false;
             }
         }
@@ -262,14 +262,14 @@ namespace AccessibleGuitarTabReader
             Match streamMarker = Regex.Match(item.Source, @"\bstream\r?\n");
             if (!streamMarker.Success)
             {
-                error = "The PDF page has no stream to read.";
+                error = Loc.T("The PDF page has no stream to read.");
                 return false;
             }
             string header = item.Source.Substring(0, streamMarker.Index);
             Match length = LengthNumber.Match(header);
             if (!length.Success)
             {
-                error = "This PDF uses an unsupported stream length.";
+                error = Loc.T("This PDF uses an unsupported stream length.");
                 return false;
             }
             int byteCount;
@@ -277,13 +277,13 @@ namespace AccessibleGuitarTabReader
                 NumberStyles.None, CultureInfo.InvariantCulture, out byteCount) ||
                 byteCount < 0 || byteCount > MaxPdfBytes)
             {
-                error = "The PDF stream length is invalid.";
+                error = Loc.T("The PDF stream length is invalid.");
                 return false;
             }
             int start = item.Offset + streamMarker.Index + streamMarker.Length;
             if (start < 0 || byteCount > file.Length - start)
             {
-                error = "The PDF stream is incomplete.";
+                error = Loc.T("The PDF stream is incomplete.");
                 return false;
             }
 
@@ -293,7 +293,7 @@ namespace AccessibleGuitarTabReader
             {
                 if (data.Length < 6)
                 {
-                    error = "The PDF's compressed text stream is damaged.";
+                    error = Loc.T("The PDF's compressed text stream is damaged.");
                     return false;
                 }
                 // PDF FlateDecode is zlib: two header bytes, raw DEFLATE,
@@ -310,7 +310,7 @@ namespace AccessibleGuitarTabReader
                     {
                         if (output.Length + read > MaxDecodedStreamBytes)
                         {
-                            error = "The PDF text stream is too large.";
+                            error = Loc.T("The PDF text stream is too large.");
                             return false;
                         }
                         output.Write(buffer, 0, read);
@@ -320,7 +320,7 @@ namespace AccessibleGuitarTabReader
             }
             else if (header.IndexOf("/Filter", StringComparison.Ordinal) >= 0)
             {
-                error = "This PDF uses a text compression method the built-in reader cannot open.";
+                error = Loc.T("This PDF uses a text compression method the built-in reader cannot open.");
                 return false;
             }
             else
