@@ -44,12 +44,12 @@ class FileMenuProbe
             Console.WriteLine("File commands: " + String.Join(" | ",
                 commands.Select(item => item.Text + "=" + item.ShortcutKeys)));
             string access = String.Concat(commands.Select(item => item.Text[item.Text.IndexOf('&') + 1]));
-            Check(commands.Length == 13 && access.ToUpperInvariant() == "OGS7J5DF890LI",
-                "File lists a practice example directly and keeps the established access keys");
+            Check(commands.Length == 12 && access.ToUpperInvariant() == "OS7J5DF890LI",
+                "File omits the library entry and keeps its other access keys");
             Check(!commands.Any(item => item.Text.Replace("&", "").StartsWith("Open saved reading")) &&
                 !commands.Any(item => item.Text.Replace("&", "").StartsWith("Return to composer")) &&
-                commands.Any(item => item.Text.Replace("&", "").StartsWith("My readings")),
-                "Visible File menu has one My readings library and no duplicate open or Composer return");
+                !commands.Any(item => item.Text.Replace("&", "").StartsWith("My readings")),
+                "Visible File menu has no saved-reading library or duplicate open command");
             var edit = commands.Single(item => item.Text.Replace("&", "").StartsWith("Edit as composition"));
             Check(edit.ShortcutKeys == (Keys.Control | Keys.Alt | Keys.E) &&
                 edit.AccessibleName.Contains("shortcut Ctrl+Alt+E") &&
@@ -114,8 +114,10 @@ class FileMenuProbe
             var review=shortcutActions.Single(action=>action.Id=="Ask or correct reading text (Ctrl+R)");
             Check(review.Key==(Keys.Control|Keys.R) && review.Item.Owner==null,
                 "The older reading review keeps Ctrl+R without a File menu entry");
-            Check(commands.Single(item => item.Text.StartsWith("&Save reading")).ShortcutKeys == (Keys.Control | Keys.S),
-                "Save reading keeps its direct shortcut");
+            var saveFile = commands.Single(item => item.Text.StartsWith("&Save file"));
+            Check(saveFile.ShortcutKeys == (Keys.Control | Keys.S) &&
+                saveFile.AccessibleDescription.Contains("original music file is unchanged"),
+                "Save file keeps Ctrl+S and explains that the source is unchanged");
             var choosePart = menu[1].DropDownItems.OfType<ToolStripMenuItem>().Single(item => item.Text.StartsWith("Choose musical part"));
             Check(choosePart.Text.Contains("(&1)") && choosePart.ShortcutKeys == (Keys.Control | Keys.T),
                 "Navigate exposes the part chooser with its original direct shortcut");
@@ -124,10 +126,11 @@ class FileMenuProbe
                 aliases['H'].ShortcutKeys == existingShow && aliases['Y'].ShortcutKeys == existingCopy &&
                 aliases['W'].ShortcutKeys == existingExport && aliases['U'].ShortcutKeys == existingBraille,
                 "The other-file picker and saved-file actions keep their old menu and custom shortcuts");
-            Check(aliases['V'].ShortcutKeys == (Keys.Alt | Keys.Shift | Keys.O) &&
+            Check(aliases['G'].Text.Replace("&", "").StartsWith("My readings") &&
+                aliases['V'].ShortcutKeys == (Keys.Alt | Keys.Shift | Keys.O) &&
                 aliases['2'].ShortcutKeys == (Keys.Alt | Keys.W) &&
                 aliases['3'].Text.StartsWith("Export MIDI") && aliases['6'].Text.StartsWith("Export Guitar Pro as MusicXML"),
-                "Existing File V, 2, 3 and 6 routes keep their actions");
+                "Existing File G, V, 2, 3 and 6 routes keep their actions");
             CheckExportChoices(reader,commands.Single(item=>item.Name=="FileExport"),"Export music files",3,"MusicXML from Guitar Pro");
             using (var composer = new ScoreComposerForm())
             {
@@ -148,7 +151,58 @@ class FileMenuProbe
             CheckNotesOnScore(reader);
             CheckReadingFormats(reader);
         }
+        CheckSaveMenuAvailability();
         return 0;
+    }
+
+    private static void CheckSaveMenuAvailability()
+    {
+        using (var reader = ReaderProbeSetup.Create())
+        {
+            reader.Show();
+            Application.DoEvents();
+            var file = (ToolStripMenuItem)reader.MainMenuStrip.Items[0];
+            var saveFile = file.DropDownItems.OfType<ToolStripMenuItem>()
+                .Single(item => item.Text.StartsWith("&Save file"));
+            var edit = file.DropDownItems.OfType<ToolStripMenuItem>()
+                .Single(item => item.Text.Contains("Edit as composition"));
+            var repair = file.DropDownItems.OfType<ToolStripMenuItem>()
+                .Single(item => item.Text.Contains("PDF and score repair"));
+            var correct = repair.DropDownItems.OfType<ToolStripMenuItem>()
+                .Single(item => item.Text.Contains("Correct music in a copy"));
+            var notes = repair.DropDownItems.OfType<ToolStripMenuItem>()
+                .Single(item => item.Text.Contains("Review repair notes"));
+            var clipboard = file.DropDownItems.OfType<ToolStripMenuItem>()
+                .Single(item => item.Text.Contains("Use tabs and chord charts"));
+            var match = clipboard.DropDownItems.OfType<ToolStripMenuItem>()
+                .Single(item => item.Text.Contains("copied chords"));
+            OpenFileMenu(file);
+            Check(file.DropDown.Visible && !saveFile.Visible && saveFile.Enabled,
+                "File hides Save file when no reading is open without disabling Ctrl+S");
+            Check(!edit.Enabled && !correct.Enabled && !notes.Enabled && !match.Enabled,
+                "Current-score-only commands are unavailable before a reading opens");
+            file.HideDropDown();
+            string path = Path.Combine(Path.GetTempPath(), "SpeakTab-menu-reading-" +
+                Guid.NewGuid().ToString("N") + ".txt");
+            File.WriteAllText(path, "Menu probe\ne|--0--2--|\nB|--------|\nG|--------|\nD|--------|\nA|--------|\nE|--------|");
+            reader.OpenPath(path);
+            var loading = typeof(ReaderForm).GetField("loadingFile", Instance);
+            var deadline = DateTime.UtcNow.AddSeconds(10);
+            while ((bool)loading.GetValue(reader) && DateTime.UtcNow < deadline)
+            {
+                Application.DoEvents();
+                System.Threading.Thread.Sleep(10);
+            }
+            Check(!(bool)loading.GetValue(reader) &&
+                (bool)typeof(ReaderForm).GetMethod("HasReading", Instance).Invoke(reader, null),
+                "Synthetic music opens before checking the active File menu");
+            OpenFileMenu(file);
+            Check(file.DropDown.Visible && saveFile.Visible,
+                "File shows Save file after a reading opens");
+            Check(!edit.Enabled && !correct.Enabled && notes.Enabled && !match.Enabled,
+                "Text reading enables repair-notes review but not score-only commands");
+            file.HideDropDown();
+        }
     }
 
     private static void CheckExportChoices(Form owner,ToolStripMenuItem command,string title,int count,string first)
@@ -170,6 +224,12 @@ class FileMenuProbe
             command.PerformClick();
             Check(verified, "Export opens one labelled format list with MusicXML first in "+owner.GetType().Name);
         }
+    }
+
+    private static void OpenFileMenu(ToolStripMenuItem file)
+    {
+        file.ShowDropDown();
+        Application.DoEvents();
     }
 
     private static void CheckNativeMnemonics(Type type)
@@ -330,7 +390,7 @@ class FileMenuProbe
         var create = typeof(ReaderForm).GetMethod("CreateSaveReadingDialog", Instance);
         using (var dialog = (SaveFileDialog)create.Invoke(reader, null))
         {
-            Check(dialog.Title == "Save reading" && dialog.FilterIndex == 1 &&
+            Check(dialog.Title == "Save file" && dialog.FilterIndex == 1 &&
                 dialog.Filter.Split('|').Length == 12,
                 "Ctrl+S uses one native Save dialog with six formats and Text first");
         }

@@ -45,7 +45,7 @@ namespace AccessibleGuitarTabReader
             { "Open SpeakTab windows", "reader.tabs.accessible" },
             { "Open file...", "reader.open.file" },
             { "Find music...", "reader.find.music" },
-            { "Save reading...", "reader.save.reading" },
+            { "Save file...", "reader.save.reading" },
             { "My readings...", "reader.my.readings" },
             { "Beats and chords: return to score", "reader.return.score" },
             { "Explanation of current beat", "reader.explanation.current" },

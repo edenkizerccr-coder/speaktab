@@ -554,7 +554,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         var file=menu.Items.OfType<ToolStripMenuItem>().FirstOrDefault(item=>item.Text.Replace("&","")=="File");
         if(file!=null)
         {
-            var save=file.DropDownItems.OfType<ToolStripMenuItem>().FirstOrDefault(item=>item.Text.Replace("&","").StartsWith("Save reading",StringComparison.Ordinal));
+            var save=file.DropDownItems.OfType<ToolStripMenuItem>().FirstOrDefault(item=>item.Text.Replace("&","").StartsWith("Save file",StringComparison.Ordinal));
             if(save!=null)
             {
                 save.Text="&Save project...";

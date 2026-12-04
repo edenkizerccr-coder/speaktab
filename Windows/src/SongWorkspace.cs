@@ -204,6 +204,7 @@ namespace AccessibleGuitarTabReader {
   private static string WorkspaceLibraryLabel(SongWorkspace song,List<SongWorkspace> songs){return WorkspaceLabel(song)+(DuplicateReadingIdentity(song,songs)?" — saved in "+Path.GetDirectoryName(song.ReadingPath):"");}
   private static string WorkspaceLibraryId(SongWorkspace song,List<SongWorkspace> songs){return WorkspaceStore.Key(DuplicateReadingIdentity(song,songs)?song.Identity+"|"+Path.GetFullPath(song.ReadingPath).ToUpperInvariant():song.Identity);}
   private void ReadingReadyForSave() {
+   RefreshFileCommandAvailability();
    if(!HasReading())return;
    var readings=AllWorkspaceReadings();
    var found=readings.FirstOrDefault(w=>String.Equals(w.ReadingPath,currentPath,StringComparison.OrdinalIgnoreCase))??
@@ -396,7 +397,7 @@ namespace AccessibleGuitarTabReader {
   private async void ShowCompanionHelp() {
    using(var f=new EscapeDialog{Text="Manage reference file",Width=720,Height=360,StartPosition=FormStartPosition.CenterParent}) {
     var text=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,AccessibleName="Main score and reference file explanation",Text="Keep the open score as your main reading. Add reference file attaches one separate tab, score, chord sheet or lyric sheet for written ChatGPT or the live AI teacher to compare. The reference may supply notes, chord names, lyrics, sections or directions missing from the score. SpeakTab does not merge the files or line up their measures. Check key, capo, tuning, part and section order before relying on a difference. Save the reading as Text with Ctrl+S to keep the reference.\r\n\r\n"+(lessonReference==null?"No separate reference attached.":"Current reference: "+lessonReference.Label)};
-    var buttons=new FlowLayoutPanel{Dock=DockStyle.Bottom,AutoSize=true};var file=new Button{Text="Add &reference file",AutoSize=true};var clear=new Button{Text="&Remove reference",AutoSize=true};var close=new Button{Text="C&lose",DialogResult=DialogResult.Cancel,AutoSize=true};buttons.Controls.AddRange(new Control[]{file,clear,close});f.Controls.Add(text);f.Controls.Add(buttons);f.CancelButton=close;bool addReference=false;
+    var buttons=new FlowLayoutPanel{Dock=DockStyle.Bottom,AutoSize=true};var file=new Button{Text="Add &reference file",AutoSize=true,Enabled=HasReading()};var clear=new Button{Text="&Remove reference",AutoSize=true,Enabled=lessonReference!=null};var close=new Button{Text="C&lose",DialogResult=DialogResult.Cancel,AutoSize=true};buttons.Controls.AddRange(new Control[]{file,clear,close});f.Controls.Add(text);f.Controls.Add(buttons);f.CancelButton=close;bool addReference=false;
     file.Click+=delegate{addReference=true;f.Close();};clear.Click+=delegate{lessonReferenceGeneration++;lessonReference=null;text.Text="Reference removed from this reading. Save with Ctrl+S to remember its removal. No original files deleted.";};f.ShowDialog(this);
     if(addReference)try{statusBox.Text=await HandleLiveLessonActionAsync("attach_reference_file","{}","",System.Threading.CancellationToken.None);}catch(Exception ex){statusBox.Text="Reference could not attach: "+ex.Message;}
    }

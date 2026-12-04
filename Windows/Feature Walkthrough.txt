@@ -1,6 +1,6 @@
 SpeakTab Windows Guided Tutorials
 
-Version 1.0.87
+Version 1.0.90
 
 ## Using the tutorials
 
@@ -319,7 +319,7 @@ Step 2 of 4: Slow the music
 What to do
 Press Ctrl+Shift+Page Down to reduce playback speed by ten percentage points, for example from 80 to 70 percent.
 Ctrl+Shift+Page Up raises it.
-Ctrl+Shift+F11 reports the current percentage.
+Ctrl+Shift+F8 reports the current percentage.
 
 What to expect
 The same notes take longer or shorter to play. Their written values stay the same.
@@ -362,27 +362,28 @@ Step 1 of 4: Repeat just the selected measure
 
 What to do
 Select a position in the measure with Ctrl+2 and the arrows.
-Ctrl+Shift+L: Loop that measure.
-Ctrl+P: Play it.
+Ctrl+Shift+L: Open Loop measures with First measure and Last measure both set to the selected measure.
+Set Steady loop playback speed percent from 25 to 200. Or check Increase playback speed automatically after complete loop repetitions, then set Starting speed, Target speed, Increase in percentage points and Complete loop repetitions before each increase.
+Choose Enable loop, then Ctrl+P to play.
 
 What to expect
 The entire measure repeats. Ctrl+Shift+P stops the music and retains the range for another attempt.
 
 If something is wrong
-If you hear the wrong bar, stop, select the intended measure and press Ctrl+Shift+L again.
+If the wrong measure appears, Cancel preserves the previous loop and speed. Select the intended measure and press Ctrl+Shift+L again.
 Ctrl+Shift+0 clears the loop.
 
 Step 2 of 4: Repeat a range of whole measures
 
 What to do
-Press Ctrl+Shift+9. Tab to First measure included in loop and Last measure included in loop and enter both numbers. For whole measures clear Keep exact current loop endpoints if available. For steady speed leave automatic increases unchecked.
-Tab to Enable loop, press Space, then Ctrl+P.
+Ctrl+Shift+9: Open the same Loop measures window. Enter First measure and Last measure, then set Steady loop playback speed percent from 25 to 200. For automatic increases, check Increase playback speed automatically after complete loop repetitions and fill Starting speed, Target speed, Increase in percentage points and Complete loop repetitions before each increase.
+Choose Enable loop, then press Ctrl+P.
 
 What to expect
 Both numbered measures are included. Reader status confirms the range.
 
 If something is wrong
-If the range is rejected, check that both measures exist and the last follows or equals the first. Ctrl+Shift+8 stops further automatic speed increases at the current speed.
+If the range is rejected, check that both measures exist and the last follows or equals the first. Cancel preserves the previous loop and speed. Ctrl+Shift+8 stops further automatic speed increases at the current speed.
 
 Step 3 of 4: Choose a shorter passage
 
@@ -495,17 +496,17 @@ Escape leaves the setting as it was. Press Ctrl+2 to return to Notes and chords.
 
 ## 10 Save, reopen and export a reading
 
-Save reading uses one Windows Save dialog for a resumable Text reading or a readable copy. Choose the folder and filename each time. Export music files is a separate command for notation and playback files.
+In the Reader, Save file (Ctrl+S or Alt+F, then S) appears in File only when a reading is open. It uses one Windows Save dialog for a resumable Text reading or a readable copy. Choose the folder and filename each time. Export music files is a separate command for notation and playback files.
 
 Step 1 of 4: Save a reading to resume
 
 What to do
-Ctrl+S: Open Save reading.
+Ctrl+S: Open Save file.
 Alt+F, then S: Open the same Save dialog from File.
 In Save as type, choose Text, choose a folder and filename, then save.
 
 What to expect
-The .txt reading keeps the selected part, current place, entered tuning and practice state. My readings lists it from the folder you chose. Other parts remain in the original score.
+The .txt reading keeps the selected part, current place, entered tuning and practice state. Open it with Ctrl+O from wherever you saved it. Other parts remain in the original score.
 
 If something is wrong
 If a folder cannot be used, choose another. Cancel leaves the reading open. Keep the original score if you may need its other parts.
@@ -513,16 +514,14 @@ If a folder cannot be used, choose another. Cancel leaves the reading open. Keep
 Step 2 of 4: Reopen and resume
 
 What to do
-Alt+F, then G: Open My readings.
-Alt+E: Resume the selected Text reading at its saved place.
-Alt+O: Start it from the beginning.
-Alt+1: Open its linked original score, when available.
+Ctrl+O: Open file, then choose the saved Text (.txt) reading from wherever you saved it.
+Alt+Shift+O: Open the saved Text reading linked to the current score and part, when one exists.
 
 What to expect
-My readings lists Text readings saved in different folders. In the Reader, Alt+Shift+O opens the saved Text reading linked to the current score and part, when one exists.
+The saved Text reading opens with its part, place and practice state. It can open even if the original score has moved.
 
 If something is wrong
-The Text reading still opens if its original has moved. In My readings, Alt+T copies the original's recorded path to help identify it.
+If the saved .txt file is missing, check the folder selected when it was saved. Open the original score with Ctrl+O if you need another part or the full notation.
 
 Step 3 of 4: Save a readable copy or export music
 
@@ -535,22 +534,19 @@ What to expect
 Word, Markdown, HTML and textual BRF are readable copies. Export music files produces the chosen notation, playback or music Braille file. Neither replaces your original score.
 
 If something is wrong
-Check Save as type before saving, and use another filename when you want to keep an earlier copy. A readable copy does not appear in My readings as a resumable Text reading.
+Check Save as type before saving, and use another filename when you want to keep an earlier copy. A readable copy is separate from a resumable Text reading.
 
 Step 4 of 4: Find the saved reading and original
 
 What to do
-In My readings, select the Text reading:
-Alt+S: Show that saved reading in its folder.
-Alt+Y: Copy its path.
-Alt+W: Show the linked original in its folder, when available.
-Alt+T: Copy the linked original's recorded path.
+Ctrl+5: Focus Saved reading path for the current saved Text file. The same control is under Settings > Saved readings > Saved reading path (Alt+S, then S, then P).
+Ctrl+O: Open the original score from wherever you saved it when you need another part or its full notation.
 
 What to expect
-The saved Text reading remains in the folder you chose. Readable Word, Markdown, HTML and BRF copies remain in their own chosen folders.
+The saved Text reading stays in the folder you chose. Word, Markdown, HTML and BRF copies remain in their own chosen folders.
 
 If something is wrong
-If you need another part or the original notation, use the linked original score rather than the one-part Text reading.
+If Saved reading path is empty, save a Text (.txt) reading with Ctrl+S first. The original score is a separate file and is not changed by Save file.
 
 ## 11 Review and repair uncertain music
 
@@ -1655,7 +1651,7 @@ Step 4 of 4: Add practice notes from Markdown
 
 What to do
 Markdown is optional when you want to write several practice reminders in a text editor and bring them back to the score. For a reading you simply want to resume, save Text instead.
-Ctrl+S: Open Save reading; choose Markdown in Save as type, then save the .md copy where you want it.
+Ctrl+S: Open Save file; choose Markdown in Save as type, then save the .md copy where you want it.
 In the exported .md file, keep the actual measure, beat and position lines unchanged. Here is one note block; the ellipsis stands for the description already exported:
     ## M1
     ### B1: ...
@@ -1676,21 +1672,19 @@ A changed score or different part is rejected. Open the exact score version and 
 
 ## 25 Saved songs, reference files and textual Braille
 
-My readings resumes saved Text readings. A reference file can be a score, tab, chord sheet or lyric sheet. Written ChatGPT and the live teacher can compare it with your open reading. Textual Braille exports the reading's words.
+Ctrl+O reopens saved Text readings from wherever you saved them. A reference file can be a score, tab, chord sheet or lyric sheet. Written ChatGPT and the live teacher can compare it with your open reading. Textual Braille exports the reading's words.
 
 Step 1 of 3: Resume a saved song
 
 What to do
-Alt+F, then G: Open My readings.
-Alt+E: Resume the selected Text reading at its saved place.
-Alt+O: Start it from the beginning.
-Alt+1: Open its linked original score, when available.
+Ctrl+O: Open the saved Text (.txt) reading from wherever you saved it.
+Alt+Shift+O: Reopen the saved Text reading linked to the current score and part, when one exists.
 
 What to expect
-My readings lists saved Text readings from the folders you chose. The saved part and practice state reopen together.
+The saved part and practice state reopen together. The original score remains separate.
 
 If something is wrong
-Alt+T: Copy the original score's recorded path if it has moved. The Text reading can still open without that original.
+The Text reading can open without its original score. Use Ctrl+O to open the original when you need another part or the full notation.
 
 Step 2 of 3: Add a reference file
 
@@ -1710,7 +1704,7 @@ Ctrl+S: Save the reading as Text to remember the reference or its removal.
 Step 3 of 3: Export the reading's words as textual Braille
 
 What to do
-Ctrl+S: Open Save reading.
+Ctrl+S: Open Save file.
 In Save as type, choose contracted or uncontracted textual Braille. Choose a folder and .brf filename, then save.
 
 What to expect
@@ -1742,7 +1736,7 @@ What to do
 For this reading’s speed, tempo or guitar sound use Alt+S, then P, then S. For defaults for future readings use Alt+S, then P, then D. Tab through the controls, enter values or select with the arrows, then activate Apply or Save defaults.
 
 What to expect
-The settings affect practice playback. Ctrl+Shift+F11 reports the current music speed without changing it.
+The settings affect practice playback. Ctrl+Shift+F8 reports the current music speed without changing it.
 
 If something is wrong
 Escape cancels unconfirmed changes. If only spoken answers are too fast, adjust the speech setting for the voice you are using.
@@ -2575,7 +2569,7 @@ Alt+F, then 7: Open Export music files.
 Choose Braille music from MusicXML. Read the translation report, then choose Save translated music as BRF and name the file.
 
 What to expect
-The BRF contains translated music cells. Textual Braille from Save reading contains the reading's words instead.
+The BRF contains translated music cells. Textual Braille from Save file contains the reading's words instead.
 
 If something is wrong
 If a passage is reported as unsupported, compare the named measure with the original and preserve that qualification when sharing it.

@@ -70,10 +70,10 @@ class TutorialProbe
                 TutorialsForm.Lessons[7].Contains("screen reader or Braille display"),
                 "Local voice lesson explains microphone, listening, text replies and stop control");
             Check(TutorialsForm.Lessons[13].Contains("Save and close") && TutorialsForm.Lessons[13].Contains("Clear selected optional shortcut") && TutorialsForm.Lessons[13].Contains("Cancel") && TutorialsForm.Lessons[13].Contains("cannot detect"), "Shortcut tutorial covers assignment, clearing with the actual control name, persistence, cancellation and screen-reader limits");
-            Check(TutorialContent76.All[24].Steps[0].Contains("My readings") && TutorialContent76.All[24].Steps[0].Contains("Alt+F, then G"),
-                "saved reading lesson uses current My readings route");
+            Check(TutorialContent76.All[24].Steps[0].Contains("Ctrl+O") && TutorialContent76.All[24].Steps[0].Contains("Alt+Shift+O"),
+                "saved reading lesson teaches the current open routes");
             Check(TutorialsForm.Lessons.Any(lesson => lesson.Contains("Alt+F, then S")),
-                "reading export lesson uses current Save reading route");
+                "reading export lesson uses the Save file route");
             Check(TutorialContent76.All[0].Steps[0].Contains("Ctrl+O") &&
                 TutorialContent76.All[0].Introduction.Contains("Samples/01-Piano.musicxml") &&
                 TutorialContent76.All[0].Introduction.Contains("Samples/03-Voice-and-piano.musicxml") &&

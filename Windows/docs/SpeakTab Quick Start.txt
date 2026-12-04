@@ -1,6 +1,6 @@
 SpeakTab for Windows Quick Start
 
-Version 1.0.89
+Version 1.0.90
 
 ## Understand the two workspaces
 
@@ -76,9 +76,12 @@ The playback mix needs an original multipart MusicXML, MuseScore or Guitar Pro s
 
 For a practice loop:
 
-- Ctrl+Shift+9: Open Loop a measure range.
+- Ctrl+Shift+L: Open Loop measures with First and Last set to the current measure. Set Steady loop playback speed percent from 25 to 200, or check Increase playback speed automatically after complete loop repetitions and fill its Starting speed, Target speed, Increase and repetitions fields. Choose Enable loop, then Ctrl+P to play.
+- Ctrl+Shift+9: Open the same Loop measures settings for a range. Set First measure and Last measure; the steady and automatic speed controls work the same way.
 - Ctrl+Shift+8: Stop further automatic speed increases while music and loop continue at the current speed.
 - Ctrl+Shift+0: Clear the loop.
+
+Cancel in Loop measures preserves the earlier loop and speed. If the wrong measure is shown, select the intended measure and open Ctrl+Shift+L again.
 
 ## Use a MIDI foot pedal
 
@@ -107,7 +110,7 @@ Settings opens at its first-level groups. If Reading is highlighted, opening it 
 - Tab: Move to Apply or Save after changing the setting.
 - Space: Activate the focused Apply or Save button.
 - Escape: Cancel an unconfirmed change.
-- Ctrl+Shift+F11: Announce the current playback percentage without changing it.
+- Ctrl+Shift+F8: Announce the current playback percentage without changing it.
 - Alt+P, then C: Open Playback > Current playback speed for the same report.
 - Alt+S, then R, then I: Open the pitch-label choice. Choose As supplied, Sounding pitch or Guitar staff octave and apply.
 
@@ -149,18 +152,16 @@ The optional Braille music panel translates supported MusicXML experimentally an
 
 ## Save a reading for later
 
-In the Reader, Save reading opens one Windows Save dialog. In Save as type, choose Text and save the .txt reading in any folder. It keeps the selected part, current place, entered tuning and practice state. My readings lists saved Text readings across the folders you chose. Word, Markdown, HTML, contracted textual Braille and uncontracted textual Braille are readable copies; they do not appear in My readings as resumable readings.
+In the Reader, Save file (Ctrl+S) appears on the File menu when a reading is open. In Save as type, choose Text and save the .txt reading in any folder. This separate file keeps the selected part, place, tuning and practice state; the original score is unchanged. Word, Markdown, HTML and textual Braille are readable copies rather than resumable Text readings.
 
-- Ctrl+S: Open Save reading and choose the format in Save as type.
-- Alt+F, then G: Open File > My readings to list saved Text readings from any chosen folder.
-- Enter in My readings: Resume the selected Text reading.
-- Alt+1: Open its linked original playable score when available.
+- Ctrl+S: Open Save file and choose Text, Word, Markdown, HTML, contracted textual Braille or uncontracted textual Braille.
+- Ctrl+O: Open a saved Text (.txt) reading from wherever you saved it.
+- Alt+Shift+O: Open the saved Text reading linked to the current score and part, when one exists.
+- Ctrl+5: Focus Saved reading path for the current saved Text file.
 - Ctrl+T in an original score: Choose another part to read.
-- Alt+S in My readings: Show the saved Text file in its folder.
-- Alt+Y in My readings: Copy the saved Text file's path.
-- Alt+W in My readings: Show the linked original in its folder.
-- Alt+T in My readings: Copy the original score's path.
 - Alt+F, then 7: Open File > Export music files for MusicXML from supported Guitar Pro, playback MIDI and Braille music from MusicXML.
+
+If the saved .txt file is missing, check the folder you chose when saving. The file can reopen even when the original score has moved.
 
 ## Find or paste a tab or chord chart
 

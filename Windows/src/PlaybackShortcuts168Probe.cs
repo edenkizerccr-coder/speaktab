@@ -41,7 +41,7 @@ class PlaybackShortcuts168Probe
     static int Main()
     {
         var mixKey = Keys.Control | Keys.Shift | Keys.M;
-        var speedKey = Keys.Control | Keys.Shift | Keys.F11;
+        var speedKey = Keys.Control | Keys.Shift | Keys.F8;
         var config = typeof(ReaderForm).GetField("ShortcutSettingsPathOverride", Static);
         string folder = Path.GetFullPath(Path.Combine("work", "playback-shortcuts-" + Guid.NewGuid().ToString("N")));
         string settings = Path.Combine(folder, "keys.json");
@@ -69,9 +69,9 @@ class PlaybackShortcuts168Probe
                     ReaderShortcutStore.Validate(actions, speed, speedKey) == null,
                     "The full built-in and optional shortcut registry has no collision or reserved-key conflict");
                 Check(mix.Item.AccessibleName.Contains("Ctrl+Shift+M") &&
-                    speed.Item.AccessibleName.Contains("Ctrl+Shift+F11") &&
+                    speed.Item.AccessibleName.Contains("Ctrl+Shift+F8") &&
                     mix.Item.AccessibleDescription.Contains("Ctrl+Shift+M") &&
-                    speed.Item.AccessibleDescription.Contains("Ctrl+Shift+F11"),
+                    speed.Item.AccessibleDescription.Contains("Ctrl+Shift+F8"),
                     "Menu names and explanations teach both direct keys");
                 Field<TextBox>(reader, "sourceBox").Focus();
                 reader.GetType().GetField("playbackSpeed", Instance).SetValue(reader, 85);
@@ -84,6 +84,13 @@ class PlaybackShortcuts168Probe
                 Check(Key(reader, mixKey) && status.Focused &&
                     status.Text.StartsWith("Open an original MusicXML", StringComparison.Ordinal),
                     "The mix key runs the checked-parts command and explains when a score is needed");
+            }
+            File.WriteAllText(settings, "{\"Playback > Current playback speed\":" +
+                (int)(Keys.Control | Keys.Shift | Keys.F11) + "}");
+            using (var reader = ReaderProbeSetup.Create())
+            {
+                Check(Actions(reader).Single(action => action.Id == SpeedId).Key == speedKey,
+                    "The former JAWS-conflicting factory key migrates to Ctrl+Shift+F8");
             }
             // Simulate saved keys from an older release. Those assignments must
             // win even when new Playback defaults use the same combinations.

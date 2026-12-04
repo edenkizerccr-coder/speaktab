@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.89 welcome guide
+SpeakTab for Windows 1.0.90 welcome guide
 
 What SpeakTab can do
 
@@ -74,12 +74,10 @@ Ctrl+P: Play or pause.
 Ctrl+Shift+P: Stop.
 Settings > Playback and practice > Speed, tempo and instrument sound (Alt+S, then P, then S) changes speed and lets you choose an available instrument sound for this reading.
 
-5. Press Ctrl+S to open Save reading. In Save as type, choose Text (.txt), then choose a folder and filename. That playable copy keeps the selected part, current place, practice state and entered tuning.
-File > My readings (Alt+F, then G) lists saved Text readings from every folder you choose.
-Enter resumes that Text reading; Alt+1 opens its linked original score for other parts.
-Alt+S: Show the Text copy in its folder.
-Alt+W: Show the linked original in its folder.
-Alt+T: Copy the recorded original path.
+5. Press Ctrl+S to open Save file. In Save as type, choose Text (.txt), then choose a folder and filename. That separate file keeps the selected part, current place, practice state and entered tuning; it does not change the original score.
+Ctrl+O: Open the saved Text (.txt) reading from wherever you saved it. It returns to its saved part, place and practice state.
+Alt+Shift+O: Open the saved Text reading linked to the current score and part, when one exists.
+Ctrl+O: Open the original score separately if you need another part or its full notation.
 
 Ctrl+Shift+Down: Move to the next beat across all staves.
 Ctrl+Shift+Up: Move to the previous beat across all staves.
@@ -111,8 +109,9 @@ Listen and practise
 Playback > Play or pause (Ctrl+P) lets you hear the music.
 Ctrl+Shift+P stops.
 Settings > Playback and practice > Speed, tempo and instrument sound (Alt+S, then P, then S) lets you change speed and choose an available instrument sound for this reading. Automatic uses the score instrument where supported. Guitar and piano use recorded samples; other supported parts use available instrument sounds. Vocal playback uses a wordless choir sound. The enhanced acoustic guitar option applies only to suitable guitar playback. Sound is prepared when requested, not by opening this introduction.
+Ctrl+Shift+F8 reports the current playback speed percentage without changing it.
 
-Practice > Loop a measure range repeats a passage you choose. You can add a count-in, practise slowly, use bookmarks and write notes at your current position. Optional practice drums provide a beat.
+Practice > Loop current measure (Ctrl+Shift+L) opens Loop measures with both measure fields set to the selected measure. Set Steady loop playback speed percent from 25 to 200, or check Increase playback speed automatically after complete loop repetitions and set its starting speed, target speed, increase and repetition count. Choose Enable loop, then Ctrl+P to play. Ctrl+Shift+9 opens the same window for a measure range; Cancel leaves the previous loop and speed in place. You can also add a count-in, use bookmarks and write notes at your current position. Optional practice drums provide a beat.
 
 Playback follows supported written repeat signs and numbered endings. A written repeat is part of the score; a practice loop is a passage you choose. Complex or unsupported jumps can remain approximate; read the import summary and seek help if the musical result seems wrong. Playback is a practice aid. Expressive techniques, including guitar effects, can be approximate; vocal previews do not sing the lyrics.
 
@@ -130,11 +129,8 @@ F12 silences or resumes automatic note, beat and measure announcements during pl
 
 Keep your place and get help
 
-Ctrl+S opens the standard Save reading dialog. In Save as type, choose Text for a playable one-part copy with your practice state and entered tuning. Word, Markdown, HTML, contracted textual Braille and uncontracted textual Braille make readable copies. Choose a folder and filename when you save.
-File > My readings (Alt+F, then G) lists saved Text readings across the folders you chose; Enter resumes the selected one.
-Alt+1: Open the linked original score when available.
-Alt+W: Show that original in its folder.
-Alt+T: Copy its recorded path.
+Ctrl+S opens the standard Save file dialog when a reading is open. In Save as type, choose Text for a playable one-part copy with your practice state and entered tuning. Word, Markdown, HTML, contracted textual Braille and uncontracted textual Braille make readable copies. Choose a folder and filename when you save.
+Ctrl+O opens a saved Text (.txt) reading from wherever you saved it; Alt+Shift+O opens the one linked to the current score and part, when available.
 Practice has bookmarks, personal notes and saved-position tools.
 File > Export music files (Alt+F, then 7) offers MusicXML from Guitar Pro, MIDI for playback and Braille music from MusicXML. Keep the original music when you need its other parts or notation.
 

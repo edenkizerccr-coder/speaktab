@@ -1,3 +1,13 @@
+SpeakTab for Windows 1.0.90
+
+In the Reader, File > Save file (Ctrl+S; Alt+F, then S) appears when a reading is open. Choose Text for a reading you can reopen with Ctrl+O from wherever it was saved. Alt+Shift+O reopens a saved Text reading linked to the current score and part when one exists. The visible My readings entry has been removed from File; existing saved readings are preserved.
+
+Current playback speed is now reported with Ctrl+Shift+F8 or Playback > Current playback speed (Alt+P, then C). The previous Ctrl+Shift+F11 factory shortcut conflicts with the JAWS System Tray Contents command; the old key remains as a compatibility route where another program does not intercept it. Existing customized shortcuts are preserved except a saved assignment of the former factory speed key, which moves to Ctrl+Shift+F8.
+
+Practice > Loop current measure (Ctrl+Shift+L) opens Loop measures with the selected measure as both endpoints. Set a steady speed from 25 to 200 percent, or enable automatic increases and choose the starting speed, target, step and completed repetitions. The existing Ctrl+Shift+9 measure-range route uses the same settings. Cancel keeps the prior loop and speed.
+
+The Windows keyboard reference now places each key and action on its own line. The full manual, Quick Start and guided lessons use the updated File, speed and loop controls. A review of all 216 Reader menu routes found no sibling access-key collisions; commands that need an open score are disabled until suitable music is available. All 56 current Windows software checks and the release gate passed. Physical JAWS and audio checks remain separate.
+
 SpeakTab for Windows 1.0.89
 
 Written questions now offer ChatGPT, Claude or Gemini. Press Ctrl+Alt+J to open the question window and choose the answer service. ChatGPT account sign-in uses F4; Claude needs a Claude Console API key and Gemini needs a Google AI Studio API key. Score repair offers all three services. The API keys stay only in the current question session; enter one separately for Claude or Gemini repair. Live provider requests were not tested for this release.

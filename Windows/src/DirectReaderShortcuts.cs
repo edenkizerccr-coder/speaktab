@@ -263,7 +263,7 @@ namespace AccessibleGuitarTabReader
             {"Exact microphone phrases", Keys.Control | Keys.Shift | Keys.X},
             {"Open saved reading", Keys.Alt | Keys.Shift | Keys.O},
             {"Normal speed (100%)", Keys.Control | Keys.Alt | Keys.Shift | Keys.D5},
-            {"Current playback speed", Keys.Control | Keys.Shift | Keys.F11},
+            {"Current playback speed", Keys.Control | Keys.Shift | Keys.F8},
             {"Play checked parts (M)", Keys.Control | Keys.Shift | Keys.M},
             {"Copy current explanation (Ctrl+C in score)", Keys.Control | Keys.Shift | Keys.E},
         };
@@ -319,6 +319,12 @@ namespace AccessibleGuitarTabReader
                 (saved.TryGetValue("Navigate > Full description of beat", out fullBeatKey) ||
                  saved.TryGetValue("Navigate > Full description of beat (G)", out fullBeatKey)))
                 saved["Navigate > Go to Beat attributes"] = fullBeatKey;
+            // JAWS uses Ctrl+Shift+F11 for System Tray Contents. Migrate the
+            // former factory speed key while leaving other custom keys alone.
+            int previousSpeedKey;
+            if (saved.TryGetValue("Playback > Current playback speed", out previousSpeedKey) &&
+                previousSpeedKey == (int)(Keys.Control | Keys.Shift | Keys.F11))
+                saved["Playback > Current playback speed"] = (int)(Keys.Control | Keys.Shift | Keys.F8);
             const string repairId="File > Repair with AI...";
             int oldRepair;
             if(!saved.ContainsKey(repairId)&&saved.TryGetValue("File > Remediate current file with AI...",out oldRepair))
@@ -438,6 +444,13 @@ namespace AccessibleGuitarTabReader
                 QueueOpenDialog();
                 return true;
             }
+            if (keyData == (Keys.Control | Keys.S))
+            {
+                // The menu omits Save file until there is a reading, but the
+                // established one-step Ctrl+S route remains available.
+                SaveReadingWithFormat();
+                return true;
+            }
             if (keyData == (Keys.Alt | Keys.K) && MainMenuStrip != null)
             {
                 var help = MainMenuStrip.Items.OfType<ToolStripMenuItem>().FirstOrDefault(i =>
@@ -494,6 +507,14 @@ namespace AccessibleGuitarTabReader
                 if (item == focusStaff1Menu) { AnnounceReaderStatus(SelectPianoStaff("1")); return true; }
                 if (item == focusStaff2Menu) { AnnounceReaderStatus(SelectPianoStaff("2")); return true; }
                 item.PerformClick();
+                return true;
+            }
+            // Keep the previous Windows key for users without the JAWS global
+            // binding; a customized assignment to it takes precedence above.
+            if (keyData == (Keys.Control | Keys.Shift | Keys.F11))
+            {
+                AnnounceReaderStatus("Playback speed " + playbackSpeed + " percent.");
+                statusBox.Focus();
                 return true;
             }
             // New factory quick keys run after customized assignments. Someone

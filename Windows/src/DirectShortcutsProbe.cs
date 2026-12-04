@@ -56,7 +56,9 @@ class DirectShortcutsProbe
   using(var r=ReaderProbeSetup.Create()){
    r.GetType().GetField("practiceStorageOverride",f).SetValue(r,folder);r.OpenPath(file);r.Show();Application.DoEvents();var a=Actions(r);var loop=Action(a,"Loop current measure");
    Check(loop.Key==chosen&&loop.Item.AccessibleName.Contains(new KeysConverter().ConvertToString(chosen)),"Restart restores saved keys and accessible menu labels");
-   Check(Key(r,chosen)&&(bool)Field(r,"loopEnabled"),"User-assigned shortcut dispatches the real loop action");
+   bool sawLoopSettings=false,keyRan=false;
+   using(var acceptLoop=new System.Windows.Forms.Timer{Interval=50}){acceptLoop.Tick+=delegate{var dialog=Application.OpenForms.OfType<LoopSettingsForm>().FirstOrDefault();if(dialog==null)return;sawLoopSettings=true;acceptLoop.Stop();((Button)dialog.AcceptButton).PerformClick();};acceptLoop.Start();keyRan=Key(r,chosen);acceptLoop.Stop();}
+   Check(keyRan&&sawLoopSettings&&(bool)Field(r,"loopEnabled"),"User-assigned shortcut opens one-measure speed options and enables the loop");
    using(var d=new ReaderShortcutSettingsForm(a,settings)){d.Show(r);Application.DoEvents();var find=All(d).OfType<TextBox>().Single(t=>t.AccessibleName=="Find an action to customize");find.Text="Loop current measure";Check(Button(d,"Clear selected optional").Enabled,"Selected optional shortcut can be cleared");Button(d,"Clear selected optional").PerformClick();Check(d.Actions.Single(x=>x.Id==loop.Id).Key==Keys.None,"Clear stages an unassigned optional shortcut");Button(d,"Save shortcuts").PerformClick();Check(d.DialogResult==DialogResult.OK,"Save closes the shortcut editor");}
    Check(ReaderShortcutStore.Load(settings).ContainsKey(loop.Id)&&ReaderShortcutStore.Load(settings)[loop.Id]==0,"Clear and Save explicitly stores a cleared default");
   }

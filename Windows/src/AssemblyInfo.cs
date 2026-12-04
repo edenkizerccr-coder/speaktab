@@ -3,8 +3,8 @@ using System.Reflection;
 [assembly: AssemblyTitle("SpeakTab")]
 [assembly: AssemblyDescription("SpeakTab - a music reader and composer with PDF OCR, text, Guitar Pro, MusicXML and MuseScore import")]
 [assembly: AssemblyProduct("SpeakTab")]
-[assembly: AssemblyVersion("10.14.177.0")]
-[assembly: AssemblyFileVersion("1.0.89.0")]
+[assembly: AssemblyVersion("10.14.178.0")]
+[assembly: AssemblyFileVersion("1.0.90.0")]
 
 
 
@@ -12,15 +12,16 @@ using System.Reflection;
 
 
 
-[assembly: AssemblyInformationalVersion("1.0.89")]
+[assembly: AssemblyInformationalVersion("1.0.90")]
 
 namespace AccessibleGuitarTabReader {
  public static class SpeakTabVersion {
-  public const string Current = "1.0.89";
+  public const string Current = "1.0.90";
   // Retain the increasing package assembly number. Public release tags use 1.x;
   // the updater maps them to this number before comparing and verifying the ZIP.
   public static string Display(System.Version version) {
    if (version == typeof(SpeakTabVersion).Assembly.GetName().Version) return Current;
+   if (version == new System.Version(10,14,177,0)) return "1.0.89";
    if (version == new System.Version(10,14,155,0)) return "1.0.67";
    if (version == new System.Version(10,14,154,0)) return "1.0.66";
    if (version == new System.Version(10,14,153,0)) return "1.0.65";

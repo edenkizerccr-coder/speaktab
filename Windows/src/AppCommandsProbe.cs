@@ -1,7 +1,7 @@
 using System;using System.Collections.Generic;using System.IO;using System.Linq;using System.Reflection;using System.Threading;using System.Web.Script.Serialization;using System.Windows.Forms;using AccessibleGuitarTabReader;
 class AppCommandsProbe {
  static BindingFlags f=BindingFlags.Instance|BindingFlags.NonPublic;
- static object Call(object o,string n,params object[] args){return o.GetType().GetMethod(n,f).Invoke(o,args);}
+ static object Call(object o,string n,params object[] args){if(n=="BuildAppHelp"&&args.Length==1)args=new object[]{args[0],false,null};return o.GetType().GetMethod(n,f).Invoke(o,args);}
  static void Check(bool b,string message){if(!b)throw new Exception(message);Console.WriteLine("PASS: "+message);}
  static string Act(ReaderForm r,string path,CancellationToken token=default(CancellationToken)){return (string)Call(r,"RunLiveReaderAction",new Dictionary<string,object>{{"action","run app command"},{"command",path}},token);}
  [STAThread]static int Main(){try{Application.EnableVisualStyles();using(var r=ReaderProbeSetup.Create()){
@@ -16,10 +16,12 @@ class AppCommandsProbe {
   r.Enabled=false;Check(Act(r,path).Contains("open dialog")&&clicks==1,"Blocked reader does not run another menu action");r.Enabled=true;
   string original="App action original\ne|--0--2--|\nB|--------|\nG|--------|\nD|--------|\nA|--------|\nE|--------|";string file=Path.Combine(Path.GetTempPath(),"SpeakTabCommand-"+Guid.NewGuid().ToString("N")+".txt");File.WriteAllText(file,original);r.OpenPath(file);Application.DoEvents();
   var loadDeadline=DateTime.UtcNow.AddSeconds(10);while((bool)r.GetType().GetField("loadingFile",f).GetValue(r)&&DateTime.UtcNow<loadDeadline){Application.DoEvents();Thread.Sleep(10);}Check(!(bool)r.GetType().GetField("loadingFile",f).GetValue(r)&&(int)Call(r,"PositionCount")>0,"Actual fixture import finishes before invoking its practice action");
-  Act(r,"Practice > Loop current measure");Check((bool)r.GetType().GetField("loopEnabled",f).GetValue(r),"Real practice menu action uses existing loop behavior");
-  bool sawGuide=false;string result;
-  using(var closeGuide=new System.Windows.Forms.Timer{Interval=50}){closeGuide.Tick+=delegate{var guide=Application.OpenForms.OfType<UserGuideForm>().FirstOrDefault();if(guide!=null&&guide.Visible){sawGuide=true;guide.Close();}};closeGuide.Start();result=Act(r,"Help > User guide");closeGuide.Stop();}
-  Check(sawGuide&&result.Contains("Invoked existing"),"Real modal guide window opens and retains its normal Close behavior through app actions");
+  bool sawLoopSettings=false;
+  using(var acceptLoop=new System.Windows.Forms.Timer{Interval=50}){acceptLoop.Tick+=delegate{var dialog=Application.OpenForms.OfType<LoopSettingsForm>().FirstOrDefault();if(dialog==null)return;sawLoopSettings=true;acceptLoop.Stop();((Button)dialog.AcceptButton).PerformClick();};acceptLoop.Start();Act(r,"Practice > Loop current measure");acceptLoop.Stop();}
+  Check(sawLoopSettings&&(bool)r.GetType().GetField("loopEnabled",f).GetValue(r),"Current-measure menu action opens speed options and enables the chosen loop");
+  string result=Act(r,"Help > User guide");Application.DoEvents();var guide=Application.OpenForms.OfType<UserGuideForm>().FirstOrDefault();
+  Check(guide!=null&&guide.Visible&&result.Contains("Invoked existing"),"Real guide window opens through the current Help command");
+  guide.Close();
   Check(File.ReadAllText(file)==original,"Broad app commands preserve source music");
  }
  var config=new JavaScriptSerializer().Serialize(LiveGuitarTeacher.SessionConfiguration("marin","test"));

@@ -54,7 +54,7 @@ namespace AccessibleGuitarTabReader
                 if (practice == null || practice.Text.Replace("&", "") != "Practice") continue;
                 practice.DropDownItems.Insert(2, NewMenuItem("Loop current measure", Keys.None, delegate
                 {
-                    RunOfflineMenuCommand("loop this measure", false);
+                    ShowCurrentMeasureLoopSettings();
                 }));
                 break;
             }

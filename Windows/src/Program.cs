@@ -931,7 +931,7 @@ namespace AccessibleGuitarTabReader
 
         private static readonly Dictionary<string, string> ReaderMenuPurposes =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
-                { "File", "Open or find music, save, export or repair a score and its reading." },
+                { "File", "Open or find music, save the current reading to a file, export music, or repair a score." },
                 { "File > My readings...", "Enter resumes a saved Text reading with its chosen part and practice state. Alt+1 opens the linked playable score when available; the window also shows or copies both file paths." },
                 { "File > Edit as composition...", "Make an editable composition from the current reading when its notation can be converted." },
                 { "Navigate > Return to open Composer", "Alt+W brings the same open composition to the front without starting a new score. The Open Composer tab appears while a composition is open." },
@@ -940,7 +940,7 @@ namespace AccessibleGuitarTabReader
                 { "File > PDF and score repair", "Repair the current score, continue a saved PDF repair, or review repair notes." },
                 { "File > Use tabs and chord charts from the clipboard", "Start a text reading, paste webpage music, or match copied chord changes to a timed Guitar Pro score." },
                 { "File > Use tabs and chord charts from the clipboard > Match copied chords to score", "Ctrl+Shift+A matches copied opening chord changes to a timed six-string Guitar Pro score. Confirmed matches appear as suggestions in the reading." },
-                { "File > Save reading...", "Ctrl+S offers reopenable Text for the current chosen part and practice state, or separate Word, Braille, Markdown and HTML reading copies." },
+                { "File > Save file...", "Ctrl+S saves the current reading as reopenable Text or a separate Word, Braille, Markdown or HTML copy. It does not change the original score." },
                 { "File > Manage reference file...", "Alt+F, then L opens Manage reference file. Choose Add reference file for a separate tab, score, chord sheet or lyric sheet that written ChatGPT and the live teacher can compare with the open music." },
                 { "File > Export music files...", "Export MusicXML from a supported Guitar Pro score, playback MIDI or Braille music from MusicXML." },
                 { "File > PDF and score repair > Review repair notes...", "Read repair notes for the current file. Escape closes the notes; this action does not dismiss them." },
@@ -972,9 +972,10 @@ namespace AccessibleGuitarTabReader
                 { "Navigate > Read position and musical details > Practice tempo", "Press Ctrl+F11 for the written or practice tempo at the selected position and the effective BPM after playback speed." },
                 { "Playback", "Start, pause and stop music, or choose how it sounds." },
                 { "Playback > Play or pause", "Play the reading part, or all channels in MIDI. While a checked-parts mix is playing, pause or resume it. Default shortcut: Ctrl+P." },
-                { "Playback > Current playback speed", "Report the current music playback speed as a percentage. Default shortcut: Ctrl+Shift+F11; if customized, use the shortcut shown with this action." },
+                { "Playback > Current playback speed", "Report the current music playback speed as a percentage. Default shortcut: Ctrl+Shift+F8; if customized, use the shortcut shown with this action." },
                 { "Playback > Play checked parts", "Play the checked mix immediately. Choose parts first with Settings > Playback and practice > Playback parts (Alt+S, then P, then L), then confirm OK; if no mix has been chosen, the chooser opens first and Play checked parts confirms it. Default shortcut: Ctrl+Shift+M; if customized, use the shortcut shown with this action. Ctrl+P pauses or resumes an active mix." },
                 { "Practice", "Loop passages, keep bookmarks and reminders, and review practice aids." },
+                { "Practice > Loop current measure", "Choose the current measure and a steady speed or automatic speed increases before enabling repeat. Ctrl+Shift+L opens these settings directly." },
                 { "Practice > Review import summary and uncertainties", "Report source coverage, missing music and uncertain details without changing the score. Alt+Shift+I opens it directly." },
                 { "Practice > Save current practice position", "Remember the current musical place in the saved reading." },
                 { "Practice > Automatic speed-increase status", "Report the current automatic loop speed and progression without changing it." },
@@ -3358,8 +3359,8 @@ namespace AccessibleGuitarTabReader
             string existing = activeWorkspace == null ? null : activeWorkspace.ReadingPath;
             string folder = !String.IsNullOrWhiteSpace(existing) ? Path.GetDirectoryName(existing) : WorkspaceRoot;
             var dialog = new SaveFileDialog {
-                Title = "Save reading",
-                Filter = "Text reading for My readings (*.txt)|*.txt|Word reading copy (*.docx)|*.docx|Markdown reading copy (*.md)|*.md|HTML reading copy (*.html)|*.html|Contracted textual Braille (*.brf)|*.brf|Uncontracted textual Braille (*.brf)|*.brf",
+                Title = "Save file",
+                Filter = "Reopenable Text reading (*.txt)|*.txt|Word reading copy (*.docx)|*.docx|Markdown reading copy (*.md)|*.md|HTML reading copy (*.html)|*.html|Contracted textual Braille (*.brf)|*.brf|Uncontracted textual Braille (*.brf)|*.brf",
                 FilterIndex = 1,
                 AddExtension = true,
                 CheckPathExists = true,
@@ -3390,7 +3391,7 @@ namespace AccessibleGuitarTabReader
             string path = dialog.FileName;
             if (String.Equals(Path.GetExtension(path), extension, StringComparison.OrdinalIgnoreCase)) return path;
             path = Path.ChangeExtension(path, extension);
-            if (File.Exists(path) && MessageBox.Show(this, "Replace " + path + "?", "Save reading",
+            if (File.Exists(path) && MessageBox.Show(this, "Replace " + path + "?", "Save file",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return null;
             return path;
         }
@@ -3424,7 +3425,7 @@ namespace AccessibleGuitarTabReader
             if (!HasReading())
             {
                 MessageBox.Show(this, "Open a tab with Ctrl+O, or paste tab text and press Ctrl+Enter first.",
-                                "Save reading", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                "Save file", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             using (SaveFileDialog dialog = new SaveFileDialog())
@@ -3452,7 +3453,7 @@ namespace AccessibleGuitarTabReader
                 string path = format != null && !Path.GetExtension(dialog.FileName).Equals("." + format, StringComparison.OrdinalIgnoreCase)
                     ? Path.ChangeExtension(dialog.FileName, format) : dialog.FileName;
                 if (!String.Equals(path, dialog.FileName, StringComparison.OrdinalIgnoreCase) && File.Exists(path) &&
-                    MessageBox.Show(this, "Replace " + path + "?", "Save reading", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    MessageBox.Show(this, "Replace " + path + "?", "Save file", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                     return;
                 SaveReadingCopyToPath(path, extension);
             }
@@ -3467,12 +3468,12 @@ namespace AccessibleGuitarTabReader
                     extension == "md" ? BuildPracticeMarkdown() : BuildExportText(), new UTF8Encoding(true));
                 // A readable copy does not replace the reopenable Text reading.
                 MessageBox.Show(this, "Accessible reading saved at " + path,
-                                "Save reading", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                "Save file", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(this, "Could not save the reading. " + ex.Message,
-                                "Save reading", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                "Save file", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

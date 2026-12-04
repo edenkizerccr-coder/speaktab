@@ -684,9 +684,13 @@ namespace AccessibleGuitarTabReader
             for(int i=0;i<PositionCount();i++){int number=MeasureAtPosition(i);if(start<0&&number==first)start=i;if(number==last)end=i;}
             if(start<0||end<start)return "Both measure numbers must exist in this reading. The loop was not changed.";
             StopPlayback();loopStart=start;loopEnd=end;loopEnabled=true;GoToGlobalPosition(start,true);
-            return "Loop enabled: measures "+first+" through "+last+", inclusive. Press Ctrl+P to play. Ctrl+Shift+P stops playback; Practice > Clear loop ends repeat.";
+            return "Loop enabled: measures "+first+" through "+last+", inclusive. Press Ctrl+P to play. Ctrl+Shift+9 opens loop speed options, including a one-measure loop. Ctrl+Shift+P stops playback; Practice > Clear loop ends repeat.";
         }
         private string ApplyLoopSettings(int first,int last,bool keepRange,bool increase,int start,int target,int step,int repetitions)
+        {
+            return ApplyLoopSettings(first,last,keepRange,increase,start,target,step,repetitions,playbackSpeed);
+        }
+        private string ApplyLoopSettings(int first,int last,bool keepRange,bool increase,int start,int target,int step,int repetitions,int fixedSpeed)
         {
             int rangeStart=-1,rangeEnd=-1;
             if(keepRange){if(loopStart<0||loopEnd<loopStart||loopEnd>=PositionCount())return "There is no complete current loop to keep. Settings unchanged.";rangeStart=loopStart;rangeEnd=loopEnd;}
@@ -696,25 +700,27 @@ namespace AccessibleGuitarTabReader
                 if(rangeStart<0||rangeEnd<rangeStart)return "Both measure numbers must exist in this reading. Settings unchanged.";
             }
             if(increase){try{var check=new GradualSpeedPlan();check.Configure(start,target,step,repetitions);}catch(ArgumentException ex){return ex.Message+" Settings unchanged.";}}
+            if(!increase && (fixedSpeed<25 || fixedSpeed>200))return "Choose a steady loop speed from 25 to 200 percent. Settings unchanged.";
             bool sameRange=loopEnabled&&rangeStart==loopStart&&rangeEnd==loopEnd;
             bool samePlan=increase==gradualSpeed.Enabled&&(!increase||start==gradualSpeed.Start&&target==gradualSpeed.Target&&step==gradualSpeed.Step&&repetitions==gradualSpeed.Repetitions);
-            if(sameRange&&samePlan)return "Loop settings unchanged. "+ActiveLoopDescription();
+            if(sameRange&&samePlan&&(increase||fixedSpeed==playbackSpeed))return "Loop settings unchanged. "+ActiveLoopDescription();
             StopPlayback();loopStart=rangeStart;loopEnd=rangeEnd;loopEnabled=true;
             if(increase){gradualSpeed.Configure(start,target,step,repetitions);playbackSpeed=start;}
-            else {gradualSpeed.Disable();gradualSpeedNotice="";}
+            else {gradualSpeed.Disable();gradualSpeedNotice="";playbackSpeed=fixedSpeed;}
             if(!keepRange)GoToGlobalPosition(rangeStart,true);
             SavePracticePosition();string message="Loop enabled. "+ActiveLoopDescription()+" "+(increase?"Automatic speed: "+start+" to "+target+" percent, +"+step+" after "+repetitions+" complete loops.":"Automatic speed increases off. Current speed "+playbackSpeed+" percent.")+" Press Ctrl+P to play.";AnnounceReaderStatus(message);return message;
         }
         private void ShowMeasureLoop(){ShowLoopSettings(false);}
-        private void ShowLoopSettings(bool speedFocus)
+        private void ShowCurrentMeasureLoopSettings(){ShowLoopSettings(false,true);}
+        private void ShowLoopSettings(bool speedFocus,bool currentMeasure=false)
         {
             if(PositionCount()==0){statusBox.Text="Open music before choosing a loop.";return;}
             int maximum=1;for(int i=0;i<PositionCount();i++)maximum=Math.Max(maximum,MeasureAtPosition(i));
-            bool hasRange=loopStart>=0&&loopEnd>=loopStart&&loopEnd<PositionCount();
-            int first=loopStart>=0&&loopStart<PositionCount()?MeasureAtPosition(loopStart):MeasureAtPosition(Math.Max(0,SelectedGlobalIndex()));
+            bool hasRange=!currentMeasure&&loopStart>=0&&loopEnd>=loopStart&&loopEnd<PositionCount();
+            int first=currentMeasure?MeasureAtPosition(Math.Max(0,SelectedGlobalIndex())):loopStart>=0&&loopStart<PositionCount()?MeasureAtPosition(loopStart):MeasureAtPosition(Math.Max(0,SelectedGlobalIndex()));
             int last=hasRange?MeasureAtPosition(loopEnd):first;
             using(var dialog=new LoopSettingsForm(maximum,first,last,hasRange,ActiveLoopDescription(),gradualSpeed,playbackSpeed,speedFocus))
-            while(dialog.ShowDialog(this)==DialogResult.OK){string result=ApplyLoopSettings(dialog.FirstMeasure,dialog.LastMeasure,dialog.KeepRange,dialog.UseGradualSpeed,dialog.StartPercent,dialog.TargetPercent,dialog.StepPercent,dialog.Repetitions);if(result.StartsWith("Loop enabled")||result.StartsWith("Loop settings unchanged"))break;MessageBox.Show(this,result,"Loop measures");dialog.DialogResult=DialogResult.None;}
+            while(dialog.ShowDialog(this)==DialogResult.OK){string result=ApplyLoopSettings(dialog.FirstMeasure,dialog.LastMeasure,dialog.KeepRange,dialog.UseGradualSpeed,dialog.StartPercent,dialog.TargetPercent,dialog.StepPercent,dialog.Repetitions,dialog.LoopSpeedPercent);if(result.StartsWith("Loop enabled")||result.StartsWith("Loop settings unchanged"))break;MessageBox.Show(this,result,"Loop measures");dialog.DialogResult=DialogResult.None;}
         }
 
         private void EditPositionNote() { ReviewPositionNote(null,System.Threading.CancellationToken.None); }

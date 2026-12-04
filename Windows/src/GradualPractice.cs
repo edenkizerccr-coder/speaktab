@@ -33,12 +33,13 @@ namespace AccessibleGuitarTabReader
     }
     public sealed class LoopSettingsForm : EscapeDialog
     {
-        readonly NumericUpDown first,last,start,target,step,repetitions;
+        readonly NumericUpDown first,last,loopSpeed,start,target,step,repetitions;
         readonly CheckBox keepRange,gradual;
         public int FirstMeasure{get{return (int)first.Value;}}
         public int LastMeasure{get{return (int)last.Value;}}
         public bool KeepRange{get{return keepRange.Checked;}}
         public bool UseGradualSpeed{get{return gradual.Checked;}}
+        public int LoopSpeedPercent{get{return (int)loopSpeed.Value;}}
         public int StartPercent{get{return (int)start.Value;}}
         public int TargetPercent{get{return (int)target.Value;}}
         public int StepPercent{get{return (int)step.Value;}}
@@ -48,14 +49,15 @@ namespace AccessibleGuitarTabReader
             Text="Loop measures";AccessibleName="Loop measures and automatic speed increases";Size=new Size(740,720);MinimumSize=new Size(600,500);StartPosition=FormStartPosition.CenterParent;Font=new Font("Segoe UI",11);
             var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true,Padding=new Padding(14)};Controls.Add(panel);
             var state=new TextBox{ReadOnly=true,Multiline=true,ScrollBars=ScrollBars.Vertical,Width=650,Height=95,AccessibleName="Current loop state and endpoints",Text=loopState};panel.Controls.Add(state);
-            panel.Controls.Add(new Label{Text="Choose the range and optional speed increases here. Cancel keeps both unchanged.",AutoSize=true,MaximumSize=new Size(640,0)});
+            panel.Controls.Add(new Label{Text="Choose one measure or a range, set a steady loop speed, or turn on automatic speed increases. Cancel keeps the existing loop and speed.",AutoSize=true,MaximumSize=new Size(640,0)});
             keepRange=new CheckBox{Text="&Keep exact current loop endpoints",Checked=hasRange,Enabled=hasRange,AutoSize=true,AccessibleName="Keep exact current loop endpoints, including partial beats"};panel.Controls.Add(keepRange);
             first=Number(panel,"First measure included in loop",1,maximum,firstMeasure);last=Number(panel,"Last measure included in loop",1,maximum,lastMeasure);
             first.ValueChanged+=delegate{keepRange.Checked=false;};last.ValueChanged+=delegate{keepRange.Checked=false;};
+            loopSpeed=Number(panel,"Steady loop playback speed percent",25,200,current);
             gradual=new CheckBox{Text="&Increase playback speed automatically after complete loop repetitions",AutoSize=true,Checked=plan.Enabled,AccessibleName="Increase playback speed automatically after complete loop repetitions"};panel.Controls.Add(gradual);
             start=Number(panel,"Starting playback speed percent",25,200,plan.Start);target=Number(panel,"Target playback speed percent",25,200,plan.Target);step=Number(panel,"Increase in percentage points",1,50,plan.Step);repetitions=Number(panel,"Complete loop repetitions before each increase",1,100,plan.Repetitions);
-            EventHandler enabled=delegate{start.Enabled=target.Enabled=step.Enabled=repetitions.Enabled=gradual.Checked;};gradual.CheckedChanged+=enabled;enabled(this,EventArgs.Empty);
-            panel.Controls.Add(new Label{Text="Current playback speed: "+current+" percent. A new speed plan starts at Starting speed. Turning increases off keeps the current speed. At target the loop keeps repeating at that speed.",AutoSize=true,MaximumSize=new Size(640,0)});
+            EventHandler enabled=delegate{loopSpeed.Enabled=!gradual.Checked;start.Enabled=target.Enabled=step.Enabled=repetitions.Enabled=gradual.Checked;};gradual.CheckedChanged+=enabled;enabled(this,EventArgs.Empty);
+            panel.Controls.Add(new Label{Text="Current playback speed: "+current+" percent. For a steady loop, set Steady loop playback speed. For increases, check the box and set Starting speed, target, step and repetitions. At target the loop keeps repeating.",AutoSize=true,MaximumSize=new Size(640,0)});
             var row=new FlowLayoutPanel{AutoSize=true};var apply=new Button{Text="&Enable loop",AutoSize=true};apply.Click+=delegate{if(UseGradualSpeed&&TargetPercent<StartPercent){MessageBox.Show(this,"Target speed must be at least starting speed.",Text);target.Focus();return;}DialogResult=DialogResult.OK;};row.Controls.Add(apply);var cancel=new Button{Text="&Cancel",AutoSize=true,DialogResult=DialogResult.Cancel};row.Controls.Add(cancel);panel.Controls.Add(row);AcceptButton=apply;CancelButton=cancel;Shown+=delegate{if(speedFocus)gradual.Focus();else {state.Focus();state.SelectionStart=0;}};
         }
         static NumericUpDown Number(FlowLayoutPanel panel,string label,int min,int max,int value){var row=new FlowLayoutPanel{AutoSize=true};row.Controls.Add(new Label{Text=label+":",AutoSize=true,MaximumSize=new Size(440,0)});var number=new NumericUpDown{Minimum=min,Maximum=max,Value=Math.Max(min,Math.Min(max,value)),AccessibleName=label,Width=130};row.Controls.Add(number);panel.Controls.Add(row);return number;}
