@@ -121,7 +121,7 @@ def is_shortcut_entry(line: str) -> bool:
     key = line.split(": ", 1)[0]
     if len(key) > 90:
         return False
-    return bool(re.match(r"^(?:Ctrl|Alt|Shift|F\d|Enter|Escape|Tab|Space|Up|Down|Left|Right|Home|End)\b", key))
+    return bool(re.match(r"^(?:Ctrl|Alt|Shift|F\d+|Enter|Escape|Delete|Tab|Space|Up|Down|Left|Right|Home|End)\b", key))
 
 
 def rtf_escape(value: str) -> str:

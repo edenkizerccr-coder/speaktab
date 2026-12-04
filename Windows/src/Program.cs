@@ -844,22 +844,21 @@ namespace AccessibleGuitarTabReader
             settingsMenu.DropDownItems.Insert(6, savedReadingsMenu);
             var keyboard = new ToolStripMenuItem("&Keyboard");
             var customizeKeys = FindSettingCommand(help, "Customize keyboard shortcuts...");
+            var focusedHelp = FindSettingCommand(help, "Help for focused control");
+            var keyboardReference = FindSettingCommand(help, "Complete keyboard reference");
             help.DropDownItems.Remove(customizeKeys);
             keyboardSettings.DropDownItems.Add(customizeKeys);
-            foreach (string name in new[] { "Help for focused control", "Complete keyboard reference" })
-            {
-                var command = FindSettingCommand(help, name);
-                help.DropDownItems.Remove(command);
-                keyboard.DropDownItems.Add(command);
-            }
+            help.DropDownItems.Remove(focusedHelp);
+            help.DropDownItems.Remove(keyboardReference);
+            keyboard.DropDownItems.Add(keyboardReference);
             help.DropDownItems.Insert(help.DropDownItems.IndexOf(FindSettingCommand(help, "Find a command...")), keyboard);
-            // The old Help > Keyboard > M sequence remains available to people
-            // who learned it, while the visible setting belongs under Settings.
-            LegacyMenuDropDown.Attach(keyboard).Keep('M', customizeKeys);
-            FindSettingCommand(keyboard, "Help for focused control").AccessibleDescription =
-                "Explain the control that has focus. F1 opens the same help.";
-            FindSettingCommand(keyboard, "Complete keyboard reference").AccessibleDescription =
-                "Open the complete searchable text list of keyboard commands and menu routes.";
+            // Keep the former H and M menu letters as hidden compatibility routes.
+            var keyboardAliases = LegacyMenuDropDown.Attach(keyboard);
+            keyboardAliases.Keep('H', focusedHelp);
+            keyboardAliases.Keep('M', customizeKeys);
+            focusedHelp.AccessibleDescription = "F1 explains the control that has focus.";
+            keyboardReference.AccessibleDescription =
+                "Open the complete keyboard command reference by topic.";
             customizeKeys.AccessibleDescription =
                 "Change optional key assignments and save them for later sessions. Basic Windows commands keep their assigned keys.";
             FindSettingCommand(help, "Find a command...").AccessibleDescription =
@@ -880,6 +879,8 @@ namespace AccessibleGuitarTabReader
             chat.AccessibleDescription = "Written questions and score repair with ChatGPT, Claude or Gemini. Alt+C opens this menu. Ctrl+Alt+J opens the question window and chooses the answer service. F5 focuses the question and F6 reads the answer.";
             foreach (var action in readerShortcutActions.Where(a => keyboard.DropDownItems.Contains(a.Item)))
                 action.Id = "Help > Keyboard > " + VoiceControlNames.Legacy(action.Item.Text.Replace("&", ""));
+            readerShortcutActions.Single(a => Object.ReferenceEquals(a.Item, focusedHelp)).Id =
+                "Help > Keyboard > Help for focused control";
             readerShortcutActions.Single(a => Object.ReferenceEquals(a.Item, customizeKeys)).Id =
                 "Help > Keyboard > Customize keyboard shortcuts...";
             readerShortcutActions.Single(a => a.Id == "Navigate > Skip Beat attributes").Id =
@@ -1186,7 +1187,7 @@ namespace AccessibleGuitarTabReader
             else if (e.KeyData == (Keys.Control | Keys.N)) { StartNewTab(); e.SuppressKeyPress = true; }
             else if (TryPasteReading(e.KeyData)) { e.SuppressKeyPress = true; }
             else if (e.Control && e.Shift && e.KeyCode == Keys.A) { AttachCopiedChordChart(); e.SuppressKeyPress = true; }
-            else if (e.Control && e.Shift && e.KeyCode == Keys.R) { ShowProblemReport(); e.SuppressKeyPress = true; }
+            else if (e.Control && e.Shift && e.KeyCode == Keys.R) { PrepareWebsiteRepair(); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.Shift | Keys.I)) { ShowScoreInformation(); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.D1)) { FocusMusicSource(); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.D2)) { ReturnToReading(); e.SuppressKeyPress = true; }
@@ -3732,6 +3733,11 @@ namespace AccessibleGuitarTabReader
                 ShowWorkWindow(new UserGuideForm(text));
                 return;
             }
+            if (fileName == "Keyboard Shortcuts.txt")
+            {
+                ShowWorkWindow(new KeyboardReferenceForm(text));
+                return;
+            }
             ShowWorkWindow(new HelpForm(text, "SpeakTab - " + title, title + " text"));
         }
 
@@ -3918,7 +3924,7 @@ namespace AccessibleGuitarTabReader
             string path = Path.Combine(appFolder, fileName);
             // Developer builds run from src; their release documents are one folder above.
             if (!File.Exists(path) && String.Equals(new DirectoryInfo(appFolder).Name, "src", StringComparison.OrdinalIgnoreCase))
-                path = Path.Combine(Directory.GetParent(Path.GetFullPath(appFolder)).FullName, fileName);
+                path = Path.Combine(new DirectoryInfo(appFolder).Parent.FullName, fileName);
             if (!File.Exists(path)) return "This help document is missing: " + fileName + ". Extract the complete current package and keep its text documents with SpeakTab.exe.";
             return File.ReadAllText(path, Encoding.UTF8);
         }

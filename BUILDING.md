@@ -34,7 +34,7 @@ All paths below are inside [`Windows/`](Windows).
 | `licenses/` | Licenses and notices for the third-party libraries and sounds. |
 | `CurrentReadingChecks116.json`, `OptionalFixtureChecks.json`, `PrivateDesktopLauncher.cs`, `fixtures/` | Used by `Check.ps1`. The checks also use the top-level [`Samples/`](Samples) folder. |
 
-Two large runtime components are not in Git, because the app loads them while running rather than building them in. They ship only in the [app download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.89/SpeakTab-Windows.zip):
+Two large runtime components are not in Git, because the app loads them while running rather than building them in. They ship only in the [app download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.91/SpeakTab-Windows.zip):
 
 - `MusicRecognition/`: Audiveris 5.11.0 with its own Java runtime, used to recognise printed music.
 - `SoundFonts/Airfont_380_final.sf2`: an optional 263 MB soundfont, over GitHub's 100 MB file limit.

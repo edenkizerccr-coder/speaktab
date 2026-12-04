@@ -139,16 +139,16 @@ internal static class ChatConnection168Probe
                 var customize = Child(settingsKeyboard.DropDownItems, "Customize keyboard shortcuts");
                 var oldHelpKeys = (Dictionary<char, ToolStripMenuItem>)Get(helpKeys.DropDown, "oldCommands");
                 Check(Mnemonic(settingsKeyboard) == 'K' && Mnemonic(customize) == 'M' &&
-                    helpKeys.DropDownItems.OfType<ToolStripMenuItem>().Count() == 2 &&
-                    oldHelpKeys.ContainsKey('M') && Object.ReferenceEquals(oldHelpKeys['M'], customize),
-                    "Shortcut customization is visible only at Settings > Keyboard Alt+S,K,M; old Alt+H,K,M still routes there");
-                Check(ShowsKey(Child(helpKeys.DropDownItems, "Help for focused control"), "F1") &&
-                    Child(helpKeys.DropDownItems, "Complete keyboard reference") != null &&
+                    helpKeys.DropDownItems.OfType<ToolStripMenuItem>().Count() == 1 &&
+                    oldHelpKeys.ContainsKey('M') && Object.ReferenceEquals(oldHelpKeys['M'], customize) &&
+                    oldHelpKeys.ContainsKey('H') && ShowsKey(oldHelpKeys['H'], "F1"),
+                    "Keyboard shows only the reference; old Alt+H,K,H and Alt+H,K,M still work");
+                Check(Child(helpKeys.DropDownItems, "Complete keyboard reference") != null &&
                     ShowsKey(Child(help.DropDownItems, "Guided tutorials"), "Ctrl+Shift+H") &&
                     ShowsKey(Child(help.DropDownItems, "User guide"), "Ctrl+Shift+U") &&
                     ShowsKey(Child(help.DropDownItems, "Find a command"), "Ctrl+Alt+P") &&
                     ShowsKey(Child(help.DropDownItems, "Voice control phrases"), "Ctrl+Shift+X"),
-                    "Central Help exposes F1, manual, tutorials, command finder, key reference and voice phrases");
+                    "Central Help exposes the manual, tutorials, command finder, key reference and voice phrases");
 
                 var actions = (List<ReaderShortcutAction>)Get(reader, "readerShortcutActions");
                 var keys = new[] { Keys.Control | Keys.Shift | Keys.C, Keys.F4, Keys.Control | Keys.Alt | Keys.M };

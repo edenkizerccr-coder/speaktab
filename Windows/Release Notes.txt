@@ -1,3 +1,9 @@
+SpeakTab for Windows 1.0.91
+
+Help > Keyboard now shows Complete keyboard reference. F1 opens help for the focused control directly; the earlier Alt+H, then K, then H route still works and is listed as an older key. Keyboard topics are arranged by task, with one key and action on each line. The menu index covers current commands and working older routes. Selecting any of the twelve topics displays its commands.
+
+The Word and RTF keyboard references match the in-app text. The user manual, Quick Start, startup guide and guided tutorials agree with the current Help menu, MIDI pedal and written-answer menu routes. Ctrl+Shift+R consistently prepares a ChatGPT website repair request. Existing saved readings and customized shortcuts remain available.
+
 SpeakTab for Windows 1.0.90
 
 In the Reader, File > Save file (Ctrl+S; Alt+F, then S) appears when a reading is open. Choose Text for a reading you can reopen with Ctrl+O from wherever it was saved. Alt+Shift+O reopens a saved Text reading linked to the current score and part when one exists. The visible My readings entry has been removed from File; existing saved readings are preserved.
@@ -6,13 +12,13 @@ Current playback speed is now reported with Ctrl+Shift+F8 or Playback > Current 
 
 Practice > Loop current measure (Ctrl+Shift+L) opens Loop measures with the selected measure as both endpoints. Set a steady speed from 25 to 200 percent, or enable automatic increases and choose the starting speed, target, step and completed repetitions. The existing Ctrl+Shift+9 measure-range route uses the same settings. Cancel keeps the prior loop and speed.
 
-The Windows keyboard reference now places each key and action on its own line. The full manual, Quick Start and guided lessons use the updated File, speed and loop controls. A review of all 217 Reader menu routes, including the language control added when the window opens, found no sibling access-key collisions; commands that need an open score are disabled until suitable music is available. All 56 current Windows software checks and the release gate passed. Physical JAWS and audio checks remain separate.
+The full manual, Quick Start and guided lessons use the updated File, speed and loop controls. A review of all 217 Reader menu routes, including the language control added when the window opens, found no sibling access-key collisions; commands that need an open score are disabled until suitable music is available. All 56 current Windows software checks and the release gate passed. Physical JAWS and audio checks remain separate.
 
 SpeakTab for Windows 1.0.89
 
 Written questions now offer ChatGPT, Claude or Gemini. Press Ctrl+Alt+J to open the question window and choose the answer service. ChatGPT account sign-in uses F4; Claude needs a Claude Console API key and Gemini needs a Google AI Studio API key. Score repair offers all three services. The API keys stay only in the current question session; enter one separately for Claude or Gemini repair. Live provider requests were not tested for this release.
 
-Optional MIDI foot pedal control is under Settings > Playback and practice (Ctrl+Alt+F7; Alt+S, then P, then M). Select a MIDI input and SpeakTab action, choose Learn and press the pedal, then Save. Choose Clear to remove a mapping. MIDI Note, Control Change and Program Change messages are supported; keyboard shortcuts remain available. Configure screen reader speech to use an in-ear monitor in the screen reader's audio settings. SpeakTab does not select a separate speech output device. Physical pedal hardware was not tested for this release.
+Optional MIDI foot pedal control is under Settings > Playback and practice (Ctrl+Alt+F7; Alt+S, then P, then I). Select a MIDI input and SpeakTab action, choose Learn and press the pedal, then Save. Choose Clear to remove a mapping. MIDI Note, Control Change and Program Change messages are supported; keyboard shortcuts remain available. Configure screen reader speech to use an in-ear monitor in the screen reader's audio settings. SpeakTab does not select a separate speech output device. Physical pedal hardware was not tested for this release.
 
 Settings > Interface language (Alt+S, then L) offers an Italian music-reading preview in the same Windows app. Select Italiano (anteprima), save, then restart SpeakTab. Core Reader controls, score rows, current position and Beat attributes, piano staff navigation, score information and chord/lyric views, and Composer applied-score reading use Italian generated descriptions. Text TAB and percussion summaries are included. Help, tutorials, manuals, many entry dialogs and general, playback and AI statuses remain English; source titles, lyrics, chord symbols and directions remain as supplied. The Windows user manual is still a work in progress; updated Word and RTF files accompany this version.
 

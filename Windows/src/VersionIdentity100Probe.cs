@@ -3,8 +3,10 @@ class VersionIdentity100Probe {
  static void Check(bool ok,string label){if(!ok)throw new Exception(label);Console.WriteLine("PASS "+label);}
  static int Main(){try{
   var assembly=typeof(ReaderForm).Assembly;var internalVersion=assembly.GetName().Version;
-  Check(internalVersion.Equals(new Version(10,14,178,0)),
-      "Updater identity is exactly 10.14.178.0 for Windows 1.0.90");
+  Check(internalVersion.Equals(new Version(10,14,179,0)),
+      "Updater identity is exactly 10.14.179.0 for Windows 1.0.91");
+  Check(SpeakTabVersion.Display(new Version(10,14,178,0))=="1.0.90",
+      "Previous Windows release retains its public version");
   Check(SpeakTabVersion.Display(new Version(10,14,177,0))=="1.0.89",
       "Previous Windows release retains its public version");
   Check(SpeakTabVersion.Display(internalVersion)==SpeakTabVersion.Current,"Current version displays the same version as the build");

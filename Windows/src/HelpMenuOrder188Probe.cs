@@ -51,13 +51,25 @@ internal static class HelpMenuOrder188Probe
                     "Alt+H,B and Ctrl+Shift+B open problem reporting");
 
                 var keyboard = items[3].DropDownItems.OfType<ToolStripMenuItem>().ToArray();
-                Check(keyboard.Length == 2 &&
-                    Plain(keyboard[0]) == "Help for focused control" &&
-                    Plain(keyboard[1]) == "Complete keyboard reference" &&
-                    Route(keyboard[0], 'H') && keyboard[0].ShortcutKeys == Keys.F1 &&
-                    Route(keyboard[1], 'C'),
-                    "Help > Keyboard keeps its existing routes and F1");
+                Check(keyboard.Length == 1 &&
+                    Plain(keyboard[0]) == "Complete keyboard reference" &&
+                    Route(keyboard[0], 'C'),
+                    "Help > Keyboard shows only the complete reference");
+                var aliases = (System.Collections.Generic.Dictionary<char, ToolStripMenuItem>)
+                    items[3].DropDown.GetType().GetField("oldCommands", BindingFlags.NonPublic | BindingFlags.Instance)
+                    .GetValue(items[3].DropDown);
+                Check(aliases.ContainsKey('H') &&
+                    Plain(aliases['H']) == "Help for focused control" && aliases['H'].ShortcutKeys == Keys.F1,
+                    "Alt+H,K,H remains a hidden F1 help route");
+                CheckHelpOpen(reader, delegate {
+                    return (bool)items[3].DropDown.GetType()
+                        .GetMethod("ProcessMnemonic", BindingFlags.NonPublic | BindingFlags.Instance)
+                        .Invoke(items[3].DropDown, new object[] { 'H' });
+                }, "Alt+H,K,H opens focused help");
+                CheckHelpOpen(reader, delegate { return PressF1(reader); }, "Reader F1 opens focused help");
             }
+            using (var composer = new ScoreComposerForm())
+                CheckHelpOpen(composer, delegate { return PressF1(composer); }, "Composer F1 opens focused help");
             return 0;
         }
         catch (Exception error)
@@ -76,6 +88,32 @@ internal static class HelpMenuOrder188Probe
     {
         return item.Text.ToUpperInvariant().Contains("&" + letter) &&
             (item.AccessibleDescription ?? "").Contains("then " + letter);
+    }
+
+    private static bool PressF1(Form form)
+    {
+        object[] args = { Message.Create(form.Handle, 0x0100, IntPtr.Zero, IntPtr.Zero), Keys.F1 };
+        return (bool)form.GetType().GetMethod("ProcessCmdKey", BindingFlags.NonPublic | BindingFlags.Instance)
+            .Invoke(form, args);
+    }
+
+    private static void CheckHelpOpen(Form form, Func<bool> invoke, string description)
+    {
+        form.Show(); Application.DoEvents();
+        bool opened = false;
+        using (var timer = new Timer { Interval = 25 })
+        {
+            timer.Tick += delegate {
+                var help = Application.OpenForms.Cast<Form>().FirstOrDefault(item => item.GetType().Name == "HelpForm");
+                if (help == null) return;
+                opened = true;
+                timer.Stop(); help.Close();
+            };
+            timer.Start();
+            bool handled = invoke();
+            timer.Stop();
+            Check(handled && opened, description);
+        }
     }
 
     private static void Check(bool passed, string description)

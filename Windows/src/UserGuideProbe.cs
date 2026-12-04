@@ -37,11 +37,16 @@ class UserGuideProbe
                 var headings = layout.Controls.OfType<ListBox>().Single();
                 var body = layout.Controls.OfType<TextBox>().Single(c => c.AccessibleName == "Guide section");
                 Check(headings.Focused && headings.Items.Count == sections.Count, "Guide opens on accessible contents");
+                Check(!layout.Controls.OfType<Label>().Any() &&
+                    !layout.Controls.OfType<TextBox>().Any(c => c.AccessibleName == "Guide status" && c.Visible),
+                    "Guide opens without a basic keyboard primer or redundant status");
                 headings.SelectedIndex = sections.FindIndex(s => s.Heading == "Other reading options"); Application.DoEvents();
                 Check(body.Text.Contains("Ctrl+Alt+Page Down") && body.Text.Contains("Ctrl+Alt+Page Up") && !body.Text.Contains("Get an update"), "Selected heading shows current staff navigation instructions");
                 Check(body.ReadOnly && form.CancelButton != null, "Read-only text and Escape return");
                 form.Size = form.MinimumSize; form.PerformLayout(); Application.DoEvents();
-                foreach (Control control in layout.Controls) Check(control.Right <= layout.ClientSize.Width - layout.Padding.Right && control.Left >= layout.Padding.Left, "Guide control clipped at minimum width: " + control.AccessibleName);
+                foreach (Control control in layout.Controls.Cast<Control>().Where(c => c.Visible))
+                    Check(control.Right <= layout.ClientSize.Width - layout.Padding.Right && control.Left >= layout.Padding.Left,
+                        "Guide control clipped at minimum width: " + control.AccessibleName);
                 form.GetType().GetMethod("ProcessCmdKey", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(form, new object[] { new Message(), Keys.Escape });
                 Application.DoEvents(); Check(!form.Visible, "Escape closes guide");
             }

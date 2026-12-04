@@ -92,8 +92,9 @@ internal static class CommandPalette188Probe
                         "Ctrl+Shift+H", "Alt+H,G");
                     CheckKeys(palette, "Help > User guide",
                         "Ctrl+Shift+U", "Alt+H,U");
-                    CheckKeys(palette, "Help > Keyboard > Help for focused control",
-                        "F1", "Alt+H,K,H");
+                    Check(!palette.Commands.Any(command => command.Location ==
+                        "Help > Keyboard > Help for focused control"),
+                        "F1 help is not a visible menu command");
                     CheckKeys(palette, "Help > Keyboard > Complete keyboard reference",
                         "Alt+H,K,C");
                     CheckKeys(palette, "Help > Find a command...",
@@ -161,7 +162,8 @@ internal static class CommandPalette188Probe
                 }
                 Check(findOpened, "Selecting Find a marking opens its dialog");
 
-                string sample = Path.GetFullPath(Path.Combine("Samples", "01-Piano.musicxml"));
+                string sampleFolder = Environment.GetEnvironmentVariable("SPEAKTAB_SAMPLES") ?? "Samples";
+                string sample = Path.GetFullPath(Path.Combine(sampleFolder, "01-Piano.musicxml"));
                 Check(File.Exists(sample), "Original piano sample is available for edit import");
                 typeof(ReaderForm).GetField("currentPath", Private).SetValue(reader, sample);
                 bool editReviewOpened = false;

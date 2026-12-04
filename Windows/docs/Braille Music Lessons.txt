@@ -1,6 +1,6 @@
 SpeakTab Braille Music Reading Course
 
-For SpeakTab 1.0.90 for Windows
+For SpeakTab 1.0.91 for Windows
 
 These 22 lessons assume you already read six-dot Braille. They teach music Braille signs through worked readings. In the numbered examples, a group such as 1456 names the dots in one music cell; spaces separate cells. Reading a lesson does not check your work.
 

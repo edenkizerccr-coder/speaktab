@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.90 welcome guide
+SpeakTab for Windows 1.0.91 welcome guide
 
 What SpeakTab can do
 
@@ -66,7 +66,7 @@ Press Ctrl+D if you want an included practice example.
 
 2. Press Ctrl+2 to enter Notes and chords, the music list. It arranges the selected part as musical positions you can move through. A position is a moment in the music; it can contain one note, several notes sounding together, a rest or supplied words. Right and Left move forward and backward through musical time. Up and Down inspect the notes, strings or lyric rows at the same moment; they do not edit pitch.
 
-3. A selected position also has a written explanation in a separate text area. Its full description brings together the supplied information at that moment: the measure and beat, notes and their lengths, rests, lyrics and playing marks. Where written timing is known, it can also explain a note begun earlier that is still being held. Press Tab to move to the beginning of this explanation. Read it with ordinary text-reading commands, your screen reader or Braille display. While here, arrows read the text. Press Ctrl+2 or Escape to return to the same position in the music list before using arrows to move through the music again. Tab does not play music, edit it or ask AI.
+3. A selected position also has a written explanation in a separate text area. Its full description brings together the supplied information at that moment: the measure and beat, notes and their lengths, rests, lyrics and playing marks. Where written timing is known, it can also explain a note begun earlier that is still being held. Tab: Focus Beat attributes for the selected position. Ctrl+2 or Escape returns to the same position in Notes and chords.
 Ctrl+1 opens the retained source text or score summary for comparison.
 
 4. Play from your place:
@@ -129,17 +129,19 @@ F12 silences or resumes automatic note, beat and measure announcements during pl
 
 Keep your place and get help
 
-Ctrl+S opens the standard Save file dialog when a reading is open. In Save as type, choose Text for a playable one-part copy with your practice state and entered tuning. Word, Markdown, HTML, contracted textual Braille and uncontracted textual Braille make readable copies. Choose a folder and filename when you save.
-Ctrl+O opens a saved Text (.txt) reading from wherever you saved it; Alt+Shift+O opens the one linked to the current score and part, when available.
+File > Save file (Ctrl+S) opens the Windows Save dialog when a reading is open. In Save as type, choose Text for a playable one-part copy with your practice state and entered tuning. Word, Markdown, HTML, contracted textual Braille and uncontracted textual Braille make readable copies. Choose a folder and filename when you save.
+Ctrl+O reopens the saved Text reading from the folder where you saved it.
+With that reading open, Alt+1 opens its linked original score when available.
+For existing users, Alt+F, then G opens My readings, although it is no longer listed in the File menu.
 Practice has bookmarks, personal notes and saved-position tools.
 File > Export music files (Alt+F, then 7) offers MusicXML from Guitar Pro, MIDI for playback and Braille music from MusicXML. Keep the original music when you need its other parts or notation.
 
-The menu bar is File, Navigate, Playback, Practice, ChatGPT, AI teacher, Voice control, Settings and Help. Press Alt to focus File, Right Arrow to move to the next menu, and Down Arrow to open it. Press Alt again to close the menu and focus Notes and chords. Alt+S: Open Settings.
+Alt+S: Open Settings.
 Alt+H: Open Help.
 Ctrl+Shift+U opens User guide (Alt+H, then U). Choose Introduction in Guide headings to read it. Escape closes the guide and returns to your reading.
 
 Help > Find a command (Alt+H, then F; Ctrl+Alt+P) finds commands by name.
-Help > Keyboard (Alt+H, then K) contains focused-control help and the complete key reference.
+Help > Keyboard > Complete keyboard reference (Alt+H, then K, then C) lists all shortcuts. F1 explains the focused control directly.
 Settings > Keyboard > Customize keyboard shortcuts (Alt+S, then K, then M) changes optional assignments.
 Help > Guided tutorials (Ctrl+Shift+H) has written reading and composing lessons, general checked practice, and buttons named Braille music reading lessons and Braille music checked exercises. Help > User guide provides a heading list.
 Settings > Show welcome guide at startup (Alt+S, then W) contains Open welcome guide now.

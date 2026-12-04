@@ -2,7 +2,7 @@
 
 ## Introduction
 
-For SpeakTab 1.0.90
+For SpeakTab 1.0.91
 
 This manual is still a work in progress.
 
@@ -24,7 +24,7 @@ If you write music, SpeakTab’s Composer lets you enter and edit notes, hear wh
 
 ### Download and start the Windows app
 
-Download SpeakTab 1.0.90 for Windows (ZIP) from the SpeakTab website:
+Download SpeakTab 1.0.91 for Windows (ZIP) from the SpeakTab website:
 
 https://speaktab.pages.dev/
 
@@ -105,10 +105,6 @@ Tablature, or tab, tells you where to play. On a fretted instrument, tab can giv
 
 The original file is the music you bring to SpeakTab. A reading is SpeakTab’s written description of the part you chose. A saved Text reading keeps that one part, your place, any passage you set to repeat, and your practice notes. The original score still contains the other parts if you want to study them later. A Composer project holds music you are writing or editing.
 
-### Keyboard focus
-
-Focus is the control that will respond to your next keystroke. With focus on the music, you can move through the score. With focus in a text box, you can move through its words.
-
 ## Opening music files
 
 - Ctrl+O: Open file from the Reader or Composer.
@@ -152,20 +148,25 @@ Both commands describe the position you selected; neither moves you to another b
 
 In the full reading style, the two may sound alike. Use Tab when you want to check every available detail.
 
-### Move by position or measure
+### Move by position, beat or measure
 
 A written position may hold one note, a chord or a rest. A beat is the pulse you count, but two short notes can occupy separate positions within one beat. With focus in Notes and chords:
-
-As you move through Notes and chords, SpeakTab names a supplied written length, such as quarter note, eighth note, dotted half note or quarter rest. A tuplet note or rest says only its written value, such as “eighth note” or “eighth rest.” The beat position shows where it falls, and Braille music retains its tuplet sign. Press Tab for full Beat attributes if you need the ratio. It does not add a beat count to a written value. If the file has no reliable written length, it says “measured length” followed by the numeric length in quarter-note beats.
 
 - Right Arrow: Move to the next written position.
 - Left Arrow: Move to the previous written position.
 - Up Arrow and Down Arrow: Inspect another note or string sounding at the same position.
 
+To move by the counted pulse, even when a beat contains several written positions:
+
+- Ctrl+Shift+Down: Move to the next beat.
+- Ctrl+Shift+Up: Move to the previous beat.
+
 To move a whole measure at a time:
 
 - Ctrl+Page Down: Move to the next measure.
 - Ctrl+Page Up: Move to the previous measure.
+
+As you move through Notes and chords, SpeakTab names a supplied written length, such as quarter note, eighth note, dotted half note or quarter rest. A tuplet note or rest says only its written value, such as “eighth note” or “eighth rest.” The beat position shows where it falls, and Braille music retains its tuplet sign. Press Tab for full Beat attributes if you need the ratio. It does not add a beat count to a written value. If the file has no reliable written length, it says “measured length” followed by the numeric length in quarter-note beats.
 
 ### Go to a measure and check your place
 
@@ -203,7 +204,7 @@ A guitar part can give you strings and frets, pitches and rhythm in staff notati
 
 ### Reading your first string and fret
 
-For an optional worked example, open the included beginner-melody.musicxml practice score. Its first two notes show pitch, string and fret together.
+For an optional worked example, press Ctrl+O in the Reader and open the included beginner-melody.musicxml practice score from SpeakTab's Samples folder. Its first two notes show pitch, string and fret together.
 
 The first note is E4 on string 1, the thinnest string of a standard six-string guitar. Fret 0 means an open string.
 
@@ -299,9 +300,9 @@ In a drum kit part, a position may name a snare, bass drum or several sounds pla
 
 ### Reading a two-staff score
 
-Open the included 01-Piano.musicxml from SpeakTab's Samples folder. It has one Piano part with two staves. In its first measure, the upper staff begins on C4 while the lower staff holds C3; both belong to the same part.
+Press Ctrl+O in the Reader and open the included 01-Piano.musicxml from SpeakTab's Samples folder. It has one Piano part with two staves. In its first measure, the upper staff begins on C4 while the lower staff holds C3; both belong to the same part.
 
-The included 03-Voice-and-piano.musicxml has a separate Voice part and a Piano part with two staves. Choose Piano in the part list to read its upper and lower lines; choose Voice to read the singer's line. Following a staff in a piano part under Other reading options explains how to focus one piano staff later.
+For another example, press Ctrl+O and open 03-Voice-and-piano.musicxml from the Samples folder. It has a separate Voice part and a Piano part with two staves. Choose Piano in the part list to read its upper and lower lines; choose Voice to read the singer's line. Following a staff in a piano part under Other reading options explains how to focus one piano staff later.
 
 ## Finding music to read
 
@@ -323,7 +324,7 @@ Music results distinguishes Checked music, a file SpeakTab has inspected, from W
 
 For Checked music, SpeakTab downloads the file into My Music and opens it in the Reader. For Website page, your browser opens; no music has been imported yet.
 
-If the website offers a supported file, download it there. Return to the Reader and open that file from wherever you saved it.
+If the website offers a supported file, download it there. Return to the Reader, press Ctrl+O, and open the file from wherever you saved it.
 
 An Ultimate Guitar result may open an interactive page or ask you to sign in. Use a Guitar Pro download if that arrangement offers one. A page that only plays or displays music is not itself a file SpeakTab can open.
 
@@ -366,7 +367,7 @@ Default speed, tempo and guitar options sets starting values for future readings
 A connected MIDI foot pedal can trigger Reader commands without taking your hands off the instrument. It does not change the score or replace the keyboard.
 
 - Ctrl+Alt+F7: Open MIDI foot pedal control.
-- Alt+S, then P, then M: Open the same control through Settings > Playback and practice.
+- Alt+S, then P, then I: Open the same control through Settings > Playback and practice.
 
 MIDI input device has focus when the window opens. Choose your connected pedal. Tab to Find a pedal action if you want to narrow the action list. Tab to Pedal actions and assigned messages and select an action. The first choices are Next beat, Previous beat, Next measure, Previous measure, Play or pause, Stop playback and Where am I. The list also includes supported Navigate and Playback commands and loop, bookmark and speed commands from Practice.
 
@@ -575,8 +576,10 @@ Ctrl+F1 or Ctrl+F2 finds music on that staff at the current position, or the nex
 Left and Right Arrow skip beats without a new note on the selected staff, including beats with only a rest or a continuing note. Ctrl+Alt+Page Up and Ctrl+Alt+Page Down move to the previous or next written note or rest on that staff. These commands stop at the staff's boundary. Without a staff choice, Left and Right Arrow use the shared score timeline. Ctrl+Shift+Up and Ctrl+Shift+Down move one beat across all staves, even after you choose a staff. Ctrl+Page Up and Ctrl+Page Down move by measure. In a text field, arrows still move the caret. Staff focus does not hide or mute the other staff.
 
 - Alt+N, then S: Open Navigate > Move by beat across all staves.
-- Ctrl+Shift+Up or Alt+N, then S, then P: Move to the previous beat across all staves.
-- Ctrl+Shift+Down or Alt+N, then S, then N: Move to the next beat across all staves.
+- Ctrl+Shift+Up: Move to the previous beat across all staves.
+- Alt+N, then S, then P: Move to the previous beat across all staves.
+- Ctrl+Shift+Down: Move to the next beat across all staves.
+- Alt+N, then S, then N: Move to the next beat across all staves.
 - Alt+N, then D, then A: Read the selected staff in this measure.
 
 For another supplied staff label, use Choose staff:
@@ -649,11 +652,11 @@ In the Reader, open the standard Save file window:
 
 - Ctrl+S: Open Save file.
 
-Use Save as type to choose Text, Word, Markdown, HTML, contracted textual Braille or uncontracted textual Braille. You can save in any folder. Text is the first choice.
+In Save file, choose the folder and enter a name in File name. Use Save as type to choose Text, Word, Markdown, HTML, contracted textual Braille or uncontracted textual Braille. Text is the first choice. Activate Save. For Text, SpeakTab creates a .txt reading in the folder you chose; the original score is unchanged.
 
-A Text (.txt) reading keeps the selected part, descriptions, your place, practice loop, reminders and any tuning you entered. Open the saved .txt file with Ctrl+O from wherever you saved it, even if the original score is unavailable. Keep the original if you may want another part or the full notation.
+A Text (.txt) reading keeps the selected part, descriptions, your place, practice loop, playback speed, practice tempo, instrument sound, reminders and any tuning you entered. Open the saved .txt file with Ctrl+O from wherever you saved it, even if the original score is unavailable. Keep the original if you may want another part or the full notation.
 
-If you close or switch with unsaved changes, SpeakTab asks whether to save, leave without saving or keep the reading open. A failed save reports the problem and keeps your reading open.
+If you close or switch with unsaved changes, SpeakTab asks whether to save, leave without saving or keep the reading open. If a save fails, SpeakTab reports the problem and keeps your reading open. Check the folder or file name, then press Ctrl+S to try again.
 
 ### Choose a default folder
 
@@ -1139,6 +1142,12 @@ For checked practice, Tab to Checked practice exercises and press Space. Choose 
 
 For Braille music, choose Braille music reading lessons or Braille music checked exercises in Guided tutorials and press Space. Help > Braille music course (Alt+H, then 8) gives the same reading and practice routes. Reading lessons teach music signs; a practice lesson can be read with Alt+R before any checked entry. Appendix D has the complete course.
 
+### Read the complete keyboard reference
+
+- Alt+H, then K, then C: Open Help > Keyboard > Complete keyboard reference.
+
+Keyboard topics lists task areas. Selecting a topic displays its commands in Keyboard topic text.
+
 ### Change an optional shortcut
 
 SpeakTab keeps its basic shortcuts. To assign or change an optional shortcut:
@@ -1241,12 +1250,14 @@ For a slower or faster performance of written tempo:
 
 - Ctrl+Shift+Page Down: Choose Playback > Speed down 10%.
 - Ctrl+Shift+Page Up: Choose Playback > Speed up 10%.
+- Ctrl+Shift+F8: Report the current playback speed percentage without changing it.
 
 For an increasing loop:
 
+- Ctrl+Shift+L: Open Practice > Loop current measure with that measure selected.
 - Ctrl+Shift+9: Open Practice > Loop a measure range.
 
-Check that the loop is enabled and enough full repetitions have elapsed.
+In either Loop measures window, check Increase playback speed automatically after complete loop repetitions, set Starting speed, Target speed, Increase in percentage points and Complete loop repetitions before each increase, then choose Enable loop. Check that the loop is enabled and enough full repetitions have elapsed.
 
 - Alt+R, then A: Read Practice > Automatic speed-increase status.
 
@@ -1272,7 +1283,7 @@ If a local spoken command was missed:
 
 To identify where the keys went:
 
-- F1: Open Help > Keyboard > Help for focused control.
+- F1: Explain the control with focus.
 
 To check the assignment in the Reader:
 
@@ -1328,14 +1339,10 @@ These are SpeakTab's menus in the Windows Reader. Each entry gives the keys for 
 
 Appendix B
 
-The Reader and Composer share the menu bar, but Composer's File menu has its own Save project and Save as commands. In the Reader, press Alt to focus File. Right Arrow moves to the next top-level menu, and Down Arrow opens its commands. Press Alt again to close the menu and focus Notes and chords. Alt+F opens File directly.
+The Reader and Composer share the menu bar, but Composer's File menu has its own Save project and Save as commands. Alt+F opens File directly.
 
 - Ctrl+O: Open the All files dialog in either window.
 - Alt+F, then O: Open the same All files dialog through File > Open.
-
-Select a score, a tab, a saved text reading, a score project, a PDF or a scan.
-
-- Enter: Open the selected file.
 
 For a named Composer control, go to Composer controls at the end of this appendix.
 
@@ -1355,8 +1362,10 @@ The choices depend on the active window. In the Composer the exports use the app
 
 - Alt+F, then J: New score... (J)
 - Ctrl+Shift+N: New score... (J)
-- Ctrl+Alt+E or Alt+F, then 5: Edit as composition (5)...
-- Alt+F, then D or Ctrl+D: Open practice demo.
+- Alt+F, then 5: Edit as composition (5)...
+- Ctrl+Alt+E: Open the current score in Composer for editing.
+- Alt+F, then D: Open practice demo.
+- Ctrl+D: Open practice demo.
 - Alt+F, then F: Find music...
 
 Search tabs, chord charts and notation scores together.
@@ -1407,7 +1416,8 @@ Search tabs, chord charts and notation scores together.
 - Ctrl+4: Tuning
 - Alt+N, then R: Reader status: latest message
 - Shift+F11: Repeat the latest Reader message. F11 reports the current position.
-- Alt+N, then W or Alt+W: Return to open Composer. The Open Composer tab offers the same route while a composition is open.
+- Alt+N, then W: Return to open Composer.
+- Alt+W: Return to open Composer. The Open Composer tab offers the same route while a composition is open.
 
 #### Find musical markings (Alt+N, then F)
 
@@ -1496,8 +1506,10 @@ If a measure within the allowed range contains no readable position, the Reader 
 
 #### Move by beat across all staves (Alt+N, then S)
 
-- Ctrl+Shift+Up or Alt+N, then S, then P: Move to the previous beat across all staves.
-- Ctrl+Shift+Down or Alt+N, then S, then N: Move to the next beat across all staves.
+- Alt+N, then S, then P: Move to the previous beat across all staves.
+- Ctrl+Shift+Up: Move to the previous beat across all staves.
+- Alt+N, then S, then N: Move to the next beat across all staves.
+- Ctrl+Shift+Down: Move to the next beat across all staves.
 
 #### Read position and musical details (Alt+N, then G)
 
@@ -1718,7 +1730,7 @@ The Voice control window reports whether local listening is on. Closing it does 
 - Alt+S, then P, then F: Follow playback...
 - Alt+S, then P, then P: Play notes as you move...
 - Alt+S, then P, then O: Four-beat count-in before playback...
-- Alt+S, then P, then M: MIDI foot pedal control...
+- Alt+S, then P, then I: MIDI foot pedal control...
 - Ctrl+Alt+F7: MIDI foot pedal control...
 
 ##### Reader SoundFont (Alt+S, then P, then R)
@@ -1738,7 +1750,7 @@ The Voice control window reports whether local listening is on. Closing it does 
 
 #### ChatGPT, Claude and Gemini (Alt+S, then C)
 
-- Alt+S, then C, then S: Speak written answers on/off...
+- Alt+S, then C, then P: Speak written answers on/off...
 - Ctrl+Alt+S: Speak written answers on/off...
 - Alt+S, then C, then O: Restart written question dictation after replies...
 - Ctrl+Alt+H: Restart written question dictation after replies...
@@ -1792,8 +1804,6 @@ If nearby conversation triggers commands, turn on Require SpeakTab wake word bef
 
 #### Keyboard (Alt+H, then K)
 
-- Alt+H, then K, then H: Help for focused control
-- F1: Help for focused control
 - Alt+H, then K, then C: Complete keyboard reference
 
 #### Finding commands, updates and support on the Help menu
@@ -2145,7 +2155,7 @@ Type the measure number in Go to measure.
 - Alt+S, R, M: Settings, Reading, Note names. Choose Do, Re, Mi or C, D, E, save, and restart.
 
 - Ctrl+Alt+F7: Settings, Playback and practice, MIDI foot pedal control.
-- Alt+S, P, M: Settings, Playback and practice, MIDI foot pedal control.
+- Alt+S, P, I: Settings, Playback and practice, MIDI foot pedal control.
 - Alt+Shift+N: Settings, Reading, Pitch-only reading.
 - Alt+S, R, P: Settings, Reading, Pitch-only reading.
 - Alt+Shift+Q: Settings, Reading, Concise explanations.
@@ -2156,7 +2166,7 @@ Type the measure number in Go to measure.
 - Alt+S, R, B: Settings, Reading, Skip Beat attributes now.
 - Alt+S, R, N: Settings, Reading, Nashville numbers.
 - Ctrl+Alt+S: Settings, ChatGPT, Claude and Gemini, Speak written answers on/off.
-- Alt+S, C, S: Settings, ChatGPT, Claude and Gemini, Speak written answers on/off.
+- Alt+S, C, P: Settings, ChatGPT, Claude and Gemini, Speak written answers on/off.
 - Ctrl+Alt+H: Settings, ChatGPT, Claude and Gemini, Restart written question dictation after replies.
 - Alt+S, C, O: Settings, ChatGPT, Claude and Gemini, Restart written question dictation after replies.
 - Ctrl+Alt+M: Settings, ChatGPT, Claude and Gemini, Choose written answer model.
@@ -2176,8 +2186,8 @@ Type the measure number in Go to measure.
 - Alt+H, G: Help, Guided tutorials.
 - Ctrl+Shift+U: Help, User guide.
 - Alt+H, U: Help, User guide.
-- F1: Help, Keyboard, Help for focused control.
-- Alt+H, K, H: Help, Keyboard, Help for focused control.
+- F1: Explain the control with focus.
+- Alt+H, K, H: Legacy hidden key for focused-control help.
 - Ctrl+Alt+P: Help, Find a command.
 - Alt+H, F: Help, Find a command.
 - Ctrl+Shift+B: Help, Report a bug / email the developer.
@@ -2881,7 +2891,7 @@ If no written pattern appears, the source may not supply one in readable text. I
 ##### Step 5 of 5: Set up an optional MIDI foot pedal
 
 What to do
-Ctrl+Alt+F7, or Alt+S, then P, then M: Open MIDI foot pedal control. Choose the MIDI input device. Search or select Next beat, Previous beat, Next measure, Previous measure, Play or pause, Stop playback, Where am I, or another supported Reader action. Alt+L activates Learn selected action. Press the pedal once. Alt+E enables control; Alt+S saves.
+Ctrl+Alt+F7, or Alt+S, then P, then I: Open MIDI foot pedal control. Choose the MIDI input device. Search or select Next beat, Previous beat, Next measure, Previous measure, Play or pause, Stop playback, Where am I, or another supported Reader action. Alt+L activates Learn selected action. Press the pedal once. Alt+E enables control; Alt+S saves.
 
 What to expect
 The learned pedal triggers the selected Reader action. Notes, control changes and program changes are supported. The screen reader uses its own configured speech output.

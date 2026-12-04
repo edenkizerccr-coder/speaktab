@@ -63,8 +63,7 @@ internal static class ReaderSettingsMenuProbe
                 Require((leaf.AccessibleDescription ?? "").Length > 35 &&
                     (leaf.AccessibleDescription ?? "").Contains("Menu keys "),
                     "setting has purpose and access route: " + Plain(leaf));
-            Require(keyboard.DropDownItems.OfType<ToolStripMenuItem>().Count() == 2, "Help Keyboard contains reference actions only");
-            Require(Item(keyboard.DropDownItems, "Help for focused control").ShortcutKeys == Keys.F1, "F1 retained");
+            Require(keyboard.DropDownItems.OfType<ToolStripMenuItem>().Count() == 1, "Help Keyboard shows only the complete reference");
             Require(Item(keyboard.DropDownItems, "Complete keyboard reference").Text.Contains("&"), "reference available");
             Require(!keyboard.DropDownItems.OfType<ToolStripMenuItem>().Any(i =>
                 Plain(i).Contains("Customize")), "Help has no visible setting action");
@@ -87,6 +86,10 @@ internal static class ReaderSettingsMenuProbe
             var skip = actions.Single(a => a.Id == "Settings > Reading > Skip Beat attributes now...");
             var direct = (Dictionary<Keys, ToolStripMenuItem>)typeof(ReaderForm).GetField("directReaderShortcuts",
                 BindingFlags.Instance | BindingFlags.NonPublic).GetValue(reader);
+            var focusedHelp = actions.Single(a => a.Id == "Help > Keyboard > Help for focused control");
+            Require(focusedHelp.Key == Keys.F1 && direct.ContainsKey(Keys.F1) &&
+                ReferenceEquals(direct[Keys.F1], focusedHelp.Item),
+                "F1 help remains registered without a visible menu item");
             Require(skip.Key == Keys.F3 && direct.ContainsKey(Keys.F3) &&
                 ReferenceEquals(direct[Keys.F3], skip.Item),
                 "F3 still dispatches the one-shot skip action immediately");

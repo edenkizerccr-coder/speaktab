@@ -120,28 +120,23 @@ namespace AccessibleGuitarTabReader
             Font = new Font("Segoe UI", 10F);
             Size = new Size(900, 700); MinimumSize = new Size(640, 500);
             StartPosition = FormStartPosition.CenterParent;
-            var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(12), ColumnCount = 1, RowCount = 5 };
+            var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(12), ColumnCount = 1, RowCount = 4 };
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 150));
             layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            var instructions = new Label { AutoSize = true, Dock = DockStyle.Fill, MaximumSize = new Size(560, 0), Text = "Choose a guide heading with arrows. Tab to read that section. Open full Word manual provides the native document. Escape returns to the reader." };
-            layout.Controls.Add(instructions, 0, 0);
-            layout.SizeChanged += delegate { instructions.MaximumSize = new Size(Math.Max(100, layout.ClientSize.Width - layout.Padding.Horizontal - 8), 0); };
             var headings = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, HorizontalScrollbar = true, AccessibleName = "Guide headings", TabIndex = 0 };
             var body = new TextBox { Dock = DockStyle.Fill, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, AccessibleName = "Guide section", AccessibleRole = AccessibleRole.Text, TabIndex = 1 };
-            var status = new TextBox { Dock = DockStyle.Fill, ReadOnly = true, AccessibleName = "Guide status", Text = "Choose a heading, then Tab to read.", TabIndex = 2 };
+            var status = new TextBox { Dock = DockStyle.Fill, ReadOnly = true, AccessibleName = "Guide status", Visible = false, TabIndex = 2 };
             foreach (var section in UserGuideDocument.Sections(guide)) headings.Items.Add(section);
             headings.SelectedIndexChanged += delegate
             {
                 var section = headings.SelectedItem as GuideSection;
                 body.Text = section == null ? "" : section.Heading + "\r\n\r\n" + Regex.Replace(section.Text,@"(?m)^#{3,6}\s+",String.Empty);
                 body.SelectionStart = 0;
-                status.Text = "Section " + (headings.SelectedIndex + 1) + " of " + headings.Items.Count + ". Tab to read.";
             };
-            layout.Controls.Add(headings, 0, 1); layout.Controls.Add(body, 0, 2); layout.Controls.Add(status, 0, 3);
+            layout.Controls.Add(headings, 0, 0); layout.Controls.Add(body, 0, 1); layout.Controls.Add(status, 0, 2);
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = true, TabIndex = 3 };
             var browser = new Button { Text = "&Open guide with headings in browser", AutoSize = true, AccessibleName = "Open guide with headings in browser", TabIndex = 0 };
             browser.Click += delegate
@@ -153,9 +148,10 @@ namespace AccessibleGuitarTabReader
                     string path = Path.Combine(folder, "UserGuide-" + Guid.NewGuid().ToString("N") + ".html");
                     File.WriteAllText(path, UserGuideDocument.ToHtml(guide), new UTF8Encoding(false));
                     Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
-                    status.Text = "Guide opened in your browser. Use its heading navigation. Alt+Tab returns to SpeakTab.";
+                    status.Text = "Guide opened in your browser.";
+                    status.Visible = true;
                 }
-                catch (Exception ex) { status.Text = "Could not open the browser guide. " + ex.Message + " Use the guide headings and section text here."; status.Focus(); }
+                catch (Exception ex) { status.Text = "Could not open the browser guide. " + ex.Message; status.Visible = true; status.Focus(); }
             };
             var word = new Button { Text = "Open full &Word manual", AutoSize = true,
                 AccessibleName = "Open full Word manual", TabIndex = 1 };
@@ -173,24 +169,89 @@ namespace AccessibleGuitarTabReader
                     string path = paths.FirstOrDefault(File.Exists);
                     if (path == null)
                     {
-                        status.Text = "The Word manual is missing. Extract the complete SpeakTab package and keep its Guides folder with SpeakTab.exe.";
+                        status.Text = "The Word manual is missing. Keep its Guides folder with SpeakTab.exe.";
+                        status.Visible = true;
                         status.Focus();
                         return;
                     }
                     Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
-                    status.Text = "Word manual opened. Alt+Tab returns to SpeakTab.";
+                    status.Text = "Word manual opened.";
+                    status.Visible = true;
                 }
                 catch (Exception ex)
                 {
                     status.Text = "Could not open the Word manual. " + ex.Message;
+                    status.Visible = true;
                     status.Focus();
                 }
             };
             var close = new Button { Text = "&Close", AutoSize = true, AccessibleName = "Close user guide", DialogResult = DialogResult.Cancel, TabIndex = 2 };
             close.Click += delegate { Close(); };
-            buttons.Controls.Add(browser); buttons.Controls.Add(word); buttons.Controls.Add(close); layout.Controls.Add(buttons, 0, 4);
+            buttons.Controls.Add(browser); buttons.Controls.Add(word); buttons.Controls.Add(close); layout.Controls.Add(buttons, 0, 3);
             Controls.Add(layout); CancelButton = close;
             Shown += delegate { if (headings.Items.Count > 0) headings.SelectedIndex = 0; headings.Focus(); };
+        }
+    }
+
+    public static class KeyboardReferenceDocument
+    {
+        public static List<GuideSection> Topics(string text)
+        {
+            var sections = UserGuideDocument.Sections(text);
+            // The keyboard file starts with a version and a printed contents list.
+            // Its real topics begin at the first ## heading.
+            if (sections.Count > 1 && sections[0].Heading == "About SpeakTab")
+                sections.RemoveAt(0);
+            if (sections.Count == 1 && sections[0].Heading == "About SpeakTab")
+                sections[0].Heading = "Keyboard reference";
+            return sections;
+        }
+    }
+
+    public sealed class KeyboardReferenceForm : EscapeDialog
+    {
+        public KeyboardReferenceForm(string reference)
+        {
+            Text = "SpeakTab - Keyboard shortcuts";
+            AccessibleName = Text;
+            StartPosition = FormStartPosition.CenterParent;
+            Size = new Size(900, 700);
+            MinimumSize = new Size(640, 500);
+            Font = new Font("Segoe UI", 10F);
+            var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(12), ColumnCount = 1, RowCount = 3 };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 175));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            var topics = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, HorizontalScrollbar = true,
+                AccessibleName = "Keyboard topics", TabIndex = 0 };
+            var body = new TextBox { Dock = DockStyle.Fill, Multiline = true, ReadOnly = true,
+                ScrollBars = ScrollBars.Vertical, AccessibleName = "Keyboard topic text", AccessibleRole = AccessibleRole.Text, TabIndex = 1 };
+            foreach (var section in KeyboardReferenceDocument.Topics(reference)) topics.Items.Add(section);
+            topics.SelectedIndexChanged += delegate
+            {
+                var section = topics.SelectedItem as GuideSection;
+                body.Text = section == null ? "" : section.Heading + "\r\n\r\n" +
+                    Regex.Replace(section.Text, @"(?m)^#{3,6}\s+", String.Empty);
+                body.SelectionStart = 0;
+            };
+            topics.KeyDown += delegate(object sender, KeyEventArgs e)
+            {
+                if (e.KeyCode != Keys.Enter) return;
+                body.Focus();
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+            };
+            topics.DoubleClick += delegate { body.Focus(); };
+            layout.Controls.Add(topics, 0, 0);
+            layout.Controls.Add(body, 0, 1);
+            var close = new Button { Text = "&Close", AutoSize = true, AccessibleName = "Close keyboard reference",
+                DialogResult = DialogResult.Cancel, TabIndex = 2 };
+            close.Click += delegate { Close(); };
+            layout.Controls.Add(close, 0, 2);
+            Controls.Add(layout);
+            CancelButton = close;
+            Shown += delegate { if (topics.Items.Count > 0) topics.SelectedIndex = 0; topics.Focus(); };
         }
     }
 }
