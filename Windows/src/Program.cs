@@ -777,7 +777,7 @@ namespace AccessibleGuitarTabReader
             file.DropDownItems.Add(NewMenuItem("Correct music in a copy (&4)...",Keys.None,delegate{CorrectMusicInCopy();}));
             file.DropDownItems.Add(NewMenuItem("Edit as composition (&5)...",Keys.Control | Keys.Alt | Keys.E,async delegate{await EditReadingAsComposition();}));
             file.DropDownItems.Add(NewMenuItem("Export Guitar Pro as MusicXML (&6)...", Keys.None, async delegate { await ExportOpenGuitarProAsMusicXml(); }));
-            file.DropDown = InstallFileCommandsMenu(file, repairAnother, choosePart, showSaved, copySaved, exportCopy, exportBraille);
+            file.DropDown = InstallFileCommandsMenu(file, choosePart, showSaved, copySaved, exportCopy, exportBraille);
             KeepFileShortcut(repairAnother);
             KeepFileShortcut(showSaved);
             KeepFileShortcut(copySaved);
@@ -804,7 +804,7 @@ namespace AccessibleGuitarTabReader
             readerShortcutActions.Single(a=>a.Id=="Voice > Teacher profile and spoken onboarding...").Item.Text="Teacher profile and spoken onboarding... (&0)";
             readerShortcutActions.Single(a=>a.Id=="Playback > Play from selection").Item.Text="&Play or pause";
             ShortcutAccess.Menus(menu.Items,"");
-            OrganizeFileMenu(file, navigate);
+            OrganizeFileMenu(file, navigate, repairAnother);
             AddReaderSettingsMenu(menu, navigate, playback, practice, voiceMenu, chat, help);
             readerShortcutActions.Single(a => Object.ReferenceEquals(a.Item, midiFootPedal)).Id =
                 "Settings > Playback and practice > MIDI foot pedal control...";
@@ -842,20 +842,14 @@ namespace AccessibleGuitarTabReader
                 "Choose saved readings &folder...", Keys.None,
                 delegate { ChooseSavedReadingsFolder(); }));
             settingsMenu.DropDownItems.Insert(6, savedReadingsMenu);
-            var keyboard = new ToolStripMenuItem("&Keyboard");
             var customizeKeys = FindSettingCommand(help, "Customize keyboard shortcuts...");
             var focusedHelp = FindSettingCommand(help, "Help for focused control");
             var keyboardReference = FindSettingCommand(help, "Complete keyboard reference");
             help.DropDownItems.Remove(customizeKeys);
             keyboardSettings.DropDownItems.Add(customizeKeys);
             help.DropDownItems.Remove(focusedHelp);
-            help.DropDownItems.Remove(keyboardReference);
-            keyboard.DropDownItems.Add(keyboardReference);
-            help.DropDownItems.Insert(help.DropDownItems.IndexOf(FindSettingCommand(help, "Find a command...")), keyboard);
-            // Keep the former H and M menu letters as hidden compatibility routes.
-            var keyboardAliases = LegacyMenuDropDown.Attach(keyboard);
-            keyboardAliases.Keep('H', focusedHelp);
-            keyboardAliases.Keep('M', customizeKeys);
+            keyboardReference.Text = "&Keyboard commands";
+            keyboardReference.Name = "HelpKeyboardCommands";
             focusedHelp.AccessibleDescription = "F1 explains the control that has focus.";
             keyboardReference.AccessibleDescription =
                 "Open the complete keyboard command reference by topic.";
@@ -877,12 +871,12 @@ namespace AccessibleGuitarTabReader
             ExplainReaderMenus(menu.Items, "");
             chat.Text = "&ChatGPT, Claude and Gemini";
             chat.AccessibleDescription = "Written questions and score repair with ChatGPT, Claude or Gemini. Alt+C opens this menu. Ctrl+Alt+J opens the question window and chooses the answer service. F5 focuses the question and F6 reads the answer.";
-            foreach (var action in readerShortcutActions.Where(a => keyboard.DropDownItems.Contains(a.Item)))
-                action.Id = "Help > Keyboard > " + VoiceControlNames.Legacy(action.Item.Text.Replace("&", ""));
             readerShortcutActions.Single(a => Object.ReferenceEquals(a.Item, focusedHelp)).Id =
-                "Help > Keyboard > Help for focused control";
+                "Help > Help for focused control";
+            readerShortcutActions.Single(a => Object.ReferenceEquals(a.Item, keyboardReference)).Id =
+                "Help > Keyboard commands";
             readerShortcutActions.Single(a => Object.ReferenceEquals(a.Item, customizeKeys)).Id =
-                "Help > Keyboard > Customize keyboard shortcuts...";
+                "Settings > Keyboard > Customize keyboard shortcuts...";
             readerShortcutActions.Single(a => a.Id == "Navigate > Skip Beat attributes").Id =
                 "Settings > Reading > Skip Beat attributes now...";
             readerShortcutActions.Single(a => a.Item.Text.Replace("&", "").StartsWith("Return to open Composer", StringComparison.Ordinal)).Id =
@@ -1009,7 +1003,7 @@ namespace AccessibleGuitarTabReader
                 { "Settings > Saved readings > Saved reading path", "Focus the path of the current saved reading when one is available. Ctrl+5 opens it directly." },
                 { "Settings > Saved readings > Choose saved readings folder...", "Choose the default starting folder for new Text saves. When a reading is open, File > Save file (Ctrl+S) can use another folder; reopen a saved Text reading from wherever you saved it with Ctrl+O." },
                 { "Help", "Open tutorials, keyboard references, the command finder, the Braille course, updates and bug reporting." },
-                { "Help > Keyboard", "Read focused-control help or open the complete keyboard reference." },
+                { "Help > Keyboard commands", "Open the complete keyboard command reference by topic." },
                 { "Help > Voice control phrases", "List the supported local spoken app commands without starting listening. Ctrl+Shift+X does the same." },
                 { "Help > Guided tutorials...", "Open written reading and composing lessons in one list. The same window has separate buttons for Braille music reading lessons, Braille music checked exercises, and general Checked practice exercises." },
                 { "Help > Check for updates", "Check the current SpeakTab release and review an available update before installing." },

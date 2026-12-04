@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.91 keyboard shortcuts.
+SpeakTab for Windows 1.0.92 keyboard shortcuts.
 
 Contents
 - Open and import music
@@ -241,7 +241,7 @@ Ctrl+G on Score: Go to measure
 Ctrl+M on Score: Go to measure
 Ctrl+Z in Composer outside text: Undo score change
 Ctrl+Y in Composer outside text: Redo score change
-Ctrl+Alt+E in Reader: Open current score in Composer for editing
+Ctrl+Alt+E in Reader: Edit as composition
 
 ### Composer pages and tools
 
@@ -332,14 +332,12 @@ Alt+S in Braille exercises: Start checked practice
 
 Ctrl+5: Focus saved reading path
 F1: Explain focused control
-Alt+H, then K, then H: Explain focused control (older route)
-Alt+K: Open Help > Keyboard
+Alt+H, then K: Open Keyboard commands
 Alt+S, then K, then M: View or change optional shortcuts
 Ctrl+Alt+P: Find a command
 Ctrl+Shift+H: Open Guided tutorials
 Ctrl+Shift+U: Open user guide
 Ctrl+Shift+B: Report a bug or email developer
-Alt+H, then K, then C: Open complete keyboard reference
 Alt+F4: Exit SpeakTab
 
 ## Menu routes
@@ -363,9 +361,10 @@ Alt+F, then 7: Export music files
 Alt+F, then J: New score
 Alt+F, then S: Save project (Composer)
 Alt+F, then X: Save as
-Alt+F, then 5: Open current score in Composer for editing
+Alt+F, then E: Edit as composition
 Alt+F, then 9: PDF and score repair
 Alt+F, then 9, then R: Repair with AI
+Alt+F, then 9, then N: Repair another file with AI
 Alt+F, then 9, then K: Review repair notes
 Alt+F, then 9, then Z: Prepare repair on ChatGPT website
 Alt+F, then 9, then 1: Continue saved PDF repair
@@ -571,8 +570,7 @@ Alt+S, then B: Set up Braille for JAWS
 ### Help menu
 
 Alt+H, then E: Check for updates
-Alt+H, then K: Keyboard
-Alt+H, then K, then C: Complete keyboard reference
+Alt+H, then K: Keyboard commands
 Alt+H, then F: Find a command
 Alt+H, then G: Guided tutorials
 Alt+H, then U: User guide
@@ -580,7 +578,7 @@ Alt+H, then B: Report a bug / email the developer
 Alt+H, then X: Voice control phrases
 Alt+H, then 8: Braille music course
 
-### Legacy compatibility keys
+### Older shortcuts that still work
 
 Alt+F, then 1: Continue saved PDF repair
 Alt+F, then 2: Return to open Composer (Reader)
@@ -594,7 +592,6 @@ Alt+F, then 9, then M: Open Repaired Music folder
 Alt+F, then A: Open All files
 Alt+F, then B: Read entered tab text
 Alt+F, then C: Match copied chords to score
-Alt+F, then E: Repair another file with AI
 Alt+F, then G: Saved Text reading library
 Alt+F, then H: Show saved reading in folder
 Alt+F, then K: Review repair notes
@@ -633,5 +630,5 @@ Alt+S, then V, then N: Connect ChatGPT for questions and repair
 Alt+S, then V, then O: Restart question dictation after replies
 Alt+S, then V, then S: Toggle spoken written answers
 Alt+S, then V, then T: Open teacher profile and spoken onboarding
-Alt+H, then K, then M: Customize keyboard shortcuts
+Alt+K: Older direct shortcut for Keyboard commands (Help > Keyboard commands is Alt+H, then K)
 Ctrl+Shift+F11: Report playback speed (older key; JAWS may intercept; use Ctrl+Shift+F8)

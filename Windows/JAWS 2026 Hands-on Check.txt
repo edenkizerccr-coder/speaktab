@@ -1,4 +1,4 @@
-SpeakTab 1.0.91 screen-reader check plan (not yet performed)
+SpeakTab 1.0.92 screen-reader check plan (not yet performed)
 
 Use your usual JAWS configuration and a score you know. Save your work before testing. These steps describe observations to check; they do not assert acceptance on your device.
 

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-For SpeakTab 1.0.91
+For SpeakTab 1.0.92
 
 This manual is still a work in progress.
 
@@ -24,7 +24,7 @@ If you write music, SpeakTab’s Composer lets you enter and edit notes, hear wh
 
 ### Download and start the Windows app
 
-Download SpeakTab 1.0.91 for Windows (ZIP) from the SpeakTab website:
+Download SpeakTab 1.0.92 for Windows (ZIP) from the SpeakTab website:
 
 https://speaktab.pages.dev/
 
@@ -824,7 +824,7 @@ If Choose PDF reading appears, the PDF contains a named Nashville-number chart a
 
 In-app repair keeps the work in SpeakTab. It tracks progress and lets you open the result without a separate download. The ChatGPT connection used for written questions works here too. Its request asks AI to identify the source material page by page and preserve printed staff notes, TAB, letter-name and Nashville-number charts, lyrics-only lines and mixtures. For a genuine text-only chart, text may be the appropriate result; written notes and rhythm need a checked score. AI suggestions must be identified separately from supplied chords and lyrics.
 
-Alt+F, then 9, then R opens Repair with AI for the current file. The repair window names the file and requests the whole piece. Change What the AI should repair for a particular page or passage.
+Alt+F, then 9, then R opens Repair with AI for the current file. The repair window names the file and requests the whole piece. Change What the AI should repair for a particular page or passage. To repair a different file, choose File > PDF and score repair > Repair another file with AI (Alt+F, then 9, then N).
 
 Tab to Assistant and choose ChatGPT saved connection, Claude API key or Gemini API key. For ChatGPT, Alt+E reconnects the account if needed. For Claude, enter a Claude Console key in Provider API key, then choose Load models. For Gemini, enter a Google AI Studio API key; the suggested model is ready, or choose Load models for another text model. Check Repair model for the selected file. The repair-window key is session-only and separate from written questions. No file is sent until you choose Send file to AI for repair (F5).
 
@@ -862,7 +862,7 @@ The top and bottom numbers make the time signature: 4/4 means four quarter-note 
 
 - Alt+W in the Reader score: Return to your open Composer project at the same place, without opening the part chooser.
 
-To make an editable copy of a MusicXML score you are reading, press Ctrl+Alt+E or choose File > Edit as composition (Alt+F, then 5). That separate action is explained later in this chapter.
+To make an editable copy of a MusicXML score you are reading, press Ctrl+Alt+E or choose File > Edit as composition (Alt+F, then E). That separate action is explained later in this chapter.
 
 Enter music offers typed descriptions and a route to Enter notes. Score holds the music already applied to your composition. Applied score reading lets you read that music while composing. Review changes is for typed descriptions, optional note review and other proposed edits.
 
@@ -997,7 +997,7 @@ To make an editable copy of a MusicXML score:
 
 Open the existing score in the Reader.
 
-- Ctrl+Alt+E or Alt+F, then 5: Choose File > Edit as composition.
+- Ctrl+Alt+E: Edit the current score in Composer; File > Edit as composition is Alt+F, then E.
 
 SpeakTab can copy a score stored part by part, with 1 to 16 parts and 1 to 500 measures numbered alike across those parts. Unpitched percussion, grace notes or numbered endings can prevent conversion. Read What the editable copy contains, then Tab to Open editable copy and press Space to continue.
 
@@ -1142,9 +1142,9 @@ For checked practice, Tab to Checked practice exercises and press Space. Choose 
 
 For Braille music, choose Braille music reading lessons or Braille music checked exercises in Guided tutorials and press Space. Help > Braille music course (Alt+H, then 8) gives the same reading and practice routes. Reading lessons teach music signs; a practice lesson can be read with Alt+R before any checked entry. Appendix D has the complete course.
 
-### Read the complete keyboard reference
+### Open keyboard commands
 
-- Alt+H, then K, then C: Open Help > Keyboard > Complete keyboard reference.
+- Alt+H, then K: Open Help > Keyboard commands.
 
 Keyboard topics lists task areas. Selecting a topic displays its commands in Keyboard topic text.
 
@@ -1362,8 +1362,8 @@ The choices depend on the active window. In the Composer the exports use the app
 
 - Alt+F, then J: New score... (J)
 - Ctrl+Shift+N: New score... (J)
-- Alt+F, then 5: Edit as composition (5)...
-- Ctrl+Alt+E: Open the current score in Composer for editing.
+- Ctrl+Alt+E: Edit the current score in Composer.
+- Alt+F, then E: Edit as composition...
 - Alt+F, then D: Open practice demo.
 - Ctrl+D: Open practice demo.
 - Alt+F, then F: Find music...
@@ -1381,6 +1381,7 @@ Search tabs, chord charts and notation scores together.
 #### PDF and score repair (9) (Alt+F, then 9)
 
 - Alt+F, then 9, then R: Repair with AI...
+- Alt+F, then 9, then N: Repair another file with AI...
 - Alt+F, then 9, then 1: Continue saved PDF repair... (1)
 - Alt+F, then 9, then Z: Prepare repair on ChatGPT website... (Z)
 - Ctrl+Shift+R: Prepare repair on ChatGPT website... (Z)
@@ -1802,9 +1803,7 @@ If nearby conversation triggers commands, turn on Require SpeakTab wake word bef
 - Alt+H, then U: User guide
 - Ctrl+Shift+U: User guide
 
-#### Keyboard (Alt+H, then K)
-
-- Alt+H, then K, then C: Complete keyboard reference
+- Alt+H, then K: Keyboard commands
 
 #### Finding commands, updates and support on the Help menu
 
@@ -1939,7 +1938,7 @@ Appendix A
 - Ctrl+Shift+N: File, New score.
 - Alt+F, J: File, New score.
 - Ctrl+Alt+E: File, Edit as composition from Reader.
-- Alt+F, 5: File, Edit as composition from Reader.
+- Alt+F, E: File, Edit as composition from Reader.
 - Alt+F, then F: File, Find music. Search tabs, chord charts and notation scores together.
 - F2: File, Find tabs or notation; import web music, Find song tabs and chord charts.
 - Alt+F, 8, F: File, Find tabs or notation; import web music, Find song tabs and chord charts.
@@ -2187,7 +2186,7 @@ Type the measure number in Go to measure.
 - Ctrl+Shift+U: Help, User guide.
 - Alt+H, U: Help, User guide.
 - F1: Explain the control with focus.
-- Alt+H, K, H: Legacy hidden key for focused-control help.
+- Alt+H, K: Help, Keyboard commands.
 - Ctrl+Alt+P: Help, Find a command.
 - Alt+H, F: Help, Find a command.
 - Ctrl+Shift+B: Help, Report a bug / email the developer.
@@ -2661,7 +2660,7 @@ What to expect
 Its entry gives the current shortcut and menu route. An entry for a key used only inside one control tells you where it works.
 
 If something is wrong
-Escape closes the palette. Alt+H, then K, then C opens the complete keyboard reference.
+Escape closes the palette. Alt+H, then K opens Keyboard commands.
 
 #### Navigate with keyboard, screen reader and Braille
 
@@ -3967,7 +3966,7 @@ You can return to the stage where you left the piece.
 If something is wrong
 For outside partwise MusicXML, use the Reader first:
 Ctrl+O: Open the partwise MusicXML file.
-Alt+F, then 5: Inspect the import and choose Open editable copy.
+Ctrl+Alt+E: Inspect the import and choose Open editable copy.
 
 ##### Step 5 of 6: Export an XML score
 
@@ -4434,7 +4433,7 @@ Press F1 for the focused control.
 Ctrl+Shift+U opens User guide and its Open full Word manual button.
 Ctrl+Shift+H opens Guided tutorials and its Checked practice exercises.
 Ctrl+Alt+P: Find a command.
-Alt+H, then K, then C: Open the keyboard reference.
+Alt+H, then K: Open Keyboard commands.
 
 What to expect
 Each opens the relevant help window. In Guided tutorials you can read one activity or the whole lesson. Read displayed text starts local speech when selected.
@@ -4834,7 +4833,7 @@ The project contains editable notes, markings and parts. Direct notes apply on E
 If something is wrong
 For other supported partwise MusicXML, use these commands in the Reader:
 Ctrl+O: Open the partwise MusicXML file.
-Alt+F, then 5: Check the import review and choose Open editable copy.
+Ctrl+Alt+E: Check the import review and choose Open editable copy.
 
 ##### Step 5 of 5: Understand the matching PDFs
 
@@ -4911,7 +4910,7 @@ What to expect
 The supplied score can be read as it stands. File > Save as (Alt+F, then X) with Editable SpeakTab project gives you a separate working copy of a supplied project.
 
 If something is wrong
-To edit supported downloaded partwise MusicXML, open it in the Reader, press Alt+F, then 5, read the import review and choose Open editable copy. A PDF needs conversion first.
+To edit supported downloaded partwise MusicXML, open it in the Reader, press Ctrl+Alt+E, read the import review and choose Open editable copy. A PDF needs conversion first.
 
 #### Compose drum kit unpitched percussion or timpani
 

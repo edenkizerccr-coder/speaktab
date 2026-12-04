@@ -71,10 +71,9 @@ class KeyboardTopicsProbe
                 var help = reader.MainMenuStrip.Items.OfType<ToolStripMenuItem>()
                     .Single(item => item.Text.Replace("&", "") == "Help");
                 var keyboard = help.DropDownItems.OfType<ToolStripMenuItem>()
-                    .Single(item => item.Text.Replace("&", "") == "Keyboard");
-                keyboard.DropDownItems.OfType<ToolStripMenuItem>()
-                    .Single(item => item.Text.Replace("&", "") == "Complete keyboard reference")
-                    .PerformClick();
+                    .Single(item => item.Text.Replace("&", "") == "Keyboard commands");
+                Check(!keyboard.HasDropDownItems, "Keyboard commands is a direct Help item");
+                keyboard.PerformClick();
                 Application.DoEvents();
                 var opened = Application.OpenForms.OfType<KeyboardReferenceForm>().Single();
                 int menuTopicCount = opened.Controls.OfType<TableLayoutPanel>().Single()

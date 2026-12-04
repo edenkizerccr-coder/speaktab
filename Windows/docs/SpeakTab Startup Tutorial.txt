@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.91 welcome guide
+SpeakTab for Windows 1.0.92 welcome guide
 
 What SpeakTab can do
 
@@ -141,7 +141,7 @@ Alt+H: Open Help.
 Ctrl+Shift+U opens User guide (Alt+H, then U). Choose Introduction in Guide headings to read it. Escape closes the guide and returns to your reading.
 
 Help > Find a command (Alt+H, then F; Ctrl+Alt+P) finds commands by name.
-Help > Keyboard > Complete keyboard reference (Alt+H, then K, then C) lists all shortcuts. F1 explains the focused control directly.
+Help > Keyboard commands (Alt+H, then K) lists all shortcuts. Alt+K opens it directly. F1 explains the focused control directly.
 Settings > Keyboard > Customize keyboard shortcuts (Alt+S, then K, then M) changes optional assignments.
 Help > Guided tutorials (Ctrl+Shift+H) has written reading and composing lessons, general checked practice, and buttons named Braille music reading lessons and Braille music checked exercises. Help > User guide provides a heading list.
 Settings > Show welcome guide at startup (Alt+S, then W) contains Open welcome guide now.

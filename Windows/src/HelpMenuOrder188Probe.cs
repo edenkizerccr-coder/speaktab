@@ -23,7 +23,7 @@ internal static class HelpMenuOrder188Probe
                 var expected = new[]
                 {
                     "Guided tutorials...", "User guide", "Braille music course (8)...",
-                    "Keyboard", "Find a command...", "Voice control phrases (X)",
+                    "Keyboard commands", "Find a command...", "Voice control phrases (X)",
                     "Check for updates", "Report a bug / email the developer"
                 };
                 Check(items.Select(Plain).SequenceEqual(expected),
@@ -38,7 +38,8 @@ internal static class HelpMenuOrder188Probe
                     items[1].ShortcutKeys == (Keys.Control | Keys.Shift | Keys.U),
                     "Alt+H,U and Ctrl+Shift+U open User guide");
                 Check(Route(items[2], '8'), "Alt+H,8 opens the Braille music course");
-                Check(Route(items[3], 'K'), "Alt+H,K opens Keyboard");
+                Check(Route(items[3], 'K') && !items[3].HasDropDownItems,
+                    "Alt+H,K opens Keyboard commands directly");
                 Check(Route(items[4], 'F') &&
                     items[4].ShortcutKeys == (Keys.Control | Keys.Alt | Keys.P),
                     "Alt+H,F and Ctrl+Alt+P open Find a command");
@@ -50,22 +51,13 @@ internal static class HelpMenuOrder188Probe
                     items[7].ShortcutKeys == (Keys.Control | Keys.Shift | Keys.B),
                     "Alt+H,B and Ctrl+Shift+B open problem reporting");
 
-                var keyboard = items[3].DropDownItems.OfType<ToolStripMenuItem>().ToArray();
-                Check(keyboard.Length == 1 &&
-                    Plain(keyboard[0]) == "Complete keyboard reference" &&
-                    Route(keyboard[0], 'C'),
-                    "Help > Keyboard shows only the complete reference");
-                var aliases = (System.Collections.Generic.Dictionary<char, ToolStripMenuItem>)
-                    items[3].DropDown.GetType().GetField("oldCommands", BindingFlags.NonPublic | BindingFlags.Instance)
-                    .GetValue(items[3].DropDown);
-                Check(aliases.ContainsKey('H') &&
-                    Plain(aliases['H']) == "Help for focused control" && aliases['H'].ShortcutKeys == Keys.F1,
-                    "Alt+H,K,H remains a hidden F1 help route");
-                CheckHelpOpen(reader, delegate {
-                    return (bool)items[3].DropDown.GetType()
-                        .GetMethod("ProcessMnemonic", BindingFlags.NonPublic | BindingFlags.Instance)
-                        .Invoke(items[3].DropDown, new object[] { 'H' });
-                }, "Alt+H,K,H opens focused help");
+                Check(!items.Any(item => Plain(item).Contains("focused control")),
+                    "Focused-control help has no visible Help menu item");
+                reader.Show(); Application.DoEvents();
+                items[3].PerformClick(); Application.DoEvents();
+                var reference = Application.OpenForms.OfType<KeyboardReferenceForm>().Single();
+                Check(reference.Visible, "Help > Keyboard commands opens the reference");
+                reference.Close();
                 CheckHelpOpen(reader, delegate { return PressF1(reader); }, "Reader F1 opens focused help");
             }
             using (var composer = new ScoreComposerForm())

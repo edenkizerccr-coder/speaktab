@@ -1,6 +1,6 @@
 SpeakTab for Windows Quick Start
 
-Version 1.0.91
+Version 1.0.92
 
 ## Understand the two workspaces
 
@@ -277,8 +277,7 @@ AI teacher is a separate live spoken lesson. Its setup has one masked key, Remem
 The help controls below do not change the score. The update check recognizes public 1.x releases from SpeakTab 1.0.68 onward. A 1.0.67 or older copy cannot recognize those release tags; download the complete SpeakTab-Windows.zip from the official site or current GitHub release, extract everything into a new folder and run SpeakTab.exe there. Keep the old folder and your personal Saved Readings and My Music. Do not replace only the executable. Keep the original score and the complete extracted SpeakTab folder together.
 
 - F1: Explain the focused control directly.
-- Alt+H, then K, then H: Hidden compatibility key for focused-control help; this entry is no longer shown in Help.
-- Alt+H, then K, then C: Open Help > Keyboard > Complete keyboard reference.
+- Alt+H, then K: Open Help > Keyboard commands. Alt+K also opens it.
 - Ctrl+Alt+P: Open Help > Find a command to search for an action.
 - Alt+H, then F: Open the same command search through Help.
 - Ctrl+Shift+U: Open Help > User guide inside the Reader.

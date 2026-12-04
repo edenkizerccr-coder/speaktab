@@ -16,6 +16,7 @@ namespace AccessibleGuitarTabReader
             {"Navigate > Score time > Previous beat across all staves", "Navigate > Move by beat across all staves > Previous beat"},
             {"Navigate > Score time > Next beat across all staves", "Navigate > Move by beat across all staves > Next beat"},
             {"Help > Keyboard > Customize keyboard shortcuts...","Settings > Keyboard > Customize keyboard shortcuts..."},
+            {"Help > Keyboard > Complete keyboard reference","Help > Keyboard commands"},
             {"Voice > Start continuous AI teacher","AI teacher > Start continuous AI teacher"},
             {"Voice > Stop AI teacher and microphone","AI teacher > Stop AI teacher and microphone"},
             {"Voice > Silence or resume speech","Playback > Silence or resume playback announcements"},
@@ -131,6 +132,17 @@ namespace AccessibleGuitarTabReader
         protected override bool ProcessMnemonic(char charCode)
         {
             char key = Char.ToUpperInvariant(charCode);
+            if (key == 'E')
+            {
+                var edit = Items.OfType<ToolStripMenuItem>().FirstOrDefault(item =>
+                    item.Name == "FileEditComposition");
+                if (edit != null)
+                {
+                    Close(ToolStripDropDownCloseReason.ItemClicked);
+                    if (edit.Enabled) edit.PerformClick();
+                    return true;
+                }
+            }
             if (key == '3' && compositionMidi != null)
             {
                 Close(ToolStripDropDownCloseReason.ItemClicked);
@@ -270,11 +282,11 @@ namespace AccessibleGuitarTabReader
         private readonly List<ReaderShortcutAction> readerShortcutActions=new List<ReaderShortcutAction>();
         private string ShortcutSettingsPath { get { return ShortcutSettingsPathOverride ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"AccessibleGuitarTabReader","keyboard-shortcuts.json"); } }
         private static FileCommandDropDown InstallFileCommandsMenu(ToolStripMenuItem file,
-            ToolStripMenuItem repairAnother, ToolStripMenuItem choosePart, ToolStripMenuItem showSaved,
+            ToolStripMenuItem choosePart, ToolStripMenuItem showSaved,
             ToolStripMenuItem copySaved, ToolStripMenuItem exportCopy, ToolStripMenuItem exportBraille)
         {
             var result = new FileCommandDropDown(new Dictionary<char, ToolStripMenuItem> {
-                { 'E', repairAnother }, { 'T', choosePart }, { 'H', showSaved }, { 'Y', copySaved },
+                { 'T', choosePart }, { 'H', showSaved }, { 'Y', copySaved },
                 { 'W', exportCopy }, { 'U', exportBraille }
             });
             var items = file.DropDownItems.Cast<ToolStripItem>().ToArray();
@@ -290,21 +302,21 @@ namespace AccessibleGuitarTabReader
             // The aliases are not in the visible menu or command palette, but
             // remain editable in Keyboard shortcuts when a saved key exists.
             RegisterRetiredMenuShortcuts(saved);
-            // Keep customized keys from the former top-level Keyboard menu and
-            // older Help entries when the commands move under Help > Keyboard.
+            // Shortcut actions are collected before their visible menu moves.
+            // Accept saved IDs from the current layout and earlier Help layouts.
             foreach (var route in new[] {
-                new { Collected = "Help > Help for focused control", Current = "Help > Keyboard > Help for focused control", Previous = "Keyboard > Help for focused control", Legacy = "Help > Keyboard help" },
-                new { Collected = "Help > Complete keyboard reference", Current = "Help > Keyboard > Complete keyboard reference", Previous = "Keyboard > Complete keyboard reference", Legacy = "Help > Keyboard shortcuts" },
-                new { Collected = "Help > Customize keyboard shortcuts...", Current = "Help > Keyboard > Customize keyboard shortcuts...", Previous = "Keyboard > Customize keyboard shortcuts...", Legacy = "Help > Customize keyboard shortcuts..." }
+                new { Collected = "Help > Help for focused control", Saved = new[] { "Help > Keyboard > Help for focused control", "Keyboard > Help for focused control", "Help > Keyboard help" } },
+                new { Collected = "Help > Complete keyboard reference", Saved = new[] { "Help > Keyboard commands", "Help > Keyboard > Complete keyboard reference", "Keyboard > Complete keyboard reference", "Help > Keyboard shortcuts" } },
+                new { Collected = "Help > Customize keyboard shortcuts...", Saved = new[] { "Settings > Keyboard > Customize keyboard shortcuts...", "Help > Keyboard > Customize keyboard shortcuts...", "Keyboard > Customize keyboard shortcuts...", "Help > Customize keyboard shortcuts..." } }
             })
             {
                 int key;
-                if (saved.TryGetValue(route.Current, out key))
-                    saved[route.Collected] = key;
-                else if (!saved.ContainsKey(route.Collected) && saved.TryGetValue(route.Previous, out key))
-                    saved[route.Collected] = key;
-                else if (!saved.ContainsKey(route.Collected) && saved.TryGetValue(route.Legacy, out key))
-                    saved[route.Collected] = key;
+                foreach (string previous in route.Saved)
+                    if (saved.TryGetValue(previous, out key))
+                    {
+                        saved[route.Collected] = key;
+                        break;
+                    }
             }
             int paletteKey;
             if (!saved.ContainsKey("Help > Find a command...") &&
@@ -454,14 +466,13 @@ namespace AccessibleGuitarTabReader
             if (keyData == (Keys.Alt | Keys.K) && MainMenuStrip != null)
             {
                 var help = MainMenuStrip.Items.OfType<ToolStripMenuItem>().FirstOrDefault(i =>
-                    i.Text.Replace("&", "") == "Help");
+                    i.DropDownItems.OfType<ToolStripMenuItem>().Any(command =>
+                        command.Name == "HelpKeyboardCommands"));
                 var keyboard = help == null ? null : help.DropDownItems.OfType<ToolStripMenuItem>()
-                    .FirstOrDefault(i => i.Text.Replace("&", "") == "Keyboard");
+                    .FirstOrDefault(i => i.Name == "HelpKeyboardCommands");
                 if (keyboard != null && keyboard.Enabled)
                 {
-                    MainMenuStrip.Focus();
-                    help.Select(); help.ShowDropDown();
-                    keyboard.Select(); keyboard.ShowDropDown();
+                    keyboard.PerformClick();
                     return true;
                 }
             }

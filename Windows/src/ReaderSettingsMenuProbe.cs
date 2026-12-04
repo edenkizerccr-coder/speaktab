@@ -29,9 +29,9 @@ internal static class ReaderSettingsMenuProbe
             var voice = Item(settings.DropDownItems, "Voice control");
             var keyboardSettings = Item(settings.DropDownItems, "Keyboard");
             var help = Item(menu, "Help");
-            var keyboard = Item(help.DropDownItems, "Keyboard");
+            var keyboard = Item(help.DropDownItems, "Keyboard commands");
             Require(menu.OfType<ToolStripMenuItem>().All(i => Plain(i) != "Keyboard"),
-                "Keyboard is a Help submenu, not a top-level menu");
+                "Keyboard commands is a Help item, not a top-level menu");
             Require(reading.DropDownItems.OfType<ToolStripMenuItem>().Count() == 9, "reading settings count");
             var noteNames = Item(reading.DropDownItems, "Note names");
             Require(noteNames.AccessibleDescription.Contains("Alt S, then R, then M"),
@@ -63,16 +63,17 @@ internal static class ReaderSettingsMenuProbe
                 Require((leaf.AccessibleDescription ?? "").Length > 35 &&
                     (leaf.AccessibleDescription ?? "").Contains("Menu keys "),
                     "setting has purpose and access route: " + Plain(leaf));
-            Require(keyboard.DropDownItems.OfType<ToolStripMenuItem>().Count() == 1, "Help Keyboard shows only the complete reference");
-            Require(Item(keyboard.DropDownItems, "Complete keyboard reference").Text.Contains("&"), "reference available");
-            Require(!keyboard.DropDownItems.OfType<ToolStripMenuItem>().Any(i =>
-                Plain(i).Contains("Customize")), "Help has no visible setting action");
+            Require(!keyboard.HasDropDownItems && keyboard.Text.Contains("&K"),
+                "Help Keyboard commands opens directly with K");
+            Require(!help.DropDownItems.OfType<ToolStripMenuItem>().Any(i =>
+                Plain(i).Contains("Customize") || Plain(i).Contains("focused control")),
+                "Help has no visible shortcut setting or focused-control action");
             Require(Item(help.DropDownItems, "Find a command").ShortcutKeys ==
                 (Keys.Control | Keys.Alt | Keys.P), "command finder is a direct Help item with its shortcut retained");
             Require(help.DropDownItems.OfType<ToolStripMenuItem>().All(i =>
                 !Plain(i).Contains("Welcome")), "Help has no duplicate Welcome");
             Require(help.DropDownItems.OfType<ToolStripMenuItem>().Count(i =>
-                Plain(i).Contains("Keyboard")) == 1, "Help has one Keyboard submenu");
+                Plain(i).Contains("Keyboard")) == 1, "Help has one direct Keyboard commands item");
             Require(help.DropDownItems.OfType<ToolStripMenuItem>().Count(i =>
                 Plain(i).Contains("Braille music")) == 1, "one Braille course entry in Help");
             Require(Plain(Item(help.DropDownItems, "Braille music course")).Contains("(8)"),
@@ -86,7 +87,7 @@ internal static class ReaderSettingsMenuProbe
             var skip = actions.Single(a => a.Id == "Settings > Reading > Skip Beat attributes now...");
             var direct = (Dictionary<Keys, ToolStripMenuItem>)typeof(ReaderForm).GetField("directReaderShortcuts",
                 BindingFlags.Instance | BindingFlags.NonPublic).GetValue(reader);
-            var focusedHelp = actions.Single(a => a.Id == "Help > Keyboard > Help for focused control");
+            var focusedHelp = actions.Single(a => a.Id == "Help > Help for focused control");
             Require(focusedHelp.Key == Keys.F1 && direct.ContainsKey(Keys.F1) &&
                 ReferenceEquals(direct[Keys.F1], focusedHelp.Item),
                 "F1 help remains registered without a visible menu item");
@@ -97,9 +98,10 @@ internal static class ReaderSettingsMenuProbe
             var processKey = typeof(ReaderForm).GetMethod("ProcessCmdKey",
                 BindingFlags.Instance | BindingFlags.NonPublic);
             object[] aliasArgs = { Message.Create(reader.Handle, 0x0104, IntPtr.Zero, IntPtr.Zero), Keys.Alt | Keys.K };
-            Require((bool)processKey.Invoke(reader, aliasArgs) && help.DropDown.Visible && keyboard.DropDown.Visible,
-                "former Alt+K opens Help > Keyboard as an alias");
-            help.HideDropDown();
+            Require((bool)processKey.Invoke(reader, aliasArgs) &&
+                Application.OpenForms.OfType<KeyboardReferenceForm>().Any(form => form.Visible),
+                "former Alt+K opens Keyboard commands directly");
+            Application.OpenForms.OfType<KeyboardReferenceForm>().Single().Close();
             CheckSettingDialog(false);
             CheckSettingDialog(true);
             CheckChoiceSettingDialog();
@@ -107,11 +109,14 @@ internal static class ReaderSettingsMenuProbe
             CheckVoiceSettingDialog(Item(writtenChat.DropDownItems, "Speak written answers on/off"));
             CheckBrailleCourse();
         }
-        CheckShortcutMigration("Help > Keyboard shortcuts", "Help > Keyboard > Complete keyboard reference");
-        CheckShortcutMigration("Keyboard > Complete keyboard reference", "Help > Keyboard > Complete keyboard reference");
-        CheckShortcutMigration("Help > Keyboard > Complete keyboard reference", "Help > Keyboard > Complete keyboard reference");
+        CheckShortcutMigration("Help > Keyboard shortcuts", "Help > Keyboard commands");
+        CheckShortcutMigration("Keyboard > Complete keyboard reference", "Help > Keyboard commands");
+        CheckShortcutMigration("Help > Keyboard > Complete keyboard reference", "Help > Keyboard commands");
+        CheckShortcutMigration("Help > Keyboard commands", "Help > Keyboard commands");
         CheckShortcutMigration("Keyboard > Customize keyboard shortcuts...",
-            "Help > Keyboard > Customize keyboard shortcuts...");
+            "Settings > Keyboard > Customize keyboard shortcuts...");
+        CheckShortcutMigration("Help > Keyboard > Customize keyboard shortcuts...",
+            "Settings > Keyboard > Customize keyboard shortcuts...");
         CheckShortcutMigration("Navigate > Full description of beat", "Navigate > Go to Beat attributes");
         Console.WriteLine("Reader Settings, Keyboard, Help, Braille course, and adjacent explanations passed.");
     }

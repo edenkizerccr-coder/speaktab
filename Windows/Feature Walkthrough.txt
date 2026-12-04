@@ -1,6 +1,6 @@
 SpeakTab Windows Guided Tutorials
 
-Version 1.0.91
+Version 1.0.92
 
 ## Using the tutorials
 
@@ -126,7 +126,7 @@ What to expect
 Its entry gives the current shortcut and menu route. An entry for a key used only inside one control tells you where it works.
 
 If something is wrong
-Escape closes the palette. Alt+H, then K, then C opens the complete keyboard reference.
+Escape closes the palette. Alt+H, then K opens Keyboard commands.
 
 ## 3 Navigate with keyboard, screen reader and Braille
 
@@ -1433,7 +1433,7 @@ You can return to the stage where you left the piece.
 If something is wrong
 For outside partwise MusicXML, use the Reader first:
 Ctrl+O: Open the partwise MusicXML file.
-Alt+F, then 5: Inspect the import and choose Open editable copy.
+Ctrl+Alt+E (or File > Edit as composition, Alt+F, then E): Inspect the import and choose Open editable copy.
 
 Step 5 of 6: Export an XML score
 
@@ -1900,7 +1900,7 @@ Press F1 for the focused control.
 Ctrl+Shift+U opens User guide and its Open full Word manual button.
 Ctrl+Shift+H opens Guided tutorials and its Checked practice exercises.
 Ctrl+Alt+P: Find a command.
-Alt+H, then K, then C: Open the keyboard reference.
+Alt+H, then K: Open Keyboard commands.
 
 What to expect
 Each opens the relevant help window. In Guided tutorials you can read one activity or the whole lesson. Read displayed text starts local speech when selected.
@@ -2300,7 +2300,7 @@ The project contains editable notes, markings and parts. Direct notes apply on E
 If something is wrong
 For other supported partwise MusicXML, use these commands in the Reader:
 Ctrl+O: Open the partwise MusicXML file.
-Alt+F, then 5: Check the import review and choose Open editable copy.
+Ctrl+Alt+E (or File > Edit as composition, Alt+F, then E): Check the import review and choose Open editable copy.
 
 Step 5 of 5: Understand the matching PDFs
 
@@ -2377,7 +2377,7 @@ What to expect
 The supplied score can be read as it stands. File > Save as (Alt+F, then X) with Editable SpeakTab project gives you a separate working copy of a supplied project.
 
 If something is wrong
-To edit supported downloaded partwise MusicXML, open it in the Reader, press Alt+F, then 5, read the import review and choose Open editable copy. A PDF needs conversion first.
+To edit supported downloaded partwise MusicXML, open it in the Reader, press Ctrl+Alt+E, read the import review and choose Open editable copy. A PDF needs conversion first.
 
 ## 37 Compose drum kit unpitched percussion or timpani
 

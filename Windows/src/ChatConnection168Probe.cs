@@ -134,16 +134,15 @@ internal static class ChatConnection168Probe
                     "Old Alt+S,V settings letters route to their surviving controls");
 
                 var help = Child(menu, "Help");
-                var helpKeys = Child(help.DropDownItems, "Keyboard");
+                var helpKeys = Child(help.DropDownItems, "Keyboard commands");
                 var settingsKeyboard = Child(settings.DropDownItems, "Keyboard");
                 var customize = Child(settingsKeyboard.DropDownItems, "Customize keyboard shortcuts");
-                var oldHelpKeys = (Dictionary<char, ToolStripMenuItem>)Get(helpKeys.DropDown, "oldCommands");
                 Check(Mnemonic(settingsKeyboard) == 'K' && Mnemonic(customize) == 'M' &&
-                    helpKeys.DropDownItems.OfType<ToolStripMenuItem>().Count() == 1 &&
-                    oldHelpKeys.ContainsKey('M') && Object.ReferenceEquals(oldHelpKeys['M'], customize) &&
-                    oldHelpKeys.ContainsKey('H') && ShowsKey(oldHelpKeys['H'], "F1"),
-                    "Keyboard shows only the reference; old Alt+H,K,H and Alt+H,K,M still work");
-                Check(Child(helpKeys.DropDownItems, "Complete keyboard reference") != null &&
+                    Mnemonic(helpKeys) == 'K' && !helpKeys.HasDropDownItems &&
+                    help.DropDownItems.OfType<ToolStripMenuItem>().All(item =>
+                        !Plain(item).Contains("focused control") && !Plain(item).Contains("Customize keyboard")),
+                    "Keyboard commands opens directly; F1 help and customization stay out of Help");
+                Check(helpKeys != null &&
                     ShowsKey(Child(help.DropDownItems, "Guided tutorials"), "Ctrl+Shift+H") &&
                     ShowsKey(Child(help.DropDownItems, "User guide"), "Ctrl+Shift+U") &&
                     ShowsKey(Child(help.DropDownItems, "Find a command"), "Ctrl+Alt+P") &&

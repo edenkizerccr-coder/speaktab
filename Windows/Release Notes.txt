@@ -1,3 +1,9 @@
+SpeakTab for Windows 1.0.92
+
+Help > Keyboard commands (Alt+H, then K) now opens the complete keyboard reference directly. There is no one-item Keyboard submenu. F1 still opens help for the focused control, and Alt+K remains an older shortcut to the keyboard reference. The Help menu no longer has a separate item for focused-control keyboard help.
+
+File > Edit as composition now uses the letter E in its menu route (Alt+F, then E), alongside Ctrl+Alt+E. The numeric 5 menu route has been removed. The keyboard reference and manuals give the direct menu routes. Repair another file with AI remains available through File > PDF and score repair > Repair another file with AI (Alt+F, then 9, then N).
+
 SpeakTab for Windows 1.0.91
 
 Help > Keyboard now shows Complete keyboard reference. F1 opens help for the focused control directly; the earlier Alt+H, then K, then H route still works and is listed as an older key. Keyboard topics are arranged by task, with one key and action on each line. The menu index covers current commands and working older routes. Selecting any of the twelve topics displays its commands.

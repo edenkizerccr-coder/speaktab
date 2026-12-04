@@ -59,7 +59,7 @@ namespace AccessibleGuitarTabReader
             { "Stop", "common.stop" },
             { "Guided tutorials...", "reader.guided.tutorials" },
             { "User guide", "reader.user.guide" },
-            { "Complete keyboard reference", "reader.keyboard.reference" },
+            { "Keyboard commands", "reader.keyboard.reference" },
             { "Find a command...", "reader.find.command" },
             { "Music source or score summary (Ctrl+1):", "reader.source.label" },
             { "Music source or score summary", "reader.source.accessible" },

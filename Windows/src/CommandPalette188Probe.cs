@@ -78,8 +78,8 @@ internal static class CommandPalette188Probe
                         "Removed and renamed File labels do not linger in the palette");
                     CheckKeys(palette, "Navigate > Reader status: latest message",
                         "Shift+F11", "Alt+N,R");
-                    CheckKeys(palette, "File > Edit as composition (5)...",
-                        "Ctrl+Alt+E", "Alt+F,5");
+                    CheckKeys(palette, "File > Edit as composition...",
+                        "Ctrl+Alt+E", "Alt+F,E");
                     CheckKeys(palette, "Navigate > Move by beat across all staves > Previous beat",
                         "Ctrl+Shift+Up", "Alt+N,S,P");
                     CheckKeys(palette, "Navigate > Move by beat across all staves > Next beat",
@@ -93,10 +93,10 @@ internal static class CommandPalette188Probe
                     CheckKeys(palette, "Help > User guide",
                         "Ctrl+Shift+U", "Alt+H,U");
                     Check(!palette.Commands.Any(command => command.Location ==
-                        "Help > Keyboard > Help for focused control"),
+                        "Help > Help for focused control"),
                         "F1 help is not a visible menu command");
-                    CheckKeys(palette, "Help > Keyboard > Complete keyboard reference",
-                        "Alt+H,K,C");
+                    CheckKeys(palette, "Help > Keyboard commands",
+                        "Alt+H,K");
                     CheckKeys(palette, "Help > Find a command...",
                         "Ctrl+Alt+P", "Alt+H,F");
                     Check(palette.Commands.Any(command => !command.CanRun &&
@@ -176,7 +176,7 @@ internal static class CommandPalette188Probe
                         editReviewOpened = true; timer.Stop(); dialog.Close();
                     };
                     timer.Start();
-                    Run(reader, "File > Edit as composition (5)...");
+                    Run(reader, "File > Edit as composition...");
                     var deadline = DateTime.UtcNow.AddSeconds(5);
                     while (!editReviewOpened && DateTime.UtcNow < deadline)
                     {

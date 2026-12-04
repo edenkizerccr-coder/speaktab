@@ -34,7 +34,7 @@ class CurrentDocumentationProbe {
    if(!indexedRoutes.TryGetValue(access,out actions))return true;
    string menuName=Normalize(leaf);
    return !actions.Any(action=>Normalize(action).StartsWith(menuName,StringComparison.Ordinal) ||
-    access=="Alt+F, then 5"&&action=="Open current score in Composer for editing");
+    access=="Alt+F, then E"&&action=="Open current score in Composer for editing");
   }).ToArray();
   Check(rows.Count>0&&missingKeyboard.Length==0,"Keyboard reference covers all "+rows.Count+" live menu routes and names. Missing: "+String.Join(" | ",missingKeyboard.Take(5).ToArray()));
   var allIndexedRoutes=new HashSet<string>(Regex.Matches(keyboard,@"(?m)^(Alt\+[A-Z0-9](?:, then [A-Z0-9]){1,4}): [^\r\n]+\r?$")

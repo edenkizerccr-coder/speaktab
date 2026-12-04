@@ -44,7 +44,7 @@ class FileMenuProbe
             Console.WriteLine("File commands: " + String.Join(" | ",
                 commands.Select(item => item.Text + "=" + item.ShortcutKeys)));
             string access = String.Concat(commands.Select(item => item.Text[item.Text.IndexOf('&') + 1]));
-            Check(commands.Length == 12 && access.ToUpperInvariant() == "OS7J5DF890LI",
+            Check(commands.Length == 12 && access.ToUpperInvariant() == "OS7JEDF890LI",
                 "File omits the library entry and keeps its other access keys");
             Check(!commands.Any(item => item.Text.Replace("&", "").StartsWith("Open saved reading")) &&
                 !commands.Any(item => item.Text.Replace("&", "").StartsWith("Return to composer")) &&
@@ -53,8 +53,12 @@ class FileMenuProbe
             var edit = commands.Single(item => item.Text.Replace("&", "").StartsWith("Edit as composition"));
             Check(edit.ShortcutKeys == (Keys.Control | Keys.Alt | Keys.E) &&
                 edit.AccessibleName.Contains("shortcut Ctrl+Alt+E") &&
-                edit.AccessibleDescription.Contains("Menu keys Alt F, then 5"),
-                "Edit as composition shows Ctrl+Alt+E and keeps Alt+F,5");
+                edit.AccessibleDescription.Contains("Menu keys Alt F, then E"),
+                "Edit as composition shows Ctrl+Alt+E and Alt+F,E");
+            var oldFileCommands = (IDictionary<char, ToolStripMenuItem>)file.DropDown.GetType()
+                .GetField("previousCommands", Instance).GetValue(file.DropDown);
+            Check(!oldFileCommands.ContainsKey('5') && !oldFileCommands.ContainsKey('E'),
+                "Former File 5 and hidden E aliases do not override Edit as composition");
             var settings = menu.Single(item => item.Text.Replace("&", "") == "Settings");
             var savedReadings = settings.DropDownItems.OfType<ToolStripMenuItem>()
                 .Single(item => item.Text.Replace("&", "") == "Saved readings");
@@ -122,10 +126,16 @@ class FileMenuProbe
             Check(choosePart.Text.Contains("(&1)") && choosePart.ShortcutKeys == (Keys.Control | Keys.T),
                 "Navigate exposes the part chooser with its original direct shortcut");
             var aliases = (IDictionary<char, ToolStripMenuItem>)file.DropDown.GetType().GetField("previousCommands", Instance).GetValue(file.DropDown);
-            Check(aliases['E'].ShortcutKeys == existingOtherFile && aliases['T'] == choosePart &&
+            var repairAnother = shortcutActions.Single(action =>
+                action.Item.Text == "Repair a&nother file with AI...");
+            Check(!aliases.ContainsKey('E') && !aliases.ContainsKey('5') &&
+                repair.DropDownItems.OfType<ToolStripMenuItem>().Contains(repairAnother.Item) &&
+                repairAnother.Item.Text == "Repair a&nother file with AI..." &&
+                repairAnother.Item.AccessibleDescription.Contains("Alt F, then 9, then N") &&
+                repairAnother.Key == existingOtherFile && aliases['T'] == choosePart &&
                 aliases['H'].ShortcutKeys == existingShow && aliases['Y'].ShortcutKeys == existingCopy &&
                 aliases['W'].ShortcutKeys == existingExport && aliases['U'].ShortcutKeys == existingBraille,
-                "The other-file picker and saved-file actions keep their old menu and custom shortcuts");
+                "Other-file repair is visible at Alt+F,9,N and keeps its custom shortcut");
             Check(aliases['G'].Text.Replace("&", "").StartsWith("My readings") &&
                 aliases['V'].ShortcutKeys == (Keys.Alt | Keys.Shift | Keys.O) &&
                 aliases['2'].ShortcutKeys == (Keys.Alt | Keys.W) &&
@@ -152,6 +162,7 @@ class FileMenuProbe
             CheckReadingFormats(reader);
         }
         CheckSaveMenuAvailability();
+        CheckEditMnemonicDispatch();
         return 0;
     }
 
@@ -202,6 +213,86 @@ class FileMenuProbe
             Check(!edit.Enabled && !correct.Enabled && notes.Enabled && !match.Enabled,
                 "Text reading enables repair-notes review but not score-only commands");
             file.HideDropDown();
+        }
+    }
+
+    private static void CheckEditMnemonicDispatch()
+    {
+        using (var reader = ReaderProbeSetup.Create())
+        {
+            reader.Show(); Application.DoEvents();
+            string samples = Environment.GetEnvironmentVariable("SPEAKTAB_SAMPLES") ?? "Samples";
+            string source = Path.GetFullPath(Path.Combine(samples, "01-Piano.musicxml"));
+            Check(File.Exists(source), "Original MusicXML sample is available for File mnemonic check");
+            typeof(ReaderForm).GetField("currentPath", Instance).SetValue(reader, source);
+            var file = (ToolStripMenuItem)reader.MainMenuStrip.Items[0];
+            var edit = file.DropDownItems.OfType<ToolStripMenuItem>()
+                .Single(item => item.Text.Replace("&", "") == "Edit as composition...");
+            var repair = file.DropDownItems.OfType<ToolStripMenuItem>()
+                .Single(item => item.Text.Replace("&", "").StartsWith("PDF and score repair"));
+            var another = repair.DropDownItems.OfType<ToolStripMenuItem>()
+                .Single(item => item.Text.Replace("&", "") == "Repair another file with AI...");
+            bool editClicked = false, repairClicked = false, reviewOpened = false;
+            edit.Click += delegate { editClicked = true; };
+            another.Click += delegate { repairClicked = true; };
+            OpenFileMenu(file);
+            Check(edit.Enabled, "Edit as composition is enabled for MusicXML");
+            var mnemonic = file.DropDown.GetType().GetMethod("ProcessMnemonic", Instance);
+            using (var timer = new Timer { Interval = 25 })
+            {
+                timer.Tick += delegate {
+                    var review = Application.OpenForms.Cast<Form>().FirstOrDefault(form =>
+                        form.Text == "Review editable music copy");
+                    if (review == null) return;
+                    reviewOpened = true;
+                    timer.Stop();
+                    review.Close();
+                };
+                timer.Start();
+                bool handled = (bool)mnemonic.Invoke(file.DropDown, new object[] { 'E' });
+                var deadline = DateTime.UtcNow.AddSeconds(5);
+                while (!reviewOpened && DateTime.UtcNow < deadline)
+                {
+                    Application.DoEvents();
+                    System.Threading.Thread.Sleep(20);
+                }
+                timer.Stop();
+                Console.WriteLine("Mnemonic E result: handled=" + handled +
+                    ", edit clicked=" + editClicked + ", review=" + reviewOpened +
+                    ", repair clicked=" + repairClicked);
+                Check(handled && editClicked && reviewOpened && !repairClicked,
+                    "Actual Alt+F,E opens Edit as composition, not other-file repair");
+            }
+            OpenFileMenu(file);
+            Check(!(bool)mnemonic.Invoke(file.DropDown, new object[] { '5' }),
+                "Former Alt+F,5 no longer invokes Edit as composition");
+            file.HideDropDown();
+
+            // Exercise the real repair submenu's mnemonic dispatcher with a
+            // harmless stand-in bearing the visible item's same access text.
+            int index = repair.DropDownItems.IndexOf(another);
+            using (var sentinel = new ToolStripMenuItem(another.Text))
+            {
+                bool dispatched = false;
+                sentinel.Click += delegate { dispatched = true; };
+                repair.DropDownItems.RemoveAt(index);
+                repair.DropDownItems.Insert(index, sentinel);
+                try
+                {
+                    repair.ShowDropDown();
+                    bool handled = (bool)repair.DropDown.GetType()
+                        .GetMethod("ProcessMnemonic", Instance)
+                        .Invoke(repair.DropDown, new object[] { 'N' });
+                    Check(handled && dispatched,
+                        "Actual Alt+F,9,N mnemonic dispatches the visible other-file repair slot");
+                }
+                finally
+                {
+                    repair.DropDownItems.Remove(sentinel);
+                    repair.DropDownItems.Insert(index, another);
+                    repair.HideDropDown();
+                }
+            }
         }
     }
 

@@ -40,7 +40,8 @@ namespace AccessibleGuitarTabReader
             return sentence;
         }
 
-        private void OrganizeFileMenu(ToolStripMenuItem file, ToolStripMenuItem navigate)
+        private void OrganizeFileMenu(ToolStripMenuItem file, ToolStripMenuItem navigate,
+            ToolStripMenuItem repairAnother)
         {
             var layout = (FileCommandDropDown)file.DropDown;
             var commands = layout.Items.OfType<ToolStripMenuItem>()
@@ -107,6 +108,12 @@ namespace AccessibleGuitarTabReader
             var repairAliases = LegacyMenuDropDown.Attach(repairGroup);
             repairAliases.Keep('A', commands['A']);
             repairAliases.Keep('M', commands['M']);
+            // E is the visible Edit as composition key. Give other-file repair
+            // its own clear action under PDF and score repair instead.
+            repairAnother.Text = "Repair a&nother file with AI...";
+            repairAnother.AccessibleDescription =
+                "Choose a separate file to repair with AI. The currently open reading is unchanged.";
+            repairGroup.DropDownItems.Add(repairAnother);
             var import = NewMenuItem("&Import tab from web address...", Keys.None, delegate { ImportWebTab(); });
             import.AccessibleName = "Import tab from web address";
             import.AccessibleDescription = "Menu keys Alt F, then 8, then I.";
@@ -126,6 +133,12 @@ namespace AccessibleGuitarTabReader
             commands['L'].Text = "Manage reference fi&le...";
             commands['L'].AccessibleName = "Manage reference file";
             commands['L'].AccessibleDescription = KeepRoute(commands['L'], "Add or remove one separate tab, score, chord or lyric reference file for written ChatGPT and the AI teacher.");
+            // The visible E access key belongs exclusively to Edit as
+            // composition; the former numeric 5 access key is retired.
+            commands['5'].Text = "&Edit as composition...";
+            commands['5'].Name = "FileEditComposition";
+            commands['5'].AccessibleDescription =
+                "Menu keys Alt F, then E. Open an editable copy of the current MusicXML score after an import review. Ctrl+Alt+E opens the same action.";
             editCompositionMenu = commands['5'];
             layout.Items.AddRange(new ToolStripItem[] {
                 commands['O'], commands['S'], export, new ToolStripSeparator(),
