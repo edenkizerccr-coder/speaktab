@@ -155,7 +155,7 @@ namespace AccessibleGuitarTabReader {
   }
   private bool SetSavedReadingsFolder(string path) {
    string folder=NormalizeReadingFolder(path);
-   if(folder==null){AnnounceReaderStatus("Choose a valid full folder path for My readings. The saved folder is unchanged.");return false;}
+   if(folder==null){AnnounceReaderStatus("Choose a valid full saved readings folder path. The saved folder is unchanged.");return false;}
    string testFile=null;
    try {
     Directory.CreateDirectory(folder);
@@ -171,7 +171,7 @@ namespace AccessibleGuitarTabReader {
     Directory.CreateDirectory(PracticeFolder);
     WorkspaceStore.Atomic(WorkspaceFoldersPath,new JavaScriptSerializer().Serialize(settings));
     configuredWorkspaceRoot=folder;previousWorkspaceRoots=history;workspaceFoldersLoaded=true;
-    AnnounceReaderStatus("New Text saves start in "+folder+". You can choose another folder in Save reading. My readings keeps earlier and separately chosen folders available.");
+    AnnounceReaderStatus("New Text saves start in "+folder+". When a reading is open, File > Save file (Ctrl+S) can use another folder. Earlier Text readings stay where you saved them; use Ctrl+O to reopen one.");
     return true;
    }catch(Exception ex){
     statusBox.Text="Saved readings folder was not changed: "+ex.Message;
@@ -193,7 +193,7 @@ namespace AccessibleGuitarTabReader {
   }
   private void ChooseSavedReadingsFolder() {
    using(var dialog=new FolderBrowserDialog{
-    Description="Choose the starting folder for new Text saves. You can choose another folder in Save reading; My readings keeps both available.",
+    Description="Choose the starting folder for new Text saves. When a reading is open, File > Save file (Ctrl+S) can use another folder. Use Ctrl+O to reopen a saved Text reading from wherever you saved it.",
     SelectedPath=WorkspaceRoot,ShowNewFolderButton=true
    })if(dialog.ShowDialog(this)==DialogResult.OK)SetSavedReadingsFolder(dialog.SelectedPath);
   }

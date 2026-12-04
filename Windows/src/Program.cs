@@ -468,7 +468,7 @@ namespace AccessibleGuitarTabReader
             savedFileBox.Margin = new Padding(2, 5, 10, 3);
             savedFileBox.AccessibleName = "Saved description text file path";
             savedFileBox.AccessibleRole = AccessibleRole.Text;
-            savedFileBox.AccessibleDescription = "Ctrl+S saves this reading in its song folder. Closing or switching asks before saving unsaved work. Press Control 2 to read the tab. Use Control A and Control C to copy this path.";
+            savedFileBox.AccessibleDescription = "File > Save file (Ctrl+S) saves this reading in the folder you choose. Closing or switching asks before saving unsaved work. Press Control 2 to read the tab. Use Control A and Control C to copy this path.";
             savedFileBox.Text = "No text file saved for this reading yet. Press Ctrl+S to save one.";
             savedFileBox.TabIndex = 13;
             savedFileRow.Controls.Add(savedFileBox, 1, 0);
@@ -1006,7 +1006,7 @@ namespace AccessibleGuitarTabReader
                 { "Settings > Keyboard > Customize keyboard shortcuts...", "Change optional key assignments and save them for later sessions. Basic Windows commands keep their assigned keys." },
                 { "Settings > Saved readings", "Inspect the current saved file path or choose where new readings are stored." },
                 { "Settings > Saved readings > Saved reading path", "Focus the path of the current saved reading when one is available. Ctrl+5 opens it directly." },
-                { "Settings > Saved readings > Choose saved readings folder...", "Choose the default starting folder for new Text saves. Save reading can use another location, and My readings lists those saved files too." },
+                { "Settings > Saved readings > Choose saved readings folder...", "Choose the default starting folder for new Text saves. When a reading is open, File > Save file (Ctrl+S) can use another folder; reopen a saved Text reading from wherever you saved it with Ctrl+O." },
                 { "Help", "Open tutorials, keyboard references, the command finder, the Braille course, updates and bug reporting." },
                 { "Help > Keyboard", "Read focused-control help or open the complete keyboard reference." },
                 { "Help > Voice control phrases", "List the supported local spoken app commands without starting listening. Ctrl+Shift+X does the same." },
@@ -2314,7 +2314,7 @@ namespace AccessibleGuitarTabReader
             statusBox.Text = reason + storageNotice;
             FocusScore();
             MessageBox.Show(this, reason + storageNotice +
-                "\r\n\r\nThe score file was not changed. Press Ctrl+S to save or update this reading in My readings.",
+                "\r\n\r\nThe score file was not changed. Press Ctrl+S for File > Save file to save or update this reading as Text.",
                 "Copied chords matched", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 

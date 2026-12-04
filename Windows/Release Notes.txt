@@ -6,7 +6,7 @@ Current playback speed is now reported with Ctrl+Shift+F8 or Playback > Current 
 
 Practice > Loop current measure (Ctrl+Shift+L) opens Loop measures with the selected measure as both endpoints. Set a steady speed from 25 to 200 percent, or enable automatic increases and choose the starting speed, target, step and completed repetitions. The existing Ctrl+Shift+9 measure-range route uses the same settings. Cancel keeps the prior loop and speed.
 
-The Windows keyboard reference now places each key and action on its own line. The full manual, Quick Start and guided lessons use the updated File, speed and loop controls. A review of all 216 Reader menu routes found no sibling access-key collisions; commands that need an open score are disabled until suitable music is available. All 56 current Windows software checks and the release gate passed. Physical JAWS and audio checks remain separate.
+The Windows keyboard reference now places each key and action on its own line. The full manual, Quick Start and guided lessons use the updated File, speed and loop controls. A review of all 217 Reader menu routes, including the language control added when the window opens, found no sibling access-key collisions; commands that need an open score are disabled until suitable music is available. All 56 current Windows software checks and the release gate passed. Physical JAWS and audio checks remain separate.
 
 SpeakTab for Windows 1.0.89
 

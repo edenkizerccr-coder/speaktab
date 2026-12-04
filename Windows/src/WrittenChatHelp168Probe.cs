@@ -49,8 +49,8 @@ internal static class WrittenChatHelp168Probe
                 string operation = (string)Call(reader, "BuildMainChatPrompt",
                     "How do I save a reading in SpeakTab?", false);
                 Check(operation.Contains("CURRENT COMMAND KEYS:") &&
-                    operation.Contains("File > Save reading") && operation.Contains("Ctrl+S"),
-                    "App question receives the current Save reading route and key");
+                    operation.Contains("File > Save file") && operation.Contains("Ctrl+S"),
+                    "App question receives the current Save file route and key");
                 Check(operation.Contains("PRIOR FOCUSED CONTROL HELP:") &&
                     operation.Contains("Left/Right moves through musical time"),
                     "App question receives help for the reader control focused before F5");

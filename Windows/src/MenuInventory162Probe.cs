@@ -13,6 +13,10 @@ internal static class MenuInventory162Probe
             .SetValue(null, System.IO.Path.Combine(System.IO.Path.GetTempPath(), Guid.NewGuid() + ".json"));
         using (var reader = ReaderProbeSetup.Create())
         {
+            // Interface language is added in ReaderForm.OnShown, so inspect the
+            // same menu a person receives after the window first appears.
+            reader.Show();
+            Application.DoEvents();
             Console.WriteLine("Route\tAccess keys\tDirect shortcut\tAccessible description");
             Print(reader.MainMenuStrip.Items, "", "");
         }
