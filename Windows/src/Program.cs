@@ -775,7 +775,7 @@ namespace AccessibleGuitarTabReader
             AddPracticeExchangeMenus(menu,file);
             file.DropDownItems.Add(NewMenuItem(NativeMidiExport.Command+" (&3)",Keys.None,delegate{ExportReadingMidi();}));
             file.DropDownItems.Add(NewMenuItem("Correct music in a copy (&4)...",Keys.None,delegate{CorrectMusicInCopy();}));
-            file.DropDownItems.Add(NewMenuItem("Edit as composition (&5)...",Keys.Control | Keys.Alt | Keys.E,async delegate{await EditReadingAsComposition();}));
+            file.DropDownItems.Add(NewMenuItem("Edit as composition (&E)...",Keys.Control | Keys.Alt | Keys.E,async delegate{await EditReadingAsComposition();}));
             file.DropDownItems.Add(NewMenuItem("Export Guitar Pro as MusicXML (&6)...", Keys.None, async delegate { await ExportOpenGuitarProAsMusicXml(); }));
             file.DropDown = InstallFileCommandsMenu(file, choosePart, showSaved, copySaved, exportCopy, exportBraille);
             KeepFileShortcut(repairAnother);
@@ -954,8 +954,8 @@ namespace AccessibleGuitarTabReader
                 { "Navigate > Piano staff", "Focus a supplied piano staff, move through its notes and rests, or read it through the current measure." },
                 { "Navigate > Piano staff > Focus staff 1", "Ctrl+F1 focuses the upper piano staff when the score supplies it. The selected musical position stays in place when that staff has a note or written rest there; otherwise SpeakTab finds its nearest supplied event." },
                 { "Navigate > Piano staff > Focus staff 2", "Ctrl+F2 focuses the lower piano staff when the score supplies it. The selected musical position stays in place when that staff has a note or written rest there; otherwise SpeakTab finds its nearest supplied event." },
-                { "Navigate > Piano staff > Previous beat on selected staff", "Ctrl+Alt+PageUp moves to the previous supplied note or written rest on the selected piano staff, leaving other staves out. At the beginning of that staff, your place does not change." },
-                { "Navigate > Piano staff > Next beat on selected staff", "Ctrl+Alt+PageDown moves to the next supplied note or written rest on the selected piano staff, leaving other staves out. At the end of that staff, your place does not change." },
+                { "Navigate > Piano staff > Previous written note or rest on selected staff", "Ctrl+Alt+PageUp moves to the previous supplied note or written rest on the selected piano staff, leaving other staves out. At the beginning of that staff, your place does not change." },
+                { "Navigate > Piano staff > Next written note or rest on selected staff", "Ctrl+Alt+PageDown moves to the next supplied note or written rest on the selected piano staff, leaving other staves out. At the end of that staff, your place does not change." },
                 { "Navigate > Read position and musical details", "Read the current location or selected music details in Reader status. The next and previous measure or chord reports move before describing the new position." },
                 { "Navigate > Move through sections", "Jump among section labels actually supplied by the score." },
                 { "Navigate > Written picking and strumming", "Read patterns and strokes supplied by the score, including uncertain timing notices." },

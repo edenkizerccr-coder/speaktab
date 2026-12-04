@@ -101,7 +101,7 @@ To put focus back on the current music, press Control+R on a related reading scr
 
 ## Open the supplied practice music
 
-In Library, expand Settings and device tools and choose Open the original practice example. Its labelled beats and measures let you practise the movement commands above. It is a text example. For a playable example, extract the Android practice files ZIP on the SpeakTab downloads page. Open the practice score in Library with Open file (Control+O).
+In Library, press F3 to Settings and device tools and Enter to expand it. Press F3 to Open the original practice example and Enter. Its labelled beats and measures let you practise the movement commands above. It is a text example. For a playable example, extract the Android practice files ZIP on the SpeakTab downloads page. Open the practice score in Library with Open file (Control+O).
 
 # Reading your part
 
@@ -131,7 +131,7 @@ If your guitar music is a PDF, open it with Open file (Control+O). SpeakTab open
 
 A Nashville number names a chord by its root’s scale degree in a chosen major key. In C major, C is 1, Am is 6m and G/B is 5/7; the slash number names the bass note. A flat or sharp before a number changes that root, as in b7 or #4. The chord’s minor, seventh or other quality remains after its number. SpeakTab converts only chord names supplied in the score; it does not guess a chord from notes.
 
-With a score open in Reading, press F3 and Enter on Music details and files, then F3 and Enter on Nashville numbers. Choose Use written major key to follow an explicitly supplied major key, including changes at later measures. Choose Choose major tonic and then a named major key when the score has no written key or has a minor key. You may use the relative major of a minor-key song, or choose its minor tonic to call that chord 1m. Choose Turn Nashville numbers off to return to the original reading. Every named control is reached with F3 and Enter; no Shift chord is needed.
+With a score open in Reading, press F3 and Enter on Music details and files, then F3 and Enter on Nashville numbers. Choose Use written major key to follow an explicitly supplied major key, including changes at later measures. Choose Choose major tonic and then a named major key when the score has no written key or has a minor key. You may use the relative major of a minor-key song, or choose its minor tonic to call that chord 1m. Return to Nashville numbers leaves the tonic list without changing the current choice. Choose Turn Nashville numbers off to return to the original reading. Reach each named control with F3 and Enter; no Shift chord is needed.
 
 On a supplied chord beat, the original chord name stays in the score text and an added line says, for example, “Nashville 6m in C major, from supplied chord Am.” Next chord change (Control+Z then Control+N) and Previous chord change (Control+Z then Control+P) still move among the supplied chords. Export readable reading under Music details and files includes the active number annotations. Export original file keeps the score unchanged. If no number appears, check that the score supplied a chord symbol and that a major tonic is available; select Choose major tonic if Written major key has no usable key. An unfamiliar chord label stays as written.
 
@@ -201,7 +201,7 @@ A MIDI performance records when notes start and stop and how strongly they are p
 
 ## Repeat measures and increase the tempo
 
-From Reading, choose Playback and looping, Loop measures (Control+U), or say “loop settings” while voice commands are listening. Enter First measure and Last measure. For three passes at the same speed, enter 3 in Repetitions and 70 for both the starting and target speed percentages. Start loop saves the settings and plays. Save loop settings and return (Control+S) keeps them for later. Return without changing loop settings cancels edits.
+From Reading, choose Playback and looping, Loop measures (Control+U), or say “loop settings” while voice commands are listening. Enter First measure and Last measure; use the same measure in both fields to repeat just that measure. For three passes at the same speed, enter 3 in Repetitions and 70 for both the starting and target speed percentages. Starting and target speed, speed increases, count-in and pause all work for a one-measure loop. Start loop saves the settings and plays. Save loop settings and return (Control+S) keeps them for later; press Control+X in Reading to start the saved loop. Return without changing loop settings cancels edits. If the range is refused, check that both measure labels exist and the last measure is not before the first.
 
 For a count-in, put 4 in Count-in quarter-note clicks each repetition. For a break between passes, put 2 in Pause between repetitions in seconds. You will hear four clicks, the music, a two-second gap and the next count-in. The click is a quarter note even in 6/8. The fields allow 0–16 clicks and a 0–60 second pause.
 
@@ -213,7 +213,7 @@ In Reading, Playback and looping, Start or stop saved loop (Control+X) recalls t
 
 ## Keep your place for next time
 
-In Library choose Settings and device tools, App settings. In Reading the same control is under Learning and settings. Automatically save imports as accessible readings is selected by default. Clear it when you want to decide which imports to keep. Open last reading when SpeakTab starts determines whether you return to your last reading or Library.
+In Library, press F3 and Enter on Settings and device tools, then F3 and Enter on App settings. In Reading the same control is under Learning and settings; reach both with F3 and Enter. Automatically save imports as accessible readings is selected by default. Clear it when you want to decide which imports to keep. Open last reading when SpeakTab starts determines whether you return to your last reading or Library.
 
 When a temporary reading is open, choose Save this reading to Your readings on Reading or press Control+S. When leaving, Save to Your readings keeps the work, Keep reading returns to it and Leave without saving discards the temporary reading. When choosing another file, Save current first keeps the work before opening the chooser. The saved title under Library, Your readings reopens the chosen part at its saved position.
 
@@ -223,21 +223,21 @@ To remove one saved title, open it, then choose Reading, Music details and files
 
 In Reading, expand Music details and files. Export readable reading (Control+H then Control+E) makes text in your selected display style. Select Include practice notes if desired. Choose Save readable text copy (Control+S), select a destination in Android’s chooser and choose Save. This Android export is plain text. The Reader can also open Markdown supplied from elsewhere.
 
-In the same group, Export practice notes writes the annotations alone. Export original file gives you the retained source if it is available. Send the source when the recipient needs the parts and timing for playback. Use Export readable reading (Control+H then Control+E) when the recipient wants to read the words with a screen reader or Braille display.
+In the same group, press F3 to Export practice notes or Export original file and Enter. Export practice notes writes the annotations alone. Export original file gives you the retained source if it is available. Send the source when the recipient needs the parts and timing for playback. Use Export readable reading (Control+H then Control+E) when the recipient wants to read the words with a screen reader or Braille display.
 
 ## Transfer a Windows reading and its practice information
 
-In the Windows Reader choose File, Save reading (Ctrl+S or Alt+F then S). Select Text in Reading format and confirm. To locate the complete saved file, open File, My readings (Alt+F then G), select its title and choose Show in folder (Alt+S). Copy the saved .txt and the original score to a folder Android can reach.
+In the Windows Reader, choose File > Save file (Ctrl+S or Alt+F, then S). In Save as type, choose Reopenable Text reading (*.txt), then save the file. Open the saved file from wherever you saved it. Transfer that complete .txt reading and the original score to Android.
 
-To keep the original score playable with your practice notes on Android, open the original with Open file (Control+O) in Library or Reading. Select the matching part, expand Reading’s Practice tools and choose Import Windows practice into this score. Open the complete Windows text reading when prompted. In Review Windows practice choose Apply practice to this score, or Cancel and return to the score. If matching fails, check the part and save a current complete text reading in Windows.
+To keep the original score playable with your practice notes on Android, open the original with Open file (Control+O) in Library or Reading. Select the matching part. In Reading, press F3 and Enter on Practice tools, then F3 to Import Windows practice into this score and Enter. Open the complete Windows text reading when prompted. In Review Windows practice, use F3 and Enter on Apply practice to this score, or Cancel and return to the score. If matching fails, check the part and save a current complete Text reading in Windows.
 
 In Reading, Practice tools, Bookmarks and practice notes (Control+W) lists the positions. Saved practice passages (Control+Y) includes an imported Windows practice loop when present. Select its name and choose Play this passage. To read the saved text on its own, open the .txt directly with Open file (Control+O). General practice notes under Practice tools holds notes without matching positions. An ordinary exported report can be read as text but lacks the complete saved-reading information.
 
 ## Continue working on Windows
 
-In Android Reading choose Music details and files, Export original file. Transfer it to Windows, then in the Windows Reader choose File, Open (Ctrl+O or Alt+F then O) and select the part. If you want the Android reminders too, use Export practice notes in the same Android group and keep the report with the score.
+In Android Reading, press F3 and Enter on Music details and files, then F3 to Export original file and Enter. Transfer it to Windows, then in the Windows Reader choose File > Open file (Ctrl+O or Alt+F, then O) and select the part. If you want the Android reminders too, use Export practice notes in the same Android group and keep the report with the score.
 
-For music you composed, choose Export applied music as MusicXML on Android’s Compose music screen (Control+H then Control+E), then open that file in the Windows Reader using File, Open (Ctrl+O or Alt+F then O). For work you intend to edit again on Android, use Compose music, Export Android composer project. It includes the editable project and its drafts.
+For music you composed, choose Export applied music as MusicXML on Android’s Compose music screen (Control+H then Control+E), then open that file in the Windows Reader using File > Open file (Ctrl+O or Alt+F, then O). For work you intend to edit again on Android, press F3 to Export Android composer project on Compose music and Enter. It includes the editable project and its drafts.
 
 # Voice commands and AI questions
 
@@ -277,7 +277,7 @@ Select Follow playback in Reading if the music cells should advance as the score
 
 ## Write and play a two-hand passage
 
-For a new piano score choose Create new score in Library or Reading’s Learning and settings (Control+H then Control+N), and choose Piano. In Compose music choose Braille music. The field Braille music cells or numbered dots accepts six-dot Unicode cells or groups of dot numbers separated by spaces. Select Use computer Braille input when a Perkins-style keyboard sends six-dot computer Braille. Leave it clear when typing dot numbers.
+For a new piano score choose Create new score in Library or Reading’s Learning and settings (Control+H then Control+N), and choose Piano. In Compose music, press F3 to Braille music and Enter. The field Braille music cells or numbered dots accepts six-dot Unicode cells or groups of dot numbers separated by spaces. Select Use computer Braille input when a Perkins-style keyboard sends six-dot computer Braille. Leave it clear when typing dot numbers.
 
 Starting at measure 1, beat 1 in 4/4, enter the following two lines in that field. Press Enter between the hands. The first line begins with the right-hand sign and the second with the left-hand sign. In this numeric example a slash separates the measures. In Braille cells use a blank cell.
 
@@ -367,7 +367,7 @@ From Library choose Create new score, or from Reading choose Learning and settin
 
 To return to earlier work, choose Compose music in Library or in Reading’s Learning and settings (Control+C outside a text field in either). On Composer projects, choose Open composition followed by the title, or Resume followed by the current title. Create a new composition (Control+N or Control+H then Control+N) starts another score. To bring back an exported project, open it with Control+O. The Open file button is in Library, Reading’s Music details and files, Composer projects and Compose music. An editable copy opens in Compose music.
 
-To make an editable copy from MusicXML, open the original score with Open file (Control+O) in Library or Reading. Choose a part if asked. In Reading expand Music details and files, then choose Edit as composition. Read Review editable music copy. Choose Create editable copy to open the project, or Return to reading. The importer examines the whole original. It accepts supported partwise MusicXML with 1–16 parts and 1–500 measures per part, with matching measure counts. Grace notes, unpitched music, repeats or playback jumps can prevent editing even when Reading works. The original is preserved.
+To make an editable copy from MusicXML, open the original score with Open file (Control+O) in Library or Reading. Choose a part if asked. In Reading, press F3 to Music details and files and Enter to expand it; press F3 to Edit as composition and Enter. Read Review editable music copy. Press F3 to Create editable copy and Enter to open the project, or choose Return to reading. The importer examines the whole original. It accepts supported partwise MusicXML with 1–16 parts and 1–500 measures per part, with matching measure counts. Grace notes, unpitched music, repeats or playback jumps can prevent editing even when Reading works. The original is preserved.
 
 ## Enter notes and hear the music
 
@@ -375,11 +375,11 @@ In Compose music choose Describe music (Control+D). In Music description type �
 
 Choose Preview musical instructions (Control+Enter). In Review composition changes, check the part, position, pitches and durations. Accept these changes (Control+Enter on Review) puts the notes in the score. Cancel proposal and keep entry (Control+H then Control+J) returns to your wording. Return to composer without applying leaves a proposal you can inspect later with Review proposed changes (Control+R outside an edit field).
 
-On Compose music choose Read added music as normal text (Control+H then Control+T) to read the accepted events. To hear the music, press Control+P for Playback and looping. For this example, enter 1 for First measure, Last measure and Repetitions. Then choose Play applied composition (Control+H then Control+A). Stop music (Control+X or Control+H then Control+X) stops playback. With first and last set to 1, you hear just that measure. The speed, repetitions, count-in and pause controls on this screen let you rehearse a longer range in the same way.
+On Compose music choose Read added music as normal text (Control+H then Control+T) to read the accepted events. To hear the music, press Control+P for Playback and looping. Set First measure and Last measure to 1 to hear only measure 1. For three passes at 60 percent speed, enter 3 in Repetitions and 60 in Starting speed percent and Target speed percent. Set Count-in quarter-note clicks each repetition to 4 and Pause between repetitions in seconds to 2 if you want four clicks before each pass and a two-second break between passes. Choose Play applied composition (Control+H then Control+A). You hear measure 1 three times at 60 percent, with the chosen clicks and breaks. The same settings work for a range of several measures. Stop music (Control+X or Control+H then Control+X) ends playback. If a value is refused, check that the target speed is at least the starting speed, both are 25–200, the count-in is 0–16 and the pause is 0–60 seconds.
 
 ## Enter a Nashville number chord
 
-In Compose music, first press F3 and Enter on Nashville major tonic. Press F3 and Enter on the major key center to call 1. Read Review composition changes, then press Control+Enter on Accept these changes. This tonic guides number-chord entry and leaves the score’s written key signature and existing notes unchanged.
+In Compose music, first press F3 and Enter on Nashville major tonic. Press F3 and Enter on the major key center to call 1. Read Review composition changes, then press Control+Enter on Accept these changes. This tonic guides number-chord entry and leaves the score’s written key signature and existing notes unchanged. To remove that choice, press F3 and Enter on Nashville major tonic, then F3 and Enter on Clear Nashville major tonic. Review and accept with Control+Enter. Existing notes remain; choose a tonic again before entering another number chord.
 
 Outside a text field press Control+D for Describe music. For a standard-tuned Guitar part, type “Nashville 6m chord quarter” or “Nashville 5/7 chord quarter.” For a Piano part, give the root register: “Nashville 6m chord octave 4 quarter.” Press Control+Enter to preview. Check the actual pitches or string-fret pairs in Review composition changes; Control+Enter there accepts them. The numbers 1 through 7 can have b or # before them, a quality such as m, 7 or maj7 after them, and a slash bass degree. MusicXML exports the accepted notes; it does not print the original number phrase as a chord symbol.
 
@@ -413,9 +413,9 @@ In Compose music, Undo applied change (Control+Z) and Redo applied change (Contr
 
 ## Set up the score and its parts
 
-Choose Score settings on Compose music to set the title, opening time signature, quarter-note tempo, key, length and pickup. A sixteenth-note pickup is 0.25 quarter notes. Use Preview score settings and then Accept these changes (Control+Enter). A different key signature leaves the sounding pitches unchanged. A score can hold up to 16 parts, 500 measures and 20,000 events.
+On Compose music, press F3 to Score settings and Enter to set the title, opening time signature, quarter-note tempo, key, length and pickup. A sixteenth-note pickup is 0.25 quarter notes. Use Preview score settings and then Accept these changes (Control+Enter). A different key signature leaves the sounding pitches unchanged. A score can hold up to 16 parts, 500 measures and 20,000 events.
 
-Choose Parts and instruments, then Add a pitched part. Select the instrument, including Percussion for unpitched sounds, set Part name and choose Preview part settings. Accept these changes (Control+Enter) adds the part. Choose current part on Compose music directs your next entries there. To edit instead, choose the existing part under Parts and instruments. Propose removing this part and its notes takes you to Review before removing its music. At least one part must remain.
+On Compose music, press F3 to Parts and instruments and Enter, then F3 to Add a pitched part and Enter. Select the instrument, including Percussion for unpitched sounds, set Part name and choose Preview part settings. Accept these changes (Control+Enter) adds the part. Choose current part on Compose music directs your next entries there. To edit instead, choose the existing part under Parts and instruments. Propose removing this part and its notes takes you to Review before removing its music. At least one part must remain.
 
 For a later meter change choose Compose music, Measure tools (Control+H then Control+M), Time signature at a measure. Enter an existing measure numbered 2 or higher and the new signature, for example 2/4. Choose Preview time signature and Accept these changes (Control+Enter). That meter continues to the next change. To remove the change, empty the signature field for the same measure, preview and accept.
 
@@ -439,11 +439,11 @@ On Compose music choose Read ChatGPT composition replies. To answer, type in You
 
 ## Save an editable version or send a finished score
 
-On Compose music, Save project on this device (Control+S) keeps this project. Export Android composer project creates a portable .speaktab-android-score containing the applied score and unfinished entries. To bring back an exported project, open it with Control+O. The Open file button is in Library, Reading’s Music details and files, Composer projects and Compose music. An editable copy opens in Compose music. After reopening a draft, use its preview again. Undo history and an unaccepted review do not become notes in the saved score.
+On Compose music, Save project on this device (Control+S) keeps this project. For a portable .speaktab-android-score containing the applied score and unfinished entries, press F3 until Export Android composer project is focused, then Enter. It has no dedicated shortcut. Choose where to save the file in Android’s chooser. If you cancel the chooser, the project remains on this device; use Control+S to save it here and try the export again. To bring back an exported project, open it with Control+O. The Open file button is in Library, Reading’s Music details and files, Composer projects and Compose music. An editable copy opens in Compose music. After reopening a draft, use its preview again. Undo history and an unaccepted review do not become notes in the saved score.
 
 Export applied music as MusicXML (Control+H then Control+E) on Compose music supplies notation to another program. If a draft is pending, choose Export applied MusicXML for the accepted score or Return to finish composing. Export applied music as readable text sends just the words.
 
-For a playable Guitar Pro copy, choose Export applied music as Guitar Pro on Compose music. Read the format report. Save Guitar Pro file saves the companion. Save MusicXML master saves the notation master. Save Guitar Pro and MusicXML together puts both in a ZIP with the report. To remove an Android project, choose Composer projects on Compose music, then Delete composition followed by the title. Confirm the title in the prompt or choose Keep composition.
+For a playable Guitar Pro copy, press F3 to Export applied music as Guitar Pro on Compose music and Enter. Read the format report. Save Guitar Pro file saves the companion. Save MusicXML master saves the notation master. Save Guitar Pro and MusicXML together puts both in a ZIP with the report. To remove an Android project, choose Composer projects on Compose music with F3 and Enter, then Delete composition followed by the title. Confirm the title in the prompt or choose Keep composition.
 
 # Appendix A. Android menus and controls
 
@@ -517,6 +517,7 @@ Open music with Control+O and choose a part if asked. The Reading screen names t
 * Show or hide string and fret numbers (Control+I) — Switch between note names with playing positions and short string-fret pairs when the source contains them. Without string and fret data, the reading keeps the pitches.
 * Reading information (Control+T) — Read the selected part, written key signature, and any supplied tuning or capo.
 * Nashville numbers (F3 and Enter on Music details and files, then F3 and Enter on Nashville numbers) — Choose off, the supplied major key or an explicit major tonic. The original chord name stays in the reading.
+* Return to Nashville numbers (F3 and Enter from Choose Nashville major tonic) — Leave the tonic list without changing the current choice.
 * Full explanation of this beat (Control+Z then Control+E) — Read all supported details at the current position without changing your place.
 * Supplied lyrics at this beat (Control+Z then Control+L) — Read the words supplied at this beat of the selected part.
 * Previous chord change (Control+Z then Control+P) — Move back to the preceding written chord change supplied for this part.
@@ -588,7 +589,7 @@ Press Control+N in Reading to attach a reminder to the current beat. Control+W l
 
 ## Loop measures
 
-Press Control+U in Reading. Choose the range and number of passes, then the speed for the first and last passes. Press Control+S to keep the settings and return to Reading. Control+X starts the saved loop there.
+Press Control+U in Reading. Choose the range and number of passes, then the speed for the first and last passes. Set First measure and Last measure to the same number to loop one measure with the same speed, count-in, pause and repetition options. Press Control+S to keep the settings and return to Reading. Control+X starts the saved loop there.
 
 * First measure — Set the start of the playback range.
 * Last measure — Set the end of the playback range.
@@ -735,6 +736,7 @@ Open file (Control+O) — Open your music the same way you do in Library.
 * Choose current part — Direct the next entry to an existing instrument in this score.
 * Score settings — Change the project title, key, meter, tempo, length or pickup through review.
 * Nashville major tonic (F3 and Enter on Compose music) — Choose the major-key center called 1 for number-chord entry. Review and accept the choice; it does not change the score key signature.
+* Clear Nashville major tonic (F3 and Enter on Nashville major tonic) — Review removal of the number-chord key center. Accepted notes and the written key signature stay in the score.
 * Expression over a passage (Control+H then Control+P) — Prepare a crescendo, diminuendo, pedal or slur over a specified range.
 * Measure tools (Control+H then Control+M) — Prepare an insert, copy or removal of measures.
 * Parts and instruments — Add or change a part, its instrument, tuning or capo.
@@ -744,7 +746,7 @@ Open file (Control+O) — Open your music the same way you do in Library.
 * Undo applied change (Control+Z) — Reverse the latest applied edit within this session.
 * Redo applied change (Control+Y) — Restore an edit that was undone in this session.
 * Save project on this device (Control+S) — Store the editable score and its unfinished work in Composer projects.
-* Export Android composer project — Keep an editable backup, including unfinished work.
+* Export Android composer project (F3 to this button on Compose music, then Enter) — Keep an editable backup, including unfinished work.
 * Export applied music as MusicXML (Control+H then Control+E) — Write applied notation for a compatible score reader or editor.
 * Export applied music as Guitar Pro — Prepare a Guitar Pro companion, MusicXML master and format report.
 * Export applied music as readable text — Write a text report of the applied score for reading outside SpeakTab.
@@ -860,6 +862,7 @@ From Composer, press Control+H then Control+V, select the event with F3 and Ente
 * Bow direction: [mark] — Choose up bow, down bow or no written bow mark.
 * Cancel — Leave the current dialog without confirming its proposed choice.
 * Write a seven-pedal harp diagram at this event — Toggle the seven written pedal-position choices for the selected harp event.
+* Pedal diagram settings — When the harp diagram is selected, expand this group to choose each pedal’s flat, natural or sharp position.
 * Preview instrument markings — Check the selected event and written markings before accepting them.
 * Save unfinished markings and return — Keep the marking selections as a draft without changing the applied event.
 
@@ -1106,6 +1109,8 @@ Different ways to write the same music
 Enter a passage in quick form
 
 Extended and slash chords
+
+Nashville number chords
 
 Adding vibrato you can hear
 

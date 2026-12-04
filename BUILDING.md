@@ -34,7 +34,7 @@ All paths below are inside [`Windows/`](Windows).
 | `licenses/` | Licenses and notices for the third-party libraries and sounds. |
 | `CurrentReadingChecks116.json`, `OptionalFixtureChecks.json`, `PrivateDesktopLauncher.cs`, `fixtures/` | Used by `Check.ps1`. The checks also use the top-level [`Samples/`](Samples) folder. |
 
-Two large runtime components are not in Git, because the app loads them while running rather than building them in. They ship only in the [app download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.92/SpeakTab-Windows.zip):
+Two large runtime components are not in Git, because the app loads them while running rather than building them in. They ship only in the [app download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab-Windows.zip):
 
 - `MusicRecognition/`: Audiveris 5.11.0 with its own Java runtime, used to recognise printed music.
 - `MusicRecognition/SoundFonts/Airfont_380_final.sf2`: an optional 263 MB soundfont, over GitHub's 100 MB file limit.
@@ -86,9 +86,9 @@ powershell -ExecutionPolicy Bypass -File .\Check.ps1
 
 | Option | Effect |
 | --- | --- |
-| *(none)* | Runs the 56 checks listed in `CurrentReadingChecks116.json`. |
+| *(none)* | Runs the 59 checks listed in `CurrentReadingChecks116.json`. |
 | `-Probes Name1,Name2` | Runs only the named checks (file names without `.cs`). |
-| `-MainGate` | Also runs `ReleaseGate` first. This is the 57-check gate used before a release. |
+| `-MainGate` | Also runs `ReleaseGate` first. This is the 60-check gate used before a release. |
 | `-IncludeFixtureChecks` | Adds the corpus checks in `OptionalFixtureChecks.json`. Set `SPEAKTAB_STAFF_FIXTURE` and `SPEAKTAB_COMPLETED_FIXTURE` to your local fixture copies first. |
 | `-EvidenceRoot <folder>` | Where logs and results go. The default is `CheckOutput`. |
 | `-Append` | Adds to the existing results file instead of starting over. |

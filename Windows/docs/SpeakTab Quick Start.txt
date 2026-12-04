@@ -1,6 +1,6 @@
 SpeakTab for Windows Quick Start
 
-Version 1.0.92
+Version 1.0.93
 
 ## Understand the two workspaces
 
@@ -199,7 +199,7 @@ The Composer opens after you create a score. F11 reports its current page and di
 
 To read what you have added without closing Enter notes, press Ctrl+Alt+G for Applied score reading. Right/Left Arrow move by written position, Up/Down among notes sounding together, and Ctrl+Page Down/Up by measure. Ctrl+P plays; Ctrl+E returns to the note selector. Reading does not change the next entry position, and Enter on this list repeats a note without adding. On Enter music, Ctrl+D then one Tab reaches Applied score reading in place. Ctrl+Alt+G in main Composer instead goes to Score and focuses its editable list, where Enter edits and Delete proposes removing the selected event.
 
-Describe music to add or change is the Composer text box for typed instructions. Press the Ctrl key and the letter D together, then let go. In Composer, this moves the cursor to the Describe music to add or change text box. It does not add a note or change its length. Type a passage such as measure 1 beat 1 C4 quarter note then E4 half note, press Ctrl+Enter to preview, and Ctrl+Shift+Enter to apply after review. Interpret with ChatGPT (Alt+I) is a separate optional action and runs only when invoked.
+Describe music to add or change is the Composer text box for typed instructions. Ctrl+D focuses Describe music to add or change in Composer. It does not add a note or change its length. Type a passage such as measure 1 beat 1 C4 quarter note then E4 half note, press Ctrl+Enter to preview, and Ctrl+Shift+Enter to apply after review. Interpret with ChatGPT (Alt+I) is a separate optional action and runs only when invoked.
 
 - Ctrl+Shift+N: Open New score with Parts focused. Choose an instrument, then Tab through Time signature: beats per measure, Time signature: beat unit, and Key signature. The defaults are 4/4 and no sharps or flats. Tab to Create score and press Space; those signatures start in measure 1.
 - Ctrl+Shift+T: From any Composer page, open Time signature and key signature to change the starting signatures. Choose Time signature: beats per measure, Time signature: beat unit, and Key signature, activate Preview change, then press Ctrl+Shift+Enter after checking the review. The same button is visible on Score. A signature set for a later measure remains there; use Measure tools > Set measure directions or signature to change it.

@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.92 welcome guide
+SpeakTab for Windows 1.0.93 welcome guide
 
 What SpeakTab can do
 

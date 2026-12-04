@@ -2,9 +2,9 @@
 
 ## Introduction
 
-For SpeakTab 1.0.92
+For SpeakTab 1.0.93
 
-This manual is still a work in progress.
+This guide covers the current Windows Reader, Composer, practice, repair and help commands. Features labelled experimental have their limits explained in the relevant sections.
 
 SpeakTab helps you read, hear and practise music. It can describe the notes and rhythms in a score, read guitar tabs and tablature for other instruments, and report the chord changes in a song. You can read those descriptions with a screen reader or refreshable Braille display. If a score has several parts, you can follow the instrument or voice you want to learn and listen to that part as you practise.
 
@@ -24,7 +24,7 @@ If you write music, SpeakTab’s Composer lets you enter and edit notes, hear wh
 
 ### Download and start the Windows app
 
-Download SpeakTab 1.0.92 for Windows (ZIP) from the SpeakTab website:
+Download SpeakTab 1.0.93 for Windows (ZIP) from the SpeakTab website:
 
 https://speaktab.pages.dev/
 
@@ -850,7 +850,7 @@ Compare the result with the original. For missing passages or corrections, use R
 
 ## Creating and editing a score
 
-Use Composer to write a score. Ctrl+Shift+N starts a new score. F11 reports which Composer page is open and the useful routes from it. Ctrl+E opens Enter notes for direct selection. Describe music to add or change is the text box for typed musical instructions. Press the Ctrl key and the letter D together, then let go. In Composer, this moves the cursor to the Describe music to add or change text box. It does not add a note or change its length. Typing in the box also adds nothing until Ctrl+Enter previews the words and Ctrl+Shift+Enter applies them after review. Directly selected notes go onto Score with Enter and announce the next measure and beat. Ctrl+Alt+G goes to Score and focuses Applied score reading so you can check them without a preview. Interpret with ChatGPT (Alt+I) runs only if you choose it. Ctrl+Alt+Enter opens the applied score in the full Reader; Ctrl+S saves the editable project and unfinished work.
+Use Composer to write a score. Ctrl+Shift+N starts a new score. F11 reports which Composer page is open and the useful routes from it. Ctrl+E opens Enter notes for direct selection. Describe music to add or change is the text box for typed musical instructions. Ctrl+D focuses Describe music to add or change in Composer. It does not add a note or change its length. Typing in the box also adds nothing until Ctrl+Enter previews the words and Ctrl+Shift+Enter applies them after review. Directly selected notes go onto Score with Enter and announce the next measure and beat. Ctrl+Alt+G goes to Score and focuses Applied score reading so you can check them without a preview. Interpret with ChatGPT (Alt+I) runs only if you choose it. Ctrl+Alt+Enter opens the applied score in the full Reader; Ctrl+S saves the editable project and unfinished work.
 
 ### Starting a score
 
@@ -1299,7 +1299,7 @@ In the repair window:
 
 - F6: Read the report of received pages and measures.
 
-Compare the report with the source. Continue unfinished repair requests missing pages.
+Compare the report with the source. To resume, choose File > PDF and score repair > Continue saved PDF repair (Alt+F, then 9, then 1). Select the saved music if asked, then activate Continue unfinished repair in the repair window. SpeakTab keeps received passages and sends only unprocessed ones. If every passage has arrived, choose Rebuild saved reading to join retained replies locally; use Repair flagged passages (Alt+G) for reported gaps.
 
 - Alt+G: Request a targeted correction for a flagged passage after all pages arrive.
 
@@ -1499,9 +1499,9 @@ If a measure within the allowed range contains no readable position, the Reader 
 - Up Arrow in Notes and chords: Move to the previous item at this beat.
 - Down Arrow in Notes and chords: Move to the next item at this beat.
 - Alt+N, then D, then C: Choose staff...
-- Alt+N, then D, then E: Next beat on selected staff
+- Alt+N, then D, then E: Next written note or rest on selected staff
 - Ctrl+Alt+Page Down: Next written note or rest on the selected staff.
-- Alt+N, then D, then R: Previous beat on selected staff
+- Alt+N, then D, then R: Previous written note or rest on selected staff
 - Ctrl+Alt+Page Up: Previous written note or rest on the selected staff.
 - Alt+N, then D, then A: Read selected staff in this measure
 
@@ -1925,406 +1925,365 @@ Read the applied notes with your usual screen-reader or Braille display commands
 
 ## Appendix B. Windows keyboard shortcuts
 
-These are SpeakTab's direct keys on Windows. Start with the Reader list for keys used while reading a score. Later sections cover Composer and repair windows, where a key may mean something else. If you changed a key, Find a command shows its current assignment. For menu routes, see:
+These assigned Windows commands are grouped by task. Where a key has more than one action, its line names the window or control that must have focus. Find a command (Ctrl+Alt+P) shows changed optional assignments. Appendix A lists current menu routes.
 
-Appendix A
+### Open and import music
 
-### File commands in the Reader
+- Ctrl+O: Open a file or saved reading
+- Ctrl+Shift+O: Open file (older alias for Ctrl+O)
+- Ctrl+Shift+F: Find notation
+- F2: Find song tabs and chord charts
+- Ctrl+D: Open practice demo
+- Ctrl+N: New text tab
+- Ctrl+Shift+V: Paste copied webpage tab
+- Ctrl+Shift+A: Match copied chords to score
+- Ctrl+R: Ask about or correct reading text
+- Ctrl+Enter in text tab: Read entered tab text
+- Ctrl+V in Reader: Import copied web address or tab text
+- Alt+A in Paste page text: Paste clipboard text
+- Alt+Shift+I: Review import summary
+- Escape during web import: Cancel pending import
 
-- Ctrl+O: File, Open. Choose any supported file from the All files dialog.
-- Alt+F, O: File, Open.
-- Ctrl+S: File, Save file.
-- Alt+F, S: File, Save file.
-- Ctrl+Shift+N: File, New score.
-- Alt+F, J: File, New score.
-- Ctrl+Alt+E: File, Edit as composition from Reader.
-- Alt+F, E: File, Edit as composition from Reader.
-- Alt+F, then F: File, Find music. Search tabs, chord charts and notation scores together.
-- F2: File, Find tabs or notation; import web music, Find song tabs and chord charts.
-- Alt+F, 8, F: File, Find tabs or notation; import web music, Find song tabs and chord charts.
-- Ctrl+Shift+F: File, Find tabs or notation; import web music, Find notation.
-- Alt+F, 8, Q: File, Find tabs or notation; import web music, Find notation.
-- Ctrl+D: File, Open practice demo.
-- Alt+F, D: File, Open practice demo.
-- Ctrl+Shift+O: alternate shortcut for File, Open in the Reader and Composer.
-- Alt+F, O: File, Open.
-- Ctrl+Shift+R: File, PDF and score repair, Prepare repair on ChatGPT website.
-- Alt+F, 9, Z: File, PDF and score repair, Prepare repair on ChatGPT website.
-- Ctrl+N: File, Use tabs and chord charts from the clipboard, New tab for pasting.
-- Alt+F, 0, N: File, Use tabs and chord charts from the clipboard, New tab for pasting.
-- Ctrl+Shift+V: File, Use tabs and chord charts from the clipboard, Paste copied webpage tab.
-- Alt+F, 0, P: File, Use tabs and chord charts from the clipboard, Paste copied webpage tab.
-- Ctrl+Enter: File, Use tabs and chord charts from the clipboard, Read tab text.
-- Alt+F, 0, B: File, Use tabs and chord charts from the clipboard, Read tab text.
-- Ctrl+Shift+A: File, Use tabs and chord charts from the clipboard, Match copied chords to score.
-- Alt+F, 0, C: File, Use tabs and chord charts from the clipboard, Match copied chords to score.
-- Alt+F4: File, Exit.
-- Alt+F, I: File, Exit.
+### Save and export
 
-### Navigate commands in the Reader
+- Ctrl+S in Reader: Save file
+- Alt+F, then 7: Export music files
+- Alt+Shift+O: Reopen linked saved Text reading
 
-- Ctrl+1: Navigate, Music source or score summary.
-- Alt+N, M: Navigate, Music source or score summary.
-- Ctrl+2: Navigate, Beats and chords: return to score.
-- Alt+N, B: Navigate, Beats and chords: return to score.
-- Ctrl+3: Navigate, Explanation of current beat.
-- Alt+N, E: Navigate, Explanation of current beat.
-- Ctrl+4: Navigate, Tuning.
-- Alt+N, T: Navigate, Tuning.
-- Shift+F11: Navigate, Reader status: latest message.
-- Alt+N, R: Navigate, Reader status: latest message.
-- Alt+W: Navigate, Return to open Composer.
-- Alt+N, W: Navigate, Return to open Composer.
-- Ctrl+Shift+D: Next dynamics.
-- Alt+N, F, D, N: Navigate, Find musical markings, Dynamics, Next.
-- Ctrl+Alt+D: Previous dynamics.
-- Ctrl+Shift+G: Open Find a marking for bends, slides, trills, vibrato or dynamics.
-- Alt+N, then A: Open Find a marking from Navigate.
-- Alt+N, F, D, P: Navigate, Find musical markings, Dynamics, Previous.
-- Ctrl+G: open Go to measure in the music list.
-- Alt+N, then J: open Go to measure through Navigate.
+### Read and navigate a score
 
-Type the measure number in Go to measure.
+#### Read current score
 
-- Enter: go to that measure.
-- Ctrl+Page Up: Navigate, Previous measure.
-- Alt+N, P: Navigate, Previous measure.
-- Ctrl+Shift+Up: Navigate, Move by beat across all staves, Previous beat.
-- Alt+N, S, P: Navigate, Move by beat across all staves, Previous beat.
-- Ctrl+Shift+Down: Navigate, Move by beat across all staves, Next beat.
-- Alt+N, S, N: Navigate, Move by beat across all staves, Next beat.
-- Ctrl+Alt+Page Up: Previous written note or rest on the selected staff.
-- Ctrl+Page Down: Navigate, Next measure.
-- Ctrl+Alt+Page Down: Next written note or rest on the selected staff.
-- Alt+N, N: Navigate, Next measure.
-- Ctrl+F1: Navigate, Piano staff, Focus staff 1.
-- Ctrl+F2: Navigate, Piano staff, Focus staff 2.
-- Alt+Shift+Page Up: move to the previous position.
-- Alt+N, then V: move to the previous position through Navigate.
-- Left Arrow in score: move to the previous position.
-- Alt+Shift+Page Down: move to the next position.
-- Alt+N, then X: move to the next position through Navigate.
-- Right Arrow in score: move to the next position.
-- Alt+Left: Navigate, Previous chord change.
-- Alt+N, O: Navigate, Previous chord change.
-- Alt+Right: Navigate, Next chord change.
-- Alt+N, H: Navigate, Next chord change.
-- Ctrl+Alt+Y: Navigate, Measure chords and lyrics.
-- Alt+N, Y: Navigate, Measure chords and lyrics.
-- Alt+Shift+B: Navigate, Braille music panel.
-- Alt+N, 5: Navigate, Braille music panel.
-- Alt+Shift+P: Navigate, Read position and musical details, Where am I.
-- Alt+N, G, W: Navigate, Read position and musical details, Where am I.
-- Alt+Shift+M: Report the strings and distinct frets used anywhere in this measure. It helps plan hand position; it does not give their order or rhythm.
-- Ctrl+Shift+W: Navigate, Written picking and strumming. It reports general directions supplied by the source without assigning them to a beat.
-- Alt+N, G, T: Navigate, Read position and musical details, Strings used in this measure.
-- Alt+Shift+L: Navigate, Read position and musical details, Printed lyrics at this beat.
-- Alt+N, G, D: Navigate, Read position and musical details, Printed lyrics at this beat.
-- Alt+Shift+R: Navigate, Read position and musical details, Current measure summary.
-- Alt+N, G, C: Navigate, Read position and musical details, Current measure summary.
-- Alt+Shift+C: Read the written chord at this position, or a labelled possible chord inferred from notes. It does not change the score.
-- Alt+N, G, U: Navigate, Read position and musical details, Current chord or suggestions.
-- Alt+Shift+Left: Navigate, Move through sections, Previous section.
-- Alt+N, U, P: Navigate, Move through sections, Previous section.
-- Alt+Shift+Right: Navigate, Move through sections, Next section.
-- Alt+N, U, N: Navigate, Move through sections, Next section.
-- Ctrl+Shift+I: Navigate, Score information.
-- Alt+N, K: Navigate, Score information.
-- Ctrl+T: Navigate, Choose musical part.
-- Alt+N, 1: Navigate, Choose musical part.
+- Ctrl+T: Choose musical part
+- Ctrl+1: Read music source or score summary
+- Ctrl+2: Focus Notes and chords
+- Ctrl+3: Explain current beat
+- Ctrl+4: Focus tuning
+- F11 in Reader: Report current position
+- Shift+F11: Repeat latest Reader message
+- Alt+W: Return to open Composer
+- Ctrl+C with score focused: Copy current explanation
+- Ctrl+Shift+E in Reader: Copy current explanation
+- Ctrl+Shift+I: Open score information
+- Escape in Beat attributes: Return to Notes and chords
 
-### Playback commands in the Reader
+#### Move by beat and measure
 
-- Ctrl+P: Playback, Play or pause.
-- Alt+P, P: Playback, Play or pause.
-- Ctrl+Shift+P: Playback, Stop.
-- Alt+P, S: Playback, Stop.
-- Ctrl+Shift+Page Down: Playback, Speed down 10%.
-- Alt+P, D: Playback, Speed down 10%.
-- Ctrl+Shift+Page Up: Playback, Speed up 10%.
-- Alt+P, U: Playback, Speed up 10%.
-- Ctrl+Alt+Shift+5: Playback, Normal speed (100%).
-- Alt+P, N: Playback, Normal speed (100%).
-- Ctrl+Shift+F8: Playback, Current playback speed.
-- Alt+P, C: Playback, Current playback speed.
-- Ctrl+Shift+M: Playback, Play checked parts.
-- Alt+P, M: Playback, Play checked parts.
-- F12: Playback, Silence or resume playback announcements.
-- Alt+P, Q: Playback, Silence or resume playback announcements.
+- Left Arrow in score: Previous written position
+- Right Arrow in score: Next written position
+- Up Arrow in score: Previous simultaneous note or item
+- Down Arrow in score: Next simultaneous note or item
+- Ctrl+Shift+Up: Previous beat
+- Ctrl+Shift+Down: Next beat
+- Ctrl+Page Up: Previous measure
+- Ctrl+Page Down: Next measure
+- Ctrl+Left in Notes and chords: Previous measure
+- Ctrl+Right in Notes and chords: Next measure
+- Alt+Shift+Page Up: Previous score position
+- Alt+Shift+Page Down: Next score position
+- Ctrl+Home: First note group
+- Ctrl+End: Last note group
+- Ctrl+G: Go to measure
+- Ctrl+M: Go to measure
+- Ctrl+F1: Focus staff 1
+- Ctrl+F2: Focus staff 2
+- Ctrl+Alt+Page Up: Previous written note or rest on selected staff
+- Ctrl+Alt+Page Down: Next written note or rest on selected staff
 
-### Practice commands in the Reader
+#### Inspect notes and markings
 
-- Ctrl+Shift+9: Practice, Loop a measure range.
-- Alt+R, L: Practice, Loop a measure range.
-- Ctrl+Shift+L: Practice, Loop current measure.
-- Alt+R, O: Practice, Loop current measure.
-- Ctrl+Shift+1: Practice, Set loop start at selected beat.
-- Alt+R, E: Practice, Set loop start at selected beat.
-- Ctrl+Shift+2: Practice, Set loop end and enable repeat.
-- Alt+R, T: Practice, Set loop end and enable repeat.
-- Ctrl+Shift+0: Practice, Clear loop.
-- Alt+R, C: Practice, Clear loop.
-- Ctrl+Shift+8: Practice, Stop automatic playback speed increases.
-- Alt+R, P: Practice, Stop automatic playback speed increases.
-- Ctrl+B: Practice, Bookmark this position.
-- Alt+R, B: Practice, Bookmark this position.
-- Ctrl+Shift+J: Practice, Go to most recent bookmark.
-- Alt+R, G: Practice, Go to most recent bookmark.
-- Alt+Shift+K: Practice, Choose a saved bookmark.
-- Alt+R, H: Practice, Choose a saved bookmark.
-- Ctrl+Shift+Y: Practice, Write or edit a practice reminder.
-- Alt+R, W: Practice, Write or edit a practice reminder.
-- Alt+Shift+I: Practice, Review import summary and uncertainties.
-- Alt+R, Y: Practice, Review import summary and uncertainties.
-- Alt+Shift+1: Practice, Jump to numbered bookmark, Go to bookmark 1.
-- Alt+R, Q, G: Practice, Jump to numbered bookmark, Go to bookmark 1.
-- Alt+Shift+2: Practice, Jump to numbered bookmark, Go to bookmark 2.
-- Alt+R, Q, O: Practice, Jump to numbered bookmark, Go to bookmark 2.
-- Alt+Shift+3: Practice, Jump to numbered bookmark, Go to bookmark 3.
-- Alt+R, Q, T: Practice, Jump to numbered bookmark, Go to bookmark 3.
-- Alt+Shift+4: Practice, Jump to numbered bookmark, Go to bookmark 4.
-- Alt+R, Q, B: Practice, Jump to numbered bookmark, Go to bookmark 4.
-- Alt+Shift+5: Practice, Jump to numbered bookmark, Go to bookmark 5.
-- Alt+R, Q, K: Practice, Jump to numbered bookmark, Go to bookmark 5.
-- Alt+Shift+6: Practice, Jump to numbered bookmark, Go to bookmark 6.
-- Alt+R, Q, M: Practice, Jump to numbered bookmark, Go to bookmark 6.
-- Alt+Shift+7: Practice, Jump to numbered bookmark, Go to bookmark 7.
-- Alt+R, Q, A: Practice, Jump to numbered bookmark, Go to bookmark 7.
-- Alt+Shift+8: Practice, Jump to numbered bookmark, Go to bookmark 8.
-- Alt+R, Q, R: Practice, Jump to numbered bookmark, Go to bookmark 8.
-- Alt+Shift+9: Practice, Jump to numbered bookmark, Go to bookmark 9.
-- Alt+R, Q, 9: Practice, Jump to numbered bookmark, Go to bookmark 9.
-- Alt+Shift+0: Practice, Jump to numbered bookmark, Go to bookmark 10.
-- Alt+R, Q, 1: Practice, Jump to numbered bookmark, Go to bookmark 10.
-- Ctrl+Alt+1: Practice, Jump to numbered practice note, Go to practice note 1.
-- Alt+R, Z, G: Practice, Jump to numbered practice note, Go to practice note 1.
-- Ctrl+Alt+2: Practice, Jump to numbered practice note, Go to practice note 2.
-- Alt+R, Z, O: Practice, Jump to numbered practice note, Go to practice note 2.
-- Ctrl+Alt+3: Practice, Jump to numbered practice note, Go to practice note 3.
-- Alt+R, Z, T: Practice, Jump to numbered practice note, Go to practice note 3.
-- Ctrl+Alt+4: Practice, Jump to numbered practice note, Go to practice note 4.
-- Alt+R, Z, P: Practice, Jump to numbered practice note, Go to practice note 4.
-- Ctrl+Alt+5: Practice, Jump to numbered practice note, Go to practice note 5.
-- Alt+R, Z, R: Practice, Jump to numbered practice note, Go to practice note 5.
-- Ctrl+Alt+6: Practice, Jump to numbered practice note, Go to practice note 6.
-- Alt+R, Z, A: Practice, Jump to numbered practice note, Go to practice note 6.
-- Ctrl+Alt+7: Practice, Jump to numbered practice note, Go to practice note 7.
-- Alt+R, Z, C: Practice, Jump to numbered practice note, Go to practice note 7.
-- Ctrl+Alt+8: Practice, Jump to numbered practice note, Go to practice note 8.
-- Alt+R, Z, I: Practice, Jump to numbered practice note, Go to practice note 8.
-- Ctrl+Alt+9: Practice, Jump to numbered practice note, Go to practice note 9.
-- Alt+R, Z, E: Practice, Jump to numbered practice note, Go to practice note 9.
-- Ctrl+Alt+0: Practice, Jump to numbered practice note, Go to practice note 10.
-- Alt+R, Z, N: Practice, Jump to numbered practice note, Go to practice note 10.
+- Alt+Left: Previous chord change
+- Alt+Right: Next chord change
+- Ctrl+Alt+Y: Read measure chords and lyrics
+- Alt+Shift+P: Report current position
+- Alt+Shift+M: Read strings used in this measure
+- Alt+Shift+S: Read strings played at this beat
+- Alt+Shift+Up: Previous string at this beat
+- Alt+Shift+Down: Next string at this beat
+- Alt+Shift+Home: First string at this beat
+- Alt+Shift+End: Last string at this beat
+- Alt+Shift+L: Read lyrics at this beat
+- Alt+Shift+R: Read current measure summary
+- Alt+Shift+C: Read current chord or suggestions
+- Ctrl+F11: Report practice tempo
+- Ctrl+Shift+W: Read written picking and strumming
+- Alt+Shift+E: Explain this beat
+- Ctrl+Shift+G by default: Find a musical marking
+- Ctrl+Shift+D: Next dynamic
+- Ctrl+Alt+D: Previous dynamic
+- Tab from Notes and chords: Open Beat attributes
 
-### ChatGPT, Claude and Gemini commands in the Reader
+#### Beat attributes in pitch-only mode
 
-- Ctrl+Shift+C: ChatGPT, Claude and Gemini, Open or hide written AI questions.
-- Alt+C, O: ChatGPT, Claude and Gemini, Open or hide written AI questions.
-- Ctrl+Alt+J: ChatGPT, Claude and Gemini, Choose answer service.
-- Alt+C, J: ChatGPT, Claude and Gemini, Choose answer service.
-- F5: ChatGPT, Claude and Gemini, Focus written question.
-- Alt+C, F: ChatGPT, Claude and Gemini, Focus written question.
-- F6: ChatGPT, Claude and Gemini, Read full written answer.
-- Alt+C, E: ChatGPT, Claude and Gemini, Read full written answer.
-- Ctrl+Alt+C: ChatGPT, Claude and Gemini, Answer service status.
-- Alt+C, N: ChatGPT, Claude and Gemini, Answer service status.
-- F7: ChatGPT, Claude and Gemini, Replay written answer.
-- Alt+C, Y: ChatGPT, Claude and Gemini, Replay written answer.
+- Ctrl+1 in Beat attributes: Read attribute line 1
+- Ctrl+2 in Beat attributes: Read attribute line 2
+- Ctrl+3 in Beat attributes: Read attribute line 3
+- Ctrl+4 in Beat attributes: Read attribute line 4
+- Ctrl+5 in Beat attributes: Read attribute line 5
+- Ctrl+6 in Beat attributes: Read attribute line 6
+- Ctrl+7 in Beat attributes: Read attribute line 7
+- Ctrl+8 in Beat attributes: Read attribute line 8
+- Ctrl+9 in Beat attributes: Read attribute line 9
 
-### AI teacher commands in the Reader
+#### Move between sections
 
-- F8: AI teacher, Start continuous AI teacher.
-- Alt+A, S: AI teacher, Start continuous AI teacher.
-- F9: AI teacher, Stop AI teacher and microphone.
-- Alt+A, T: AI teacher, Stop AI teacher and microphone.
-- Ctrl+Alt+I: AI teacher, Read AI teacher status.
-- Alt+A, B: AI teacher, Read AI teacher status.
-- Ctrl+Alt+T: AI teacher, Test AI teacher voice.
-- Alt+A, F: AI teacher, Test AI teacher voice.
+- Alt+Shift+Left: Previous section
+- Alt+Shift+Right: Next section
 
-### Voice control commands in the Reader
+#### Reading options
 
-- Ctrl+Alt+L: Voice control, Voice control on/off.
-- Alt+V, G: Voice control, Voice control on/off.
+- Alt+Shift+N: Toggle pitch-only reading
+- F3: Skip Beat attributes now
+- Alt+Shift+Q: Toggle concise explanations
+- Alt+Shift+F: Toggle compact string-fret pairs
 
-### Settings commands in the Reader
+### Playback and sound
 
-- Alt+S, L: Settings, Interface language. Choose English or Italiano (anteprima), save, and restart.
-- Alt+S, R, M: Settings, Reading, Note names. Choose Do, Re, Mi or C, D, E, save, and restart.
+- Ctrl+P in Reader: Play or pause
+- Ctrl+Shift+P: Stop playback
+- Ctrl+Shift+M: Play checked parts
+- Ctrl+Shift+Page Down: Decrease playback speed 10%
+- Ctrl+Shift+Page Up: Increase playback speed 10%
+- Ctrl+Alt+Shift+5: Restore normal speed (100%)
+- Ctrl+Shift+F8: Report current playback speed
+- F12: Toggle playback announcements
+- Escape during Reader playback: Stop playback
 
-- Ctrl+Alt+F7: Settings, Playback and practice, MIDI foot pedal control.
-- Alt+S, P, I: Settings, Playback and practice, MIDI foot pedal control.
-- Alt+Shift+N: Settings, Reading, Pitch-only reading.
-- Alt+S, R, P: Settings, Reading, Pitch-only reading.
-- Alt+Shift+Q: Settings, Reading, Concise explanations.
-- Alt+S, R, C: Settings, Reading, Concise explanations.
-- Alt+Shift+F: Settings, Reading, Compact string-fret pairs.
-- Alt+S, R, O: Settings, Reading, Compact string-fret pairs.
-- F3: Settings, Reading, Skip Beat attributes now.
-- Alt+S, R, B: Settings, Reading, Skip Beat attributes now.
-- Alt+S, R, N: Settings, Reading, Nashville numbers.
-- Ctrl+Alt+S: Settings, ChatGPT, Claude and Gemini, Speak written answers on/off.
-- Alt+S, C, P: Settings, ChatGPT, Claude and Gemini, Speak written answers on/off.
-- Ctrl+Alt+H: Settings, ChatGPT, Claude and Gemini, Restart written question dictation after replies.
-- Alt+S, C, O: Settings, ChatGPT, Claude and Gemini, Restart written question dictation after replies.
-- Ctrl+Alt+M: Settings, ChatGPT, Claude and Gemini, Choose written answer model.
-- Alt+S, C, H: Settings, ChatGPT, Claude and Gemini, Choose written answer model.
-- F4: Settings, ChatGPT, Claude and Gemini, Connect ChatGPT for questions and repair.
-- Alt+S, C, N: Settings, ChatGPT, Claude and Gemini, Connect ChatGPT for questions and repair.
-- Ctrl+Alt+O: Settings, AI teacher, AI teacher voice and key setup.
-- Alt+S, A, A: Settings, AI teacher, AI teacher voice and key setup.
-- Ctrl+Alt+F: Settings, AI teacher, Add reference file.
-- Alt+S, A, D: Settings, AI teacher, Add reference file.
-- Ctrl+5: Settings, Saved readings, Saved reading path.
-- Alt+S, S, P: Settings, Saved readings, Saved reading path.
+#### MIDI foot pedal
 
-### Help commands in the Reader
+- Ctrl+Alt+F7: Open MIDI foot pedal control
+- Alt+L in MIDI foot pedal control: Learn selected action
+- Alt+C in MIDI foot pedal control: Clear selected assignment
+- Alt+E in MIDI foot pedal control: Toggle pedal control
+- Alt+S in MIDI foot pedal control: Save assignments
 
-- Ctrl+Shift+H: Help, Guided tutorials.
-- Alt+H, G: Help, Guided tutorials.
-- Ctrl+Shift+U: Help, User guide.
-- Alt+H, U: Help, User guide.
-- F1: Explain the control with focus.
-- Alt+H, K: Help, Keyboard commands.
-- Ctrl+Alt+P: Help, Find a command.
-- Alt+H, F: Help, Find a command.
-- Ctrl+Shift+B: Help, Report a bug / email the developer.
-- Alt+H, B: Help, Report a bug / email the developer.
-- Ctrl+Shift+X: Help, Voice control phrases.
-- Alt+H, X: Help, Voice control phrases.
+### Practice and bookmarks
 
-### Reading positions
+#### Loop playback
 
-- Left Arrow: previous new note on the selected staff in a multi-staff score; otherwise the previous score time position in Notes and chords.
-- Right Arrow: next new note on the selected staff in a multi-staff score; otherwise the next score time position in Notes and chords.
-- Up Arrow: move to the previous item at the current beat, including simultaneous notes or strings.
-- Down Arrow: move to the next item at the current beat, including simultaneous notes or strings.
-- Ctrl+Home: first note group in the score.
-- Ctrl+End: last note group in the score.
-- Ctrl+F11: report Practice tempo at this position. The same command is on Navigate, Read position and musical details, Practice tempo.
-- Alt+N, then G, then M: The same command is on Navigate, Read position and musical details, Practice tempo.
-- Ctrl+M in the music list: open Go to measure.
-- Ctrl+G in the music list: open Go to measure.
+- Ctrl+Shift+9: Open loop and speed settings for a measure range
+- Ctrl+Shift+L: Open loop and speed settings for current measure
+- Ctrl+Shift+1: Set loop start at selected beat
+- Ctrl+Shift+2: Set loop end and enable repeat
+- Ctrl+Shift+0: Clear loop
+- Ctrl+Shift+8: Stop automatic speed increases
 
-Type the number in Measure number.
+#### Bookmarks
 
-- Enter: go to that measure.
-- Go: activate the named button for that measure.
-- Tab from Notes and chords: read Beat attributes.
-- Alt+Shift+Home: first supplied string at this position.
-- Alt+Shift+End: last supplied string at this position.
-- Alt+Shift+Up: previous supplied string.
-- Alt+Shift+Down: next supplied string.
-- Alt+Shift+S: report the strings and frets here.
-- Alt+Shift+E: report the current explanation without moving.
-- Ctrl+C in the music list: copy the current explanation.
-- Ctrl+Shift+E: copy the current explanation.
-- Ctrl+A in an explanation: select the entire explanation.
-- Ctrl+C: copy the selected explanation.
-- Alt+Shift+P: report the current position.
-- F11: report the current position.
+- Ctrl+B: Bookmark current position
+- Ctrl+Shift+J: Go to most recent bookmark
+- Alt+Shift+K: Choose a saved bookmark
+- Alt+Shift+1: Go to bookmark 1
+- Alt+Shift+2: Go to bookmark 2
+- Alt+Shift+3: Go to bookmark 3
+- Alt+Shift+4: Go to bookmark 4
+- Alt+Shift+5: Go to bookmark 5
+- Alt+Shift+6: Go to bookmark 6
+- Alt+Shift+7: Go to bookmark 7
+- Alt+Shift+8: Go to bookmark 8
+- Alt+Shift+9: Go to bookmark 9
+- Alt+Shift+0: Go to bookmark 10
 
-#### Optional Braille music panel keyboard commands
+#### Practice notes
 
-These keys work when the optional panel has focus. A connected display uses its screen reader for panning and can send ordinary Reader keys through keyboard emulation.
+- Ctrl+Shift+Y: Write or edit practice reminder
+- Ctrl+Alt+1: Go to practice note 1
+- Ctrl+Alt+2: Go to practice note 2
+- Ctrl+Alt+3: Go to practice note 3
+- Ctrl+Alt+4: Go to practice note 4
+- Ctrl+Alt+5: Go to practice note 5
+- Ctrl+Alt+6: Go to practice note 6
+- Ctrl+Alt+7: Go to practice note 7
+- Ctrl+Alt+8: Go to practice note 8
+- Ctrl+Alt+9: Go to practice note 9
+- Ctrl+Alt+0: Go to practice note 10
 
-- Ctrl+Up in the optional panel: previous musical position.
-- Ctrl+Down in the optional panel: next musical position.
-- Ctrl+Left in the panel: previous measure.
-- Ctrl+Right in the panel: next measure.
-- Ctrl+Page Up in the panel: previous measure.
-- Ctrl+Page Down in the panel: next measure.
+#### Checked practice exercises
 
-### Opening music and finding saved files
+- Alt+O in Checked practice exercises: Open selected step task
+- Alt+K in Checked practice exercises: Check step and continue
+- Alt+E in Checked practice exercises: Read entire practice lesson
 
-To open the All files dialog in the Reader, use a File menu key:
+### Composer
 
-- Ctrl+O: Open File > Open.
-- Alt+F, then O: Open File > Open.
+#### Create and save
 
-You can also say “open file” while voice control is listening.
+- Ctrl+Shift+N: New score
+- Ctrl+S in Composer: Save editable project
+- Ctrl+Shift+S in Composer: Save as
+- Ctrl+Shift+T: Set time and key signature
 
-- Alt+F, then A: Open it in the usual location.
-- Alt+F, then 9, then A: Open it in the usual location.
-- Alt+F, then M: Start it in the repaired music folder.
-- Alt+F, then 9, then M: Start it in the repaired music folder.
-- Ctrl+V in the Reader: import a copied supported tab address or source.
-- Alt+D in a search result: download and open a supported result.
-- Alt+Shift+O: open the saved Text reading linked to the current score and part, when one exists.
-- Ctrl+R in the Reader: ask about or correct the current reading.
-The older Alt+F, then G route still opens the My readings library for existing users, although the File menu no longer lists it. Ctrl+O is the current File menu route for opening a saved .txt reading.
+#### Enter notes and descriptions
 
-- Alt+E in My readings: resume the selected reading.
-- Enter in My readings: resume the selected reading.
-- Alt+O in My readings: open the selected reading at its beginning.
-- Alt+1 in My readings: open the linked original.
-- Alt+L in My readings: open the library folder.
-- Alt+S in My readings: show the selected Text reading in File Explorer.
-- Alt+Y in My readings: copy the path to the selected Text reading.
-- Alt+W in My readings: show the linked original score in File Explorer.
-- Alt+T in My readings: copy the original score’s recorded path.
+- Ctrl+E in Composer: Open Enter notes
+- Ctrl+E in Enter notes: Focus note or chord entry
+- Ctrl+Alt+U in Enter notes: Focus written Duration
+- Enter in Enter notes: Add selected note or chord
+- Ctrl+Alt+A in Enter notes: Add selected pitch to chord
+- Ctrl+M in Enter notes: Focus Measure
+- Ctrl+Alt+B in Enter notes: Focus Beat
+- Ctrl+Alt+D in Enter notes: Focus Dynamic
+- Ctrl+Alt+W in Enter notes: Focus Written direction or note
+- Ctrl+Alt+Z in Enter notes: Remove last entered note or chord
+- Ctrl+Z at note selector: Remove last entered note or chord
+- F11 in Enter notes: Report selected note and next position
+- Ctrl+D in Composer: Focus Describe music to add or change
+- Ctrl+Enter in Composer: Preview described music
+- Ctrl+Shift+Enter in Composer: Apply reviewed change
+- Alt+I in Composer: Interpret description with ChatGPT
 
-### Writing or editing a composition
+#### Review and edit applied music
 
-- Ctrl+O: open any supported file.
-- Tab: move to Open... if using the named control.
-- Space: activate the focused Open... control for the same dialog.
-- Ctrl+Shift+N: start a new score in the Reader or Composer.
-- Alt+F, then S in Composer: Save the editable project; Ctrl+S does the same.
-- Alt+F, then X in Composer: Open Save as type for Editable SpeakTab project, MusicXML score, Guitar Pro score or MIDI playback.
-- Alt+W in the Reader score: Return to the open Composer project without resetting it.
-- Ctrl+Tab: next Composer page.
-- Ctrl+Shift+Tab: previous Composer page.
-- Ctrl+K: find a Composer command.
-- Ctrl+Shift+H: Open the same Guided tutorials window from Composer.
-- Ctrl+E: Open Enter notes. Piano starts at Pitch letter; Tab once reaches Pitch octave and Ctrl+Alt+U chooses written Duration. Enter adds the selected note and announces the next place. Ctrl+E inside Enter notes focuses Piano note or chord for optional typing. Review before adding to score enables optional Preview change for a waiting group.
-- F11 in Composer or Enter notes: Read the current page or the next note's measure, beat, staff, pitch, written value, action and Advance state.
-- Ctrl+M in Enter notes: Focus Measure; Ctrl+Alt+B focuses Beat. Enter from either field returns to the note selector.
-- Ctrl+Enter in Enter music: preview a typed description.
-- Ctrl+Shift+Enter in Review changes: apply a proposed edit or an optionally reviewed note group.
-- Press Ctrl+Alt+Enter in Enter notes: Open normal Reader navigation; Ctrl+2 focuses music and Ctrl+P plays.
-- Ctrl+Alt+R: read applied notes as text.
-- Ctrl+L: open lyrics for the selected note.
-- Ctrl+P: play the composition.
-- Escape: stop the composition.
-- Ctrl+S: save the project including unfinished entry.
-- Ctrl+Z outside a text field: undo an applied change.
-- Ctrl+Y outside a text field: redo an applied change.
-- Ctrl+2: return to the Reader.
-- Alt+Tab: switch between open work windows.
-- Alt+F4 in the separate Reader window: Close it and return to Composer.
+- Ctrl+Alt+G in Composer: Focus Applied score reading on Score
+- Ctrl+Alt+G in Enter notes: Focus applied notes without closing entry
+- Left Arrow in Applied score reading: Previous written position
+- Right Arrow in Applied score reading: Next written position
+- Up Arrow in Applied score reading: Previous simultaneous note or staff
+- Down Arrow in Applied score reading: Next simultaneous note or staff
+- Ctrl+Page Up in Applied score reading: Previous measure
+- Ctrl+Page Down in Applied score reading: Next measure
+- Ctrl+Alt+Enter: Open applied music in Reader
+- Ctrl+Alt+R: Read applied music as text
+- Ctrl+P in Composer: Play applied score
+- Ctrl+2 in Composer: Return to Reader
+- Enter on Score: Edit selected event
+- Ctrl+Alt+E on Score: Edit selected event
+- Delete on Score: Delete selected event
+- Ctrl+L on Score: Edit lyrics at selected note
+- Ctrl+G on Score: Go to measure
+- Ctrl+M on Score: Go to measure
+- Ctrl+Z in Composer outside text: Undo score change
+- Ctrl+Y in Composer outside text: Redo score change
+- Ctrl+Alt+E in Reader: Edit as composition
 
-### Asking a question and controlling speech
+#### Composer pages and tools
 
-- F4 in Composer: connect or load available ChatGPT models.
-- F5 in Composer: focus Your reply to ChatGPT only when an optional Composer ChatGPT question is pending; otherwise return to the music description.
-- F6 in Composer: read the latest question or reply after choosing Interpret with ChatGPT; with none, SpeakTab reports no reply.
-- Ctrl+Alt+M in Composer: choose the interpretation model.
-- Ctrl+Shift+K: open teacher setup at the access key.
-- Ctrl+Alt+V: open teacher setup at the voice.
-- Ctrl+Alt+K: open teacher setup at Save, or save in the open setup window.
-- Ctrl+Alt+Up: increase the teacher’s speech rate.
-- Ctrl+Alt+Down: decrease the teacher’s speech rate.
-- Ctrl+Alt+T: test the live teacher voice.
-- Alt+K: open keyboard help.
+- Ctrl+Tab: Next Composer page
+- Ctrl+Shift+Tab: Previous Composer page
+- F11 in Composer: Report current page
+- Ctrl+K: Open Composer commands
+- F10 in Composer: Return to main menu
 
-### Working with a PDF or image
+### PDF and score repair
 
-- Alt+A in PDF reading choices: Open AI repair inside SpeakTab. Review the request in the repair window before sending it.
-- Alt+C in the PDF choices: open the ChatGPT menu.
-- Alt+W in the PDF choices: open ChatGPT website or Work prompts.
-- Alt+T in PDF reading choices: Open Read available PDF text (limited). Check extracted words or chords against the PDF.
-- Alt+L in the PDF choices: close the PDF choices.
-- F5 in the repair window: send the file for the selected repair.
-- F6 in the repair window: read partial repair details.
-- F8 in the repair window: describe a concern about the draft.
-- Ctrl+Enter in the repair conversation: send a discussion message.
-- Ctrl+Shift+Enter in the repair conversation: request a corrected score.
-- Alt+T in the repair window: select the recovered score format.
-- Alt+Z in the repair window: save the recovered score.
-- Alt+G in the repair window: repair flagged passages.
-- Alt+U in the repair window: use the latest reading.
+- Ctrl+Shift+R: Prepare repair on ChatGPT website
+- Alt+T in repair: Choose repaired score format
+- F5 in repair: Send file for repair
+- F6 in repair: Read repair status and details
+- F7 in repair: Focus repair conversation
+- F8 in repair: Focus message to ChatGPT repair
+- Alt+G in repair: Repair flagged passages
+- Alt+U in repair: Use latest revised reading
+- Alt+O in repair: Open saved reading
+- Alt+Z in repair: Save recovered score in selected format
+- Ctrl+Enter in repair: Send discussion message
+- Ctrl+Shift+Enter in repair: Repair score using conversation
+- Ctrl+2 in repair: Return to main score
+
+### AI questions and teacher
+
+#### Written questions in Reader
+
+- Ctrl+Shift+C: Show or hide written AI questions
+- Ctrl+Alt+J: Choose answer service
+- F4 in Reader: Connect ChatGPT
+- Ctrl+Alt+M: Choose written answer model
+- Ctrl+Alt+C: Report answer service status
+- F5 in Reader: Focus written question
+- F6 in Reader: Read full written answer
+- F7 in Reader: Replay written answer
+- Enter in written question: Send question
+- Escape in written questions: Close questions and return to score
+- Ctrl+Alt+S: Toggle spoken written answers
+- Ctrl+Alt+H: Restart question dictation after replies
+
+#### ChatGPT conversation in Composer
+
+- F4 in Composer: Connect ChatGPT or load models
+- F5 in Composer: Focus ChatGPT reply
+- F6 in Composer conversation: Read latest question or reply
+- Ctrl+Alt+M in Composer: Focus ChatGPT model list
+- Enter in ChatGPT reply: Send reply
+- Shift+Enter in ChatGPT reply: Insert line
+
+#### AI teacher
+
+- F8 in Reader: Start continuous AI teacher
+- F9 in Reader: Stop AI teacher and microphone
+- Ctrl+Alt+I: Read AI teacher status
+- Ctrl+Alt+T: Test AI teacher voice
+- Ctrl+Shift+K: Open AI teacher key and voice setup
+- Ctrl+Alt+O: Open AI teacher setup
+- Ctrl+Alt+V: Open AI teacher setup at Voice
+- Ctrl+Alt+K: Open AI teacher setup at Save; save when inside
+- Ctrl+Alt+F: Add lesson reference file
+- Ctrl+Alt+Up: Increase teacher speech speed
+- Ctrl+Alt+Down: Decrease teacher speech speed
+
+### Voice control
+
+- Ctrl+Alt+L: Toggle voice control
+- Ctrl+Shift+X: Open voice control phrases
+
+### Braille music
+
+- Alt+Shift+B: Open or focus Braille music panel
+- Ctrl+Up Arrow in Braille panel: Previous written position
+- Ctrl+Down Arrow in Braille panel: Next written position
+- Ctrl+Left Arrow in Braille panel: Previous measure
+- Ctrl+Right Arrow in Braille panel: Next measure
+- Ctrl+Page Up in Braille panel: Previous measure
+- Ctrl+Page Down in Braille panel: Next measure
+- Escape in Braille panel: Close panel and return to score
+- Ctrl+L in Braille course: Focus lesson list
+- Ctrl+Page Up in Braille course: Previous lesson
+- Ctrl+Page Down in Braille course: Next lesson
+- Alt+R in Braille exercises: Read selected practice lesson
+- Alt+S in Braille exercises: Start checked practice
+
+### Settings and Help
+
+- Ctrl+5: Focus saved reading path
+- F1: Explain focused control
+- Alt+H, then K: Open Keyboard commands
+- Alt+S, then K, then M: View or change optional shortcuts
+- Ctrl+Alt+P: Find a command
+- Ctrl+Shift+H: Open Guided tutorials
+- Ctrl+Shift+U: Open user guide
+- Ctrl+Shift+B: Report a bug or email developer
+- Alt+F4: Exit SpeakTab
+
+### Older File and My readings aliases
+
+These File routes still work for existing users, although they are not in the current File menu.
+
+- Alt+F, then A: Open file in the usual folder.
+- Alt+F, then 9, then A: Open file in the usual folder.
+- Alt+F, then M: Open the file picker starting in Repaired Music.
+- Alt+F, then 9, then M: Open the file picker starting in Repaired Music.
+- Alt+F, then G: Open the My readings library.
+
+In My readings:
+
+- Alt+E: Resume the selected reading.
+- Enter: Resume the selected reading.
+- Alt+O: Open the selected reading at its beginning.
+- Alt+1: Open the linked original.
+- Alt+L: Open the library folder.
+- Alt+S: Show the selected Text reading in File Explorer.
+- Alt+Y: Copy the path to the selected Text reading.
+- Alt+W: Show the linked original score in File Explorer.
+- Alt+T: Copy the original score's recorded path.
+
+- Alt+K in the Reader: Older direct alias for Help > Keyboard commands. The current menu route is Alt+H, then K.
+
+### PDF reading choices
+
+- Alt+T: Read available PDF text (limited).
+- Alt+A: Open in-app AI repair.
+- Alt+W: Prepare ChatGPT website or Work prompts.
+- Alt+C: Open the ChatGPT menu.
+- Alt+L: Close PDF reading choices.
 
 ### Spoken commands in the Reader
 
@@ -2345,7 +2304,7 @@ While the live teacher has the microphone, end the teacher session before using 
 - Ctrl+O: Open the same dialog by keyboard.
 - Escape: Return to the Reader without opening a file.
 - “save reading”: Save the current reading as Text and report the result.
-- Ctrl+S: Open the format chooser for Markdown or another format.
+- Ctrl+S: Open Save file, with Text as the first format.
 
 #### Reading and navigation
 
@@ -3492,7 +3451,7 @@ Clear Use a tuplet before returning to ordinary notes. Turning it on alone creat
 ##### Step 8 of 9: Use decimal lengths and alternative duration words
 
 What to do
-Describe music to add or change is the Composer text box for typed musical instructions. Press Escape to close Enter notes while keeping unfinished work. Press the Ctrl key and the letter D together, then let go. In Composer, this moves the cursor to the Describe music to add or change text box. It does not add a note or change its length. Type “C4 for 1.5 beats” in an empty 4/4 measure and press Ctrl+Enter to preview. You can try “C4 dotted quarter note” in a separate preview. Apply only after checking the review with Ctrl+Shift+Enter.
+Describe music to add or change is the Composer text box for typed musical instructions. Press Escape to close Enter notes while keeping unfinished work. Ctrl+D focuses Describe music to add or change in Composer. It does not add a note or change its length. Type “C4 for 1.5 beats” in an empty 4/4 measure and press Ctrl+Enter to preview. You can try “C4 dotted quarter note” in a separate preview. Apply only after checking the review with Ctrl+Shift+Enter.
 
 What to expect
 Both spellings give one and a half beats. “beat 2.5” places an onset halfway through beat 2. “for 2.5 beats” gives a length. Appendix E lists the durations, abbreviations, British terms and quick entry.
@@ -4102,12 +4061,12 @@ Choose the piano part. If the Piano staff menu is hidden:
 Alt+S, then R, then S: Enable Show staff and voice labels under Settings > Reading, then apply.
 Ctrl+F1: Choose the upper piano staff.
 Ctrl+F2: Choose the lower piano staff.
-Ctrl+Alt+Page Down: Move to the next beat on the selected staff.
-Ctrl+Alt+Page Up: Move to the previous beat on the selected staff.
+Ctrl+Alt+Page Down: Move to the next written note or rest on the selected staff.
+Ctrl+Alt+Page Up: Move to the previous written note or rest on the selected staff.
 Alt+N, then D, then A: Read the selected staff in this measure.
 
 What to expect
-The beat commands find the next supplied note attack or written rest on that staff, skipping events found only on the other staff. At the beginning or end, your place stays put.
+These selected-staff commands find the next supplied note attack or written rest on that staff, skipping events found only on the other staff. At the beginning or end, your place stays put.
 
 If something is wrong
 Alt+N, then D, then C: Choose from other staff labels supplied by the score.

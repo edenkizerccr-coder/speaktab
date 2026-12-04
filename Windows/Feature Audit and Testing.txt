@@ -1,5 +1,5 @@
-SpeakTab for Windows 1.0.92 software checks
+SpeakTab for Windows 1.0.93 software checks
 
-The 1.0.92 application compiled from the release source and passed the release gate and all 56 standard software checks on a private Windows desktop. Focused checks also passed for the current manual, all keyboard topics, Help menu order, welcome guide, user guide, Settings routes, command search, focused help and guided tutorials. The documentation check compared the keyboard reference with all 182 current Reader menu commands and retained menu aliases.
+The 1.0.93 application compiled from the release source and passed the release gate and all 59 standard software checks on a private Windows desktop. Focused checks also passed for the current manual, all keyboard topics, Help menu order, welcome guide, user guide, Settings routes, command search, focused help and guided tutorials. The documentation check compared the keyboard reference with all current Reader menu commands and retained menu aliases.
 
 These are software checks. Hands-on JAWS, Braille display, speaker, microphone and physical MIDI pedal checks remain separate. Use the JAWS 2026 Hands-on Check plan with the new executable and report exact steps, focus and speech if a command behaves differently on your setup.

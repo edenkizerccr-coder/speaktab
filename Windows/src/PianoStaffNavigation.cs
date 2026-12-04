@@ -403,9 +403,9 @@ namespace AccessibleGuitarTabReader
             menu.DropDownItems.Add(focusStaff1Menu);
             menu.DropDownItems.Add(focusStaff2Menu);
             menu.DropDownItems.Add(chooseStaffMenu);
-            menu.DropDownItems.Add(NewMenuItem("N&ext beat on selected staff",Keys.None,delegate{
+            menu.DropDownItems.Add(NewMenuItem("N&ext written note or rest on selected staff",Keys.None,delegate{
                 AnnounceReaderStatus(MovePianoStaffBeat(1));}));
-            menu.DropDownItems.Add(NewMenuItem("P&revious beat on selected staff",Keys.None,delegate{
+            menu.DropDownItems.Add(NewMenuItem("P&revious written note or rest on selected staff",Keys.None,delegate{
                 AnnounceReaderStatus(MovePianoStaffBeat(-1));}));
             foreach(var pair in new[]{new[]{"Next staff","next staff"},new[]{"Previous staff","previous staff"},new[]{"Next note on selected staff","next note on staff"},new[]{"Previous note on selected staff","previous note on staff"},new[]{"Read selected staff in this measure","read staff"},new[]{"Current selected staff","which staff"}}){string phrase=pair[1];menu.DropDownItems.Add(NewMenuItem(pair[0],Keys.None,delegate{AnnounceReaderStatus(HandlePianoStaffCommand(phrase));}));}
             navigate.DropDownItems.Add(menu);

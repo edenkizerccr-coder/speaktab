@@ -133,16 +133,16 @@ namespace AccessibleGuitarTabReader
             commands['L'].Text = "Manage reference fi&le...";
             commands['L'].AccessibleName = "Manage reference file";
             commands['L'].AccessibleDescription = KeepRoute(commands['L'], "Add or remove one separate tab, score, chord or lyric reference file for written ChatGPT and the AI teacher.");
-            // The visible E access key belongs exclusively to Edit as
-            // composition; the former numeric 5 access key is retired.
-            commands['5'].Text = "&Edit as composition...";
-            commands['5'].Name = "FileEditComposition";
-            commands['5'].AccessibleDescription =
+            // E belongs exclusively to Edit as composition. Build it with
+            // that letter before the File menu is reorganized.
+            commands['E'].Text = "&Edit as composition...";
+            commands['E'].Name = "FileEditComposition";
+            commands['E'].AccessibleDescription =
                 "Menu keys Alt F, then E. Open an editable copy of the current MusicXML score after an import review. Ctrl+Alt+E opens the same action.";
-            editCompositionMenu = commands['5'];
+            editCompositionMenu = commands['E'];
             layout.Items.AddRange(new ToolStripItem[] {
                 commands['O'], commands['S'], export, new ToolStripSeparator(),
-                commands['J'], commands['5'], commands['D'],
+                commands['J'], commands['E'], commands['D'],
                 findMusic, otherMusic,
                 repairGroup,
                 clipboardGroup,

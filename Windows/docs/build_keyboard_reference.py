@@ -184,7 +184,7 @@ def build_rtf(lines: list[str], bookmarks: dict[str, str]) -> None:
         if is_shortcut_entry(line):
             key, action = line.split(": ", 1)
             rtf.append(r"\pard\s4\f0\fs21\li245\fi-245\sa28\b " +
-                       rtf_escape(key + ":") + r"\b0 " + rtf_escape(action) + r"\par" + "\n")
+                       rtf_escape(key + ":") + r"\b0  " + rtf_escape(action) + r"\par" + "\n")
         else:
             rtf.append(r"\pard\s0\f0\fs21\sa68 " + rtf_escape(line) + r"\par" + "\n")
     rtf.append("}")

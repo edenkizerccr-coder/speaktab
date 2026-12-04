@@ -560,6 +560,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
                 save.Text="&Save project...";
                 save.AccessibleName="Save project, shortcut Ctrl+S";
                 save.AccessibleDescription="Menu keys Alt F, then S. Save the editable composition and unfinished entry. Ctrl+S opens the same command.";
+                save.ShortcutKeyDisplayString="Ctrl+S";
                 var saveAs=new ToolStripMenuItem("Save as... (&X)"){
                     Name="ComposerSaveAs", ShortcutKeyDisplayString="Ctrl+Shift+S",
                     AccessibleName="Save as, shortcut Ctrl+Shift+S",
@@ -627,7 +628,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         string name=source.Text.Replace("&","");
         Keys key=source.ShortcutKeys;
         return key==(Keys.Control|Keys.O)&&name.StartsWith("Open file",StringComparison.Ordinal)
-            || key==(Keys.Control|Keys.S)&&name.StartsWith("Save reading",StringComparison.Ordinal)
+            || key==(Keys.Control|Keys.S)&&(name.StartsWith("Save reading",StringComparison.Ordinal)||name.StartsWith("Save file",StringComparison.Ordinal))
             || key==(Keys.Control|Keys.Shift|Keys.N)&&name.StartsWith("New score",StringComparison.Ordinal)
             || key==(Keys.Control|Keys.P)&&name.StartsWith("Play or pause",StringComparison.Ordinal)
             || key==(Keys.Control|Keys.Shift|Keys.H)&&name.StartsWith("Guided tutorials",StringComparison.Ordinal)

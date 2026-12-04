@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.92 keyboard shortcuts.
+SpeakTab for Windows 1.0.93 keyboard shortcuts.
 
 Contents
 - Open and import music
@@ -17,7 +17,7 @@ Contents
 ## Open and import music
 
 Ctrl+O: Open a file or saved reading
-Ctrl+Shift+O: Open All files
+Ctrl+Shift+O: Open file (older alias for Ctrl+O)
 Ctrl+Shift+F: Find notation
 F2: Find song tabs and chord charts
 Ctrl+D: Open practice demo
@@ -74,8 +74,8 @@ Ctrl+G: Go to measure
 Ctrl+M: Go to measure
 Ctrl+F1: Focus staff 1
 Ctrl+F2: Focus staff 2
-Ctrl+Alt+Page Up: Previous beat on selected staff
-Ctrl+Alt+Page Down: Next beat on selected staff
+Ctrl+Alt+Page Up: Previous written note or rest on selected staff
+Ctrl+Alt+Page Down: Next written note or rest on selected staff
 
 ### Inspect notes and markings
 
@@ -395,8 +395,8 @@ Alt+N, then D: Piano staff
 Alt+N, then D, then 1: Focus staff 1
 Alt+N, then D, then 2: Focus staff 2
 Alt+N, then D, then C: Choose staff
-Alt+N, then D, then E: Next beat on selected staff
-Alt+N, then D, then R: Previous beat on selected staff
+Alt+N, then D, then E: Next written note or rest on selected staff
+Alt+N, then D, then R: Previous written note or rest on selected staff
 Alt+N, then D, then A: Read selected staff in this measure
 Alt+N, then O: Previous chord change
 Alt+N, then Y: Measure chords and lyrics
@@ -587,15 +587,15 @@ Alt+F, then 3: Export MIDI in Reader
 Alt+F, then 4: Correct music in a copy
 Alt+F, then 6: Export Guitar Pro score as MusicXML
 Alt+F, then 8, then D: Open practice demo
-Alt+F, then 9, then A: Open All files
-Alt+F, then 9, then M: Open Repaired Music folder
-Alt+F, then A: Open All files
+Alt+F, then 9, then A: Open file (older alias)
+Alt+F, then 9, then M: Choose repaired music file (picker starts in Repaired Music)
+Alt+F, then A: Open file (older alias)
 Alt+F, then B: Read entered tab text
 Alt+F, then C: Match copied chords to score
 Alt+F, then G: Saved Text reading library
 Alt+F, then H: Show saved reading in folder
 Alt+F, then K: Review repair notes
-Alt+F, then M: Open Repaired Music folder
+Alt+F, then M: Choose repaired music file (picker starts in Repaired Music)
 Alt+F, then N: New text tab
 Alt+F, then P: Paste copied webpage tab
 Alt+F, then Q: Find notation

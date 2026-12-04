@@ -242,6 +242,13 @@ namespace AccessibleGuitarTabReader
                 e.Handled = true;
                 e.SuppressKeyPress = true;
             };
+            topics.MouseClick += delegate(object sender, MouseEventArgs e)
+            {
+                // A single click opens the selected topic for reading. Keyboard
+                // selection still leaves focus in the list so arrows browse topics.
+                if (topics.IndexFromPoint(e.Location) == topics.SelectedIndex &&
+                    topics.SelectedIndex >= 0) body.Focus();
+            };
             topics.DoubleClick += delegate { body.Focus(); };
             layout.Controls.Add(topics, 0, 0);
             layout.Controls.Add(body, 0, 1);

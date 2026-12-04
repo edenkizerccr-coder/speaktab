@@ -247,8 +247,8 @@ namespace AccessibleGuitarTabReader
             {"Next beat across all staves", Keys.Control | Keys.Shift | Keys.Down},
             {"Focus staff 1", Keys.Control | Keys.F1},
             {"Focus staff 2", Keys.Control | Keys.F2},
-            {"Previous beat on selected staff", Keys.Control | Keys.Alt | Keys.PageUp},
-            {"Next beat on selected staff", Keys.Control | Keys.Alt | Keys.PageDown},
+            {"Previous written note or rest on selected staff", Keys.Control | Keys.Alt | Keys.PageUp},
+            {"Next written note or rest on selected staff", Keys.Control | Keys.Alt | Keys.PageDown},
             {"Strings played at this beat", Keys.Alt | Keys.Shift | Keys.S},
             {"Strings used in this measure", Keys.Alt | Keys.Shift | Keys.M},
             {"Printed lyrics at this beat", Keys.Alt | Keys.Shift | Keys.L},
@@ -298,6 +298,16 @@ namespace AccessibleGuitarTabReader
         {
             CollectReaderShortcuts(menu.Items,"");
             var saved=ReaderShortcutStore.Load(ShortcutSettingsPath);
+            // Preserve user assignments saved under the former selected-staff labels.
+            foreach (var rename in new[] {
+                new { Old = "Navigate > Piano staff > Previous beat on selected staff", Current = "Navigate > Piano staff > Previous written note or rest on selected staff" },
+                new { Old = "Navigate > Piano staff > Next beat on selected staff", Current = "Navigate > Piano staff > Next written note or rest on selected staff" }
+            })
+            {
+                int key;
+                if (!saved.ContainsKey(rename.Current) && saved.TryGetValue(rename.Old, out key))
+                    saved[rename.Current] = key;
+            }
             // Keep keys users assigned to menu entries retired in 1.0.65.
             // The aliases are not in the visible menu or command palette, but
             // remain editable in Keyboard shortcuts when a saved key exists.

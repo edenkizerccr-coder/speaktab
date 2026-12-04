@@ -59,14 +59,14 @@ class PianoStaffNavigationProbe
     "Two-staff piano menu offers direct staff 1 and 2 focus without cycling entries");
   visible.Single(item=>item.Text.Replace("&","")=="Focus staff 2").PerformClick();
   Check(Position(r)==1,"Focus staff 2 reaches its first supplied event");
-  visible.Single(item=>item.Text.Replace("&","")=="Next beat on selected staff").PerformClick();
+  visible.Single(item=>item.Text.Replace("&","")=="Next written note or rest on selected staff").PerformClick();
   Check(Position(r)==2&&((TextBox)Get(r,"statusBox")).Text.Contains("written rest"),
-    "Next beat on selected staff includes a written rest");
-  visible.Single(item=>item.Text.Replace("&","")=="Next beat on selected staff").PerformClick();
-  Check(Position(r)==3,"Next staff beat continues to the later note");
-  visible.Single(item=>item.Text.Replace("&","")=="Previous beat on selected staff").PerformClick();
+    "Next written note or rest on selected staff includes a rest");
+  visible.Single(item=>item.Text.Replace("&","")=="Next written note or rest on selected staff").PerformClick();
+  Check(Position(r)==3,"Next selected-staff action continues to the later note");
+  visible.Single(item=>item.Text.Replace("&","")=="Previous written note or rest on selected staff").PerformClick();
   Check(Position(r)==2&&((TextBox)Get(r,"statusBox")).Text.Contains("written rest"),
-    "Previous beat on selected staff returns to the rest");
+    "Previous written note or rest on selected staff returns to the rest");
  }
  var locale=typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale",true);
  var staticFlags=BindingFlags.Static|BindingFlags.NonPublic;

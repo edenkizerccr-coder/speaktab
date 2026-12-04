@@ -1,3 +1,11 @@
+SpeakTab for Windows 1.0.93
+
+Help > Keyboard commands (Alt+H, then K) now opens a selected keyboard topic with one mouse click. Arrow keys still browse the topic list and Enter opens the selected topic. The keyboard reference and user manual have been shortened and organized around the tasks they explain, with one key and action per reference line.
+
+Navigate > Piano staff names its previous and next written note or rest actions accurately. Ctrl+Alt+Page Up and Ctrl+Alt+Page Down keep their existing commands, and saved custom key assignments under the earlier action names continue to work. In Composer, File > Save project (Ctrl+S; Alt+F, then S) now displays its own shortcut rather than a Reader save label.
+
+The Windows user manual, Quick Start, startup tutorial, guided walkthrough and keyboard reference are available in current Word and RTF editions. The Android beta user guides and keyboard references are also available as separate Word and RTF downloads; the Android apps themselves have not changed in this release.
+
 SpeakTab for Windows 1.0.92
 
 Help > Keyboard commands (Alt+H, then K) now opens the complete keyboard reference directly. There is no one-item Keyboard submenu. F1 still opens help for the focused control, and Alt+K remains an older shortcut to the keyboard reference. The Help menu no longer has a separate item for focused-control keyboard help.
