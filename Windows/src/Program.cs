@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -168,6 +168,9 @@ namespace AccessibleGuitarTabReader
         private readonly ComboBox tuningBox;
         private readonly TextBox customTuningBox;
         private int textCapo;
+        // Playback capo override for a text-tab reading; -1 = use the
+        // detected capo (textCapo then equals the detected value).
+        private int capoOverride = -1;
         private string textTuningNotice = String.Empty;
         private readonly TextBox statusBox;
         private readonly TextBox savedFileBox;
@@ -2226,6 +2229,7 @@ namespace AccessibleGuitarTabReader
             lastImportProblem = null;
             currentPath = path;
             textCapo = 0;
+            capoOverride = -1;
             textTuningNotice = String.Empty;
             tuningBox.SelectedIndex = 0;
             openMidiNotes = chart.OpenMidiNotes != null && chart.OpenMidiNotes.Length > 0
@@ -3364,7 +3368,8 @@ namespace AccessibleGuitarTabReader
                 bool countIn = countInEnabled, strum = practiceStrum;
                 var reading = beatChart;
                 var tab = document;
-                var tuning = openMidiNotes;
+                var tuning = PlaybackTuning();
+                int playbackCapo = PlaybackCapo();
                 string midiPath = reading != null && reading.IsMidiImport && reading.SelectedPartIndex != 0
                     ? PlaybackPartsSource() : null;
                 statusBox.Text = pianoScore ? Loc.T("Preparing piano playback. Escape cancels.") :
@@ -3389,7 +3394,7 @@ namespace AccessibleGuitarTabReader
                     }
                     else
                     {
-                        preparedPlan = GuitarPlayback.Plan(chart, tab, tuning, selected, speed / 100.0, bpm, strum, end);
+                        preparedPlan = GuitarPlayback.Plan(chart, tab, tuning, selected, speed / 100.0, bpm, strum, end, false, 0, playbackCapo);
                         if (chart != null && chart.IsMidiImport && chart.SelectedPartIndex == 0)
                             preparedPlan.Notice = "Playing all MIDI parts.";
                     }
@@ -3969,13 +3974,14 @@ namespace AccessibleGuitarTabReader
         private void PreparePrintedTextTuning(string source)
         {
             textCapo = 0;
+            capoOverride = -1;
             textTuningNotice = String.Empty;
             TabDocument parsed = TabParser.Parse(source);
             tuningBox.SelectedIndex = 0;
             if (parsed.Events.Count == 0) return;
-            var capo = System.Text.RegularExpressions.Regex.Match(source ?? "", @"\bcapo\s*:?\s*(?:on\s+)?(?:fret\s+)?(?<n>\d{1,2})", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-            int capoNumber;
-            if (capo.Success && Int32.TryParse(capo.Groups["n"].Value, out capoNumber) && capoNumber <= 12) textCapo = capoNumber;
+            // TabParser detects English and Chinese capo statements in the
+            // header; playback sounds at capo pitch (see PlaybackCapo).
+            textCapo = parsed.Capo;
             if (parsed.HasPrintedStringLabels)
             {
                 int[] standard = StandardTuning();
@@ -4016,7 +4022,9 @@ namespace AccessibleGuitarTabReader
                         ? "I numeri stampati identificano le corde, non la loro accordatura. L'anteprima usa l'accordatura standard; Ctrl+4 permette di inserire un'accordatura fornita dall'utente per la riproduzione."
                         : "Printed string numbers identify strings, not their tuning. Preview currently uses standard guitar tuning; Ctrl+4 opens Tuning so you can enter a user-provided tuning for playback.";
             }
-            if (textCapo > 0) textTuningNotice += AppLocale.Language == "it-IT"
+            if (textCapo > 0) textTuningNotice += Loc.IsChinese
+                ? " 印刷变调夹：第 " + textCapo + " 品。品格数字按变调夹相对读，预览音高已包含变调夹。"
+                : AppLocale.Language == "it-IT"
                 ? " Capotasto stampato al tasto " + textCapo + ". I numeri dei tasti sono relativi al capotasto; le altezze dell'anteprima lo includono."
                 : " Printed capo: fret " + textCapo + ". Fret numbers are read relative to the capo; preview pitches include it.";
         }
@@ -4049,6 +4057,49 @@ namespace AccessibleGuitarTabReader
             }
             for (int i = 0; i < notes.Length; i++) notes[i] += textCapo;
             return true;
+        }
+
+        // Capo detected in the open reading itself, before any override.
+        private int DetectedCapo()
+        {
+            if (beatChart != null && beatChart.Capo > 0) return beatChart.Capo;
+            if (document != null) return document.Capo;
+            return beatChart == null ? 0 : beatChart.Capo;
+        }
+
+        // Capo playback should sound at for the open reading: the user's
+        // override when set, otherwise the detected capo.
+        private int PlaybackCapo()
+        {
+            if (beatChart != null && beatChart.CapoOverride >= 0) return beatChart.CapoOverride;
+            if (beatChart == null && capoOverride >= 0) return capoOverride;
+            return DetectedCapo();
+        }
+
+        // Tuning handed to GuitarPlayback.Plan. A chart's tuning already
+        // sounds at its baked capo and the plan shifts only the difference;
+        // a text tab's openMidiNotes include the capo for narration, so the
+        // plan receives the written tuning and adds the capo itself.
+        private int[] PlaybackTuning()
+        {
+            if (beatChart != null || openMidiNotes == null) return openMidiNotes;
+            return openMidiNotes.Select(note => note < 0 ? note : note - textCapo).ToArray();
+        }
+
+        // Apply a playback capo override from the Practice menu or from
+        // restored practice state. Reading still shows written frets.
+        private void ApplyPlaybackCapo(int capo, bool saveState)
+        {
+            capo = Math.Max(0, Math.Min(12, capo));
+            if (beatChart != null) beatChart.CapoOverride = capo;
+            else
+            {
+                capoOverride = capo;
+                textCapo = capo;
+                int[] notes; string error;
+                if (TryGetTuning(out notes, out error)) { openMidiNotes = notes; RefreshEventNames(); }
+            }
+            if (saveState) SavePracticePosition();
         }
 
         private static int[] StandardTuning() { return new int[] { 64, 59, 55, 50, 45, 40 }; }

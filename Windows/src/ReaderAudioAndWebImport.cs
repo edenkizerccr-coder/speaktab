@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -179,7 +179,8 @@ namespace AccessibleGuitarTabReader
             navigationPreview = job;
             var chart = beatChart;
             var tab = document;
-            var tuning = openMidiNotes;
+            var tuning = PlaybackTuning();
+            int playbackCapo = PlaybackCapo();
             double speed = playbackSpeed / 100.0;
             int bpm = practiceBpm;
             int end = TimeEnd(selected) + 1;
@@ -189,7 +190,7 @@ namespace AccessibleGuitarTabReader
                 var bank = await SelectedSoundFont();
                 job.Token.ThrowIfCancellationRequested();
                 byte[] wave = await Task.Run(() => {
-                    var plan = GuitarPlayback.Plan(chart, tab, tuning, selected, speed, bpm, false, end, true, .28);
+                    var plan = GuitarPlayback.Plan(chart, tab, tuning, selected, speed, bpm, false, end, true, .28, playbackCapo);
                     if (plan.Sounds.Count == 0) return null;
                     return RenderReaderPlayback(plan, chart, bank, false, job.Token, originalGuitar: originalGuitar);
                 }, job.Token);

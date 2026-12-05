@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -15,6 +15,10 @@ namespace AccessibleGuitarTabReader
         public string[] StringLabels;
         public bool HasPrintedStringLabels;
         public bool HasPrintedStringNumbers;
+        // Capo fret stated in the tab header (0 = none). Playback sounds
+        // this many semitones above the written fingering; reading stays
+        // written.
+        public int Capo;
 
         public TabDocument()
         {
@@ -75,6 +79,41 @@ namespace AccessibleGuitarTabReader
 
         private static readonly Regex LabelPattern =
             new Regex(@"^[A-Ga-g](?:#|b)?$", RegexOptions.Compiled);
+
+        private static readonly Regex CapoEnglishPattern = new Regex(
+            @"\bcapo\s*:?\s*(?:on\s+)?(?:at\s+)?(?:fret\s+)?(\d{1,2})\b",
+            RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+        private static readonly Regex CapoChinesePattern = new Regex(
+            @"变调夹\s*[:：]?\s*(\d{1,2})\s*品|夹\s*(\d{1,2})\s*品",
+            RegexOptions.Compiled);
+
+        // A capo stated in the header (before the first staff block, within
+        // the first fifteen lines), so a capo mentioned later in lyrics or
+        // notes cannot retune playback. The first statement wins; the
+        // result is clamped to 0-12 and 0 means no capo.
+        internal static int DetectCapo(string[] lines)
+        {
+            if (lines == null) return 0;
+            int limit = Math.Min(lines.Length, 15);
+            for (int i = 0; i < limit; i++)
+            {
+                string line = lines[i] ?? String.Empty;
+                StaffLine staff;
+                if (TryReadStaffLine(line, out staff)) break;
+                Match match = CapoEnglishPattern.Match(line);
+                if (!match.Success) match = CapoChinesePattern.Match(line);
+                if (!match.Success) continue;
+                for (int group = 1; group < match.Groups.Count; group++)
+                {
+                    if (!match.Groups[group].Success || match.Groups[group].Length == 0) continue;
+                    int capo;
+                    if (Int32.TryParse(match.Groups[group].Value, out capo))
+                        return Math.Max(0, Math.Min(12, capo));
+                }
+            }
+            return 0;
+        }
 
         private static readonly Regex ColonStaffPattern = new Regex(
             @"^\s*(?<label>[A-Ga-g](?:#|b)?)?\s*:(?<body>[-0-9xX\s:hHpPbBrRsStTlLvV~/\\().<>^=+*]+)$");
@@ -155,6 +194,7 @@ namespace AccessibleGuitarTabReader
 
             document.RawLines = text.Replace("\r\n", "\n").Replace('\r', '\n')
                                     .Split(new char[] { '\n' });
+            document.Capo = DetectCapo(document.RawLines);
             foreach (string rawLine in document.RawLines)
                 if (rawLine.Length > 10000)
                     throw new FormatException(Loc.T("A tab line is over 10,000 characters. Split this tab into shorter sections."));

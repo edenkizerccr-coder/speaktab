@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -434,6 +434,9 @@ namespace AccessibleGuitarTabReader
             result.SourceStaffClefs.AddRange(track.StaffClefs);
             result.PlaybackPedals.AddRange(track.Pedals);
             result.OpenMidiNotes = (int[])track.Tuning.Clone();
+            // Track tuning and note pitches already include the capo
+            // (AlphaTab RealValue); record it for playback overrides.
+            result.Capo = track.IsStringed && !track.IsPercussion ? Math.Max(0, Math.Min(12, track.Capo)) : 0;
             result.TuningProvenanceRecorded = true;
             result.TuningIsSupplied = track.IsStringed && !track.IsPercussion && track.Tuning.Length > 0;
             result.OpeningKeySignature=track.Measures.Count==0?String.Empty:track.Measures[0].KeySignature;

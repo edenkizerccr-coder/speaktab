@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -62,7 +62,8 @@ namespace AccessibleGuitarTabReader
             string destination = MidiSaveDialog.Choose(this, "Export MIDI", stem);
             if (destination == null) return;
             var tab = document;
-            var tuning = (int[])openMidiNotes.Clone();
+            var tuning = (int[])PlaybackTuning().Clone();
+            int playbackCapo = PlaybackCapo();
             int bpm = practiceBpm;
             bool strum = practiceStrum;
             exportingReadingMidi = true;
@@ -99,7 +100,7 @@ namespace AccessibleGuitarTabReader
                             note = " Used the selected part's tempo information.";
                         }
                     }
-                    if (data == null) data = NativeMidiExport.Reading(title, exportChart, tab, tuning, bpm, strum, tempos, speed);
+                    if (data == null) data = NativeMidiExport.Reading(title, exportChart, tab, tuning, bpm, strum, tempos, speed, playbackCapo);
                     NativeMidiExport.Save(destination, data);
                     if (!written) return Loc.T(" Timing follows the practice settings.");
                     return note + (!tempos.Any(t => t.Quarter <= 0 && t.Bpm > 0)

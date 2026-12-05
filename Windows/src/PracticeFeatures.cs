@@ -1,9 +1,10 @@
-using System.Linq;
+﻿using System.Linq;
 using System;
 using System.IO;
 using System.Text;
 using System.Xml;
 using System.Windows.Forms;
+using System.Drawing;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using System.Collections.Generic;
@@ -50,6 +51,9 @@ namespace AccessibleGuitarTabReader
                 root.SetAttribute("source",Fingerprint());root.SetAttribute("position",Math.Max(0,SelectedGlobalIndex()).ToString());
                 root.SetAttribute("speed",playbackSpeed.ToString());root.SetAttribute("bpm",practiceBpm.ToString());root.SetAttribute("strum",practiceStrum.ToString());
                 root.SetAttribute("nashville", nashvilleChoice.ToString(CultureInfo.InvariantCulture));
+                int capoOverrideValue = beatChart != null ? beatChart.CapoOverride : capoOverride;
+                if (capoOverrideValue >= 0) root.SetAttribute("capo", capoOverrideValue.ToString(CultureInfo.InvariantCulture));
+                else root.RemoveAttribute("capo");
                 WriteState(xml,path);
             } catch(Exception ex) { statusBox.Text=Loc.T("Could not save practice position: ")+ex.Message; }
         }
@@ -70,6 +74,7 @@ namespace AccessibleGuitarTabReader
                 if(Int32.TryParse(root.GetAttribute("nashville"),out value) && value>=0 &&
                     value<NashvilleChoices().Length) nashvilleChoice=value;
                 if(nashvilleChoice>0)RebuildMeasureChoices(Math.Max(0,SelectedGlobalIndex()));
+                if(Int32.TryParse(root.GetAttribute("capo"),out value)&&value>=0&&value<=12)ApplyPlaybackCapo(value,false);
                 if(Int32.TryParse(root.GetAttribute("position"),out value)&&value>=0&&value<PositionCount()) { value=NavigationStart(value);GoToGlobalPosition(value,false);statusBox.Text=(String.IsNullOrWhiteSpace(lastImportProblem) ? "" : lastImportProblem+" ")+Loc.T("Restored saved practice position. ")+ShortPositionForDisplay(value); }
             } catch(Exception ex) { statusBox.Text=Loc.T("Saved practice position unavailable: ")+ex.Message; }
         }
@@ -161,6 +166,7 @@ namespace AccessibleGuitarTabReader
             var countIn=new ToolStripMenuItem("Four-beat count-in before playback"){CheckOnClick=true};
             practice.DropDownOpening+=delegate{countIn.Checked=countInEnabled;};
             countIn.Click+=delegate{StopPlayback();countInEnabled=countIn.Checked;SavePracticePreferences();};practice.DropDownItems.Add(countIn);
+            practice.DropDownItems.Add(NewMenuItem("Capo for playback... (&K)",Keys.None,delegate{ShowCapoSettings();}));
             practice.DropDownItems.Add(new ToolStripSeparator());
             practice.DropDownItems.Add(NewMenuItem("Bookmark this position",Keys.None,delegate{Bookmark(false);}));
             practice.DropDownItems.Add(NewMenuItem("Go to most recent bookmark",Keys.None,delegate{Bookmark(true);}));
@@ -201,6 +207,23 @@ namespace AccessibleGuitarTabReader
                 dialog.Shown+=delegate {box.Focus();};dialog.ShowDialog(this);
             }
         }
+        private void ShowCapoSettings()
+        {
+            if (PositionCount() == 0)
+            {
+                AnnounceReaderStatus(Loc.T("Open music before setting a playback capo."));
+                return;
+            }
+            using (var form = new CapoSettingsForm(PlaybackCapo(), DetectedCapo()))
+            {
+                if (form.ShowDialog(this) != DialogResult.OK) return;
+                ApplyPlaybackCapo(form.Capo, true);
+                AnnounceReaderStatus(form.Capo > 0
+                    ? String.Format(Loc.T("Playback capo set to {0}. Playback sounds at capo pitch; reading still shows written frets."), form.Capo)
+                    : Loc.T("Playback capo off. Playback sounds at written pitch."));
+            }
+        }
+
         private void Bookmark(bool go)
         {
             try {
@@ -1095,13 +1118,42 @@ namespace AccessibleGuitarTabReader
             html.Append(source?"</pre>":"</div><h2 id=\"source\">No imported source text</h2>");return html.Append("</main></body></html>").ToString();
         }
     }
+
+    // Playback capo override: one number, 0-12. Reading narration keeps
+    // written strings and frets; only playback pitch changes.
+    internal sealed class CapoSettingsForm : EscapeDialog
+    {
+        private readonly NumericUpDown capoBox;
+
+        internal int Capo { get { return (int)capoBox.Value; } }
+
+        internal CapoSettingsForm(int current, int detected)
+        {
+            Text = "Capo for playback";
+            AccessibleName = "Capo for playback";
+            var panel = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, Dock = DockStyle.Fill };
+            var explain = new Label { AutoSize = true, MaximumSize = new Size(520, 0),
+                Text = "Playback sounds this many frets above the written fingering. Reading still shows written strings and frets. 0 means no capo." };
+            panel.Controls.Add(explain);
+            var detectedLabel = new Label { AutoSize = true };
+            panel.Controls.Add(detectedLabel);
+            var row = new FlowLayoutPanel { AutoSize = true };
+            var label = new Label { AutoSize = true, Text = "Capo fret for playback" };
+            capoBox = new NumericUpDown { Minimum = 0, Maximum = 12,
+                Value = Math.Max(0, Math.Min(12, current)), AccessibleName = "Capo fret for playback" };
+            row.Controls.Add(label); row.Controls.Add(capoBox);
+            panel.Controls.Add(row);
+            var buttons = new FlowLayoutPanel { AutoSize = true };
+            var ok = new Button { Text = "Apply", DialogResult = DialogResult.OK, AutoSize = true };
+            var cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel, AutoSize = true };
+            buttons.Controls.Add(ok); buttons.Controls.Add(cancel);
+            panel.Controls.Add(buttons);
+            Controls.Add(panel);
+            AcceptButton = ok; CancelButton = cancel;
+            Loc.ApplyToForm(this);
+            detectedLabel.Text = detected > 0
+                ? String.Format(Loc.T("Detected capo: {0}."), detected)
+                : Loc.T("No capo was detected in this reading.");
+        }
+    }
 }
-
-
-
-
-
-
-
-
-

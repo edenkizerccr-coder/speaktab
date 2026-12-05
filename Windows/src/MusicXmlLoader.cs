@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -1156,6 +1156,10 @@ namespace AccessibleGuitarTabReader
             for (int i = 0; i < result.OpenMidiNotes.Length; i++)
                 if (frettedPart && result.OpenMidiNotes[i] >= 0)
                     result.OpenMidiNotes[i] = Math.Min(127, result.OpenMidiNotes[i] + part.Capo);
+            // Playback pitches already sound at this capo (the written pitch
+            // plus staff transposition); record it so playback can shift by
+            // the difference when the user overrides the capo.
+            result.Capo = frettedPart ? Math.Max(0, Math.Min(12, part.Capo)) : 0;
             StringBuilder source = new StringBuilder();
             source.AppendLine(result.Title);
             source.AppendLine("Reading the score part named " + part.Name + ".");
