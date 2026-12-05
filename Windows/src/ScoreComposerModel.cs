@@ -99,7 +99,30 @@ public static class ScoreComposer {
     }
     public static readonly int[] BaseTicks={40320,20160,10080,5040,2520,1260,630,315};
     public static string Id(){return "e"+Guid.NewGuid().ToString("N").Substring(0,12);}
-    public static void Require(bool ok,string text){if(!ok)throw new InvalidDataException(text);}
+    public static void Require(bool ok,string text){if(!ok)throw new InvalidDataException(TranslateRequirement(text));}
+    static string TranslateRequirement(string text){
+        if(!Loc.IsChinese||String.IsNullOrEmpty(text))return text;
+        string whole=Loc.T(text);
+        if(!String.Equals(whole,text,StringComparison.Ordinal))return whole;
+        string[][] prefixes={
+            new[]{"A chord in measure ","第"},
+            new[]{"Braille music needs support for ","盲文音乐需要支持："},
+            new[]{"Cannot place ","无法放置："},
+            new[]{"Direct entry does not understand '","直接输入不理解 '"},
+            new[]{"The instrument for ","乐器："},
+            new[]{"The last section does not reach the end of measure ","最后一段未到达第"},
+            new[]{"This score needs Braille signs for ","此乐谱需要盲文符号："},
+            new[]{"Unsupported sign at cell ","格处不受支持的符号："}};
+        foreach(string[] pair in prefixes){
+            if(text.StartsWith(pair[0],StringComparison.Ordinal)){
+                string rest=text.Substring(pair[0].Length);
+                if(pair[0]=="A chord in measure ")return pair[1]+rest.Replace(" has different note lengths or crosses staffs.","小节的和弦有不同的音符长度或跨越谱表。").Replace(" has ","小节的和弦有");
+                if(pair[0]=="The last section does not reach the end of measure ")return pair[1]+rest+"小节末尾";
+                return pair[1]+rest;
+            }
+        }
+        return text;
+    }
     public static int Pitch(string value,out string step,out int alter,out int octave){
         var m=Regex.Match((value??"").Trim(),@"^([A-Ga-g])([#bx♯♭]{0,2})(-?\d)$");
         Require(m.Success,"Use a pitch with an octave, such as C4, F#4 or Bb3. C4 is middle C.");
@@ -201,6 +224,7 @@ public static class ScoreComposer {
     static void CheckCut(ComposerDocument s,int measure,string partId){var starts=Starts(s);long cut=starts[measure-1];Require(!s.Events.Any(e=>(String.IsNullOrEmpty(partId)||e.PartId==partId)&&(Start(s,e,starts)<cut&&Start(s,e,starts)+Duration(e.Duration,e.TupletActual,e.TupletNormal)>cut||Start(s,e,starts)+Duration(e.Duration,e.TupletActual,e.TupletNormal)==cut&&e.Pitches.Any(n=>n.TieNext))),"A note or rest crosses this measure boundary. Include the whole event, or split and review it explicitly before arranging these measures.");}
     static void Range(ComposerDocument s,ComposerAction a){Require(a.From>=1&&a.To>=a.From&&a.To<=s.Settings.Measures,"Choose an existing ordered measure range.");}
     private static string DisplayNoteName(ComposerPitch note){return AppLocale.UseSolfege&&note.PercussionKey<0?ItalianMusicReadout.PitchName(NoteName(note)):NoteName(note);}
-    public static string Describe(ComposerDocument score,ComposerEvent e){if(AppLocale.Language=="it-IT")return ItalianComposerReadout.Describe(score,e);var p=score.Parts.First(x=>x.Id==e.PartId);return p.Name+", measure "+e.Measure+", beat "+e.Beat.ToString("0.########",CultureInfo.InvariantCulture)+", "+(ComposerInstruments.GrandStaff(p)?(e.Staff==2?"lower ":"upper ")+p.Kind.ToLowerInvariant()+" staff (staff "+e.Staff+")":"single staff")+", rhythm line "+e.Voice+(e.Voice==1?" (normal entry)":"")+": "+(e.Rest?"rest":String.Join(" plus ",e.Pitches.Select(n=>DisplayNoteName(n)+(n.String>0?" (string "+n.String+", fret "+n.Fret+")":"")+ComposerHarmonics.Description(n)+(n.TieNext?" tied to next":""))))+", "+e.Duration+(e.TupletActual!=e.TupletNormal?", tuplet "+e.TupletActual+" in "+e.TupletNormal:"")+(e.Lyrics.Count>0?"; "+String.Join("; ",e.Lyrics.Select(l=>(e.Lyrics.Count>1?"verse "+l.Verse+": ":"lyric: ")+l.Text+" ("+l.Syllabic+")")):"")+(String.IsNullOrEmpty(e.ChordSymbol)?"":"; chord symbol "+e.ChordSymbol)+(String.IsNullOrEmpty(e.Dynamic)?"":"; "+e.Dynamic)+(String.IsNullOrEmpty(e.Articulation)?"":"; "+e.Articulation)+(String.IsNullOrEmpty(e.Stroke)?"":"; "+e.Stroke+" strum")+(e.Muted?"; muted":"")+(String.IsNullOrEmpty(e.Legato)?"":"; "+e.Legato+" from preceding note")+(String.IsNullOrEmpty(e.Words)?"":"; "+e.Words)+ComposerInstruments.Marks(e)+ExpressiveEntry.Description(e);}
+    public static string Describe(ComposerDocument score,ComposerEvent e){if(AppLocale.Language=="zh-CN")return ChineseComposerReadout.Describe(score,e);if(AppLocale.Language=="it-IT")return ItalianComposerReadout.Describe(score,e);return DescribeEnglish(score,e);}
+    public static string DescribeEnglish(ComposerDocument score,ComposerEvent e){var p=score.Parts.First(x=>x.Id==e.PartId);return p.Name+", measure "+e.Measure+", beat "+e.Beat.ToString("0.########",CultureInfo.InvariantCulture)+", "+(ComposerInstruments.GrandStaff(p)?(e.Staff==2?"lower ":"upper ")+p.Kind.ToLowerInvariant()+" staff (staff "+e.Staff+")":"single staff")+", rhythm line "+e.Voice+(e.Voice==1?" (normal entry)":"")+": "+(e.Rest?"rest":String.Join(" plus ",e.Pitches.Select(n=>DisplayNoteName(n)+(n.String>0?" (string "+n.String+", fret "+n.Fret+")":"")+ComposerHarmonics.Description(n)+(n.TieNext?" tied to next":""))))+", "+e.Duration+(e.TupletActual!=e.TupletNormal?", tuplet "+e.TupletActual+" in "+e.TupletNormal:"")+(e.Lyrics.Count>0?"; "+String.Join("; ",e.Lyrics.Select(l=>(e.Lyrics.Count>1?"verse "+l.Verse+": ":"lyric: ")+l.Text+" ("+l.Syllabic+")")):"")+(String.IsNullOrEmpty(e.ChordSymbol)?"":"; chord symbol "+e.ChordSymbol)+(String.IsNullOrEmpty(e.Dynamic)?"":"; "+e.Dynamic)+(String.IsNullOrEmpty(e.Articulation)?"":"; "+e.Articulation)+(String.IsNullOrEmpty(e.Stroke)?"":"; "+e.Stroke+" strum")+(e.Muted?"; muted":"")+(String.IsNullOrEmpty(e.Legato)?"":"; "+e.Legato+" from preceding note")+(String.IsNullOrEmpty(e.Words)?"":"; "+e.Words)+ComposerInstruments.Marks(e)+ExpressiveEntry.Description(e);}
 }
 }

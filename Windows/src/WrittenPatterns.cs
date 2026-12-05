@@ -49,6 +49,39 @@ namespace AccessibleGuitarTabReader {
    foreach(var term in terms)result=result.Replace(term[0],term[1]);
    return Regex.Replace(result,@"Step (\d+): String (\d+)\.","Passo $1: corda $2.",RegexOptions.IgnoreCase);
   }
+  internal static string ChinesePatternName(string value) {
+   return Regex.Replace(value??String.Empty,@"^Written strumming pattern (\d+)$","书面扫弦模式$1",RegexOptions.IgnoreCase);
+  }
+  internal static string DescribeChinese(WrittenPattern pattern) {
+   var result=new StringBuilder(ChinesePatternName(pattern.Name)); // Preserve source headings; translate only the generated default.
+   result.Append("\r\n书面数拍网格：").Append(pattern.CountGrid);
+   bool aligned=pattern.Counts.Length==pattern.Directions.Length;
+   result.Append(aligned
+    ?"\r\n每个书面扫弦按顺序对应印出的数拍网格。"
+    :"\r\n文本未确定每个扫弦的时值。下面按印出顺序排列；不补写缺失的扫弦或休止。");
+   for(int i=0;i<pattern.Directions.Length;i++)
+    result.Append("\r\n").Append(aligned?"数拍 "+(pattern.Counts[i]=="and"?"和":pattern.Counts[i]):"第"+(i+1)+"个扫弦")
+     .Append("：").Append(pattern.Directions[i]=='D'?"下扫弦":"上扫弦").Append("。");
+   result.Append("\r\n这是书面来源模式，不是四拍练习数拍。请按来源注明的放置方式演奏；SpeakTab 不会把它指定给某一拍。");
+   return result.ToString();
+  }
+  internal static string DescribePickingChinese(string value) {
+   string result=value;
+   var terms=new[]{
+    new[]{"Written bridge picking pattern","书面近琴桥拨弦模式"},
+    new[]{"Written picking pattern","书面拨弦模式"},
+    new[]{"Source says 6/8. Printed order below; exact note lengths and right-hand fingers are not supplied by this instruction.","来源注明 6/8。下面按印出顺序排列；此指引未提供准确音长与右手手指。"},
+    new[]{"Step 1: Bass note. The bass string depends on the chord; this instruction does not name it.","第1步：低音。低音弦取决于和弦；此指引未注明是哪根弦。"},
+    new[]{"Use only where the source assigns this pattern. This does not add notes or exact playback timing to the chord chart.","仅在来源指定之处使用此模式。这不会给和弦表增加音符或准确演奏时值。"}
+   };
+   foreach(var term in terms)result=result.Replace(term[0],term[1]);
+   return Regex.Replace(result,@"Step (\d+): String (\d+)\.","第$1步：第$2弦。",RegexOptions.IgnoreCase);
+  }
+  internal static string ChineseStrokeCue(string cue) {
+   if(cue=="Downstrum")return "下扫弦";
+   if(cue=="Upstrum")return "上扫弦";
+   return cue; // Unknown marks are source data.
+  }
   internal static string ItalianStrokeCue(string cue) {
    if(cue=="Downstrum")return "pennata verso il basso";
    if(cue=="Upstrum")return "pennata verso l'alto";
@@ -105,24 +138,31 @@ namespace AccessibleGuitarTabReader {
   public WrittenPatternsForm(string source):this(source,null) {}
   public WrittenPatternsForm(string source,BeatChart chart) {
    bool italian=AppLocale.Language=="it-IT";
-   Text=italian?"Schemi per chitarra scritti nella fonte":"Written guitar patterns";AccessibleName=Text;Size=new Size(850,650);MinimumSize=new Size(600,400);StartPosition=FormStartPosition.CenterParent;Font=new Font("Segoe UI",11);
+   bool chinese=Loc.IsChinese;
+   Text=italian?"Schemi per chitarra scritti nella fonte":chinese?"书面吉他模式":"Written guitar patterns";AccessibleName=Text;Size=new Size(850,650);MinimumSize=new Size(600,400);StartPosition=FormStartPosition.CenterParent;Font=new Font("Segoe UI",11);
    var layout=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(12),ColumnCount=1,RowCount=4};layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));layout.RowStyles.Add(new RowStyle(SizeType.Absolute,140));layout.RowStyles.Add(new RowStyle(SizeType.Percent,100));layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));Controls.Add(layout);
-   layout.Controls.Add(new Label{Text=italian?"Scegli uno schema di pizzicato o pennate scritto nella fonte, oppure una posizione di tablatura. I nomi degli accordi da soli non indicano uno schema.":"Choose a written picking or strumming pattern, or a fret-tab position. Chord names alone are not a pattern.",AutoSize=true},0,0);
-   var list=new ListBox{Dock=DockStyle.Fill,AccessibleName=italian?"Schemi scritti e posizioni della tablatura":"Written patterns and picked tab positions",HorizontalScrollbar=true};layout.Controls.Add(list,0,1);
-   var detail=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,AccessibleName=italian?"Spiegazione dello schema scritto":"Written pattern explanation",AccessibleRole=AccessibleRole.Text};layout.Controls.Add(detail,0,2);
+   layout.Controls.Add(new Label{Text=italian?"Scegli uno schema di pizzicato o pennate scritto nella fonte, oppure una posizione di tablatura. I nomi degli accordi da soli non indicano uno schema.":chinese?"选择书面拨弦或扫弦模式，或一个六线谱位置。仅凭和弦名不能确定模式。":"Choose a written picking or strumming pattern, or a fret-tab position. Chord names alone are not a pattern.",AutoSize=true},0,0);
+   var list=new ListBox{Dock=DockStyle.Fill,AccessibleName=italian?"Schemi scritti e posizioni della tablatura":chinese?"书面模式与六线谱位置":"Written patterns and picked tab positions",HorizontalScrollbar=true};layout.Controls.Add(list,0,1);
+   var detail=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,AccessibleName=italian?"Spiegazione dello schema scritto":chinese?"书面模式说明":"Written pattern explanation",AccessibleRole=AccessibleRole.Text};layout.Controls.Add(detail,0,2);
    var answers=new List<string>();
    if(chart!=null)foreach(var beat in chart.Beats) {
     if(String.IsNullOrWhiteSpace(beat.WrittenStroke))continue;
     var time=Regex.Match(beat.SpokenText??"",@"\bbeat\s+\d+(?:\.\d+)?(?:\s+(?:and|e|a))?\b",RegexOptions.IgnoreCase);
-    string location=italian?"Battuta "+beat.Bar+", movimento "+(time.Success?StaffNotation.NumericBeatLabel(time.Value).Substring(5):beat.Beat.ToString()):"Measure "+beat.Bar+", "+(time.Success?time.Value:"beat "+beat.Beat);
-    string cue=String.Join("; ",(italian?WrittenPatterns.StrokeCues(beat.WrittenStroke).Select(WrittenPatterns.ItalianStrokeCue):WrittenPatterns.StrokeCues(beat.WrittenStroke)).Distinct());
+    string location=italian?"Battuta "+beat.Bar+", movimento "+(time.Success?StaffNotation.NumericBeatLabel(time.Value).Substring(5):beat.Beat.ToString()):chinese?"第"+beat.Bar+"小节第"+(time.Success?StaffNotation.NumericBeatLabel(time.Value).Substring(5):beat.Beat.ToString())+"拍":"Measure "+beat.Bar+", "+(time.Success?time.Value:"beat "+beat.Beat);
+    string cue=String.Join(chinese?"；":"; ",(italian?WrittenPatterns.StrokeCues(beat.WrittenStroke).Select(WrittenPatterns.ItalianStrokeCue):chinese?WrittenPatterns.StrokeCues(beat.WrittenStroke).Select(WrittenPatterns.ChineseStrokeCue):WrittenPatterns.StrokeCues(beat.WrittenStroke)).Distinct());
     list.Items.Add(location+" — "+cue);
-    answers.Add(location+"\r\n"+cue+".");
+    answers.Add(location+"\r\n"+cue+(chinese?"。":"."));
    }
-   foreach(var p in WrittenPatterns.Read(source)){list.Items.Add((italian?"Pennate: "+WrittenPatterns.ItalianPatternName(p.Name):"Strumming: "+p.Name));answers.Add(italian?WrittenPatterns.DescribeItalian(p):p.Describe());}
-   foreach(string picking in WrittenPatterns.ReadPicking(source)){string answer=italian?WrittenPatterns.DescribePickingItalian(picking):picking;list.Items.Add(answer.Split(new[]{'\r','\n'})[0]);answers.Add(answer);}
+   foreach(var p in WrittenPatterns.Read(source)){list.Items.Add((italian?"Pennate: "+WrittenPatterns.ItalianPatternName(p.Name):chinese?"扫弦："+WrittenPatterns.ChinesePatternName(p.Name):"Strumming: "+p.Name));answers.Add(italian?WrittenPatterns.DescribeItalian(p):chinese?WrittenPatterns.DescribeChinese(p):p.Describe());}
+   foreach(string picking in WrittenPatterns.ReadPicking(source)){string answer=italian?WrittenPatterns.DescribePickingItalian(picking):chinese?WrittenPatterns.DescribePickingChinese(picking):picking;list.Items.Add(answer.Split(new[]{'\r','\n'})[0]);answers.Add(answer);}
    TabDocument tab=TabParser.Parse(source);
    foreach(var e in tab.Events){
+    if(chinese){list.Items.Add("拨弦六线谱，第"+e.Measure+"小节，第"+e.Number+"个位置");
+     var chineseDescription=new StringBuilder("拨弦六线谱，第"+e.Measure+"小节，第"+e.Number+"个位置（估计节奏）。");
+     if(e.IsRest)chineseDescription.Append("\r\n休止。");
+     else if(e.Frets!=null)for(int s=0;s<e.Frets.Length;s++)if(e.Frets[s]>=0)chineseDescription.Append("\r\n").Append(s+1).Append("弦，").Append(e.Frets[s]==0?"空弦":e.Frets[s]+"品").Append("。");
+     chineseDescription.Append("\r\n弦与品的顺序为印出的顺序。仅凭文本间距无法确定准确节奏或右手手指。");
+     answers.Add(chineseDescription.ToString());continue;}
     if(!italian){list.Items.Add("Picking tab, measure "+e.Measure+", position "+e.Number);answers.Add(e.SpokenText+"\r\n"+e.Detail+"\r\nPrinted string/fret order. Text spacing alone does not establish exact rhythm or right-hand fingers.");continue;}
     string location="Tablatura, battuta "+e.Measure+", posizione "+e.Number;
     list.Items.Add(location);
@@ -134,8 +174,8 @@ namespace AccessibleGuitarTabReader {
    }
    list.SelectedIndexChanged+=delegate {if(list.SelectedIndex>=0)detail.Text=answers[list.SelectedIndex];};
    list.KeyDown+=delegate(object sender,KeyEventArgs e){if(e.KeyCode==Keys.Enter){detail.Focus();detail.Select(0,0);e.SuppressKeyPress=true;}};
-   if(list.Items.Count>0)list.SelectedIndex=0;else{list.Enabled=false;detail.Text=italian?"La fonte non contiene istruzioni esplicite di pizzicato sulle corde, pennate scritte, uno schema di conteggi e pennate o una tablatura a sei righe. Una tabella di accordi non è uno schema. Per una pagina web copiata, salva anche lo schema della lezione. Questa vista testuale non legge schemi presenti solo in immagini o video.":"No explicit bass/string picking instruction, written stroke, count-and-D/U pattern or six-line fret tab was found in this source. A chord chart is not a pattern. For a copied webpage, save/copy the lesson's pattern as well as its chord chart. Images and video-only patterns are not read by this text-pattern view.";}
-   var close=new Button{Text=italian?"&Chiudi":"&Close",AutoSize=true,DialogResult=DialogResult.Cancel,AccessibleName=italian?"Chiudi gli schemi scritti":"Close written patterns"};layout.Controls.Add(close,0,3);CancelButton=close;Shown+=delegate{if(list.Enabled)list.Focus();else detail.Focus();};
+   if(list.Items.Count>0)list.SelectedIndex=0;else{list.Enabled=false;detail.Text=italian?"La fonte non contiene istruzioni esplicite di pizzicato sulle corde, pennate scritte, uno schema di conteggi e pennate o una tablatura a sei righe. Una tabella di accordi non è uno schema. Per una pagina web copiata, salva anche lo schema della lezione. Questa vista testuale non legge schemi presenti solo in immagini o video.":chinese?"来源中没有找到明确的低音/弦拨弦指引、书面扫弦、数拍与扫弦模式或六行品格六线谱。和弦表不是模式。如果是复制的网页，请把课程的模式与和弦表一起保存/复制。图片或仅视频中的模式无法由此文本视图读取。":"No explicit bass/string picking instruction, written stroke, count-and-D/U pattern or six-line fret tab was found in this source. A chord chart is not a pattern. For a copied webpage, save/copy the lesson's pattern as well as its chord chart. Images and video-only patterns are not read by this text-pattern view.";}
+   var close=new Button{Text=italian?"&Chiudi":chinese?"关闭":"&Close",AutoSize=true,DialogResult=DialogResult.Cancel,AccessibleName=italian?"Chiudi gli schemi scritti":chinese?"关闭书面模式":"Close written patterns"};layout.Controls.Add(close,0,3);CancelButton=close;Shown+=delegate{if(list.Enabled)list.Focus();else detail.Focus();};
   }
  }
 }

@@ -23,16 +23,23 @@ namespace AccessibleGuitarTabReader {
     string text=Convert.ToString(eventList.Items[row]);
     string rowHeading=row==first?firstHeading:heading;
     if(text.StartsWith(rowHeading+". ",StringComparison.Ordinal))text=text.Substring(rowHeading.Length+2);
+    else if(text.StartsWith(rowHeading+"。",StringComparison.Ordinal))text=text.Substring(rowHeading.Length+1);
     if(!String.IsNullOrWhiteSpace(text)) {
      int sourceString=visibleStringIndexes[row];
      if(sourceString>=0&&sourceString<1000) {
       int lyric=text.IndexOf(" Lyrics:",StringComparison.Ordinal);
       if(lyric<0)lyric=text.IndexOf(" Text beneath notes:",StringComparison.Ordinal);
+      if(lyric<0)lyric=text.IndexOf(" 歌词：",StringComparison.Ordinal);
+      if(lyric<0)lyric=text.IndexOf(" 音符下方的文字：",StringComparison.Ordinal);
       string actualWords=lyric<0?String.Empty:text.Substring(lyric);
       if(lyric>=0)text=text.Substring(0,lyric);
       text=Regex.Replace(text,@"^String (\d+):\s*","S$1 ");
       text=Regex.Replace(text,@"\bfret (\d+)\b","F$1");
       text=Regex.Replace(text,@"(?<=^S\d )open\b","F0");
+      text=Regex.Replace(text,@"^(\d+)弦：(\d+)品","S$1 F$2");
+      text=Regex.Replace(text,@"^(\d+)弦：空弦","S$1 F0");
+      text=Regex.Replace(text,@"^(\d+)弦(\d+)品","S$1 F$2");
+      text=Regex.Replace(text,@"^(\d+)弦空弦","S$1 F0");
       text+=actualWords;
      }
      if(sourceString>=1000)text=Regex.Replace(text,@"^(?:Voice|voice) (\d+):","V$1:");
@@ -41,8 +48,12 @@ namespace AccessibleGuitarTabReader {
     }
    }
    heading=Regex.Replace(firstHeading,@"^Measure (\d+), beat ([0-9.]+)","M$1 B$2");
+   heading=Regex.Replace(heading,@"^第(\d+)小节，第([0-9.]+)拍","M$1 B$2");
+   heading=Regex.Replace(heading,@"^第(\d+)小节第([0-9.]+)拍","M$1 B$2");
    heading=Regex.Replace(heading,@"^Measure (\d+)","M$1");
+   heading=Regex.Replace(heading,@"^第(\d+)小节","M$1");
    heading=Regex.Replace(heading,@"^Beat ([0-9.]+)","B$1");
+   heading=Regex.Replace(heading,@"^第([0-9.]+)拍","B$1");
    GroupSharedNoteLength(lines,noteRows,lengths,fretted);
    return heading+".\r\n"+String.Join("\r\n",lines.ToArray());
   }
@@ -74,16 +85,16 @@ namespace AccessibleGuitarTabReader {
    var notes=new List<string>();var lyrics=new List<string>();var tails=new List<string>();string sharedLength=null;
    foreach(int row in rows) {
     string text=lines[row];if(Regex.IsMatch(text,@"\bgrace\b",RegexOptions.IgnoreCase))return;
-    int at=text.IndexOf(" Lyrics:",StringComparison.Ordinal);if(at<0)at=text.IndexOf(" Text beneath notes:",StringComparison.Ordinal);
+    int at=text.IndexOf(" Lyrics:",StringComparison.Ordinal);if(at<0)at=text.IndexOf(" Text beneath notes:",StringComparison.Ordinal);if(at<0)at=text.IndexOf(" 歌词：",StringComparison.Ordinal);if(at<0)at=text.IndexOf(" 音符下方的文字：",StringComparison.Ordinal);
     if(at>=0){string words=text.Substring(at).Trim();if(!lyrics.Contains(words))lyrics.Add(words);text=text.Substring(0,at);}
-    var duration=Regex.Matches(text,@"(?:,\s*|\s*—\s*)(?:(?:(?:(?:double|triple)-dotted|dotted)\s+)?(?:double whole|whole|half|quarter|eighth|16th|32nd|64th|128th|256th) note(?: in a \d+-to-\d+ tuplet)?|(?:measured length:\s*)?\d+(?:\.\d+)? (?:quarter-note )?beats?)\b");
+    var duration=Regex.Matches(text,@"(?:,\s*|\s*—\s*|，\s*)(?:(?:(?:(?:double|triple)-dotted|dotted)\s+)?(?:double whole|whole|half|quarter|eighth|16th|32nd|64th|128th|256th) note(?: in a \d+-to-\d+ tuplet)?|(?:measured length:\s*)?\d+(?:\.\d+)? (?:quarter-note )?beats?|(?:三重附点|二重附点|附点)?(?:四倍全|倍全|全|二分|四分|八分|十六分|三十二分|六十四分|一百二十八分|二百五十六分)音符|实测长度：\d+(?:\.\d+)?拍)\b");
     if(duration.Count!=1)return;
     var match=duration[0];string label=match.Value.TrimStart(' ', ',', '—');if(sharedLength!=null&&!String.Equals(sharedLength,label,StringComparison.Ordinal))return;sharedLength=label;
     tails.Add(text.Substring(match.Index+match.Length).Trim(' ','.',',',';'));notes.Add((text.Substring(0,match.Index)+text.Substring(match.Index+match.Length)).Trim(' ','.',',',';'));
    }
    bool sharedTie=tails.All(s=>String.Equals(s,"tied",StringComparison.OrdinalIgnoreCase));
    if(sharedTie)for(int i=0;i<notes.Count;i++)notes[i]=Regex.Replace(notes[i],@"[,. ]+tied$",String.Empty,RegexOptions.IgnoreCase);
-   string combined=String.Join(fretted?"; ":", ",notes.ToArray())+" — "+sharedLength+(sharedTie?", tied.":".");
+   string combined=String.Join(fretted?"; ":", ",notes.ToArray())+" — "+sharedLength+(sharedTie?(Loc.IsChinese?"，连音。":", tied."):(Loc.IsChinese?"。":"."));
    lines.RemoveRange(rows[0],rows.Count);lines.Insert(rows[0],combined);
    for(int i=0;i<lyrics.Count;i++)lines.Insert(rows[0]+1+i,lyrics[i]);
   }
@@ -98,6 +109,8 @@ namespace AccessibleGuitarTabReader {
     if(measure!=previousMeasure)result.AppendLine().AppendLine("## M"+measure);
     text=Regex.Replace(text,@"^M\d+ (?=B\d)","");
     text=Regex.Replace(text,@"^Measure \d+, beat ","Beat ");
+    text=Regex.Replace(text,@"^第\d+小节，(第[0-9.]+拍)","$1");
+    text=Regex.Replace(text,@"^第\d+小节(第[0-9.]+拍)","$1");
     result.AppendLine(PracticeExchangeDocument.InlineBeat(text));previousMeasure=measure;
    }
   }
@@ -143,19 +156,23 @@ namespace AccessibleGuitarTabReader {
      var capo=Regex.Match(source,@"\bCapo at fret (?<n>\d+)\.");
      int shift=guitarPro&&capo.Success?Int32.Parse(capo.Groups["n"].Value,CultureInfo.InvariantCulture):0;
      string label=guitarPro?(shift>0?"Tuning before capo":"Open-string tuning"):"Stored open-string pitches";
+     if(Loc.IsChinese){
+      string zhLabel=guitarPro?(shift>0?"变调夹前调弦":"空弦调弦"):"已存空弦音高";
+      result.AppendLine(zhLabel+(fullWords?"，第1至"+count+"弦：":"，S1至S"+count+"：")+String.Join("，",beatChart.OpenMidiNotes.Take(count).Select(n=>ItalianMusicReadout.PitchLabel(MusicReadingHelp.Note(n-shift))).ToArray())+"。");
+     } else
      result.AppendLine(label+(fullWords?", strings 1 to ":", S1 to S")+count+": "+String.Join(", ",beatChart.OpenMidiNotes.Take(count).Select(n=>MusicReadingHelp.Note(n-shift)).ToArray())+".");
     }
     else {
      var suppliedText=Regex.Match(source.Replace("\r",String.Empty),@"(?im)^\s*Tuning\s*[:=][^\n]+$");
      if(suppliedText.Success)result.AppendLine(suppliedText.Value.Trim());
      else if(reportTuningAvailability) {
-      result.AppendLine("The score does not supply string tuning.");
-      result.AppendLine("Any suggested strings and frets are estimated from the note pitches.");
+      result.AppendLine(Loc.IsChinese?"乐谱未提供弦调弦。":"The score does not supply string tuning.");
+      result.AppendLine(Loc.IsChinese?"建议的弦与品据音高估计。":"Any suggested strings and frets are estimated from the note pitches.");
      }
-     else result.AppendLine("Tuning: not supplied.");
+     else result.AppendLine(Loc.IsChinese?"调弦：未提供。":"Tuning: not supplied.");
     }
    }
-    if(IsFrettedPart())foreach(string capo in PositiveCapoLines(source))result.AppendLine(capo);
+    if(IsFrettedPart())foreach(string capo in PositiveCapoLines(source))result.AppendLine(Loc.IsChinese?ChineseCapoLine(capo):capo);
   }
   private static string[] PositiveCapoLines(string source) {
    return Regex.Matches((source??String.Empty).Replace("\r",String.Empty),
@@ -222,27 +239,46 @@ namespace AccessibleGuitarTabReader {
    for(int s=0;s<(beatChart==null?6:beatChart.SourceStringCount);s++)if(ShortStringTechniqueCues(position,s).Length>0)return true;
    return false;
   }
+  // Display-time Chinese for generated "Label: value" source header
+  // lines. Only the generated label is translated; source values stay.
+  private static string ChineseDocumentInfoLine(string line) {
+   var match=Regex.Match(line??String.Empty,@"^\s*(?<label>Key|Tuning|Time signature|Tempo|Artist|Composer|Arranger|Lyricist|Copyright)\s*[:=]\s*(?<value>.*)$",RegexOptions.IgnoreCase);
+   if(!match.Success)return line;
+   string value=match.Groups["value"].Value.Trim();
+   switch(match.Groups["label"].Value.ToLowerInvariant()) {
+    case "key": return "调："+ChineseKeySignature(value);
+    case "tuning": return "调弦："+ItalianMusicReadout.PitchLabel(value);
+    case "time signature": return "拍号："+value;
+    case "tempo": return "速度："+value;
+    case "artist": return "艺人："+value;
+    case "composer": return "作曲："+value;
+    case "arranger": return "编曲："+value;
+    case "lyricist": return "作词："+value;
+    case "copyright": return "版权："+value;
+    default: return line;
+   }
+  }
   private void AppendReadingOpening(StringBuilder text,bool fullWords,bool includeTuning=true) {
    if(beatChart==null) {
     if(document!=null) {
       string labels=includeTuning?"Key|Tuning|Time signature|Tempo":"Key|Time signature|Tempo";
      var info=Regex.Matches((sourceBox.Text??String.Empty).Replace("\r",String.Empty),@"(?im)^[ \t]*(?:"+labels+@")\s*[:=][^\n]+$").Cast<Match>().Select(m=>m.Value.Trim()).Distinct().ToArray();
-     if(includeTuning&&!info.Any(s=>s.StartsWith("Tuning",StringComparison.OrdinalIgnoreCase)))text.AppendLine("Reader tuning, high to low: "+TuningText(openMidiNotes)+".");
-     foreach(string line in info)text.AppendLine(line);
-      foreach(string capo in PositiveCapoLines(sourceBox.Text))text.AppendLine(capo);
+     if(includeTuning&&!info.Any(s=>s.StartsWith("Tuning",StringComparison.OrdinalIgnoreCase)))text.AppendLine(Loc.IsChinese?"读谱调弦（高到低）："+String.Join("，",openMidiNotes.Select(n=>ItalianMusicReadout.PitchLabel(MusicReadingHelp.Note(n))).ToArray())+"。":"Reader tuning, high to low: "+TuningText(openMidiNotes)+".");
+     foreach(string line in info)text.AppendLine(Loc.IsChinese?ChineseDocumentInfoLine(line):line);
+      foreach(string capo in PositiveCapoLines(sourceBox.Text))text.AppendLine(Loc.IsChinese?ChineseCapoLine(capo):capo);
     }
     return;
    }
-   if(!String.IsNullOrWhiteSpace(beatChart.OpeningKeySignature))text.AppendLine("Key signature: "+beatChart.OpeningKeySignature+".");
-   else {var key=Regex.Match((beatChart.SourceText??String.Empty).Replace("\r",String.Empty),@"(?im)^\s*Key\s*[:=][^\n]+$");if(key.Success)text.AppendLine(key.Value.Trim());}
+   if(!String.IsNullOrWhiteSpace(beatChart.OpeningKeySignature))text.AppendLine(Loc.IsChinese?"调号："+ChineseKeySignature(beatChart.OpeningKeySignature)+"。":"Key signature: "+beatChart.OpeningKeySignature+".");
+   else {var key=Regex.Match((beatChart.SourceText??String.Empty).Replace("\r",String.Empty),@"(?im)^\s*Key\s*[:=][^\n]+$");if(key.Success)text.AppendLine(Loc.IsChinese?ChineseDocumentInfoLine(key.Value.Trim()):key.Value.Trim());}
    if(beatChart.Beats.Count>0) {
     var first=beatChart.Beats[0];
-    if(first.WrittenMeterNumerator>0&&first.WrittenMeterDenominator>0)text.AppendLine("Time signature "+first.WrittenMeterNumerator+"/"+first.WrittenMeterDenominator+".");
+    if(first.WrittenMeterNumerator>0&&first.WrittenMeterDenominator>0)text.AppendLine(Loc.IsChinese?"拍号："+first.WrittenMeterNumerator+"/"+first.WrittenMeterDenominator+"。":"Time signature "+first.WrittenMeterNumerator+"/"+first.WrittenMeterDenominator+".");
    }
-   if(beatChart.PlaybackTempos.Count>0)text.AppendLine("Tempo: "+beatChart.PlaybackTempos[0].Bpm.ToString("0.###",CultureInfo.InvariantCulture)+" beats per minute.");
-   foreach(Match credit in Regex.Matches((beatChart.SourceText??String.Empty).Replace("\r",String.Empty),@"(?im)^[ \t]*(?:Artist|Composer|Arranger|Lyricist|Copyright):[^\n]+$"))text.AppendLine(credit.Value.Trim());
+   if(beatChart.PlaybackTempos.Count>0)text.AppendLine(Loc.IsChinese?"速度：每分钟 "+beatChart.PlaybackTempos[0].Bpm.ToString("0.###",CultureInfo.InvariantCulture)+" 拍。":"Tempo: "+beatChart.PlaybackTempos[0].Bpm.ToString("0.###",CultureInfo.InvariantCulture)+" beats per minute.");
+   foreach(Match credit in Regex.Matches((beatChart.SourceText??String.Empty).Replace("\r",String.Empty),@"(?im)^[ \t]*(?:Artist|Composer|Arranger|Lyricist|Copyright):[^\n]+$"))text.AppendLine(Loc.IsChinese?ChineseDocumentInfoLine(credit.Value.Trim()):credit.Value.Trim());
    var words=Regex.Match(beatChart.SourceText??String.Empty,@"Words supplied with the score:\r?\n(?<words>.*?)\r?\nBeat positions and durations come from the score",RegexOptions.Singleline);
-   if(words.Success)text.AppendLine("Words: "+words.Groups["words"].Value.Trim());
+   if(words.Success)text.AppendLine((Loc.IsChinese?"歌词：":"Words: ")+words.Groups["words"].Value.Trim());
    if(includeTuning)AppendShortReadingMetadata(text,fullWords);
   }
   private string ShortExpandedReading(string text) {

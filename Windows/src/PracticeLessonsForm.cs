@@ -292,7 +292,7 @@ namespace AccessibleGuitarTabReader
             return new Step("Choose Open this step's task to use its separate practice score. On Enter music, type the example below, keeping its line breaks.\r\n\r\n" +
                 phrase + "\r\n\r\nPress Ctrl+Enter to preview the music. Read Review changes before using Ctrl+Shift+Enter to apply it. Choose Discard proposal if the preview needs correction. Ctrl+Z outside a text field undoes an applied change.", result, check, "compose");
         }
-        private static readonly Step[][] Lessons = {
+        private static readonly Step[][] LessonsEn = {
             new[] {
                 new Step("Tab to Open this step's task and press Space to open the three-measure MusicXML practice score. Press Ctrl+2 to focus the music. Right Arrow moves to the next written position, including rests. Press Right Arrow once, then Tab for full Beat attributes. Listen for the written rest at measure 1 beat 1.75. Left Arrow returns to the previous written position.", "The selected position is the written rest at measure 1 beat 1.75, and full Beat attributes have focus.", "fractionalRest"),
                 new Step("Press Ctrl+2 to return to the music, then Left Arrow once. The selected position is the first C chord at measure 1 beat 1.", "The first C chord is selected at measure 1 beat 1.", "firstChord"),
@@ -381,6 +381,51 @@ namespace AccessibleGuitarTabReader
                 Phrase("measure 1 beat 1 D2 quarter then A2 quarter", "Timpani plays D2 at beat 1 and A2 at beat 2.", "timpani")
             }
         };
+        private static Step[][] Lessons{get{return Loc.IsChinese?LessonsZh:LessonsEn;}}
+        static Step[][] lessonsZh;static string[] namesZh;
+        private static Step[][] LessonsZh{get{if(lessonsZh==null)LoadZh();return lessonsZh;}}
+        private static string[] NamesZh{get{if(namesZh==null)LoadZh();return namesZh;}}
+        static void LoadZh()
+        {
+            var zh=new Step[LessonsEn.Length][];
+            var zhNames=new string[Names.Length];
+            string text=SpeakTabAppGuide.EmbeddedResourceText("SpeakTabHelp.practice_lessons_zh-CN");
+            var parsed=new List<Step[]>();var parsedNames=new List<string>();
+            if(text!=null)ParseZhPractice(text,parsed,parsedNames);
+            for(int i=0;i<LessonsEn.Length;i++)
+            {
+                if(i<parsed.Count&&parsed[i]!=null&&parsed[i].Length==LessonsEn[i].Length&&!String.IsNullOrEmpty(parsedNames[i]))
+                {
+                    zh[i]=new Step[LessonsEn[i].Length];
+                    for(int j=0;j<LessonsEn[i].Length;j++)zh[i][j]=new Step(parsed[i][j].Text,parsed[i][j].Result,LessonsEn[i][j].Check,LessonsEn[i][j].Task);
+                    zhNames[i]=parsedNames[i];
+                }
+                else{zh[i]=LessonsEn[i];zhNames[i]=Names[i];}
+            }
+            lessonsZh=zh;namesZh=zhNames;
+        }
+        static void ParseZhPractice(string text,List<Step[]> lessons,List<string> names)
+        {
+            string name=null;var steps=new List<Step>();string stepText=null;var textB=new StringBuilder();var resultB=new StringBuilder();int section=0;
+            foreach(string raw in text.Replace("\r","").Split('\n'))
+            {
+                if(raw.StartsWith("@@LESSON ",StringComparison.Ordinal))
+                {
+                    if(name!=null){if(stepText!=null)steps.Add(new Step(textB.ToString().Trim(),resultB.ToString().Trim(),"",""));lessons.Add(steps.ToArray());names.Add(name);}
+                    name=null;steps=new List<Step>();stepText=null;textB.Clear();resultB.Clear();section=1;continue;
+                }
+                if(raw=="@@STEP")
+                {
+                    if(stepText!=null)steps.Add(new Step(textB.ToString().Trim(),resultB.ToString().Trim(),"",""));
+                    stepText="";textB.Clear();resultB.Clear();section=2;continue;
+                }
+                if(raw=="@@RESULT"){section=3;continue;}
+                if(section==1){name=raw;section=0;continue;}
+                if(section==2)textB.AppendLine(raw);
+                else if(section==3)resultB.AppendLine(raw);
+            }
+            if(name!=null){if(stepText!=null)steps.Add(new Step(textB.ToString().Trim(),resultB.ToString().Trim(),"",""));lessons.Add(steps.ToArray());names.Add(name);}
+        }
         private readonly ReaderForm reader;
         private readonly ComboBox lessons;
         private readonly TextBox instructions, result;
@@ -405,7 +450,7 @@ namespace AccessibleGuitarTabReader
             panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             panel.Controls.Add(new Label { Text = "Choose an exercise. Read all steps, or open a task and check your work.", AutoSize = true }, 0, 0);
             lessons = new ComboBox { Dock = DockStyle.Top, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = "Practice lesson" };
-            lessons.Items.AddRange(DisplayOrder.Select(index => Names[index]).ToArray());
+            lessons.Items.AddRange(DisplayOrder.Select(index => Loc.IsChinese ? NamesZh[index] : Names[index]).ToArray());
             panel.Controls.Add(lessons, 0, 1);
             instructions = ReadBox("Current lesson step");
             result = ReadBox("Step check result");
@@ -444,8 +489,8 @@ namespace AccessibleGuitarTabReader
             int lesson = SelectedLesson;
             int at = steps[lesson];
             var items = Lessons[lesson];
-            instructions.Text = at == items.Length ? "Lesson complete. Choose another practice lesson or delete this practice copy." :
-                "Step " + (at + 1) + " of " + items.Length + ". " + items[at].Text + "\r\n\r\nExpected result. " + items[at].Result;
+            instructions.Text = at == items.Length ? (Loc.IsChinese ? "\u8bfe\u7a0b\u5b8c\u6210\u3002\u9009\u62e9\u53e6\u4e00\u9879\u5e26\u68c0\u67e5\u7684\u7ec3\u4e60\uff0c\u6216\u5220\u9664\u672c\u8bfe\u7684\u7ec3\u4e60\u526f\u672c\u3002" : "Lesson complete. Choose another practice lesson or delete this practice copy.") :
+                (Loc.IsChinese ? "\u7b2c " + (at + 1) + " \u6b65\uff0c\u5171 " + items.Length + " \u6b65\u3002" + items[at].Text + "\r\n\r\n\u9884\u671f\u7ed3\u679c\uff1a" + items[at].Result : "Step " + (at + 1) + Loc.T(" of ") + items.Length + ". " + items[at].Text + "\r\n\r\nExpected result. " + items[at].Result);
             instructions.SelectionStart = 0;
             result.Text = "";
         }
@@ -503,15 +548,15 @@ namespace AccessibleGuitarTabReader
             int lesson = SelectedLesson;
             int at = steps[lesson];
             var items = Lessons[lesson];
-            if (at == items.Length) { Report("This lesson is complete. Choose another practice lesson."); return; }
+            if (at == items.Length) { Report(Loc.IsChinese ? "\u672c\u8bfe\u5df2\u5b8c\u6210\u3002\u9009\u62e9\u53e6\u4e00\u9879\u5e26\u68c0\u67e5\u7684\u7ec3\u4e60\u3002" : "This lesson is complete. Choose another practice lesson."); return; }
             try
             {
                 if (!started[lesson] || !reader.LessonCheck(Names[lesson], items[at].Check))
                 {
                     string feedback = reader.LessonCheckFeedback(Names[lesson],items[at].Check);
-                    Report("This step needs " + items[at].Result +
+                    Report((Loc.IsChinese ? "\u8fd9\u4e00\u6b65\u9700\u8981" + items[at].Result : "This step needs " + items[at].Result) +
                         (String.IsNullOrEmpty(feedback) ? "" : "\r\n\r\n" + feedback) +
-                        "\r\n\r\nTab to Open this step's task and press Space to return to the practice copy.");
+                        (Loc.IsChinese ? "\r\n\r\n\u6309 Tab \u5230\u201c\u6253\u5f00\u672c\u6b65\u9aa4\u7684\u4efb\u52a1\u201d\uff0c\u6309\u7a7a\u683c\u952e\u56de\u5230\u7ec3\u4e60\u526f\u672c\u3002" : "\r\n\r\nTab to Open this step's task and press Space to return to the practice copy."));
                     return;
                 }
                 steps[lesson]++;
@@ -524,7 +569,7 @@ namespace AccessibleGuitarTabReader
         private void DeleteCopy()
         {
             int lesson = SelectedLesson;
-            if (MessageBox.Show(this, "Delete the practice work for " + Names[lesson] + " and reset this lesson? Files you saved or exported separately remain in their folders.", "Delete lesson practice copy", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            if (MessageBox.Show(this, Loc.T("Delete the practice work for ") + Names[lesson] + Loc.T(" and reset this lesson? Files you saved or exported separately remain in their folders."), Loc.T("Delete lesson practice copy"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
             try
             {
                 if (!reader.DeleteLessonCopy(Names[lesson])) return;

@@ -30,13 +30,13 @@ namespace AccessibleGuitarTabReader
                 AccessibleName = "What could not be read and available choices",
                 Text = problem + "\r\n\r\n" +
                     (offerSheetMusic
-                        ? "Local sheet reading stays on this computer and may miss or misread notes. "
+                        ? Loc.T("Local sheet reading stays on this computer and may miss or misread notes. ")
                         : String.Empty) +
                     "PDF workflow: review the pages before conversion. Choose one complete presentation of the piece; keep duplicate notation/tab editions, alternate examples and instruction pages out of the main sequence. Prefer a matching structured score, or convert the selected pages with PlayScore or another notation recognizer. Keep the original PDF with the XML. Check notes, rhythm, repeats and completeness; opening or playing does not prove accuracy. Use optional AI repair against the PDF for specific errors.\r\n\r\n" +
                     (problem.IndexOf("optional AI", StringComparison.OrdinalIgnoreCase) >= 0
                         ? String.Empty
-                        : "Optional AI repair may help. It sends a separate copy to the provider you choose; " +
-                          "the original is preserved. If something sounds or seems wrong, try available AI help or work with a musician or someone who can help correct it.")
+                        : Loc.T("Optional AI repair may help. It sends a separate copy to the provider you choose; ") +
+                          Loc.T("the original is preserved. If something sounds or seems wrong, try available AI help or work with a musician or someone who can help correct it."))
             });
             var row = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
             panel.Controls.Add(row);

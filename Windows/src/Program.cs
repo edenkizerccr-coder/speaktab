@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -16,6 +16,7 @@ namespace AccessibleGuitarTabReader
         [STAThread]
         private static void Main(string[] args)
         {
+            Loc.Initialize();
             AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
             if (GuitarProImportWorker.IsInspectionCommand(args))
             {
@@ -74,17 +75,36 @@ namespace AccessibleGuitarTabReader
     internal static class ShortcutAccess
     {
         internal const string NoAutomaticMnemonicTag="SpeakTab.NoAutomaticMnemonic";
+        // Round 2 rereview RM-07: CJK characters count as letters in .NET,
+        // so scanning translated (Chinese) button text used to pick a
+        // Chinese character as the access key, which Alt+letter can never
+        // press. Skip CJK (and surrogates) so dialog buttons always get a
+        // Latin letter or digit; an explicit (&X) marker still wins first.
+        private static bool IsCjk(char value)
+        {
+            return (value >= '\u2E80' && value <= '\u9FFF') ||
+                (value >= '\uF900' && value <= '\uFAFF') || Char.IsSurrogate(value);
+        }
         private static char Key(string text, System.Collections.Generic.HashSet<char> used)
         {
             int mark=(text??"").IndexOf('&');
-            if(mark>=0 && mark+1<text.Length){char preferred=Char.ToUpperInvariant(text[mark+1]);if(Char.IsLetterOrDigit(preferred)&&used.Add(preferred))return preferred;}
+            if(mark>=0 && mark+1<text.Length){char preferred=Char.ToUpperInvariant(text[mark+1]);if(Char.IsLetterOrDigit(preferred)&&!IsCjk(preferred)&&used.Add(preferred))return preferred;}
             foreach(char value in (text??"")+"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
-            {char key=Char.ToUpperInvariant(value);if(Char.IsLetterOrDigit(key)&&used.Add(key))return key;}
+            {char key=Char.ToUpperInvariant(value);if(Char.IsLetterOrDigit(key)&&!IsCjk(key)&&used.Add(key))return key;}
             return '\0';
         }
         private static string Label(string text,char key)
         {
-            text=(text??"").Replace("&","");int index=text.ToUpperInvariant().IndexOf(key);
+            // Round 2 rereview Rm-01: keep an explicit '&' where the author
+            // put it. The old code re-inserted '&' at the FIRST occurrence
+            // of the key letter, which moved it (e.g. "Speed &down 10%"
+            // became "Spee&d down 10%", "ChatGPT(&G)" became "Chat&GPT(G)").
+            string original=text??"";
+            int mark=original.IndexOf('&');
+            text=original.Replace("&","");
+            if(mark>=0 && mark<text.Length && Char.ToUpperInvariant(text[mark])==key)
+                return text.Insert(mark,"&");
+            int index=text.ToUpperInvariant().IndexOf(key);
             return index<0?text+" (&"+key+")":text.Insert(index,"&");
         }
         public static void Menus(ToolStripItemCollection items,string path)
@@ -120,7 +140,12 @@ namespace AccessibleGuitarTabReader
     }
     public class EscapeDialog : Form
     {
-        protected override void OnShown(EventArgs e){if(TopLevel)ShortcutAccess.Buttons(this);base.OnShown(e);ScoreWindowNavigation.Attach(this);}
+        // Round 2: translate the dialog when it is first shown. OnShown runs
+        // after the whole constructor chain, so derived-class controls exist
+        // (a base-constructor call would miss them). ApplyToForm runs before
+        // Buttons so access keys are picked from the translated text, and it
+        // is idempotent, so re-showing a hidden dialog is harmless.
+        protected override void OnShown(EventArgs e){Loc.ApplyToForm(this);if(TopLevel)ShortcutAccess.Buttons(this);base.OnShown(e);ScoreWindowNavigation.Attach(this);}
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if(keyData==(Keys.Control|Keys.D2)&&!Modal&&ScoreWindowNavigation.Return(this))return true;
@@ -143,6 +168,9 @@ namespace AccessibleGuitarTabReader
         private readonly ComboBox tuningBox;
         private readonly TextBox customTuningBox;
         private int textCapo;
+        // Playback capo override for a text-tab reading; -1 = use the
+        // detected capo (textCapo then equals the detected value).
+        private int capoOverride = -1;
         private string textTuningNotice = String.Empty;
         private readonly TextBox statusBox;
         private readonly TextBox savedFileBox;
@@ -199,6 +227,10 @@ namespace AccessibleGuitarTabReader
             {
                 string meter = !TextTab && MeterNumerator > 0 && MeterDenominator > 0
                     ? MeterNumerator + "/" + MeterDenominator + ", " : String.Empty;
+                if (Loc.IsChinese)
+                    return "第" + Number + "小节（第" + Ordinal + "个，共" + Total + "个），" + meter + Count +
+                        (TextTab ? "个音符组" : "个读谱位置") +
+                        (String.IsNullOrWhiteSpace(Summary) ? "。" : "。" + Summary);
                 return "Measure " + Number + " (" + Ordinal + " of " + Total + "), " + meter + Count +
                     (TextTab ? (Count == 1 ? " note group" : " note groups")
                              : (Count == 1 ? " reading position" : " reading positions")) +
@@ -250,6 +282,17 @@ namespace AccessibleGuitarTabReader
             "The optional practice demo uses a beat-by-beat practice count because its chord sheet " +
             "does not contain six-string fret tab or exact recorded rhythm. Press Ctrl+D to open that example.";
 
+        private const string FindTabsTextZh =
+            "如何找到此应用能读的谱\r\n\r\n" +
+            "按 Ctrl+O 打开歌曲文件，或从网页复制可选的六线谱文本并按 Ctrl+Shift+V。按 Ctrl+D 打开附带的练习示例。完整的测试包在 fixtures 文件夹中也有原始示例文件。打开兼容音乐会创建无障碍读谱文本文件。按 Ctrl+5 读取其路径。\r\n\r\n" +
+            "要在另一首歌中逐拍练习和弦，选择带印刷和弦名的纯文本或 PDF 谱，如 | F | G | Am | G |、歌词上方的和弦，或词前内联的 [G]。每个印刷和弦计为四拍练习小节。除非来源说明它与录音匹配，否则这是练习计数。\r\n\r\n" +
+            "以 .gp3、.gp4、.gp5、.gpx 或 .gp 结尾的 Guitar Pro 乐谱文件包含音符时值与品格数据。下载文件本身并用 Ctrl+O 打开。提供书面和弦时会播报。没有和弦标记时，一些演奏的音符组可以在某拍支持可能的和弦建议；稀疏或含糊的音符保持无名。要获得可靠的完整和弦指南，选择带印刷和弦名的谱。\r\n\r\n" +
+            "MuseScore .mscz 或 .mscx 与 MusicXML .musicxml、.xml 或 .mxl 乐谱可用 Ctrl+O 打开。这些是记谱文件；乐谱包含和弦标记时可获得命名和弦。\r\n\r\n" +
+            "应用也打开六弦纯文本品格六线谱：六行附近带标签的行，带如 0、2 或 3 的品格数字。没有时值时，读谱器使用基于间距的估计拍标签。它不编造印刷和弦名。\r\n\r\n" +
+            "如果你下载了 Guitar Pro 文件、文本文件或 PDF：在此应用中按 Ctrl+O。选择存放文件的文件夹，选中它并按 Enter。可演奏的读谱可保存为无障碍描述文本。\r\n\r\n" +
+            "如果网页以可选文本显示和弦小节或六弦六线谱行：复制文本，返回此应用，然后在拍列表中按 Ctrl+V，或在应用任何位置按 Ctrl+Shift+V。应用粘贴、读取并保存描述文本。F2 搜索受支持的公开来源且仅在导入检查后列出音乐。Enter 或 Alt+D 在 SpeakTab 中打开所选音乐结果。“在浏览器中打开所选页面”与“在浏览器中打开 Ultimate Guitar”是分开的网站操作。没有检查结果不证明歌曲不可用。印刷五线谱请按 F2，然后 Tab 到“阅读下载的乐谱”并按 Enter 打开本地乐谱阅读器。\r\n\r\n" +
+            "PDF 仅当它包含真正的和弦谱或六弦六线谱时才选择“阅读可用 PDF 文本（有限）”。该选择可对扫描件使用本地 OCR，但它不将印刷五线谱音符变为 MusicXML 乐谱。用 Ctrl+1 检查提取的词与和弦，因为 OCR 可能出错。没有拍标记的和弦与歌词页面获得推断的四拍练习计数，不是确切的录音时值。可选练习演示使用逐拍练习计数，因为其和弦谱不包含六弦品格六线谱或确切录制节奏。按 Ctrl+D 打开该示例。";
+
         private MainChatPanel mainChat;
         private TableLayoutPanel readerLayout;
         private string textRepairNotes;
@@ -269,6 +312,8 @@ namespace AccessibleGuitarTabReader
             AutoScaleMode = AutoScaleMode.Dpi;
             KeyPreview = true;
             KeyDown += OnReaderKeyDown;
+            Loc.LanguageChanged += RefreshReadingAfterLanguageChange;
+            FormClosed += delegate { Loc.LanguageChanged -= RefreshReadingAfterLanguageChange; };
 
             audio = new AudioPlayer();
             playTimer = new Timer();
@@ -301,9 +346,9 @@ namespace AccessibleGuitarTabReader
             mainChat.TogglePlaybackAnnouncementsRequested = delegate
             {
                 quietPlaybackAnnouncements = !quietPlaybackAnnouncements;
-                AnnounceReaderStatus(quietPlaybackAnnouncements ? "Playback announcements quiet." : "Playback announcements on.");
+                AnnounceReaderStatus(quietPlaybackAnnouncements ? Loc.T("Playback announcements quiet.") : Loc.T("Playback announcements on."));
             };
-            mainChat.SpeechMuteChanged += value => AnnounceReaderStatus(value ? "ChatGPT speech silenced." : "ChatGPT speech resumed.");
+            mainChat.SpeechMuteChanged += value => AnnounceReaderStatus(value ? Loc.T("ChatGPT speech silenced.") : Loc.T("ChatGPT speech resumed."));
             chatWindow = new Form {
                 Text = "SpeakTab - Written " + mainChat.WrittenServiceName + " questions",
                 AccessibleName = "Written " + mainChat.WrittenServiceName + " questions",
@@ -314,10 +359,18 @@ namespace AccessibleGuitarTabReader
                 KeyPreview = true
             };
             chatWindow.Controls.Add(mainChat);
+            // Round 2 rereview RB-01: the chat window had no translation
+            // entry point (a bare Form, not an EscapeDialog, and not a
+            // child of the reader form), so it stayed English in zh-CN.
+            // Translate it now; ApplyToOpenForms re-translates it on a
+            // later language switch. TabPage text goes through Plain
+            // (Localization.cs) so the menu's "AI 教师(&A)" marker does
+            // not leak into the tab (RM-04).
+            Loc.ApplyToForm(chatWindow);
             mainChat.ConversationTabChanged += written => {
                 string title = written ? "Written " + mainChat.WrittenServiceName + " questions" : "AI teacher";
-                chatWindow.Text = "SpeakTab - " + title;
-                chatWindow.AccessibleName = title;
+                Loc.SetComposedText(chatWindow, "SpeakTab - " + title, written ? "SpeakTab - 书面" + mainChat.WrittenServiceName + "问题" : "SpeakTab - AI 教师");
+                Loc.SetAccessibleName(chatWindow, title);
                 if (written && !mainChat.FocusingWrittenQuestion)
                     AnnounceActiveTeacherAfterChatNavigation();
             };
@@ -375,9 +428,9 @@ namespace AccessibleGuitarTabReader
             sourceBox.Dock = DockStyle.Fill;
             sourceBox.Margin = new Padding(10, 1, 10, 4);
             sourceBox.Font = new Font("Consolas", 10F);
-            sourceBox.AccessibleName = "Music source or score summary";
+            Loc.SetAccessibleName(sourceBox, "Music source or score summary");
             sourceBox.AccessibleRole = AccessibleRole.Text;
-            sourceBox.AccessibleDescription = "Paste or type six-string plain text tablature, then press Control Enter to parse";
+            Loc.SetAccessibleDescription(sourceBox, "Paste or type six-string plain text tablature, then press Control Enter to parse");
             sourceBox.TabIndex = 0;
             layout.Controls.Add(sourceBox, 0, 3);
 
@@ -391,26 +444,26 @@ namespace AccessibleGuitarTabReader
             eventList.Margin = new Padding(10, 1, 10, 4);
             eventList.IntegralHeight = false;
             eventList.HorizontalScrollbar = true;
-            eventList.AccessibleName = "Notes and chords";
+            Loc.SetAccessibleName(eventList, "Notes and chords");
             eventList.AccessibleRole = AccessibleRole.List;
-            eventList.AccessibleDescription = "In a score with multiple supplied staves, Up and Down move through every item at the current beat. Left and Right follow the selected item's staff to its previous or next new note. Without a staff choice, Left and Right move through score time. Control Left and Control Right jump by measure. Alt Left and Alt Right go to chord changes.";
+            Loc.SetAccessibleDescription(eventList, "In a score with multiple supplied staves, Up and Down move through every item at the current beat. Left and Right follow the selected item's staff to its previous or next new note. Without a staff choice, Left and Right move through score time. Control Left and Control Right jump by measure. Alt Left and Alt Right go to chord changes.");
             eventList.TabIndex = 7;
             eventList.SelectedIndexChanged += OnSelectionChanged;
             eventList.DoubleClick += delegate { PlayFromSelection(); };
             layout.Controls.Add(eventList, 0, 6);
 
-            layout.Controls.Add(NewLabel("Beat attributes (Tab from the score):"), 0, 7);
+            layout.Controls.Add(NewLabel(Loc.T("Beat attributes (Tab from the score):")), 0, 7);
             detailBox = new ReaderExplanationBox();
             detailBox.Multiline = true;
             detailBox.ReadOnly = true;
             detailBox.ScrollBars = ScrollBars.Vertical;
             detailBox.Dock = DockStyle.Fill;
             detailBox.Margin = new Padding(10, 1, 10, 4);
-            detailBox.AccessibleName = "Full description of current beat";
-            detailBox.AccessibleDescription = "Full details of the selected beat. F1 explains the reading styles.";
+            Loc.SetAccessibleName(detailBox, "Full description of current beat");
+            Loc.SetAccessibleDescription(detailBox, "Full details of the selected beat. F1 explains the reading styles.");
             detailBox.AccessibleRole = AccessibleRole.Text;
             detailBox.Enter += OnExplanationEntered;
-            detailBox.AccessibleDescription += " Read with text navigation keys in NVDA, JAWS, or another screen reader.";
+            detailBox.AccessibleDescription += " " + Loc.T("Read with text navigation keys in NVDA, JAWS, or another screen reader.");
             detailBox.TabIndex = 8;
             layout.Controls.Add(detailBox, 0, 8);
 
@@ -448,10 +501,10 @@ namespace AccessibleGuitarTabReader
             statusBox.Margin = new Padding(10, 2, 10, 2);
             statusBox.BorderStyle = BorderStyle.None;
             statusBox.BackColor = SystemColors.Control;
-            statusBox.AccessibleName = "Status";
+            Loc.SetAccessibleName(statusBox, "Status");
             statusBox.AccessibleRole = AccessibleRole.Text;
-            statusBox.AccessibleDescription = "Current app status";
-            statusBox.Text = "Ctrl+O opens a file. Ctrl+V pastes a tab link or music.";
+            Loc.SetAccessibleDescription(statusBox, "Current app status");
+            statusBox.Text = Loc.T("Ctrl+O opens a file. Ctrl+V pastes a tab link or music.");
             statusBox.TabIndex = 12;statusBox.TabStop=false;
             layout.Controls.Add(statusBox, 0, 11);
 
@@ -485,6 +538,9 @@ namespace AccessibleGuitarTabReader
             FormClosing += OnFormClosing;
             LoadPracticePreferences();
             InitializeMidiFootPedalControl();
+            // Translate the main window last: every control above was built
+            // with its English text, which Loc stores as the restore original.
+            Loc.ApplyToForm(this);
         }
 
         private static Label NewLabel(string text)
@@ -570,7 +626,7 @@ namespace AccessibleGuitarTabReader
                 composerWindow.Show();
                 composerWindow.Activate();
             }
-            else statusBox.Text = "No composition is open. Choose New score to create one.";
+            else statusBox.Text = Loc.T("No composition is open. Choose New score to create one.");
         }
 
         private bool importingComposition;
@@ -597,7 +653,7 @@ namespace AccessibleGuitarTabReader
             }
             catch(Exception error)
             {
-                if(!IsDisposed)MessageBox.Show(this,error.GetBaseException().Message,"Edit as composition",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                if(!IsDisposed)MessageBox.Show(this,error.GetBaseException().Message,Loc.T("Edit as composition"),MessageBoxButtons.OK,MessageBoxIcon.Information);
             }
             finally{importingComposition=false;}
         }
@@ -664,7 +720,7 @@ namespace AccessibleGuitarTabReader
             navigate.DropDownItems.Add(NewMenuItem("Measure chords and l&yrics...", Keys.Control | Keys.Alt | Keys.Y,
                 delegate { ShowMeasureChordsAndLyrics(); }));
             navigate.DropDownItems.Add(NewMenuItem("Next played note", Keys.None, delegate { statusBox.Text = NextPlayedNote(); }));
-            navigate.DropDownItems.Add(NewMenuItem("Copy current explanation (Ctrl+C in score)", Keys.None, delegate { if (eventList.SelectedIndex >= 0 && detailBox.TextLength > 0) { Clipboard.SetText(detailBox.Text); statusBox.Text = "Current explanation copied."; } else statusBox.Text = "Open music and select a score position first."; }));
+            navigate.DropDownItems.Add(NewMenuItem("Copy current explanation (Ctrl+C in score)", Keys.None, delegate { if (eventList.SelectedIndex >= 0 && detailBox.TextLength > 0) { Clipboard.SetText(detailBox.Text); statusBox.Text = Loc.T("Current explanation copied."); } else statusBox.Text = Loc.T("Open music and select a score position first."); }));
             braillePanelMenu=NewMenuItem("Braille music panel (&5)",Keys.Alt|Keys.Shift|Keys.B,delegate { OpenReaderBraillePanel(); });
             navigate.DropDownItems.Add(braillePanelMenu);
             ToolStripMenuItem playback = new ToolStripMenuItem("&Playback");
@@ -675,7 +731,7 @@ namespace AccessibleGuitarTabReader
             follow.Click += delegate
             {
                 followPlayback = follow.Checked;
-                statusBox.Text = followPlayback ? "Follow playback on." : "Follow playback off.";
+                statusBox.Text = followPlayback ? Loc.T("Follow playback on.") : Loc.T("Follow playback off.");
                 SavePracticePreferences();
             };
             playback.DropDownItems.Add(follow);
@@ -683,7 +739,7 @@ namespace AccessibleGuitarTabReader
             playback.DropDownItems.Add(NewMenuItem("Speed &down 10%", Keys.Control | Keys.Shift | Keys.PageDown, delegate { ChangePlaybackSpeed(playbackSpeed - 10); }));
             playback.DropDownItems.Add(NewMenuItem("Speed &up 10%", Keys.Control | Keys.Shift | Keys.PageUp, delegate { ChangePlaybackSpeed(playbackSpeed + 10); }));
             playback.DropDownItems.Add(NewMenuItem("&Normal speed (100%)", Keys.None, delegate { ChangePlaybackSpeed(100); }));
-            playback.DropDownItems.Add(NewMenuItem("&Current playback speed", Keys.None, delegate { AnnounceReaderStatus("Playback speed " + playbackSpeed + " percent."); statusBox.Focus(); }));
+            playback.DropDownItems.Add(NewMenuItem("&Current playback speed", Keys.None, delegate { AnnounceReaderStatus(Loc.T("Playback speed ") + playbackSpeed + Loc.T(" percent.")); statusBox.Focus(); }));
             playback.DropDownItems.Add(new ToolStripSeparator());
             ToolStripMenuItem help = new ToolStripMenuItem("&Help");
             help.DropDownItems.Add(NewMenuItem("&Guided tutorials...", Keys.None, delegate { ShowTutorials(); }));
@@ -883,6 +939,10 @@ namespace AccessibleGuitarTabReader
                 "Navigate > Return to open Composer";
             ApplyReaderShortcuts();
             OrganizeNavigateMenu(navigate);
+            // Language is a post pass by design: every builder above matches
+            // menu items by their English text, and ShortcutAccess.Menus has
+            // already assigned the access keys this pass reuses.
+            Loc.ApplyToMenu(menu);
             return menu;
         }
 
@@ -1097,7 +1157,7 @@ namespace AccessibleGuitarTabReader
         private void AnnounceActiveTeacherAfterChatNavigation()
         {
             if (mainChat.LiveTeacherActive)
-                AnnounceReaderStatus("AI teacher is still active. Press F9 to stop the teacher and microphone.");
+                AnnounceReaderStatus(Loc.T("AI teacher is still active. Press F9 to stop the teacher and microphone."));
         }
 
         private async Task<bool> HandleChatShortcut(Keys keys)
@@ -1112,7 +1172,7 @@ namespace AccessibleGuitarTabReader
                 string focus = keys == (Keys.Control | Keys.Alt | Keys.V) ? "voice" :
                     keys == (Keys.Control | Keys.Alt | Keys.K) ? "save" : "key";
                 if (mainChat.ShowTeacherSetupDialog(this, focus))
-                    AnnounceReaderStatus("AI teacher setup saved. F8 starts the teacher; F9 stops it.");
+                    AnnounceReaderStatus(Loc.T("AI teacher setup saved. F8 starts the teacher; F9 stops it."));
                 return true;
             }
             if (keys == (Keys.Control | Keys.Shift | Keys.C))
@@ -1241,7 +1301,7 @@ namespace AccessibleGuitarTabReader
         private void OnAttachChordClick(object sender, EventArgs e) { AttachCopiedChordChart(); }
         private void OnParseClick(object sender, EventArgs e) { ReadTextAndSave(); }
         private void OnPlayClick(object sender, EventArgs e) { ReaderPlayPause(null); }
-        private void OnStopClick(object sender, EventArgs e) { StopPlayback();StopPracticeDrums();if (IsLessonFile) lessonStopped = true;AnnounceReaderStatus("Playback stopped."); }
+        private void OnStopClick(object sender, EventArgs e) { StopPlayback();StopPracticeDrums();if (IsLessonFile) lessonStopped = true;AnnounceReaderStatus(Loc.T("Playback stopped.")); }
         private void OnExportClick(object sender, EventArgs e) { SaveReadingWithFormat(); }
         private void OnOpenSavedClick(object sender, EventArgs e) { OpenSavedReading(); }
         private void OnShowSavedFolderClick(object sender, EventArgs e) { ShowSavedReadingFolder(); }
@@ -1256,14 +1316,14 @@ namespace AccessibleGuitarTabReader
         }
         private void ShowFileRemediation(bool chooseAnother = false, bool startAutomatically = false) {
             string path=currentPath;
-            if(chooseAnother || String.IsNullOrWhiteSpace(path) || !File.Exists(path))using(var picker=new OpenFileDialog{Title="Choose the file to repair with AI",Filter="All files (*.*)|*.*"}){if(picker.ShowDialog(this)!=DialogResult.OK)return;path=picker.FileName;}
+            if(chooseAnother || String.IsNullOrWhiteSpace(path) || !File.Exists(path))using(var picker=new OpenFileDialog{Title=Loc.T("Choose the file to repair with AI"),Filter="All files (*.*)|*.*"}){if(picker.ShowDialog(this)!=DialogResult.OK)return;path=picker.FileName;}
             string draft=null,notes=path==currentPath?lastImportProblem:null;
             if(path==currentPath){var context=WebsiteRepairContext.FromReading(currentPath,beatChart,activeWorkspace,Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Saved Readings","AI Repairs"));if(!String.IsNullOrWhiteSpace(context.OriginalPath)&&File.Exists(context.OriginalPath)&&Path.GetExtension(context.OriginalPath).Equals(".pdf",StringComparison.OrdinalIgnoreCase)){path=context.OriginalPath;notes=context.Details;if(!String.IsNullOrEmpty(context.CurrentScorePath)&&new[]{".musicxml",".xml",".mxl"}.Contains(Path.GetExtension(context.CurrentScorePath).ToLowerInvariant()))draft=context.CurrentScorePath;}}
             ShowRepairWindow(new RemediationForm(path,notes,mainChat.Connection,startAutomatically,mainChat.SelectedModel,draft,notes));
         }
         private void ShowSavedPdfRepair(){
             try{string path=SavedPdfRepairs.Choose(this,Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Saved Readings","AI Repairs"),currentPath);if(path==null)return;ShowRepairWindow(SavedPdfRepairs.OpenSaved(path,mainChat.Connection));}
-            catch(Exception ex){if(RecoveryHandoff.IsFatal(ex))throw;statusBox.Text="Saved PDF repair could not be opened. "+ex.Message+" Nothing was sent; saved files are preserved.";statusBox.Focus();}
+            catch(Exception ex){if(RecoveryHandoff.IsFatal(ex))throw;statusBox.Text=Loc.T("Saved PDF repair could not be opened. ")+ex.Message+Loc.T(" Nothing was sent; saved files are preserved.");statusBox.Focus();}
         }
         private void OnFindTabsClick(object sender, EventArgs e) { ShowFindTabs(); }
         private void OnPreviousChordClick(object sender, EventArgs e) { GoToChordChange(-1); }
@@ -1347,9 +1407,42 @@ namespace AccessibleGuitarTabReader
                 var step=beatChart.Beats[globalIndex];string lyric=step.LyricText;
                 string navigation=NavigationLyric(step);
                 description=description.Replace(lyric,navigation.Replace("\r\n"," / "));
-                if(String.IsNullOrWhiteSpace(navigation))description=description.Replace("Lyrics: ","").Replace("Text beneath notes: ","");
+                if(String.IsNullOrWhiteSpace(navigation))description=description.Replace("Lyrics: ","").Replace("Text beneath notes: ","").Replace("歌词：","").Replace("音符下方的文字：","");
             }
             return CompactPairsActive?description.Replace("\r\n","; "):description;
+        }
+
+        // Reading rows, headings and summaries are composed in the
+        // language active when they were built and then cached (static
+        // score rows, staticHeadings, the reader position description,
+        // source-pattern and continuing-technique summaries). A language
+        // switch must drop those caches and rebuild, or the previous
+        // language's narration would persist until a restart.
+        private void RefreshReadingAfterLanguageChange()
+        {
+            if (IsDisposed) return;
+            sourcePatternChart = null;
+            sourcePatternText = null;
+            sourcePatternSummary = null;
+            continuingChart = null;
+            continuingRows = null;
+            readerPositionDescription = null;
+            readerContextDocument = null;
+            readerContextMeasure = -1;
+            readerContextPosition = -1;
+            readerSeenStaffs = null;
+            readerSeenVoices = null;
+            readerBeforeStaffs = null;
+            readerBeforeVoices = null;
+            InvalidateStaticScoreRows();
+            if (PositionCount() > 0)
+            {
+                RebuildMeasureChoices(SelectedGlobalIndex());
+                // Re-render the current position so list rows, Beat
+                // attributes and status speak the new language at once,
+                // without moving focus or previewing audio.
+                GoToGlobalPosition(SelectedGlobalIndex(), false);
+            }
         }
 
         private void RebuildMeasureChoices(int preferredGlobalIndex)
@@ -1390,19 +1483,23 @@ namespace AccessibleGuitarTabReader
                     if (!String.IsNullOrWhiteSpace(step.ChordName) &&
                         (currentChoice.Summary.Length == 0 || step.IsChange))
                     {
-                        string chord = "Chord " + Brief(step.ChordName, 30) + NashvilleForChord(i, step.ChordName);
+                        string chord = Loc.IsChinese
+                            ? "和弦" + Brief(step.ChordName, 30) + NashvilleForChord(i, step.ChordName)
+                            : "Chord " + Brief(step.ChordName, 30) + NashvilleForChord(i, step.ChordName);
                         if (currentChoice.Summary.Length == 0) currentChoice.Summary = chord;
                         else if (currentChoice.Summary.IndexOf(chord, StringComparison.OrdinalIgnoreCase) < 0)
-                            currentChoice.Summary += " to " + Brief(step.ChordName, 30);
+                            currentChoice.Summary += (Loc.IsChinese ? "到" : " to ") + Brief(step.ChordName, 30);
                     }
                     else if (!String.IsNullOrWhiteSpace(step.InferredChordName) &&
                         (currentChoice.Summary.Length == 0 || step.IsInferredChange))
                     {
-                        string chord = "Possible " + Brief(step.InferredChordName, 30) +
-                            " (from notes)";
+                        string chord = Loc.IsChinese
+                            ? "可能为" + Brief(step.InferredChordName, 30) + "（根据音符推断）"
+                            : "Possible " + Brief(step.InferredChordName, 30) +
+                                " (from notes)";
                         if (currentChoice.Summary.Length == 0) currentChoice.Summary = chord;
                         else if (currentChoice.Summary.IndexOf(chord, StringComparison.OrdinalIgnoreCase) < 0)
-                            currentChoice.Summary += " to " + chord;
+                            currentChoice.Summary += (Loc.IsChinese ? "到" : " to ") + chord;
                         currentChoice.InferredChord = step.InferredChordName;
                     }
                 }
@@ -1423,7 +1520,9 @@ namespace AccessibleGuitarTabReader
                     choice.InferredChord = uncertainPitch ? "" :
                         (beatChart == null ? MusicReadingHelp.InferTabChord(positions, openMidiNotes)
                                            : MusicReadingHelp.Infer(positions, openMidiNotes));
-                    if (choice.InferredChord.Length > 0) choice.Summary = "Inferred chord: " + choice.InferredChord + " (note match, not a printed chord)";
+                    if (choice.InferredChord.Length > 0) choice.Summary = Loc.IsChinese
+                        ? "推断和弦：" + choice.InferredChord + "（音符匹配，未印出）"
+                        : "Inferred chord: " + choice.InferredChord + " (note match, not a printed chord)";
                 }
                 choice.Total = measureChoices.Count;
             }
@@ -1432,7 +1531,7 @@ namespace AccessibleGuitarTabReader
             {
                 visiblePositionIndexes.Clear();
                 eventList.Items.Clear();
-                detailBox.Text = "No readable positions. Open a compatible file or copy its chord chart. Press F2 for examples.";
+                detailBox.Text = Loc.T("No readable positions. Open a compatible file or copy its chord chart. Press F2 for examples.");
                 return;
             }
             ClassifyEmptyMeasures();
@@ -1476,7 +1575,7 @@ namespace AccessibleGuitarTabReader
             while(skipEmptyMeasures && next >= 0 && next < measureChoices.Count && emptyMeasureChoices.Contains(next)) { skipped++; next += direction; }
             if (next < 0 || next >= measureChoices.Count)
             {
-                statusBox.Text = direction > 0 ? "Last measure." : "First measure.";
+                statusBox.Text = direction > 0 ? Loc.T("Last measure.") : Loc.T("First measure.");
                 return;
             }
             int previous = SelectedGlobalIndex();
@@ -1521,7 +1620,7 @@ namespace AccessibleGuitarTabReader
             }
             if (next < 0 || next >= PositionCount())
             {
-                statusBox.Text = direction > 0 ? "End of score." : "Beginning of score.";
+                statusBox.Text = direction > 0 ? Loc.T("End of score.") : Loc.T("Beginning of score.");
                 return;
             }
             GoToGlobalPosition(next, focusPositions);
@@ -1567,6 +1666,11 @@ namespace AccessibleGuitarTabReader
 
         private static string BeatItemForDisplay(BeatStep step)
         {
+            return ChineseNarrationText.LocalizeStoredText(BeatItemCanonical(step));
+        }
+
+        private static string BeatItemCanonical(BeatStep step)
+        {
             if (!step.LyricIsVocal)
             {
                 string attached = String.IsNullOrWhiteSpace(step.LyricText) ? step.LyricCue : step.LyricText;
@@ -1581,6 +1685,11 @@ namespace AccessibleGuitarTabReader
         }
 
         private static string BeatDetailForDisplay(BeatStep step)
+        {
+            return ChineseNarrationText.LocalizeStoredText(BeatDetailCanonical(step));
+        }
+
+        private static string BeatDetailCanonical(BeatStep step)
         {
             if (!step.LyricIsVocal)
             {
@@ -1715,7 +1824,7 @@ namespace AccessibleGuitarTabReader
             {
                 if (RecoveryHandoff.IsFatal(error)) throw;
                 MessageBox.Show(origin == null ? (Form)this : origin, error.GetBaseException().Message,
-                    "Open score project", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Loc.T("Open score project"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             finally { if (create && !target.Visible) target.Dispose(); }
         }
@@ -1738,8 +1847,8 @@ namespace AccessibleGuitarTabReader
         private void OpenRepairedMusic()
         {
             try { Directory.CreateDirectory(RepairedMusic.Folder); }
-            catch (IOException) { statusBox.Text = "Could not open the Repaired Music folder."; return; }
-            catch (UnauthorizedAccessException) { statusBox.Text = "Could not open the Repaired Music folder."; return; }
+            catch (IOException) { statusBox.Text = Loc.T("Could not open the Repaired Music folder."); return; }
+            catch (UnauthorizedAccessException) { statusBox.Text = Loc.T("Could not open the Repaired Music folder."); return; }
             QueueFilePicker(Form.ActiveForm as ScoreComposerForm, RepairedMusic.Folder);
         }
 
@@ -1757,7 +1866,7 @@ namespace AccessibleGuitarTabReader
             }
             if (loadingFile)
             {
-                statusBox.Text = "Please wait for the current file to finish loading before choosing a musical part.";
+                statusBox.Text = Loc.T("Please wait for the current file to finish loading before choosing a musical part.");
                 return;
             }
             if (beatChart == null || String.IsNullOrEmpty(currentPath) ||
@@ -1773,12 +1882,12 @@ namespace AccessibleGuitarTabReader
             string path = !String.IsNullOrEmpty(savedOriginalScorePath) && File.Exists(savedOriginalScorePath) && IsGuitarProPath(savedOriginalScorePath) ? savedOriginalScorePath : OriginalScoreForParts(currentPath, savedSourceExtension);
             if (path == null)
             {
-                using (var chooseOriginal = new OpenFileDialog { Title = "Choose the original Guitar Pro score to change parts; saved readings contain one selected part", Filter = "Guitar Pro scores|*.gp3;*.gp4;*.gp5;*.gpx;*.gp" })
+                using (var chooseOriginal = new OpenFileDialog { Title = Loc.T("Choose the original Guitar Pro score to change parts; saved readings contain one selected part"), Filter = "Guitar Pro scores|*.gp3;*.gp4;*.gp5;*.gpx;*.gp" })
                 { if (chooseOriginal.ShowDialog(this) != DialogResult.OK) return; path = chooseOriginal.FileName; }
             }
             int generation = ++openGeneration;
             loadingFile = true;
-            statusBox.Text = "Finding musical parts in " + beatChart.Title + ". Please wait.";
+            statusBox.Text = Loc.T("Finding musical parts in ") + ChineseNarrationText.LocalizeTitle(beatChart.Title) + Loc.T(". Please wait.");
             statusBox.Focus();
             Task<PartInspectionResult> inspection = Task.Factory.StartNew(delegate
             {
@@ -1801,8 +1910,8 @@ namespace AccessibleGuitarTabReader
                             : completed.Result;
                         if (result.Choices == null)
                         {
-                            statusBox.Text = "Could not list musical parts. " + result.Error;
-                            MessageBox.Show(this, statusBox.Text, "Choose musical part",
+                            statusBox.Text = Loc.T("Could not list musical parts. ") + result.Error;
+                            MessageBox.Show(this, statusBox.Text, Loc.T("Choose musical part"),
                                             MessageBoxButtons.OK, MessageBoxIcon.Error);
                             return;
                         }
@@ -1812,7 +1921,7 @@ namespace AccessibleGuitarTabReader
                         {
                             if (picker.ShowDialog(this) != DialogResult.OK)
                             {
-                                statusBox.Text = "Musical part was not changed.";
+                                statusBox.Text = Loc.T("Musical part was not changed.");
                                 FocusScore();
                                 return;
                             }
@@ -1830,7 +1939,7 @@ namespace AccessibleGuitarTabReader
             string readerPath = currentPath;
             int generation = ++openGeneration;
             loadingFile = true;
-            statusBox.Text = "Reading the chosen musical part. Please wait.";
+            statusBox.Text = Loc.T("Reading the chosen musical part. Please wait.");
             statusBox.Focus();
             Task<OpenResult> task = Task.Factory.StartNew(delegate
             {
@@ -1854,8 +1963,8 @@ namespace AccessibleGuitarTabReader
                             : completed.Result;
                         if (result.Chart == null)
                         {
-                            statusBox.Text = "Could not read that musical part. " + result.Error;
-                            MessageBox.Show(this, statusBox.Text, "Choose musical part",
+                            statusBox.Text = Loc.T("Could not read that musical part. ") + result.Error;
+                            MessageBox.Show(this, statusBox.Text, Loc.T("Choose musical part"),
                                             MessageBoxButtons.OK, MessageBoxIcon.Error);
                             return;
                         }
@@ -1960,10 +2069,12 @@ namespace AccessibleGuitarTabReader
             string inference = String.IsNullOrEmpty(chord) && !String.IsNullOrEmpty(candidate) && !alreadySaid
                 ? (beatChart == null
                     ? (candidate.IndexOf(" or ", StringComparison.OrdinalIgnoreCase) >= 0
-                        ? " Chord candidates from notes: " + candidate + ". The tab does not name one. "
-                        : " Inferred chord: " + candidate + ". The tab does not print this name. ")
-                    : " Possible chord " + candidate + " from the score notes, not printed. ") : "";
-            string shape = beatChart==null||StaffNotation.DisplayInstrument(beatChart)=="Guitar" ? MusicReadingHelp.EasierShape(String.IsNullOrEmpty(chord) ? candidate : chord, openMidiNotes) : String.Empty;
+                        ? " " + String.Format(Loc.T("Chord candidates from notes: {0}. The tab does not name one."), candidate) + " "
+                        : " " + String.Format(Loc.T("Inferred chord: {0}. The tab does not print this name."), candidate) + " ")
+                    : " " + String.Format(Loc.T("Possible chord {0} from the score notes, not printed."), candidate) + " ") : "";
+            string shape = beatChart==null||StaffNotation.DisplayInstrument(beatChart)=="Guitar"
+                ? (Loc.IsChinese ? MusicReadingHelp.EasierShapeChinese(String.IsNullOrEmpty(chord) ? candidate : chord, openMidiNotes)
+                    : MusicReadingHelp.EasierShape(String.IsNullOrEmpty(chord) ? candidate : chord, openMidiNotes)) : String.Empty;
             return inference + (shape.Length > 0 ? " " + shape : "");
         }
 
@@ -1985,15 +2096,15 @@ namespace AccessibleGuitarTabReader
             if (voiceNavigation.IsListening)
             {
                 voiceNavigation.Stop();
-                AnnounceReaderStatus("Voice control off.");
+                AnnounceReaderStatus(Loc.T("Voice control off."));
             }
             else
             {
                 voiceNavigation.StartListening();
                 if (voiceNavigation.IsListening) voiceNavigation.ReturnToScore();
                 AnnounceReaderStatus(voiceNavigation.IsListening
-                    ? "Voice control on."
-                    : "Voice control did not start. Read the message in Voice control.");
+                    ? Loc.T("Voice control on.")
+                    : Loc.T("Voice control did not start. Read the message in Voice control."));
             }
         }
 
@@ -2003,7 +2114,7 @@ namespace AccessibleGuitarTabReader
             if (!Enabled) return "Finish the open dialog before navigating the reader.";
             string offlineResult = HandleAdditionalOfflineCommand(command);
             if (offlineResult != null) return offlineResult;
-            if(command=="stop" || command=="stop music") { StopPlayback();StopPracticeDrums();return "Playback stopped."; }
+            if(command=="stop" || command=="stop music") { StopPlayback();StopPracticeDrums();return Loc.T("Playback stopped."); }
             if(command=="pause") return ReaderPlayPause(true);
             if(command=="talk to guide") { BeginInvoke((MethodInvoker)async delegate { await HandleChatShortcut(Keys.F5); });return "Ask ChatGPT is open. Type a question and press Enter."; }
             if(PositionCount()==0)return "Open a chart first.";
@@ -2014,16 +2125,21 @@ namespace AccessibleGuitarTabReader
             if(command=="slower" || command=="faster" || command=="normal speed")
                 return ChangePlaybackSpeed(command=="normal speed"?100:playbackSpeed+(command=="slower"?-10:10));
             if(command=="play" || command=="play music" || command=="resume") return ReaderPlayPause(false);
-            if(command=="talk to guide") { BeginInvoke((MethodInvoker)async delegate { await HandleChatShortcut(Keys.F5); });return "Ask ChatGPT is open. Type a question and press Enter."; }
-            if(command=="read measure")return ChartQuestions.Answer("What happens in measure "+(beatChart!=null?beatChart.Beats[selected].Bar:document.Events[selected].Measure)+"?",beatChart,document,selected)??"No measure description available.";
+            if(command=="talk to guide") { BeginInvoke((MethodInvoker)async delegate { await HandleChatShortcut(Keys.F5); });return Loc.T("Ask ChatGPT is open. Type a question and press Enter."); }
+            if(command=="read measure")return ChartQuestions.Answer("What happens in measure "+(beatChart!=null?beatChart.Beats[selected].Bar:document.Events[selected].Measure)+"?",beatChart,document,selected)??Loc.T("No measure description available.");
             if(command=="read notes")return detailBox.Text;
             if(command=="what chord" || command=="read chord suggestions")
             {
                 if(beatChart==null)return TabChordExplanation(selected);
                 string chord=beatChart.Beats[selected].ChordName;
-                if(chord.Length>0)return "Written chord: "+chord+NashvilleForChord(selected,chord)+". "+ChordHelpForPosition(selected);
+                if(chord.Length>0)return Loc.IsChinese
+                    ? "书面和弦："+chord+NashvilleForChord(selected,chord)+"。"+ChordHelpForPosition(selected)
+                    : "Written chord: "+chord+NashvilleForChord(selected,chord)+". "+ChordHelpForPosition(selected);
                 string possible=beatChart!=null && beatChart.UsesScoreChordInference
                     ? beatChart.Beats[selected].InferredChordName : "";
+                if(Loc.IsChinese)return possible.Length>0
+                    ? "此处无书面和弦。据音符可能为 "+possible+"；和声未确认。"+ChordHelpForPosition(selected)
+                    : "此位置无书面和弦，也无可靠的音符推断和弦。";
                 return possible.Length>0
                     ? "No printed chord here. Possible "+possible+" from notes; the harmony is unconfirmed. "+ChordHelpForPosition(selected)
                     : "No printed chord or reliable note-based chord suggestion at this position.";
@@ -2033,7 +2149,11 @@ namespace AccessibleGuitarTabReader
             {
                 voiceStringIndex=command=="first string"?0:command=="last string"?5:Math.Max(0,Math.Min(5,voiceStringIndex+(command=="next string"?1:-1)));
                 int[] frets=beatChart!=null?beatChart.Beats[selected].Frets:document.Events[selected].Frets;
-                string result="String "+(voiceStringIndex+1)+": "+(frets[voiceStringIndex]<0?"no pitched note is supplied at this position.":MusicReadingHelp.Note(openMidiNotes[voiceStringIndex]+frets[voiceStringIndex])+", "+(frets[voiceStringIndex]==0?"open.":"fret "+frets[voiceStringIndex]+"."));detailBox.Text=result;return result;
+                string result=frets[voiceStringIndex]<0
+                    ?String.Format(Loc.T("String {0}: no pitched note is supplied at this position."),voiceStringIndex+1)
+                    :frets[voiceStringIndex]==0
+                    ?String.Format(Loc.T("String {0}: {1}, open."),voiceStringIndex+1,ItalianMusicReadout.PitchLabel(MusicReadingHelp.Note(openMidiNotes[voiceStringIndex]+frets[voiceStringIndex])))
+                    :String.Format(Loc.T("String {0}: {1}, fret {2}."),voiceStringIndex+1,ItalianMusicReadout.PitchLabel(MusicReadingHelp.Note(openMidiNotes[voiceStringIndex]+frets[voiceStringIndex])),frets[voiceStringIndex]);detailBox.Text=result;return result;
             }
             int target=-1;
             if(command=="start over" || command=="first measure")target=NavigationStart(0);
@@ -2042,14 +2162,14 @@ namespace AccessibleGuitarTabReader
             else if(command=="next measure" || command=="previous measure")
             { StopPlayback();GoToAdjacentMeasure(command=="next measure"?1:-1);voiceStringIndex=-1;return ShortPositionForDisplay(Math.Max(0,SelectedGlobalIndex())); }
             else if(command.StartsWith("go to measure ") || command.StartsWith("go to bar ") || command.StartsWith("measure ") || command.StartsWith("bar "))
-            { int number=VoiceNavigationForm.MeasureNumber(command);foreach(var choice in measureChoices)if(choice.Number==number){target=choice.PositionIndexes[0];break;}if(target<0)return "Measure "+number+" is not present in this reading."; }
+            { int number=VoiceNavigationForm.MeasureNumber(command);foreach(var choice in measureChoices)if(choice.Number==number){target=choice.PositionIndexes[0];break;}if(target<0)return Loc.IsChinese?"本读谱中没有第 "+number+" 小节。":"Measure "+number+" is not present in this reading."; }
             else if(command=="next chord" || command=="previous chord")
-            { int direction=command=="next chord"?1:-1;target=FindChordChange(selected,direction);if(target<0)return direction>0?"No later written or inferred chord change.":"No earlier written or inferred chord change."; }
+            { int direction=command=="next chord"?1:-1;target=FindChordChange(selected,direction);if(target<0)return direction>0?Loc.T("No later written or inferred chord change."):Loc.T("No earlier written or inferred chord change."); }
             else if(command=="next section" || command=="previous section")
-            { if(beatChart==null)return "This tab has no named sections.";int direction=command=="next section"?1:-1;string current=beatChart.Beats[selected].Section;for(int i=selected+direction;i>=0&&i<beatChart.Beats.Count;i+=direction)if(beatChart.Beats[i].Section.Length>0&&beatChart.Beats[i].Section!=current){target=i;while(target>0&&beatChart.Beats[target-1].Section==beatChart.Beats[target].Section)target--;break;}if(target<0)return "No further named section in that direction."; }
+            { if(beatChart==null)return Loc.T("This tab has no named sections.");int direction=command=="next section"?1:-1;string current=beatChart.Beats[selected].Section;for(int i=selected+direction;i>=0&&i<beatChart.Beats.Count;i+=direction)if(beatChart.Beats[i].Section.Length>0&&beatChart.Beats[i].Section!=current){target=i;while(target>0&&beatChart.Beats[target-1].Section==beatChart.Beats[target].Section)target--;break;}if(target<0)return Loc.T("No further named section in that direction."); }
             else if(command.StartsWith("go to "))
-            { string section=command.Substring(6).Replace("the ","");if(beatChart!=null)for(int i=0;i<beatChart.Beats.Count;i++)if(beatChart.Beats[i].Section.IndexOf(section,StringComparison.OrdinalIgnoreCase)>=0){target=i;break;}if(target<0)return "This reading has no labelled "+section+" section."; }
-            if(target<0)return "That command is not available. Open Voice commands for examples.";
+            { string section=command.Substring(6).Replace("the ","");if(beatChart!=null)for(int i=0;i<beatChart.Beats.Count;i++)if(beatChart.Beats[i].Section.IndexOf(section,StringComparison.OrdinalIgnoreCase)>=0){target=i;break;}if(target<0)return Loc.IsChinese?"本读谱没有标为“"+section+"”的段落。":"This reading has no labelled "+section+" section."; }
+            if(target<0)return Loc.T("That command is not available. Open Voice commands for examples.");
             StopPlayback();GoToGlobalPosition(target,false);voiceStringIndex=-1;return ShortPositionForDisplay(Math.Max(0,SelectedGlobalIndex()));
         }
 
@@ -2075,7 +2195,7 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "Could not load the practice demo. " + ex.Message, "Practice demo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, Loc.T("Could not load the practice demo. ") + ex.Message, Loc.T("Practice demo"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2090,7 +2210,7 @@ namespace AccessibleGuitarTabReader
             bool structuredScore = guitarPro || extension == ".mscz" || extension == ".mscx" ||
                                    extension == ".musicxml" || extension == ".xml" || extension == ".mxl" ||
                                    extension == ".pdf" || chart.IsMidiImport;
-            string displayName = builtInDreams ? "Practice demo" :
+            string displayName = builtInDreams ? Loc.T("Practice demo") :
                 guitarPro && !String.IsNullOrWhiteSpace(chart.Title) &&
                 !chart.Title.StartsWith("Untitled", StringComparison.OrdinalIgnoreCase)
                     ? chart.Title
@@ -2099,6 +2219,7 @@ namespace AccessibleGuitarTabReader
             if (String.IsNullOrWhiteSpace(displayName)) displayName = "Loaded song";
             if (displayName.EndsWith(inferredSuffix, StringComparison.OrdinalIgnoreCase))
                 displayName = displayName.Substring(0, displayName.Length - inferredSuffix.Length);
+            displayName = ChineseNarrationText.LocalizeTitle(displayName);
             StopPlayback();
             ClearSavedReading();
             beatChart = chart;
@@ -2108,6 +2229,7 @@ namespace AccessibleGuitarTabReader
             lastImportProblem = null;
             currentPath = path;
             textCapo = 0;
+            capoOverride = -1;
             textTuningNotice = String.Empty;
             tuningBox.SelectedIndex = 0;
             openMidiNotes = chart.OpenMidiNotes != null && chart.OpenMidiNotes.Length > 0
@@ -2120,31 +2242,31 @@ namespace AccessibleGuitarTabReader
                     ? structuredScore ? " riepilogo dello spartito, sola lettura" :
                         chart.SourceInstrumentName == "Harmonica" ? " tablatura per armonica, sola lettura" :
                             " tabella degli accordi, sola lettura"
-                    : structuredScore ? " score summary, read only" :
-                        chart.SourceInstrumentName == "Harmonica" ? " harmonica tab text, read only" : " chord chart text, read only");
+                    : structuredScore ? Loc.T(" score summary, read only") :
+                        chart.SourceInstrumentName == "Harmonica" ? Loc.T(" harmonica tab text, read only") : Loc.T(" chord chart text, read only"));
             sourceBox.AccessibleDescription = AppLocale.Language == "it-IT"
                 ? "Leggi il testo della fonte o il riepilogo con JAWS, NVDA o un display Braille. Ctrl+N prepara una nuova tablatura."
-                : "Read this source text or score summary with a screen reader such as JAWS or NVDA, or a Braille display. Press Control N to paste another tab.";
-            sourceBox.Text = NormalizeNewlines(InAppRemediation.ScoreSummaryWithoutRepairNotes(beatChart));
+                : Loc.T("Read this source text or score summary with a screen reader such as JAWS or NVDA, or a Braille display. Press Control N to paste another tab.");
+            sourceBox.Text = NormalizeNewlines(ChineseNarrationText.LocalizeSourceSummary(InAppRemediation.ScoreSummaryWithoutRepairNotes(beatChart)));
             sourceBox.Modified = false;
             RebuildMeasureChoices(0);
             Text = displayName + " - " + (AppLocale.Language == "it-IT" ? "Lettore SpeakTab" : ReaderTitle);
-            if (!String.IsNullOrWhiteSpace(chart.SelectedPartName)) Text = displayName + " - " + chart.SelectedPartName + " - " +
+            if (!String.IsNullOrWhiteSpace(chart.SelectedPartName)) Text = displayName + " - " + ChineseNarrationText.LocalizePartName(chart.SelectedPartName) + " - " +
                 (AppLocale.Language == "it-IT" ? "Lettore SpeakTab" : ReaderTitle);
             introLabel.Text = builtInDreams
-                ? "Practice demo is ready. Use Left and Right Arrow for beats across all measures; Ctrl+Right jumps to the next measure."
+                ? Loc.T("Practice demo is ready. Use Left and Right Arrow for beats across all measures; Ctrl+Right jumps to the next measure.")
                 : structuredScore
-                  ? displayName + " loaded. Left and Right Arrow follow new notes on the selected item's staff when supplied; otherwise they move through score time. Ctrl+Right jumps to the next measure."
-                  : displayName + " loaded. Left and Right Arrow move through beats across all measures; Ctrl+Right jumps to the next measure.";
-            if (!String.IsNullOrWhiteSpace(chart.SelectedPartName)) introLabel.Text += " Musical part: " + chart.SelectedPartName + ".";
+                  ? displayName + Loc.T(" loaded. Left and Right Arrow follow new notes on the selected item's staff when supplied; otherwise they move through score time. Ctrl+Right jumps to the next measure.")
+                  : displayName + Loc.T(" loaded. Left and Right Arrow move through beats across all measures; Ctrl+Right jumps to the next measure.");
+            if (!String.IsNullOrWhiteSpace(chart.SelectedPartName)) introLabel.Text += Loc.T(" Musical part: ") + ChineseNarrationText.LocalizePartName(chart.SelectedPartName) + ".";
             if (chart.AvailablePartNames != null && chart.AvailablePartNames.Count > 1)
-                introLabel.Text += " This score has " + chart.AvailablePartNames.Count + " readable musical parts. Ctrl+T lists and chooses them.";
+                introLabel.Text += Loc.T(" This score has ") + chart.AvailablePartNames.Count + Loc.T(" readable musical parts. Ctrl+T lists and chooses them.");
             else if (!String.IsNullOrWhiteSpace(chart.SelectedPartName))
-                introLabel.Text += " Ctrl+T opens supported part choices when the original score contains them.";
-            statusBox.Text = displayName + " is ready. " +
-                (eventList.Items.Count > 0 ? eventList.Items[0].ToString() : "No positions found.") +
-                " Ctrl+3 opens the explanation. Ctrl+PageDown: next measure; Ctrl+PageUp: previous; Ctrl+G: measure number." +
-                (!String.IsNullOrWhiteSpace(InAppRemediation.WithoutReadingNotice(chart.ImportNotice)) ? " Press Ctrl+R to review import coverage." : String.Empty);
+                introLabel.Text += Loc.T(" Ctrl+T opens supported part choices when the original score contains them.");
+            statusBox.Text = displayName + Loc.T(" is ready. ") +
+                (eventList.Items.Count > 0 ? eventList.Items[0].ToString() : Loc.T("No positions found.")) +
+                Loc.T(" Ctrl+3 opens the explanation. Ctrl+PageDown: next measure; Ctrl+PageUp: previous; Ctrl+G: measure number.") +
+                (!String.IsNullOrWhiteSpace(InAppRemediation.WithoutReadingNotice(chart.ImportNotice)) ? Loc.T(" Press Ctrl+R to review import coverage.") : String.Empty);
             if (AppLocale.Language == "it-IT")
             {
                 introLabel.Text = displayName + " pronto. Freccia sinistra e destra scorrono la musica; Ctrl+Freccia destra passa alla battuta successiva." +
@@ -2160,17 +2282,17 @@ namespace AccessibleGuitarTabReader
             if (chart.SourceInstrumentName == "Harmonica" && chart.TimingIsInferred)
                 statusBox.Text += AppLocale.Language == "it-IT"
                     ? " La scansione della tablatura è stimata: un movimento di prova per simbolo di foro."
-                    : " Tab timing is inferred: one practice beat per hole symbol.";
+                    : Loc.T(" Tab timing is inferred: one practice beat per hole symbol.");
             if (chart.SourceInstrumentName == "Harmonica" && chart.ImportNotice.IndexOf("Unsupported", StringComparison.OrdinalIgnoreCase) >= 0)
                 statusBox.Text += AppLocale.Language == "it-IT"
                     ? " I simboli di tablatura non supportati non hanno un suono assegnato; Ctrl+R spiega."
-                    : " Unsupported tab symbols have no assigned sound; Ctrl+R explains.";
+                    : Loc.T(" Unsupported tab symbols have no assigned sound; Ctrl+R explains.");
             if (chart.AvailablePartNames.Count > 1)
                 statusBox.Text += AppLocale.Language == "it-IT"
                     ? " Parte letta: " + chart.SelectedPartName + ". Ctrl+T sceglie un'altra parte."
-                    : " Reading " + chart.SelectedPartName +
-                        ". Press Ctrl+T to choose which part to read.";
-            if(chart.PdfTotalPages>0 && chart.PdfReadPages<chart.PdfTotalPages){string coverage="PARTIAL PDF IMPORT: Read "+chart.PdfReadPages+" of "+chart.PdfTotalPages+" pages. Review the source summary with Ctrl+1. Ctrl+Shift+B reports missing music.";introLabel.Text=coverage;statusBox.Text=coverage;lastImportProblem=coverage;}
+                    : Loc.T(" Reading ") + ChineseNarrationText.LocalizePartName(chart.SelectedPartName) +
+                        Loc.T(". Press Ctrl+T to choose which part to read.");
+            if(chart.PdfTotalPages>0 && chart.PdfReadPages<chart.PdfTotalPages){string coverage=String.Format(Loc.T("PARTIAL PDF IMPORT: Read {0} of {1} pages. Review the source summary with Ctrl+1. Ctrl+Shift+B reports missing music."),chart.PdfReadPages,chart.PdfTotalPages);introLabel.Text=coverage;statusBox.Text=coverage;lastImportProblem=coverage;}
             if (guitarPro || IsGuitarProPath("score" + (savedSourceExtension ?? extension)))
             {
                 string opening = LeadingRestNotice(chart);
@@ -2197,14 +2319,14 @@ namespace AccessibleGuitarTabReader
             lessonReferenceGeneration++;lessonReference=null;StopPracticeDrums();
             ClearSavedReading();
             sourceBox.ReadOnly = false;
-            sourceBox.AccessibleName = "Plain-text tab or chord editor";
-            sourceBox.AccessibleDescription = "Paste chord bars or six-string text tab here, then press Control Enter to read it.";
+            Loc.SetAccessibleName(sourceBox, "Plain-text tab or chord editor");
+            Loc.SetAccessibleDescription(sourceBox, "Paste chord bars or six-string text tab here, then press Control Enter to read it.");
             sourceBox.Clear();
             sourceBox.Modified = false;
             tuningBox.Enabled = true;
             customTuningBox.Enabled = tuningBox.SelectedIndex == 3;
-            eventList.AccessibleName = "Music beats and notes";
-            eventList.AccessibleDescription = "The reading will appear here after you paste a compatible chart or tab and press Control Enter.";
+            Loc.SetAccessibleName(eventList, "Music beats and notes");
+            Loc.SetAccessibleDescription(eventList, "The reading will appear here after you paste a compatible chart or tab and press Control Enter.");
             eventList.Items.Clear();
             visiblePositionIndexes.Clear();
             measureChoices.Clear();
@@ -2213,8 +2335,8 @@ namespace AccessibleGuitarTabReader
             listLabel.Text = "Beats (Ctrl+2):";
             detailBox.Clear();
             Text = ReaderTitle + " - New tab";
-            introLabel.Text = "Paste a compatible chord-bar chart or six-string tab, then press Ctrl+Enter.";
-            statusBox.Text = "Paste chord bars or six-string tab text, then press Ctrl+Enter. Press F2 for file examples.";
+            introLabel.Text = Loc.T("Paste a compatible chord-bar chart or six-string tab, then press Ctrl+Enter.");
+            statusBox.Text = Loc.T("Paste chord bars or six-string tab text, then press Ctrl+Enter. Press F2 for file examples.");
             FocusMusicSource();
             return true;
         }
@@ -2254,13 +2376,13 @@ namespace AccessibleGuitarTabReader
                 int remainingLength = sourceBox.TextLength - sourceBox.SelectionLength;
                 if (remainingLength + pasted.Length > 1000000)
                 {
-                    AnnounceReaderStatus("The pasted tab is too large. Copy a shorter passage.");
+                    AnnounceReaderStatus(Loc.T("The pasted tab is too large. Copy a shorter passage."));
                     return;
                 }
                 sourceBox.SelectedText = pasted;
                 if (remainingLength > 0)
                 {
-                    AnnounceReaderStatus("Music pasted. Press Ctrl+Enter to read it.");
+                    AnnounceReaderStatus(Loc.T("Music pasted. Press Ctrl+Enter to read it."));
                     return;
                 }
             }
@@ -2278,24 +2400,24 @@ namespace AccessibleGuitarTabReader
             if (beatChart == null || String.IsNullOrWhiteSpace(currentPath) ||
                 !IsGuitarProPath(currentPath))
             {
-                MessageBox.Show(this, "Open a Guitar Pro score first, then copy a matching chord chart from a webpage and press Ctrl+Shift+A.",
-                    "Match copied chords", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, Loc.T("Open a Guitar Pro score first, then copy a matching chord chart from a webpage and press Ctrl+Shift+A."),
+                    Loc.T("Match copied chords"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             string copied;
             try { copied = Clipboard.ContainsText() ? Clipboard.GetText() : String.Empty; }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "Could not read copied text. " + ex.Message,
-                    "Match copied chords", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, Loc.T("Could not read copied text. ") + ex.Message,
+                    Loc.T("Match copied chords"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             ScoreChordOverlay overlay;
             string reason;
             if (!ScoreChordOverlay.TryCreate(beatChart, copied, out overlay, out reason))
             {
-                MessageBox.Show(this, reason + "\r\n\r\nCopy a chord chart for this song and artist, including its opening chord row. Press F2 to find a chart page.",
-                    "No chord match", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, reason + Loc.T("\r\n\r\nCopy a chord chart for this song and artist, including its opening chord row. Press F2 to find a chart page."),
+                    Loc.T("No chord match"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             string storageNotice = String.Empty;
@@ -2309,8 +2431,8 @@ namespace AccessibleGuitarTabReader
             statusBox.Text = reason + storageNotice;
             FocusScore();
             MessageBox.Show(this, reason + storageNotice +
-                "\r\n\r\nThe score file was not changed. Press Ctrl+S for File > Save file to save or update this reading as Text.",
-                "Copied chords matched", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Loc.T("\r\n\r\nThe score file was not changed. Press Ctrl+S for File > Save file to save or update this reading as Text."),
+                Loc.T("Copied chords matched"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         public void OpenPath(string path)
@@ -2339,10 +2461,10 @@ namespace AccessibleGuitarTabReader
             }
             loadingFile = true;
             string startingText = sourceBox.Text;
-            statusBox.Text = "Loading " + Path.GetFileName(path) + ". " +
+            statusBox.Text = Loc.T("Loading ") + Path.GetFileName(path) + ". " +
                 (Path.GetExtension(path).Equals(".pdf", StringComparison.OrdinalIgnoreCase)
-                    ? "If this PDF is a scan, text recognition may take a minute. The reading window remains usable."
-                    : "Please wait.");
+                    ? Loc.T("If this PDF is a scan, text recognition may take a minute. The reading window remains usable.")
+                    : Loc.T("Please wait."));
             statusBox.Focus();
             Task<OpenResult> task = Task.Factory.StartNew(delegate { return ReadFile(path); });
             task.ContinueWith(delegate(Task<OpenResult> completed)
@@ -2356,7 +2478,7 @@ namespace AccessibleGuitarTabReader
                         loadingFile = false;
                         if (sourceBox.Text != startingText)
                         {
-                            statusBox.Text = "Import canceled because the source text changed while the file was loading.";
+                            statusBox.Text = Loc.T("Import canceled because the source text changed while the file was loading.");
                             return;
                         }
                         FinishOpenPath(path, completed.IsFaulted
@@ -2532,31 +2654,103 @@ namespace AccessibleGuitarTabReader
 
         private static string PdfPageEvidence(OpenResult result)
         {
+            // Canonical English (stored in ImportNotice); display sites
+            // translate through ChineseImportNotice.
             if (result == null || result.PdfTotalPages <= 0)
                 return "PDF page count could not be verified.";
             return "PDF has " + result.PdfTotalPages + (result.PdfTotalPages == 1 ? " page" : " pages") +
                 "; selectable text was found on " + result.PdfSelectableTextPages +
-                (result.PdfSelectableTextPages == 1 ? " page" : " pages") + " and " +
+                (result.PdfSelectableTextPages == 1 ? " page and " : " pages and ") +
                 result.PdfOcrCandidatePages +
                 (result.PdfOcrCandidatePages == 1 ? " page was an OCR candidate" :
                     " pages were OCR candidates") +
                 ". These counts do not verify printed notes.";
         }
 
+        // Display-time Chinese for the app-generated import notices. Only
+        // exact generated sentence shapes are rewritten; source or user
+        // text inside a notice passes through unchanged.
+        internal static string ChineseImportNotice(string notice)
+        {
+            if (String.IsNullOrWhiteSpace(notice)) return notice;
+            string result = ChineseNarrationText.LocalizeStoredText(notice);
+            result = result.Replace("Measure and beat positions are reconstructed from MIDI timing. The reading uses sounding pitches and preserves note velocities, program changes and sustain. It omits pitch bends and other continuous controls.",
+                "小节与拍位置由 MIDI 时值重建。读谱使用实际发音音高，并保留音符力度、音色变化与延音；省略推音弯曲与其他连续控制。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"Standard 10-hole Richter harmonica in ([A-G][#b]?)\. Each hole symbol is one inferred practice beat; the tab does not supply exact rhythm\.",
+                "标准十孔 Richter 口琴，$1调。每个孔符号是一个推断练习拍；此谱未提供准确节奏。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"Unsupported symbols have no assigned sound: ([^.]+)\. Review the unchanged source text with Ctrl\+1\.",
+                "以下不支持的符号未分配声音：$1。请用 Ctrl+1 查看未更改的源文本。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"This score has no printed chord names\. The reader found possible chords in (\d+) measures by matching played notes; (\d+) measures remain unnamed\. A matching note set does not prove the harmony\. Alt Right Arrow and Alt Left Arrow move between possible changes\.",
+                "此谱无印出的和弦名。读谱器按演奏音符匹配，在 $1 个小节中找到可能和弦；$2 个小节仍未命名。音符集匹配不能证明和声。用 Alt+右箭头与 Alt+左箭头在可能变化之间移动。");
+            result = result.Replace("Selectable chord-and-lyric text recovered using PDF coordinates.",
+                "已用 PDF 坐标恢复可选择的和弦与歌词文本。");
+            result = result.Replace("Embedded diagram/image content was not transcribed as note-by-note tablature. Written picking prose is retained; exact picking playback and sung rhythm are not established. Review any source annotations in Ctrl+1.",
+                "内嵌图表/图片内容未逐音转成六线谱。书面拨弦文字已保留；准确拨弦演奏与演唱节奏未确立。请在 Ctrl+1 中查看来源注释。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"Read selectable string tablature on (\d+) of (\d+) PDF pages: ([^.]+)\.",
+                "已在 $2 页 PDF 中的 $1 页读到可选择的弦六线谱：$3。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"(\d+) pages yielded no selectable string/fret positions and were skipped; they may contain covers, notation-only music or unreadable tab\.",
+                "$1 页未产生可选择的弦/品位置，已跳过；可能含封面、纯乐谱音乐或不可读的谱。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"(\d+) non-tab or empty line groups were skipped\.",
+                "$1 个非六线谱或空行组已跳过。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"(\d+) explicitly labelled alternative fingering staves are separate examples, retained after the main music and announced as alternatives\. Navigation bar numbers follow this accessible sequence\.",
+                "$1 个明确标注的替代指法谱表是独立示例，保留在主音乐之后并标明为替代。导航小节号按此无障碍顺序。");
+            result = result.Replace("Picking position means left-to-right order within a bar; it is not a beat count. Exact note rhythm and technique marks are not interpreted.",
+                "拨弦位置指小节内从左到右的顺序，不是拍数。准确音符节奏与技巧记号未做解释。");
+            result = result.Replace("The source specifies all guitars tuned down one half step; preview uses that tuning.",
+                "来源注明所有吉他降半音调弦；预览使用该调弦。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"Reading only Guitar (I - upper/lead|II - lower/accompaniment)\. Measure numbers follow the printed upper staff; bars without written frets are omitted, retaining the later numbers\.",
+                m => "仅读取吉他" + (m.Groups[1].Value.StartsWith("I -") ? " I（上/主音）" : " II（下/伴奏）") + "。小节号按印出的上谱表；无书面品格的小节省略，后续编号保留。");
+            result = result.Replace("Clear printed chord names are reported when present; slash chords or missing chord names are not inferred.",
+                "有清晰印出的和弦名时会报告；斜杠和弦或缺失的和弦名不做推断。");
+            result = result.Replace("Matched copied chord chart:", "已匹配复制的和弦表：");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"Matched (\d+) chord changes to played score notes through bar (\d+)\. These are suggestions from a separate chart, not printed score symbols\. Other positions remain unchanged and may have no dependable chord name\.",
+                "已将 $1 处和弦变化匹配到第 $2 小节之前的乐谱演奏音符。这些是另一份和弦表的建议，不是乐谱印出的符号。其他位置不变，可能没有可靠和弦名。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"Restored (\d+) note-confirmed changes from the saved copied chord match\. The original score has no printed chords; unmatched beats remain as written notes\.",
+                "已从保存的复制和弦匹配中恢复 $1 处经音符确认的变化。原谱无印出和弦；未匹配的拍保持为书面音符。");
+            result = result.Replace("Source timing needs review: this part contains a negative note position or a zero-duration non-grace note. Reading uses bounded recovery; exact timing is not established at those positions.",
+                "来源时值需复核：此声部含负音符位置或零时值的非装饰音。读谱使用有界恢复；这些位置的准确时值未确立。");
+            result = result.Replace("Printed Nashville number chords are kept as written. The chord chart supplies no verified played pitches, fingering, or exact beat timing.",
+                "印出的 Nashville 数字和弦按原文保留。此和弦表未提供经核实的演奏音高、指法或准确拍时值。");
+            result = result.Replace("Section labels repeat in this chart. Section-return instructions are not unfolded. This reading contains the explicit chord progressions and written numeric repeats, not a verified full-song sequence.",
+                "此表段落标签重复。段落返回指示未展开。此读谱包含明确的和弦进行与书面数字反复，不是经核实的全曲顺序。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"MuseScore part label: ([^;]+); source track name: ([^;]+); instrument identifier: ([^.]+)\. Playback instrument should be checked against the written part\.",
+                "MuseScore 声部标签：$1；来源轨道名：$2；乐器标识：$3。播放乐器应与书面声部核对。");
+            result = result.Replace("Nashville number chart and supplied lyrics were read from one PDF section. Other editions in the PDF were kept separate. Each printed chord position has an inferred four-beat practice count; exact printed barlines and sung timing were not verified. Compare the original PDF if alignment seems wrong.",
+                "Nashville 数字表与提供的歌词已从 PDF 的一个部分读出。PDF 中的其他版本已分开保留。每个印出的和弦位置有推断的四拍练习计数；准确印出小节线与演唱时值未经核实。若对齐有误，请对照原 PDF。");
+            result = result.Replace("PDF page count could not be verified.", "PDF 页数无法核实。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"PDF has (\d+) pages?; selectable text was found on (\d+) pages? and (\d+) pages? (?:was|were) OCR candidates?\. These counts do not verify printed notes\.",
+                "PDF 共 $1 页；$2 页有可选文本，$3 页为 OCR 候选。这些计数不能核实印出的音符。");
+            result = result.Replace("This is an inferred four-beat chord guide from PDF text, not verified printed notes. If OCR was needed, chord names and lyric alignment may be wrong.",
+                "这是据 PDF 文本推断的四拍和弦指引，不是经核实的印出音符。若需要 OCR，和弦名与歌词对齐可能有误。");
+            result = result.Replace("Text tab note groups were imported with estimated beat labels, but graphic score pages and exact note timing are not verified.",
+                "文本六线谱音符组已按估计拍标签导入，但图形乐谱页与准确音符时值未经核实。");
+            result = result.Replace("If the music seems wrong, try available AI help or work with someone who can help correct it. F2, then Tab to Read downloaded sheet music and press Enter to open the local sheet reader.",
+                "若音乐有误，可试用可用的 AI 帮助或请人协助纠正。按 F2，再 Tab 到“读取下载的乐谱”并按 Enter 打开本地乐谱阅读器。");
+            result = result.Replace("Saved copied chord match could not be restored:", "保存的复制和弦匹配无法恢复：");
+            result = result.Replace("LOCAL RECOGNITION REVIEW REQUIRED. All recognized parts and measures are retained in this file; original-page coverage and note accuracy are not certified. If something seems wrong, try available AI help or ask someone who can help correct it.",
+                "需要复核本地识别。此文件保留所有已识别声部与小节；原页覆盖与音符准确性未经认证。若有误，可试用可用的 AI 帮助或请人协助纠正。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"Standard MIDI File\. (\d+) notes on (\d+) channels\.",
+                "标准 MIDI 文件。$2 个通道上共 $1 个音符。");
+            result = System.Text.RegularExpressions.Regex.Replace(result, @"(\d+) saved reading corrections? (?:was|were) restored\.", "已恢复 $1 条保存的读谱修正。");
+            result = result.Replace("Saved reading corrections could not be loaded:", "保存的读谱修正无法加载：");
+            result = result.Replace("Saved reading corrections are too large to load.", "保存的读谱修正过大，无法加载。");
+            result = result.Replace("Saved corrections belong to an older version of this file and were not applied.", "保存的修正属于此文件的旧版本，未应用。");
+            return result;
+        }
+
         private static string PdfNoMusicGuidance(OpenResult result)
         {
-            return PdfPageEvidence(result) +
-                " No reliable tab or chord positions were imported. Try reading the printed sheet locally; " +
-                "recognition may miss notes or pages. If still incomplete, optional AI repair of a separate " +
-                "copy may help. The original is preserved. If something sounds or seems wrong, try available AI help or work with a musician or someone who can help correct it.";
+            return (Loc.IsChinese ? ChineseImportNotice(PdfPageEvidence(result)) : PdfPageEvidence(result)) +
+                " " + Loc.T("No reliable tab or chord positions were imported. Try reading the printed sheet locally; recognition may miss notes or pages. If still incomplete, optional AI repair of a separate copy may help. The original is preserved. If something sounds or seems wrong, try available AI help or work with a musician or someone who can help correct it.");
         }
 
         private static string PdfTextMusicGuidance(OpenResult result, bool inferredChords)
         {
+            // Canonical English: this guidance is stored in ImportNotice;
+            // ChineseImportNotice translates it at display time.
             return PdfPageEvidence(result) +
                 (inferredChords
-                    ? " This is an inferred four-beat chord guide from PDF text, not verified printed notes. " +
-                      "If OCR was needed, chord names and lyric alignment may be wrong."
+                    ? " This is an inferred four-beat chord guide from PDF text, not verified printed notes. If OCR was needed, chord names and lyric alignment may be wrong."
                     : " Text tab note groups were imported with estimated beat labels, but graphic score pages and exact note timing are not verified.") +
                 " If the music seems wrong, try available AI help or work with someone who can help correct it. F2, then Tab to Read downloaded sheet music and press Enter to open the local sheet reader.";
         }
@@ -2606,18 +2800,18 @@ namespace AccessibleGuitarTabReader
             if(result!=null && result.Error!=null && result.Error.StartsWith("MULTIPLE_PDF_GUITARS:"))
             {
                 if(!Visible){lastImportProblem=result.Error;statusBox.Text=result.Error;return;}
-                DialogResult part=MessageBox.Show(this,"This PDF has two guitar parts.\r\nYes: read guitar 1, upper tab staves.\r\nNo: read guitar 2, lower tab staves.\r\nCancel: choose another file.\r\nReopen the PDF to change parts.","Choose one PDF guitar part",MessageBoxButtons.YesNoCancel,MessageBoxIcon.Question);
+                DialogResult part=MessageBox.Show(this,Loc.T("This PDF has two guitar parts.\r\nYes: read guitar 1, upper tab staves.\r\nNo: read guitar 2, lower tab staves.\r\nCancel: choose another file.\r\nReopen the PDF to change parts."),Loc.T("Choose one PDF guitar part"),MessageBoxButtons.YesNoCancel,MessageBoxIcon.Question);
                 if(part!=DialogResult.Cancel)FinishOpenPath(path,ReadFilePart(path,part==DialogResult.Yes?1:2));
                 return;
             }
             if (result == null || !String.IsNullOrEmpty(result.Error))
             {
-                string message = result == null ? "The file could not be read." : result.Error;
+                string message = result == null ? Loc.T("The file could not be read.") : result.Error;
                 if (isPdf) message += " " + PdfNoMusicGuidance(result);
                 lastImportProblem = message;
                 currentPath = path;
-                statusBox.Text = "Could not open " + Path.GetFileName(path) + ". " + message +
-                    " Press Ctrl+R for explanations and choices.";
+                statusBox.Text = Loc.T("Could not open ") + Path.GetFileName(path) + ". " + message +
+                    Loc.T(" Press Ctrl+R for explanations and choices.");
                 OfferImportRecovery(path, statusBox.Text, isPdf && CanOfferLocalSheetReader(path));
                 return;
             }
@@ -2626,18 +2820,18 @@ namespace AccessibleGuitarTabReader
                 int numberPositions = result.Chart.Beats.Count(beat => beat.Beat == 1);
                 BeatChart tab = result.PdfAlternativeChart;
                 DialogResult choice = MessageBox.Show(this,
-                    "Two different readings were found in this PDF.\r\n\r\n" +
-                    "Yes: Read the named Nashville number chart with supplied lyrics (" + numberPositions +
-                    " printed chord positions). Each position uses an inferred four-beat practice count.\r\n\r\n" +
-                    "No: Read selectable string/fret positions (" + tab.Beats.Count + " on " +
-                    tab.PdfReadPages + " of " + tab.PdfTotalPages +
-                    " PDF pages). This may be incomplete or mistaken; compare it with the PDF.\r\n\r\n" +
-                    "Cancel: Keep the previous reading.",
-                    "Choose PDF reading", MessageBoxButtons.YesNoCancel,
+                    Loc.T("Two different readings were found in this PDF.\r\n\r\n") +
+                    Loc.T("Yes: Read the named Nashville number chart with supplied lyrics (") + numberPositions +
+                    Loc.T(" printed chord positions). Each position uses an inferred four-beat practice count.\r\n\r\n") +
+                    Loc.T("No: Read selectable string/fret positions (") + tab.Beats.Count + Loc.T(" on ") +
+                    tab.PdfReadPages + Loc.T(" of ") + tab.PdfTotalPages +
+                    Loc.T(" PDF pages). This may be incomplete or mistaken; compare it with the PDF.\r\n\r\n") +
+                    Loc.T("Cancel: Keep the previous reading."),
+                    Loc.T("Choose PDF reading"), MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
                 if (choice == DialogResult.Cancel)
                 {
-                    statusBox.Text = "PDF reading selection canceled. The previous reading is unchanged.";
+                    statusBox.Text = Loc.T("PDF reading selection canceled. The previous reading is unchanged.");
                     return;
                 }
                 if (choice == DialogResult.No) result.Chart = tab;
@@ -2679,18 +2873,18 @@ namespace AccessibleGuitarTabReader
             selectedMeasureIndex = -1;
             ClearSavedReading();
             sourceBox.ReadOnly = false;
-            sourceBox.AccessibleName = "Imported tab or chord chart text";
-            sourceBox.AccessibleDescription = "Text extracted from the file, including PDFs. Press Control Enter to read it again.";
+            Loc.SetAccessibleName(sourceBox, "Imported tab or chord chart text");
+            Loc.SetAccessibleDescription(sourceBox, "Text extracted from the file, including PDFs. Press Control Enter to read it again.");
             string embeddedRepairNotes;
             sourceBox.Text = InAppRemediation.SeparateTextRepairNotes(result.Text,out embeddedRepairNotes);
             sourceBox.Modified = false;
             tuningBox.Enabled = true;
             customTuningBox.Enabled = tuningBox.SelectedIndex == 3;
-            eventList.AccessibleName = "Music beats and notes";
-            eventList.AccessibleDescription = "Left and Right Arrow move through the tab. Up and Down Arrow inspect strings sounding together. Plain tab beat labels are estimates.";
+            Loc.SetAccessibleName(eventList, "Music beats and notes");
+            Loc.SetAccessibleDescription(eventList, "Left and Right Arrow move through the tab. Up and Down Arrow inspect strings sounding together. Plain tab beat labels are estimates.");
             currentPath = path;
             Text = ReaderTitle + " - " + Path.GetFileName(path);
-            introLabel.Text = "File loaded. Chord bars become a beat guide; six-string fret tab beat labels are estimated from spacing.";
+            introLabel.Text = Loc.T("File loaded. Chord bars become a beat guide; six-string fret tab beat labels are estimated from spacing.");
             ParseText(true);
             textRepairNotes=String.IsNullOrWhiteSpace(embeddedRepairNotes) && result.Saved!=null
                 ? result.Saved.RepairNotes : embeddedRepairNotes;
@@ -2706,7 +2900,7 @@ namespace AccessibleGuitarTabReader
                     string guidance = PdfNoMusicGuidance(result);
                     detailBox.Text = guidance;
                     statusBox.Text = guidance;
-                    introLabel.Text = "No verified music positions were imported from this PDF.";
+                    introLabel.Text = Loc.T("No verified music positions were imported from this PDF.");
                     lastImportProblem = guidance;
                     OfferImportRecovery(path, guidance, CanOfferLocalSheetReader(path));
                     return;
@@ -2719,9 +2913,9 @@ namespace AccessibleGuitarTabReader
             RestorePracticePosition();
             SaveDescriptionAutomatically();
             if (pdfNotice != null && !statusBox.Text.Contains(pdfNotice))
-                statusBox.Text = (statusBox.Text + " " + pdfNotice).Trim();
+                statusBox.Text = (statusBox.Text + " " + (Loc.IsChinese ? ChineseImportNotice(pdfNotice) : pdfNotice)).Trim();
             if (!String.IsNullOrWhiteSpace(textRepairNotes))
-                statusBox.Text += " Repaired text reading. No selectable parts. Ctrl+T lets you choose a playable score.";
+                statusBox.Text += Loc.T(" Repaired text reading. No selectable parts. Ctrl+T lets you choose a playable score.");
             ShowRepairNotesIfNeededOnOpen(path);
         }
 
@@ -2761,7 +2955,7 @@ namespace AccessibleGuitarTabReader
             if (beatChart != null)
             {
                 if (focusEvents) FocusScore();
-                statusBox.Text = "The chord guide is loaded. Use Up and Down Arrow to move by beat.";
+                statusBox.Text = Loc.T("The chord guide is loaded. Use Up and Down Arrow to move by beat.");
                 return;
             }
             StopPlayback();
@@ -2777,8 +2971,8 @@ namespace AccessibleGuitarTabReader
                 }
                 lastImportProblem = harmonicaReason;
                 detailBox.Text = harmonicaReason;
-                statusBox.Text = "Harmonica tab could not be played. " + harmonicaReason;
-                if (Visible) MessageBox.Show(this, harmonicaReason, "Read harmonica tab", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                statusBox.Text = Loc.T("Harmonica tab could not be played. ") + harmonicaReason;
+                if (Visible) MessageBox.Show(this, harmonicaReason, Loc.T("Read harmonica tab"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 FocusMusicSource();
                 return;
             }
@@ -2805,7 +2999,7 @@ namespace AccessibleGuitarTabReader
             if (document == null) PreparePrintedTextTuning(sourceBox.Text);
             if (!TryGetTuning(out notes, out error))
             {
-                if (Visible) MessageBox.Show(this, error, "Custom tuning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                if (Visible) MessageBox.Show(this, error, Loc.T("Custom tuning"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 customTuningBox.Focus();
                 return;
             }
@@ -2823,34 +3017,34 @@ namespace AccessibleGuitarTabReader
                     {
                         lastImportProblem = null;
                         sourceBox.ReadOnly = true;
-                        sourceBox.AccessibleName = "Text only, read only";
+                        Loc.SetAccessibleName(sourceBox, "Text only, read only");
                         var numberLines = SuppliedTextChart.Read(sourceBox.Text);
                         if (numberLines.Count > 0)
                         {
-                            sourceBox.AccessibleDescription = "Read the complete supplied chart with a screen reader or Braille display. Ctrl+1 returns to this text. Ctrl+Alt+Y reads the current source line's Nashville numbers and lyrics. No musical bar or beat timing was verified.";
-                            introLabel.Text = "Supplied Nashville numbers and lyrics loaded as text. Ctrl+1 reads the chart; Ctrl+Alt+Y reads one source line.";
-                            eventList.AccessibleDescription = "This text chart has printed number chords and lyrics, but no verified musical measures or beats.";
-                            detailBox.Text = "Supplied Nashville numbers and lyrics are available by source line. No musical bar or beat timing was verified.";
-                            statusBox.Text = "Text chart loaded with " + numberLines.Count + " number-and-lyric lines. Ctrl+1 reads the chart; Ctrl+Alt+Y reads the selected source line. No musical bar or beat timing was verified.";
+                            Loc.SetAccessibleDescription(sourceBox, "Read the complete supplied chart with a screen reader or Braille display. Ctrl+1 returns to this text. Ctrl+Alt+Y reads the current source line's Nashville numbers and lyrics. No musical bar or beat timing was verified.");
+                            Loc.SetText(introLabel, "Supplied Nashville numbers and lyrics loaded as text. Ctrl+1 reads the chart; Ctrl+Alt+Y reads one source line.");
+                            Loc.SetAccessibleDescription(eventList, "This text chart has printed number chords and lyrics, but no verified musical measures or beats.");
+                            Loc.SetText(detailBox, "Supplied Nashville numbers and lyrics are available by source line. No musical bar or beat timing was verified.");
+                            statusBox.Text = Loc.T("Text chart loaded with ") + numberLines.Count + Loc.T(" number-and-lyric lines. Ctrl+1 reads the chart; Ctrl+Alt+Y reads the selected source line. No musical bar or beat timing was verified.");
                         }
                         else
                         {
-                            sourceBox.AccessibleDescription = "Read the complete file with a screen reader or Braille display. Ctrl+1 returns to this text. No music positions were found.";
-                            introLabel.Text = "Text file loaded for reading. Ctrl+1 returns to the complete text.";
-                            eventList.AccessibleDescription = "This text file has no chord, fret, or measure positions.";
-                            detailBox.Text = "Text loaded for reading. No chord, fret, or measure positions were found.";
-                            statusBox.Text = "Text loaded for reading. No chord, fret, or measure positions were found. Ctrl+1 reads the complete text.";
+                            Loc.SetAccessibleDescription(sourceBox, "Read the complete file with a screen reader or Braille display. Ctrl+1 returns to this text. No music positions were found.");
+                            introLabel.Text = Loc.T("Text file loaded for reading. Ctrl+1 returns to the complete text.");
+                            Loc.SetAccessibleDescription(eventList, "This text file has no chord, fret, or measure positions.");
+                            detailBox.Text = Loc.T("Text loaded for reading. No chord, fret, or measure positions were found.");
+                            statusBox.Text = Loc.T("Text loaded for reading. No chord, fret, or measure positions were found. Ctrl+1 reads the complete text.");
                         }
                         FocusMusicSource();
                         return;
                     }
-                    detailBox.Text = "No compatible chord-bar chart or six-string tab was found. " + chordReason + " " +
-                                     "Use bars such as | F | G | or six lines such as e|--0--|, B|--1--|, G|--0--|, D|--2--|, A|--3--|, E|-----|.";
-                    if(String.Equals(Path.GetExtension(currentPath),".pdf",StringComparison.OrdinalIgnoreCase))detailBox.Text="This PDF may contain real tablature or notation, but the reader could not recover reliable string/fret positions or a chord chart. Extracted text alone is not a successful music import. Use Help > Report a bug (Ctrl+Shift+B), or try a Guitar Pro/MusicXML version.";
+                    detailBox.Text = Loc.T("No compatible chord-bar chart or six-string tab was found. ") + chordReason + " " +
+                                     Loc.T("Use bars such as | F | G | or six lines such as e|--0--|, B|--1--|, G|--0--|, D|--2--|, A|--3--|, E|-----|.");
+                    if(String.Equals(Path.GetExtension(currentPath),".pdf",StringComparison.OrdinalIgnoreCase))detailBox.Text=Loc.T("This PDF may contain real tablature or notation, but the reader could not recover reliable string/fret positions or a chord chart. Extracted text alone is not a successful music import. Use Help > Report a bug (Ctrl+Shift+B), or try a Guitar Pro/MusicXML version.");
                     lastImportProblem = detailBox.Text;
-                    statusBox.Text = "No playable reading was imported. Ctrl+Shift+B reports the problem; F2 finds another version; Ctrl+1 reviews the extracted text.";
+                    statusBox.Text = Loc.T("No playable reading was imported. Ctrl+Shift+B reports the problem; F2 finds another version; Ctrl+1 reviews the extracted text.");
                     if (Visible && !String.Equals(Path.GetExtension(currentPath), ".pdf", StringComparison.OrdinalIgnoreCase))
-                        MessageBox.Show(this, detailBox.Text, "No tablature found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(this, detailBox.Text, Loc.T("No tablature found"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     FocusMusicSource();
                     return;
                 }
@@ -2867,17 +3061,17 @@ namespace AccessibleGuitarTabReader
                     ? tabName + " pronto. " + document.Events.Count + " gruppi di note in tablatura in " +
                         document.MeasureCount + " battute. Freccia sinistra e destra scorrono le battute. " +
                         "Le etichette dei movimenti sono stimate dalla spaziatura del testo, non dal ritmo scritto."
-                    : tabName + " is ready. " + document.Events.Count + " tab note groups in " + document.MeasureCount + " measures. Use Left and Right Arrow to continue through all measures. Beat labels are estimated from text spacing, not written timing.";
+                    : tabName + Loc.T(" is ready. ") + document.Events.Count + Loc.T(" tab note groups in ") + document.MeasureCount + Loc.T(" measures. Use Left and Right Arrow to continue through all measures. Beat labels are estimated from text spacing, not written timing.");
                 if (textTuningNotice.Length > 0) statusBox.Text += " " + textTuningNotice;
                 if (!String.IsNullOrWhiteSpace(correctionNotice))
                     statusBox.Text += " " + correctionNotice;
             }
             catch (Exception ex)
             {
-                lastImportProblem = "Could not read the tab text. " + ex.Message;
-                statusBox.Text = lastImportProblem + " Press Ctrl+R for explanations and choices.";
+                lastImportProblem = String.Format(Loc.T("Could not read the tab text. {0}"), ex.Message);
+                statusBox.Text = lastImportProblem + Loc.T(" Press Ctrl+R for explanations and choices.");
                 if (Visible && !String.Equals(Path.GetExtension(currentPath), ".pdf", StringComparison.OrdinalIgnoreCase))
-                    MessageBox.Show(this, statusBox.Text, "Read tab", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, statusBox.Text, Loc.T("Read tab"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2892,10 +3086,11 @@ namespace AccessibleGuitarTabReader
         {
             string corrected = ReadingCorrections.CorrectedTabSummary(tabEvent);
             if (!String.IsNullOrWhiteSpace(corrected)) return corrected;
-            if (tabEvent.IsRest) return tabEvent.SpokenText;
+            if (tabEvent.IsRest) return Loc.IsChinese ? TranslateBeatChartDisplay(tabEvent.SpokenText) : tabEvent.SpokenText;
             StringBuilder text = new StringBuilder();
-            text.Append((tabEvent.SpokenText.Length > 0 ? tabEvent.SpokenText : tabEvent.Description).TrimEnd('.', ' '));
-            text.Append(". Notes: ");
+            string spoken = tabEvent.SpokenText.Length > 0 ? tabEvent.SpokenText : tabEvent.Description;
+            text.Append((Loc.IsChinese ? TranslateBeatChartDisplay(spoken) : spoken).TrimEnd('.', ' ', '。'));
+            text.Append(Loc.IsChinese ? "。音符：" : ". Notes: ");
             bool hasNote = false;
             for (int i = 0; i < 6; i++)
             {
@@ -2905,7 +3100,7 @@ namespace AccessibleGuitarTabReader
                 text.Append(ReadingStringPitch(pitch));
                 hasNote = true;
             }
-            if (!hasNote) text.Append("muted or percussive sound");
+            if (!hasNote) text.Append(Loc.IsChinese ? "闷音或打击音" : "muted or percussive sound");
             return text.ToString();
         }
 
@@ -2920,7 +3115,7 @@ namespace AccessibleGuitarTabReader
         {
             if (beatChart == null || beatChart.Beats.Count == 0)
             {
-                MessageBox.Show(this, "Open a structured score first.", "Find a marking",
+                MessageBox.Show(this, Loc.T("Open a structured score first."), Loc.T("Find a marking"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -2968,7 +3163,7 @@ namespace AccessibleGuitarTabReader
 
         private void FindMusicalMark(string kind,int direction)
         {
-            if(beatChart==null || beatChart.Beats.Count==0){MessageBox.Show(this,"Open a structured score first.","Find musical markings");return;}
+            if(beatChart==null || beatChart.Beats.Count==0){MessageBox.Show(this,Loc.T("Open a structured score first."),Loc.T("Find musical markings"));return;}
             string pattern=kind=="Bends"?@"\bbend(s)?\b":kind=="Slides"?@"\b(slide|glissando)\b":kind=="Trills"?@"\btrill\b":kind=="Vibrato"?@"\bvibrato\b":@"\b(dynamics?|crescendo|diminuendo|decrescendo|forte|piano dynamic)\b";
             int count=beatChart.Beats.Count, start=Math.Max(0,SelectedGlobalIndex());
             for(int j=1;j<=count;j++){
@@ -2979,13 +3174,13 @@ namespace AccessibleGuitarTabReader
                 string text=(b.Detail??"")+" "+(b.WrittenSourceNotes??"")+" "+context;int next=text.IndexOf(" Next change:",StringComparison.OrdinalIgnoreCase);if(next>=0)text=text.Substring(0,next);
                 if(System.Text.RegularExpressions.Regex.IsMatch(text,pattern,System.Text.RegularExpressions.RegexOptions.IgnoreCase)){GoToGlobalPosition(pos,true);return;}
             }
-            MessageBox.Show(this,"No "+kind.ToLowerInvariant()+" found in this part.","Find musical markings");
+            MessageBox.Show(this,Loc.T("No ")+kind.ToLowerInvariant()+Loc.T(" found in this part."),Loc.T("Find musical markings"));
         }
         private void ShowMeasureJump()
         {
             if (!HasReading())
             {
-                AnnounceReaderStatus("Open a reading before jumping to a measure.");
+                AnnounceReaderStatus(Loc.T("Open a reading before jumping to a measure."));
                 return;
             }
 
@@ -3027,7 +3222,7 @@ namespace AccessibleGuitarTabReader
                             return;
                         }
                     }
-                    MessageBox.Show(dialog, "Enter a measure number from 1 to " + measureChoices.Max(choice => choice.Number) + ".",
+                    MessageBox.Show(dialog, String.Format(Loc.T("Enter a measure number from 1 to {0}."), measureChoices.Max(choice => choice.Number)),
                         dialog.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     number.Focus();
                     number.SelectAll();
@@ -3101,9 +3296,9 @@ namespace AccessibleGuitarTabReader
             int target = FindChordChange(SelectedGlobalIndex(), direction);
             if (target >= 0) { GoToGlobalPosition(target, true); return; }
             FocusScore();
-            string boundary = direction > 0 ? "No later written or inferred chord change." : "No earlier written or inferred chord change.";
+            string boundary = direction > 0 ? Loc.T("No later written or inferred chord change.") : Loc.T("No earlier written or inferred chord change.");
             statusBox.Text = boundary;
-            MessageBox.Show(this, boundary, "Chord changes", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, boundary, Loc.T("Chord changes"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private string ChangePlaybackSpeed(int requestedPercent)
@@ -3122,7 +3317,7 @@ namespace AccessibleGuitarTabReader
                     else PlayFromSelection();
                 }
             }
-            string message = "Playback speed " + playbackSpeed + " percent.";
+            string message = Loc.T("Playback speed ") + playbackSpeed + Loc.T(" percent.");
             if (changed && playing) message += " Playback restarts from the selected beat.";
             if (!changed && requestedPercent < 25) message += " Already at the slowest speed.";
             if (!changed && requestedPercent > 200) message += " Already at the fastest speed.";
@@ -3148,19 +3343,19 @@ namespace AccessibleGuitarTabReader
             if(beatChart==null)return;
             if(!String.IsNullOrEmpty(choice)&&Array.IndexOf(PlaybackSoundSettings.Choices,choice)<0)throw new ArgumentException("Choose an available instrument sound.");
             beatChart.PlaybackSound=choice??String.Empty;
-            statusBox.Text="Playback sound: "+(String.IsNullOrEmpty(choice)?"Automatic (use the score instrument)":choice)+". Ctrl+S saves this choice with the reading.";
+            statusBox.Text=Loc.T("Playback sound: ")+(String.IsNullOrEmpty(choice)?Loc.T("Automatic (use the score instrument)"):choice)+Loc.T(". Ctrl+S saves this choice with the reading.");
             FocusScore();
         }
 
         private async void PlayFromSelection()
         {
             StopPracticeDrums();
-            if(PositionCount()==0) { statusBox.Text="Open a chart before playing.";return; }
+            if(PositionCount()==0) { statusBox.Text=Loc.T("Open a chart before playing.");return; }
             if (loadingFile) return;
             string speedNotice=gradualSpeedNotice;gradualSpeedNotice="";
             StopPlaybackCore(false);
             if(beatChart!=null&&beatChart.Beats.Count>0&&beatChart.Beats.TrueForAll(b=>b.PlaybackNotes.Count==0&&(b.Frets==null||Array.TrueForAll(b.Frets,f=>f<0))))
-            {statusBox.Text="This part contains only rests or no playable pitches. Choose a part with notes using Ctrl+T.";FocusScore();return;}
+            {statusBox.Text=Loc.T("This part contains only rests or no playable pitches. Choose a part with notes using Ctrl+T.");FocusScore();return;}
             bool useMidiSound = readerSoundFontPath.Length > 0 || (beatChart != null && beatChart.IsMidiImport);
             bool pianoScore = !useMidiSound && beatChart != null && PlaybackSoundSettings.Instrument(beatChart) == "Piano/keyboard";
             bool guitarScore = !useMidiSound && (beatChart == null || PlaybackSoundSettings.Instrument(beatChart) == "Guitar");
@@ -3173,12 +3368,13 @@ namespace AccessibleGuitarTabReader
                 bool countIn = countInEnabled, strum = practiceStrum;
                 var reading = beatChart;
                 var tab = document;
-                var tuning = openMidiNotes;
+                var tuning = PlaybackTuning();
+                int playbackCapo = PlaybackCapo();
                 string midiPath = reading != null && reading.IsMidiImport && reading.SelectedPartIndex != 0
                     ? PlaybackPartsSource() : null;
-                statusBox.Text = pianoScore ? "Preparing piano playback. Escape cancels." :
-                    guitarScore ? "Preparing acoustic guitar playback. Escape cancels." :
-                    "Preparing music playback. Escape cancels.";
+                statusBox.Text = pianoScore ? Loc.T("Preparing piano playback. Escape cancels.") :
+                    guitarScore ? Loc.T("Preparing acoustic guitar playback. Escape cancels.") :
+                    Loc.T("Preparing music playback. Escape cancels.");
                 bool useEnhancedGuitar = enhancedGuitarSound && guitarScore;
                 var bank = await SelectedSoundFont();
                 pending.Token.ThrowIfCancellationRequested();
@@ -3198,7 +3394,7 @@ namespace AccessibleGuitarTabReader
                     }
                     else
                     {
-                        preparedPlan = GuitarPlayback.Plan(chart, tab, tuning, selected, speed / 100.0, bpm, strum, end);
+                        preparedPlan = GuitarPlayback.Plan(chart, tab, tuning, selected, speed / 100.0, bpm, strum, end, false, 0, playbackCapo);
                         if (chart != null && chart.IsMidiImport && chart.SelectedPartIndex == 0)
                             preparedPlan.Notice = "Playing all MIDI parts.";
                     }
@@ -3225,7 +3421,7 @@ namespace AccessibleGuitarTabReader
                 }, pending.Token);
             }
             catch(OperationCanceledException) { }
-            catch(Exception ex) { if(!IsDisposed && Object.ReferenceEquals(playbackPending,pending)) { StopPlaybackCore(false); statusBox.Text="Could not play: "+ex.Message; } }
+            catch(Exception ex) { if(!IsDisposed && Object.ReferenceEquals(playbackPending,pending)) { StopPlaybackCore(false); statusBox.Text=Loc.T("Could not play: ")+ex.Message; } }
             finally { if(Object.ReferenceEquals(playbackPending,pending))playbackPending=null;pending.Dispose(); }
         }
 
@@ -3238,10 +3434,10 @@ namespace AccessibleGuitarTabReader
             else playTimer.Start();
             if (IsLessonFile) { lessonPlayed = true; lessonStopped = false; }
             if (readerPlaybackPaused) return;
-            statusBox.Text = "Playback speed " + playbackSpeed + " percent. " + plan.Notice +
-                " Ctrl+P pauses or resumes. Ctrl+Shift+P stops.";
+            statusBox.Text = Loc.T("Playback speed ") + playbackSpeed + Loc.T(" percent. ") + plan.Notice +
+                Loc.T(" Ctrl+P pauses or resumes. Ctrl+Shift+P stops.");
             if (speedNotice.Length > 0 && !quietPlaybackAnnouncements)
-                AnnounceReaderStatus(speedNotice + " " + plan.Notice + " Ctrl+Shift+P stops playback.");
+                AnnounceReaderStatus(speedNotice + " " + plan.Notice + Loc.T(" Ctrl+Shift+P stops playback."));
         }
 
         internal static IEnumerable<byte[]> WavePcmBlocks(byte[] wave, ushort channels)
@@ -3317,7 +3513,7 @@ namespace AccessibleGuitarTabReader
                 }
                 if (next) { playTimer.Stop(); playbackClock.Stop(); }
                 else if (playbackPlan != null) { playbackClock.Start(); playTimer.Start(); }
-                statusBox.Text = next ? "Playback paused. Press Ctrl+P to resume." : "Playback resumed. Press Ctrl+Shift+P to stop.";
+                statusBox.Text = next ? Loc.T("Playback paused. Press Ctrl+P to resume.") : Loc.T("Playback resumed. Press Ctrl+Shift+P to stop.");
             }
             catch (InvalidOperationException error)
             {
@@ -3346,7 +3542,7 @@ namespace AccessibleGuitarTabReader
                 readerPlaybackPaused = false;
             }
             playTimer.Stop();playbackClock.Stop();playbackPlan=null;audio.Stop();
-            if(reportStatus && statusBox!=null && !IsDisposed)statusBox.Text="Playback stopped. Ctrl+P starts from the selected position.";
+            if(reportStatus && statusBox!=null && !IsDisposed)statusBox.Text=Loc.T("Playback stopped. Ctrl+P starts from the selected position.");
         }
 
         private SaveFileDialog CreateSaveReadingDialog()
@@ -3354,7 +3550,7 @@ namespace AccessibleGuitarTabReader
             string existing = activeWorkspace == null ? null : activeWorkspace.ReadingPath;
             string folder = !String.IsNullOrWhiteSpace(existing) ? Path.GetDirectoryName(existing) : WorkspaceRoot;
             var dialog = new SaveFileDialog {
-                Title = "Save file",
+                Title = Loc.T("Save file"),
                 Filter = "Reopenable Text reading (*.txt)|*.txt|Word reading copy (*.docx)|*.docx|Markdown reading copy (*.md)|*.md|HTML reading copy (*.html)|*.html|Contracted textual Braille (*.brf)|*.brf|Uncontracted textual Braille (*.brf)|*.brf",
                 FilterIndex = 1,
                 AddExtension = true,
@@ -3386,7 +3582,7 @@ namespace AccessibleGuitarTabReader
             string path = dialog.FileName;
             if (String.Equals(Path.GetExtension(path), extension, StringComparison.OrdinalIgnoreCase)) return path;
             path = Path.ChangeExtension(path, extension);
-            if (File.Exists(path) && MessageBox.Show(this, "Replace " + path + "?", "Save file",
+            if (File.Exists(path) && MessageBox.Show(this, Loc.T("Replace ") + path + Loc.T("?"), Loc.T("Save file"),
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return null;
             return path;
         }
@@ -3395,7 +3591,7 @@ namespace AccessibleGuitarTabReader
         {
             if (!HasReading())
             {
-                AnnounceReaderStatus("Open a music file with Ctrl+O before saving a reading.");
+                AnnounceReaderStatus(Loc.T("Open a music file with Ctrl+O before saving a reading."));
                 return;
             }
             using (var dialog = CreateSaveReadingDialog())
@@ -3419,13 +3615,13 @@ namespace AccessibleGuitarTabReader
         {
             if (!HasReading())
             {
-                MessageBox.Show(this, "Open a tab with Ctrl+O, or paste tab text and press Ctrl+Enter first.",
-                                "Save file", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, Loc.T("Open a tab with Ctrl+O, or paste tab text and press Ctrl+Enter first."),
+                                Loc.T("Save file"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             using (SaveFileDialog dialog = new SaveFileDialog())
             {
-                dialog.Title = "Save a separate reading copy";
+                dialog.Title = Loc.T("Save a separate reading copy");
                 const string markdown = "Markdown with measure and beat headings (*.md)|*.md";
                 const string html = "Accessible HTML with measure and beat headings (*.html)|*.html";
                 switch (format)
@@ -3448,7 +3644,7 @@ namespace AccessibleGuitarTabReader
                 string path = format != null && !Path.GetExtension(dialog.FileName).Equals("." + format, StringComparison.OrdinalIgnoreCase)
                     ? Path.ChangeExtension(dialog.FileName, format) : dialog.FileName;
                 if (!String.Equals(path, dialog.FileName, StringComparison.OrdinalIgnoreCase) && File.Exists(path) &&
-                    MessageBox.Show(this, "Replace " + path + "?", "Save file", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    MessageBox.Show(this, Loc.T("Replace ") + path + Loc.T("?"), Loc.T("Save file"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                     return;
                 SaveReadingCopyToPath(path, extension);
             }
@@ -3462,13 +3658,13 @@ namespace AccessibleGuitarTabReader
                 else File.WriteAllText(path, extension == "html" ? BuildPracticeHeadingHtml() :
                     extension == "md" ? BuildPracticeMarkdown() : BuildExportText(), new UTF8Encoding(true));
                 // A readable copy does not replace the reopenable Text reading.
-                MessageBox.Show(this, "Accessible reading saved at " + path,
-                                "Save file", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, Loc.T("Accessible reading saved at ") + path,
+                                Loc.T("Save file"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "Could not save the reading. " + ex.Message,
-                                "Save file", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, Loc.T("Could not save the reading. ") + ex.Message,
+                                Loc.T("Save file"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -3482,13 +3678,14 @@ namespace AccessibleGuitarTabReader
         private string BuildExportText(){return BuildReadingText(false);}
         private string BuildReadingText(bool reopenable)
         {
-            if (!HasReading()) throw new InvalidOperationException("There is no reading to save.");
+            if (!HasReading()) throw new InvalidOperationException(Loc.T("There is no reading to save."));
             StringBuilder result = new StringBuilder();
             if (beatChart != null)
             {
-                result.AppendLine("# " + beatChart.Title);
+                result.AppendLine("# " + ChineseNarrationText.LocalizeTitle(beatChart.Title));
                 if (!String.IsNullOrWhiteSpace(beatChart.SelectedPartName))
-                    result.AppendLine((AppLocale.Language == "it-IT" ? "Parte: " : "Part: ") + beatChart.SelectedPartName + ".");
+                    result.AppendLine(Loc.IsChinese ? "声部：" + ChineseNarrationText.LocalizePartName(beatChart.SelectedPartName) + "。"
+                        : (AppLocale.Language == "it-IT" ? "Parte: " : "Part: ") + beatChart.SelectedPartName + ".");
                 bool hasNamedChords = false;
                 bool hasStringFrets = false;
                 foreach (BeatStep step in beatChart.Beats)
@@ -3515,12 +3712,16 @@ namespace AccessibleGuitarTabReader
             else
             {
                 result.AppendLine("# " + document.Title);
-                result.AppendLine(AppLocale.Language == "it-IT"
+                result.AppendLine(Loc.IsChinese
+                    ? "空弦音高（高到低）：" + String.Join("，", openMidiNotes.Select(n => ItalianMusicReadout.PitchLabel(MusicReadingHelp.Note(n))).ToArray()) + "。"
+                    : AppLocale.Language == "it-IT"
                     ? "Corde a vuoto, dalla più acuta alla più grave: " +
                         String.Join(", ", openMidiNotes.Select(ItalianMusicReadout.NoteName).ToArray())
                     : "Sounding open-string pitches, high to low: " + TuningText(openMidiNotes));
                 if (textTuningNotice.Length > 0) result.AppendLine(textTuningNotice);
-                result.AppendLine(AppLocale.Language == "it-IT"
+                result.AppendLine(Loc.IsChinese
+                    ? document.Events.Count + " 个六线谱音符组，" + document.MeasureCount + " 个小节。"
+                    : AppLocale.Language == "it-IT"
                     ? document.Events.Count + " gruppi di note in tablatura, " + document.MeasureCount + " battute"
                     : document.Events.Count + " tab note groups, " + document.MeasureCount + " measures");
                 result.AppendLine();
@@ -3530,15 +3731,16 @@ namespace AccessibleGuitarTabReader
                     string description=FormatPracticePosition(document.Events.IndexOf(tabEvent));
                     if(tabEvent.Measure!=precedingMeasure){
                         precedingMeasure=tabEvent.Measure;
-                        result.AppendLine().AppendLine((AppLocale.Language == "it-IT" ? "## Battuta " : "## Measure ") + precedingMeasure);
+                        result.AppendLine().AppendLine(Loc.IsChinese ? "## 第" + precedingMeasure + "小节" : (AppLocale.Language == "it-IT" ? "## Battuta " : "## Measure ") + precedingMeasure);
                     }
+                    description=System.Text.RegularExpressions.Regex.Replace(description,@"^第\d+小节，(?=第[0-9.]+拍)","");
                     description=System.Text.RegularExpressions.Regex.Replace(description,@"^Measure \d+, ","");
                     description=System.Text.RegularExpressions.Regex.Replace(description,@"^beat ([0-9.]+)\.","Beat $1");
                     result.AppendLine(PracticeExchangeDocument.InlineBeat(description));
                 }
             }
             string importNotes=beatChart==null?null:InAppRemediation.WithoutReadingNotice(beatChart.ImportNotice);
-            if(!String.IsNullOrWhiteSpace(importNotes)){result.AppendLine();result.AppendLine("## Reading notes");result.AppendLine(importNotes);}
+            if(!String.IsNullOrWhiteSpace(importNotes)){result.AppendLine();result.AppendLine("## Reading notes");result.AppendLine(Loc.IsChinese?ChineseImportNotice(importNotes):importNotes);}
             string personalNotes=PersonalNotesForExport();if(personalNotes.Length>0){result.AppendLine("## Personal practice notes");result.AppendLine(personalNotes);}
             string fullSource = beatChart != null ? beatChart.SourceText : sourceBox.Text;
             if (!String.IsNullOrWhiteSpace(fullSource) && beatChart==null)
@@ -3549,7 +3751,7 @@ namespace AccessibleGuitarTabReader
                 result.AppendLine(fullSource);
             }
             if(!String.IsNullOrWhiteSpace(userProvidedTuning))
-                result.AppendLine().AppendLine("User-provided tuning, not supplied by the source: "+userProvidedTuning+".");
+                result.AppendLine().AppendLine(Loc.IsChinese?"用户提供的调弦（非来源提供）："+userProvidedTuning+"。":"User-provided tuning, not supplied by the source: "+userProvidedTuning+".");
             if(!reopenable)return result.ToString();
             return SavedReadingStore.Encode(result.ToString(),new SavedReadingData{Chart=beatChart,SourceText=fullSource,RepairNotes=textRepairNotes,Tuning=(int[])openMidiNotes.Clone(),UserProvidedTuning=userProvidedTuning,SourcePath=reopeningSavedReading?savedOriginalScorePath:currentPath,SourceExtension=savedSourceExtension??Path.GetExtension(currentPath??""),NashvilleChoice=nashvilleChoice});
         }
@@ -3619,7 +3821,7 @@ namespace AccessibleGuitarTabReader
                         return false;
                     }
                 }
-                error = "Too many reading files already exist in this folder.";
+                error = Loc.T("Too many reading files already exist in this folder.");
             }
             catch (Exception ex) { error = ex.Message; }
             return false;
@@ -3629,9 +3831,9 @@ namespace AccessibleGuitarTabReader
         {
             lastSavedPath = path;
             savedFileBox.Text = path;
-            statusBox.Text = (automatic ? "Description text file created automatically: " :
-                              "Description text file saved: ") + path +
-                             ". Press Ctrl+2 to read beats. Ctrl+5 returns to this file path.";
+            statusBox.Text = (automatic ? Loc.T("Description text file created automatically: ") :
+                              Loc.T("Description text file saved: ")) + path +
+                             Loc.T(". Press Ctrl+2 to read beats. Ctrl+5 returns to this file path.");
             if (automatic && Visible) FocusScore();
         }
 
@@ -3639,12 +3841,12 @@ namespace AccessibleGuitarTabReader
         {
             lastSavedPath = null;
             savedFileBox.Text = "The description text file could not be created automatically.";
-            statusBox.Text = "The tab was read, but its description text file could not be saved. " +
-                             reason + " Press Ctrl+S to choose a folder.";
+            statusBox.Text = Loc.T("The tab was read, but its description text file could not be saved. ") +
+                             reason + Loc.T(" Press Ctrl+S to choose a folder.");
             if (Visible)
             {
                 statusBox.Focus();
-                MessageBox.Show(this, statusBox.Text, "Could not save description text",
+                MessageBox.Show(this, statusBox.Text, Loc.T("Could not save description text"),
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -3652,9 +3854,9 @@ namespace AccessibleGuitarTabReader
         private bool CheckSavedReadingPath()
         {
             if (!String.IsNullOrEmpty(lastSavedPath) && File.Exists(lastSavedPath)) return true;
-            MessageBox.Show(this, "There is no saved description text file for this reading yet. " +
-                            "Open a tab with Ctrl+O, or press Ctrl+S to save one.",
-                            "Saved reading", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, Loc.T("There is no saved description text file for this reading yet. ") +
+                            Loc.T("Open a tab with Ctrl+O, or press Ctrl+S to save one."),
+                            Loc.T("Saved reading"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             return false;
         }
 
@@ -3667,8 +3869,8 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "Could not open the saved text file. " + ex.Message,
-                                "Open saved reading", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, Loc.T("Could not open the saved text file. ") + ex.Message,
+                                Loc.T("Open saved reading"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -3688,8 +3890,8 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception ex)
             {
-                MessageBox.Show(owner, "Could not open the folder. " + ex.Message,
-                                "Show saved reading", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(owner, Loc.T("Could not open the folder. ") + ex.Message,
+                                Loc.T("Show saved reading"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -3697,7 +3899,7 @@ namespace AccessibleGuitarTabReader
         {
             if (!CheckSavedReadingPath()) return;
             if (CopyReadingPath(this, lastSavedPath))
-                statusBox.Text = "Saved reading path copied. Press Ctrl+5 to read it again.";
+                statusBox.Text = Loc.T("Saved reading path copied. Press Ctrl+5 to read it again.");
         }
 
         private static bool CopyReadingPath(IWin32Window owner, string path)
@@ -3710,8 +3912,8 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception ex)
             {
-                MessageBox.Show(owner, "Could not copy the file path. " + ex.Message,
-                                "Copy saved reading path", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(owner, Loc.T("Could not copy the file path. ") + ex.Message,
+                                Loc.T("Copy saved reading path"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -3720,8 +3922,8 @@ namespace AccessibleGuitarTabReader
         {
             string text;
             try { text = ReleaseHelp.Load(AppDomain.CurrentDomain.BaseDirectory, fileName); }
-            catch (IOException) { text = "This help document could not be read. Extract the complete current package, keeping its text documents with the app, and try again."; }
-            catch (UnauthorizedAccessException) { text = "Windows did not allow this help document to be read. Check the extracted package folder permissions."; }
+            catch (IOException) { text = Loc.T("This help document could not be read. Extract the complete current package, keeping its text documents with the app, and try again."); }
+            catch (UnauthorizedAccessException) { text = Loc.T("Windows did not allow this help document to be read. Check the extracted package folder permissions."); }
             if (fileName == "SpeakTab User Guide.txt")
             {
                 ShowWorkWindow(new UserGuideForm(text));
@@ -3766,19 +3968,20 @@ namespace AccessibleGuitarTabReader
 
         private void ShowFindFormats()
         {
-            ShowWorkWindow(new HelpForm(FindTabsText, "How to find usable guitar tabs", "How to find usable tabs"));
+            ShowWorkWindow(new HelpForm(Loc.IsChinese ? FindTabsTextZh : FindTabsText, "How to find usable guitar tabs", "How to find usable tabs"));
         }
 
         private void PreparePrintedTextTuning(string source)
         {
             textCapo = 0;
+            capoOverride = -1;
             textTuningNotice = String.Empty;
             TabDocument parsed = TabParser.Parse(source);
             tuningBox.SelectedIndex = 0;
             if (parsed.Events.Count == 0) return;
-            var capo = System.Text.RegularExpressions.Regex.Match(source ?? "", @"\bcapo\s*:?\s*(?:on\s+)?(?:fret\s+)?(?<n>\d{1,2})", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-            int capoNumber;
-            if (capo.Success && Int32.TryParse(capo.Groups["n"].Value, out capoNumber) && capoNumber <= 12) textCapo = capoNumber;
+            // TabParser detects English and Chinese capo statements in the
+            // header; playback sounds at capo pitch (see PlaybackCapo).
+            textCapo = parsed.Capo;
             if (parsed.HasPrintedStringLabels)
             {
                 int[] standard = StandardTuning();
@@ -3819,7 +4022,9 @@ namespace AccessibleGuitarTabReader
                         ? "I numeri stampati identificano le corde, non la loro accordatura. L'anteprima usa l'accordatura standard; Ctrl+4 permette di inserire un'accordatura fornita dall'utente per la riproduzione."
                         : "Printed string numbers identify strings, not their tuning. Preview currently uses standard guitar tuning; Ctrl+4 opens Tuning so you can enter a user-provided tuning for playback.";
             }
-            if (textCapo > 0) textTuningNotice += AppLocale.Language == "it-IT"
+            if (textCapo > 0) textTuningNotice += Loc.IsChinese
+                ? " 印刷变调夹：第 " + textCapo + " 品。品格数字按变调夹相对读，预览音高已包含变调夹。"
+                : AppLocale.Language == "it-IT"
                 ? " Capotasto stampato al tasto " + textCapo + ". I numeri dei tasti sono relativi al capotasto; le altezze dell'anteprima lo includono."
                 : " Printed capo: fret " + textCapo + ". Fret numbers are read relative to the capo; preview pitches include it.";
         }
@@ -3838,20 +4043,63 @@ namespace AccessibleGuitarTabReader
                 string[] parts = customTuningBox.Text.Split(new char[] { ' ', ',', ';', '\t' }, StringSplitOptions.RemoveEmptyEntries);
                 if (parts.Length != 6)
                 {
-                    error = "Enter exactly six open-string notes from high to low, for example E4 B3 G3 D3 A2 E2.";
+                    error = Loc.T("Enter exactly six open-string notes from high to low, for example E4 B3 G3 D3 A2 E2.");
                     return false;
                 }
                 for (int i = 0; i < 6; i++)
                 {
                     if (!TryParseNote(parts[i], out notes[i]))
                     {
-                        error = "Could not read note " + parts[i] + ". Use a note name and octave, for example F#3 or Bb2.";
+                        error = String.Format(Loc.T("Could not read note {0}. Use a note name and octave, for example F#3 or Bb2."), parts[i]);
                         return false;
                     }
                 }
             }
             for (int i = 0; i < notes.Length; i++) notes[i] += textCapo;
             return true;
+        }
+
+        // Capo detected in the open reading itself, before any override.
+        private int DetectedCapo()
+        {
+            if (beatChart != null && beatChart.Capo > 0) return beatChart.Capo;
+            if (document != null) return document.Capo;
+            return beatChart == null ? 0 : beatChart.Capo;
+        }
+
+        // Capo playback should sound at for the open reading: the user's
+        // override when set, otherwise the detected capo.
+        private int PlaybackCapo()
+        {
+            if (beatChart != null && beatChart.CapoOverride >= 0) return beatChart.CapoOverride;
+            if (beatChart == null && capoOverride >= 0) return capoOverride;
+            return DetectedCapo();
+        }
+
+        // Tuning handed to GuitarPlayback.Plan. A chart's tuning already
+        // sounds at its baked capo and the plan shifts only the difference;
+        // a text tab's openMidiNotes include the capo for narration, so the
+        // plan receives the written tuning and adds the capo itself.
+        private int[] PlaybackTuning()
+        {
+            if (beatChart != null || openMidiNotes == null) return openMidiNotes;
+            return openMidiNotes.Select(note => note < 0 ? note : note - textCapo).ToArray();
+        }
+
+        // Apply a playback capo override from the Practice menu or from
+        // restored practice state. Reading still shows written frets.
+        private void ApplyPlaybackCapo(int capo, bool saveState)
+        {
+            capo = Math.Max(0, Math.Min(12, capo));
+            if (beatChart != null) beatChart.CapoOverride = capo;
+            else
+            {
+                capoOverride = capo;
+                textCapo = capo;
+                int[] notes; string error;
+                if (TryGetTuning(out notes, out error)) { openMidiNotes = notes; RefreshEventNames(); }
+            }
+            if (saveState) SavePracticePosition();
         }
 
         private static int[] StandardTuning() { return new int[] { 64, 59, 55, 50, 45, 40 }; }
@@ -3912,15 +4160,49 @@ namespace AccessibleGuitarTabReader
     public static class ReleaseHelp
     {
         public static readonly string[] Documents = { "SpeakTab User Guide.txt", "Keyboard Shortcuts.txt", "Release Notes.txt", "Press Release.txt", "Feature Audit and Testing.txt", "JAWS 2026 Hands-on Check.txt", "Package Verification.txt", "Feature Walkthrough.txt" };
+        // Embedded SpeakTabHelp.* resource per document (mirrors the
+        // Build.ps1 guide resources). Press Release.txt has no shipped
+        // file or resource upstream, so it keeps the missing message.
+        private static string EmbeddedName(string fileName)
+        {
+            switch (fileName)
+            {
+                case "SpeakTab User Guide.txt": return "user_guide";
+                case "Keyboard Shortcuts.txt": return "keyboard_shortcuts";
+                case "Release Notes.txt": return "release_notes";
+                case "Feature Audit and Testing.txt": return "feature_audit";
+                case "JAWS 2026 Hands-on Check.txt": return "hands_on_checks";
+                case "Package Verification.txt": return "package_verification";
+                case "Feature Walkthrough.txt": return "feature_walkthrough";
+                default: return null;
+            }
+        }
         public static string Load(string appFolder, string fileName)
         {
             if (Array.IndexOf(Documents, fileName) < 0) throw new ArgumentException("Unknown help document.");
             string path = Path.Combine(appFolder, fileName);
             // Developer builds run from src; their release documents are one folder above.
             if (!File.Exists(path) && String.Equals(new DirectoryInfo(appFolder).Name, "src", StringComparison.OrdinalIgnoreCase))
-                path = Path.Combine(new DirectoryInfo(appFolder).Parent.FullName, fileName);
-            if (!File.Exists(path)) return "This help document is missing: " + fileName + ". Extract the complete current package and keep its text documents with SpeakTab.exe.";
-            return File.ReadAllText(path, Encoding.UTF8);
+                path = Path.Combine(Directory.GetParent(Path.GetFullPath(appFolder)).FullName, fileName);
+            // Chinese builds read the zh-CN loose file beside the English one
+            // when it exists. Loose files keep priority so the upstream
+            // package behavior is unchanged.
+            if (Loc.IsChinese)
+            {
+                string zhPath = Path.Combine(Path.GetDirectoryName(path), Path.GetFileNameWithoutExtension(fileName) + " zh-CN" + Path.GetExtension(fileName));
+                if (File.Exists(zhPath)) return File.ReadAllText(zhPath, Encoding.UTF8);
+            }
+            if (File.Exists(path)) return File.ReadAllText(path, Encoding.UTF8);
+            // Single-exe deliveries have no loose documents beside the
+            // exe; fall back to the embedded copy (zh-CN variant first in
+            // Chinese mode, via LocalizedResourceText).
+            string embeddedName = EmbeddedName(fileName);
+            if (embeddedName != null)
+            {
+                string embedded = SpeakTabAppGuide.LocalizedResourceText("SpeakTabHelp." + embeddedName);
+                if (embedded != null) return embedded;
+            }
+            return String.Format(Loc.T("This help document is missing: {0}. Extract the complete current package and keep its text documents with SpeakTab.exe."), fileName);
         }
     }
 

@@ -49,14 +49,17 @@ namespace AccessibleGuitarTabReader
 
     public partial class ReaderForm
     {
-        internal const string SettingsHelp =
+        internal const string SettingsHelpEnglish =
             "Press Alt+S in the Reader to open Settings. Press R for Reading, P for Playback and practice, " +
             "C for ChatGPT, Claude and Gemini, A for AI teacher, V for Voice control, K for Keyboard, S for Saved readings, W for the welcome guide, or L for Interface language. " +
             "With any first-level Settings group highlighted, Enter opens that group; Reading then selects Pitch-only reading. Right Arrow opens Help, the next top-level menu. " +
-            "For note names in either interface language, press Alt+S, then R, then M and choose Do, Re, Mi or C, D, E. " +
+            "For note names in any interface language, press Alt+S, then R, then M and choose Do, Re, Mi or C, D, E. " +
             "Inside an opened Settings group, Left and Right Arrow keep their usual submenu behavior. Help > Find a command is Alt+H, then F, or Ctrl+Alt+P. " +
             "After you open a setting dialog, its named control has focus. Press Tab to read what it does and Shift+Tab to return. " +
             "Tab to Apply or Save to confirm a change, or press Escape to cancel the dialog.";
+
+        // Translated at read time, so a language switch updates F1 help too.
+        internal static string SettingsHelp { get { return Loc.T(SettingsHelpEnglish); } }
 
         private readonly System.Collections.Generic.HashSet<ToolStripMenuItem> settingsCommands =
             new System.Collections.Generic.HashSet<ToolStripMenuItem>();
@@ -90,7 +93,7 @@ namespace AccessibleGuitarTabReader
             Disposed += delegate { pitchSource.Dispose(); };
             AddSetting(reading, practice, "Concise explanations", () => conciseReading);
             AddSetting(reading, practice, "Compact string-fret pairs (2-0 = string 2 open)",
-                () => CompactPairsActive, "Compact string-fret pairs");
+                () => CompactPairsActive, Loc.T("Compact string-fret pairs"));
             AddSetting(reading, practice, "Skip empty measures during navigation", () => skipEmptyMeasures);
             AddSettingsAction(reading, "&Nashville numbers...",
                 "Choose Off, Use written major key, or an explicit major tonic for Nashville numbers in this reading. Printed chord names remain beside the numbers. Use a chosen tonic when the source has no written major key.",
@@ -115,7 +118,7 @@ namespace AccessibleGuitarTabReader
                 gradualSpeed.Disable();
                 gradualSpeedNotice = "";
                 ApplyPracticePlaybackDefaults();
-                AnnounceReaderStatus("Playback defaults applied to this reading. Speed " + playbackSpeed + " percent.");
+                AnnounceReaderStatus(String.Format(Loc.T("Playback defaults applied to this reading. Speed {0} percent."), playbackSpeed));
             });
             AddSetting(sound, playback, "Follow playback", () => followPlayback);
             AddSetting(sound, playback, "Play notes as you move", () => previewNavigation);
@@ -174,13 +177,29 @@ namespace AccessibleGuitarTabReader
                     if (result != DialogResult.OK) return;
                     bool show = dialog.IsChecked;
                     bool saved = WelcomePreferences.Save(path, show);
-                    AnnounceReaderStatus(saved ? (show ? "Welcome guide will open at startup." :
-                        "Welcome guide at startup is off.") : "The welcome guide preference could not be saved.");
+                    AnnounceReaderStatus(saved ? (show ? Loc.T("Welcome guide will open at startup.") :
+                        Loc.T("Welcome guide at startup is off.")) : Loc.T("The welcome guide preference could not be saved."));
                 }
             });
             welcome.AccessibleDescription = SettingNotes("Show welcome guide at startup");
             settings.DropDownOpening += delegate { welcome.Checked = WelcomePreferences.ShowEveryTime(WelcomePreferences.DefaultPath); };
             settings.DropDownItems.Add(welcome);
+
+            var language = new ToolStripMenuItem("Language / 语言(&L)") { Name = "InterfaceLanguage" };
+            language.AccessibleDescription = "Choose the display language. English, Italian, or Chinese (Simplified). Italian takes effect the next time SpeakTab opens.";
+            var englishChoice = NewMenuItem("English (&E)", Keys.None, delegate { SelectInterfaceLanguage("en-US"); });
+            var italianChoice = NewMenuItem("Italiano (&I)", Keys.None, delegate { SelectInterfaceLanguage("it-IT"); });
+            var chineseChoice = NewMenuItem("中文（简体）(&Z)", Keys.None, delegate { SelectInterfaceLanguage("zh-CN"); });
+            language.DropDownItems.Add(englishChoice);
+            language.DropDownItems.Add(italianChoice);
+            language.DropDownItems.Add(chineseChoice);
+            language.DropDownOpening += delegate
+            {
+                englishChoice.Checked = AppLocale.Language == "en-US";
+                italianChoice.Checked = AppLocale.Language == "it-IT";
+                chineseChoice.Checked = AppLocale.Language == "zh-CN";
+            };
+            settings.DropDownItems.Add(language);
 
             SettingsGroupDropDown.Attach(settings);
 
@@ -347,6 +366,9 @@ namespace AccessibleGuitarTabReader
             AcceptButton = apply;
             CancelButton = cancel;
             Shown += delegate { setting.Focus(); };
+            // Translate title, toggle/choices and buttons now; the English
+            // texts above are what Loc stores as restore originals.
+            Loc.ApplyToForm(this);
         }
 
         internal static TextBox CreateExplanation(string title, string explanation)

@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.93 keyboard shortcuts.
+﻿SpeakTab for Windows 1.0.93 keyboard shortcuts.
 
 Contents
 - Open and import music
@@ -154,6 +154,12 @@ Ctrl+Shift+1: Set loop start at selected beat
 Ctrl+Shift+2: Set loop end and enable repeat
 Ctrl+Shift+0: Clear loop
 Ctrl+Shift+8: Stop automatic speed increases
+
+### Capo for playback
+
+A tab or score written for a capo plays at sounding pitch: playback sounds the capo fret above the written fingering, while reading still reports the written strings and frets. SpeakTab detects a capo stated in a text tab header (for example "Capo fret 2" or a Chinese capo statement) and in MusicXML and Guitar Pro scores. When playback starts with a capo, the playback announcement names it. If a file states no capo, or the stated capo is wrong for your guitar, set it yourself in the Practice menu; the setting is kept with the reading's practice state and takes effect on the next playback.
+
+Alt+R, then K: Capo for playback
 
 ### Bookmarks
 
@@ -461,6 +467,7 @@ Alt+R, then T: Set loop end and enable repeat
 Alt+R, then C: Clear loop
 Alt+R, then P: Stop automatic playback speed increases
 Alt+R, then A: Automatic speed-increase status
+Alt+R, then K: Capo for playback
 Alt+R, then D: Practice drums — no song needed
 Alt+R, then J: Stop practice drums
 Alt+R, then B: Bookmark this position

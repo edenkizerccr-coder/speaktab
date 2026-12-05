@@ -1,0 +1,483 @@
+@@INTRO
+作曲语言与语音输入
+SpeakTab for Windows
+
+本参考说明作曲器接受哪些词、在哪里输入它们，以及之后会发生什么。同样的音乐词可以打字输入，也可以用“开始听写”转写。示例只是可选的。请使用你自己的音高、节奏与声部名称。打字的描述、设置与编辑使用“预览更改”和“应用已检查的更改”。在“输入音符”中，普通所选音符在你选好音高与时值后直接加入。
+@@PITCHES
+音高词与八度
+
+写一个 A 到 G 的音高字母、一个可选的变音记号和一个八度数字。C4 是中央 C。C3 是它下方的 C；C5 是它上方的 C。F#4 是第 4 八度的 F 升；Bb3 是第 3 八度的 B 降。自然音没有变音符号，如 F4。即使已设置调号，也要写出你想要的音高。调号不会为没有变音记号的音高名称猜测变音。
+
+可接受的口语式拼写包括 C sharp four、B flat three、F natural four、C double sharp four 和 C double flat four。C four 和 middle C 也可接受。对于位置、谱表、节奏线、弦与品，在其完整标签之后可接受 zero 到 nine 的英文数字词，如 measure two 或 fret three。较大的数字和带小数的拍位请用阿拉伯数字。速度必须用阿拉伯数字。
+
+可打字的变音记号包括 # 或升号、b 或降号、## 或 x 表示重升、bb 表示重降。重降请用 Cbb4。支持的音乐音高与导出范围会被检查；超出接受范围的八度会产生一条纠正消息。
+
+所有有音高的声部都使用实际发声音高。中提琴与大提琴在中音、低音或次中音谱号中书写时保留其发声八度。尤克里里保留其发声八度。标准吉他与贝斯五线谱记谱导出时比发声音高高一个八度，并保留低八度移调。六线谱使用发声音高。选择其他谱号不会改变输入的音高。
+@@EVENTEDITING
+音符与和弦编辑框中的词
+
+“所选音符或和弦中的音符”框描述一个同时发声的事件，而不是整个乐段。把每个发声音高放在单独一行，例如一行 C4、下一行 E4。逗号或分号在这里也分隔同时发声的条目。这与直接描述框中的普通音高序列不同。
+
+对于吉他、贝斯或尤克里里，一行可以是 string 1 fret 0，也可以是相符的音高后跟该弦与品。行末的 tie，如 C4 tie，把同一拼写的音高连接到同一谱表与节奏线上紧接着的事件。在品格乐器上它留在所给的弦上。也要输入下一个音符。未完成的所选草稿可以在你继续输入时保留这个连音，但已检查的乐段必须包含其相符的延续。
+
+tie 一词属于这些音高行；它不是受支持的本地描述指令。连音线是音符起始点之上的单独表现记号，并不表示重复的音高被保持。对于无音高的打击乐声部，每行改为包含一个命名的声音，如 Acoustic Snare；它可以带行末的 tie 表示书面延续。连音不会产生重复的鼓击或滚奏。
+
+歌词与书面表现记号
+@@PIANOTIES
+连音线
+
+连音把一个音高保持到同一谱表与节奏线上紧接着的、拼写相同的音符。乐句连线连接一个乐句，可以包含不同的音高。
+
+在作曲器中按 Ctrl+E。对于连音音符，使用可选的“钢琴音符或和弦”框（在“输入音符”中按 Ctrl+E）并输入 C4 tie。设置其位置与时值，然后从一个音高控件按 Enter。那个不完整的连音会等待其延续。紧接着在同一谱表与节奏线上再次输入 C4；有效的完整组会一起加入乐谱，无需单独预览。按 Ctrl+Alt+Enter 在普通读谱器中读或听应用后的结果；Ctrl+2 聚焦“音符与和弦”，Ctrl+P 播放。如需在加入后续组之前可选检查，勾选“加入乐谱前先检查”，并使用“预览更改”与 Ctrl+Shift+Enter。你也可以用“用 ChatGPT 解读”以日常话语请求一个特定的连音；应用前请检查其提议。
+@@ENTRYROUTE
+选择输入路径
+
+对于所选音符，在作曲器中按 Ctrl+E。钢琴从“音高字母”开始；选择字母与八度，然后按 Ctrl+Alt+U 选择“时值”。“音高变音记号”在“显示更多音符选项”之下。Enter 加入一个所选音符。对于和弦，逐个选择每个音高并激活“将所选音高加入和弦”（Ctrl+Alt+A），然后按一次 Enter。在“输入音符”中按 Ctrl+E 可聚焦“钢琴音符或和弦”，以便输入 C4 quarter 或 C4 E4 G4 quarter。连续的低音谱表音符需要分开输入：C3 whole，Enter；G3 whole，Enter。C3 G3 whole 则构成一个同时发声的低音谱表和弦。未加限定的 C4+G3 whole 在高音与低音谱表上写入对齐的音符。F11 报告你的小节、拍、谱表、所选音符、书面时值以及 Enter 将做什么。Ctrl+M 聚焦“小节”，Ctrl+Alt+B 聚焦“拍”，Ctrl+Alt+D 聚焦“力度”，Ctrl+Alt+W 聚焦“书面指示或注释”，Ctrl+Alt+Z 从任何“输入音符”控件移除最后输入的音符或完整和弦。每次直接按 Enter 后，SpeakTab 播报加入的音符与下一小节和拍。吉他、贝斯与尤克里里可以使用弦与品；声乐还有歌词；无音高的打击乐使用命名的声音。普通所选音符直接进入乐谱。“加入乐谱前先检查”是可选的：使用“预览更改”，然后按 Ctrl+Shift+Enter 应用。连音组或连音符组可以等到完整后再加入。Ctrl+Alt+Enter 在读谱器中打开已应用的乐谱。此路径不需要书面句子。
+
+对于本地短语，在作曲器中按 Ctrl+D 聚焦“描述要添加或更改的音乐”。每行输入一条指令，或用分号分隔指令。新行或分号不会推进拍位；请为每条独立指令给出预期的拍。Ctrl+Enter 预览下面支持的措辞，不联系 AI 服务；Ctrl+Shift+Enter 应用已检查的更改。在这个多行描述中按 Enter 开始新的一行；它不会输入音符。“用 ChatGPT 解读”（Alt+I）是单独的可选动作，只在调用时运行。
+
+以快速形式输入乐段
+
+在作曲器中，按 Ctrl+D 打开“描述要添加或更改的音乐”。按 Ctrl+Enter 预览，阅读“审核更改”，再按 Ctrl+Shift+Enter 应用。
+
+快速输入使用带八度的音高后跟其长度。用 w 表示全音符，h 表示二分音符，q 表示四分音符，e 表示八分音符，s 表示十六分音符。在长度前加 r 表示休止。用加号连接和弦音并给和弦一个长度，如 C4+E4+G4q。长度后的点给音符时值加一个附点。
+
+在空的 4/4 小节中，试试 quick m1 b1 C4q E4e re G4h。这在第 1 拍输入 C4，在第 2 拍输入 E4，在第 2.5 拍输入八分休止，在第 3 拍输入 G4。用空格分隔事件。给每个事件其长度。省略 m1 与 b1 时，短语从所选输入位置推进。
+
+在品格乐器声部中，试试 quick 1-3q 2-1e re。第一个数字是弦，第二个是品。阅读预览以检查所选声部、音高、品与节奏。
+
+对于更自由的请求，在选择可用模型与预期连接后，有意使用“用 ChatGPT 解读”（Alt+I）。请求与当前作曲会被发送去解读。回复是一个提议的编辑或一个澄清。此路径可能使用已连接服务的额度。ChatGPT 接受的句子不一定被“预览所描述音乐”接受。
+
+“新建乐谱”（Ctrl+Shift+N）让你在“创建乐谱”之前选择“声部”、“拍号：每小节拍数”、“拍号：拍单位”与“调号”。默认是 4/4 且无升降号。在任何作曲器页面按 Ctrl+Shift+T 打开“拍号与调号”以更改起始记号。预览更改并用 Ctrl+Shift+Enter 应用。指定给较晚小节的记号保留在那里；使用“小节工具”更改它。
+
+要在作曲时阅读已应用的音乐，在主作曲器中按 Ctrl+D 并按一次 Tab 到“输入音乐”上的“已应用乐谱阅读”。在主作曲器中按 Ctrl+Alt+G 则转到“乐谱”并聚焦其可编辑的“已应用乐谱阅读”列表。在“输入音符”中，Ctrl+Alt+G 聚焦一个原地阅读列表，列出所有已应用音符；Ctrl+E 返回音符选择器。右/左方向键按书面位置移动，上/下在同时音符或谱表之间移动，Ctrl+Page Down/Up 按小节移动，包括空小节播报。Ctrl+P 播放已应用乐谱。阅读不会改变下一个输入位置。在“输入音符”阅读列表上按 Enter 重复所选音符而不加入；在“乐谱”上按 Enter 编辑所选事件。
+
+“如何作曲”可通过作曲器命令（Ctrl+K）打开；搜索“如何作曲”并按 Enter。F1 解释有焦点的控件。对于打字的描述、设置、编辑或可选检查的所选音符，“审核更改”显示一个提议；“试听提议乐谱”是可选的，Ctrl+Shift+Enter 应用它，“放弃提议”将其丢弃。普通所选音符已经在乐谱上。在“乐谱”上，从“已应用乐谱阅读”按 Shift+Tab 可到达折叠的“乐谱工具”复选框；空格打开设置、声部、小节与表现记号控件。Ctrl+K 可以按名称找到任何这些工具，无需展开“乐谱工具”。在“输入音符”中按 Ctrl+Alt+Z 移除错误的直接加入。在“输入音符”中按 Ctrl+Alt+Enter 进行普通读谱器导航；Ctrl+2 聚焦“音符与和弦”，Ctrl+P 播放。Ctrl+S 保存已应用音乐与未完成的输入。Ctrl+Shift+S 打开“另存为”（也可用 Alt+F，然后 X）；“另存为类型”中的 MusicXML 乐谱只导出已应用音乐。
+
+声部位置、谱表与节奏线
+
+用不同方式写同一音乐
+
+你可以用不止一种方式写同一音乐。下面每个示例都在第 1 小节第 1 拍加入 C4、第 2 拍加入 E4。在一个空小节中试一个示例。
+
+用完整词
+
+measure 1 beat 1 C4 quarter note then E4 quarter note
+
+用简写
+
+m1 b1 C4 qn then E4 qn
+
+每行带起始位置
+
+measure 1 beat 1 C4 quarter note
+measure 1 beat 2 E4 quarter note
+
+这里 m1 表示 measure 1，b1 表示 beat 1，qn 表示 quarter note。then 在前一个音符结束处开始下一个音符。当节奏重叠时，给每个节奏单独一行及其起始位置。本参考的其余部分列出音符、和弦、休止、标记与其他受支持动作的本地词与形式。
+
+起始位置与分开的节奏
+
+你不需要在每一拍重复小节。说一次小节，然后写 beat 2.5、beat 3 等。命名的 小节使用可见的“输入拍”，除非你给出拍；当你指的是该小节的开始时请说 beat 1。当你想更改小节时再说另一个小节。推进越过小节线的短语到达下一小节；返回较早位置时请明确说明小节与拍。
+
+一个音符或和弦事件有一个起始位置与一个时值。在一起开始并共享该时值的音之间使用 plus 或 +。要让低音保持而较短的音符在其上方移动，为这些节奏写分开的行。让每条独立的行从其实际小节与拍开始。这些行可以一起开始：它们在描述中的顺序并不意味着它们必须一个接一个发声。
+
+用 left hand 或 LH 表示钢琴第 2 谱表，用 right hand 或 RH 表示第 1 谱表。竖琴也有两个谱表。声部（voice）是一个谱表上的独立节奏，不是歌手或播放声音。如果两个不同长度在同一谱表上重叠，选择不同的声部编号。Windows 允许声部 1 到 8；Android 允许 1 到 4。每个谱表上的普通输入请保留声部 1。
+
+学习时请给出每个音符的时值。省略的值可以使用输入默认值，Android 在一条描述中延续时值与光标选择。务必阅读检查结果。应用不会通过向前看你下一个说明的拍来推断缺失的时值。每当时值、手、声部或独立节奏变化时，开始一个新短语。
+
+和弦与旋律之下保持的钢琴低音
+
+measure 1 beat 1 left hand C3 whole note
+
+measure 1 beat 1 right hand C4 plus E4 plus G4 for 1.5 beats
+
+beat 2.5 E4 eighth note
+
+beat 3 D4 16th note
+
+beat 3.25 E4 16th note
+
+beat 3.5 F4 quarter note
+
+beat 4.5 C4 eighth note
+
+在 4/4 乐谱中，这些行创建七个事件。C3 在低音谱表上保持四拍。上方 C4 E4 G4 和弦持续一拍半。E4 在第 2.5 拍开始；D4 在第 3 拍；E4 在第 3.25 拍；F4 在第 3.5 拍；C4 在第 4.5 拍。最后两个长度说明为四分音符与八分音符；这些是示例的明确选择，不是根据不完整措辞猜测的长度。
+
+C3 whole note plus C4 E4 G4 1.5 beats 给一个短语两个长度。请使用上面的左手与右手分开的行。如果两个节奏都属于高音谱表，把 left hand 换成 staff 1 voice 2，把 right hand 换成 staff 1 voice 1。添加声部 2 不会改变音高或乐器。
+
+在“输入音乐”上，“输入声部”是可见的。要更改本地描述默认值，按 Ctrl+D 聚焦“描述音乐”，Shift+Tab 到“起始位置与选项”，然后按空格打开它。Tab 依次到达“输入小节”、“输入拍”、“输入谱表”、“节奏线”与“默认音符时值”。短语可以覆盖这些选择。声部必须已经存在。使用其确切的显示名称，如 Violin 1、Viola、Cello、Soprano 或 Drum kit。part 一词可以放在名称之前。乐器名称不是添加该乐器的命令。
+
+命名的小节持续有效，直到命名另一个小节或推进的短语越过其小节线。你可以写一次 measure 1，然后写 beat 2.5、beat 3 与 beat 3.25。在较早位置开始独立节奏时，务必再次给出小节与拍。数字长度、紧凑和弦与连接攻击短语按顺序推进；较旧的明确位置形式对省略的选择使用显示的默认值。给出每个预期的拍与时值是避免意外重叠的最清楚方式。
+
+可选示例：measure 2 beat 1 C4 half note; beat 3 D4 quarter note。两个音符都属于第 2 小节。对于高音线下方保持的低音谱表音符，用 measure 2 beat 1 left hand C3 whole note 开始另一个短语。检查每个事件的谱表、声部、拍与长度。
+
+选择不同的声部名称，不要同时表示位置、音高或打击乐声音。普通名称按指令中的词匹配，较长的名称先试。如 Bass 这样的名称也可以出现在 Bass Drum 1 中。如果短语选错了声部，使用 Ctrl+E 声部选择器与命名声音控件，或清楚地重命名声部，而不是应用错误的提议。
+
+使用 measure 2 或 bar 2、beat 1 或 beat 2.5、staff 1 或 staff 2、voice 1 到 voice 8。这里的 voice 表示同一谱表上的节奏线。它不选择歌手或乐器。普通输入保留声部 1。选择命名的声乐声部来选其歌手。
+
+钢琴与竖琴有第 1 谱表（高音）与第 2 谱表（低音）。其他声部有第 1 谱表。right hand 或 RH 选择第 1 谱表；left hand 或 LH 选择第 2 谱表。这些词只设置谱表编号：它们不选择钢琴或竖琴，也不强制哪只手演奏。对于竖琴，staff 1 与 staff 2 是最清楚的短语。
+
+拍号数字遵循书面拍号。在 4/4 中四分音符持续一拍。在 6/8 中每个编号拍是八分音符，所以四分音符持续两个编号拍。时值可以越过小节线延续，但起始小节必须存在，且所得乐段必须适合乐谱。在打字乐段之前，使用“乐谱设置”或“小节工具”添加足够的小节。选择窗口可以在连续输入音符时扩展乐谱；这是不同的输入路径。
+@@LENGTHS
+音符、和弦、休止与顺序词
+
+一个音高构成一个音符：measure 1 beat 1 C4 quarter note。用 plus、+ 或 together 构成同时发声的和弦音：measure 1 beat 1 C4 plus E4 plus G4 half note。该指令中的所有音共享其位置、时值、声部、谱表与节奏线。
+
+用 then 表示相继的音符：measure 1 beat 1 C4 then D4 then E4 eighth notes。普通音高序列如 C4 D4 E4 eighth notes 也构成相继的音符。逗号可以分隔这些音高。序列中每个音符有相同时值；其下一位置根据该时值计算。
+
+在一个短语内用 then 表示带另一时值或音高的下一个攻击。在单独一行或分号之后，给该攻击其预期的拍。对于和弦后跟一个音符，写 measure 1 beat 1 C4 plus E4 for 1 beat then G4 for 1 beat。plus 以一个时值连接同时发声的音高；它不能给独立节奏分配不同时值。对于那些，请给出带明确起始位置的分开的谱表或声部行。
+
+rest 或 rests 创建所给时值的静默：measure 1 beat 3 rest half note。休止不能同时有音高或歌词。它占用该声部、谱表与节奏线上的时间。空的间隔不是编造音符的许可。
+
+add、play、put、write、enter、a、an、the、at、on、in、note、notes 与 please 可以出现在受支持的本地短语周围。它们不添加另一个操作。特别是，play C4 quarter note 提议一个书面音符；它不开始播放。使用“播放乐谱”来听已应用的音乐。措辞不清楚时请保持短语简单。
+
+全部本地时值词与简写
+
+用不同方式写音符长度
+
+在 4/4 中，C4 for 1.5 beats、C4 1.5 beats、C4 for one and a half beats 与 C4 dotted quarter note 描述同一长度。C4 for 0.5 beats、C4 for half a beat 与 C4 eighth note 描述半拍。C4 for 2.5 beats 给出两拍半。beat 2.5 这样的拍号是起始位置；for 1.5 beats 这样的长度是流逝的时间。
+
+whole、half、quarter、eighth、sixteenth 或 16th、32nd、64th 与 128th 是音符时值。dotted 加上普通时值的一半；double dotted 加上四分之三。在 4/4 中它们的普通长度是 4、2、1、0.5、0.25、0.125、0.0625 与 0.03125 拍。例如 dotted half 持续 3 拍，double dotted quarter 持续 1.75 拍。一些很短的附点与连音组合不适合精确时值网格；错误会要求受支持的值而不是将其四舍五入。
+
+英国名称也可用：semibreve 表示 whole，minim 表示 half，crotchet 表示 quarter，quaver 表示 eighth，semiquaver 表示 16th，demisemiquaver 表示 32nd，hemidemisemiquaver 表示 64th。单数与复数形式都可接受。示例：C4 quaver then D4 quaver。缩写不清楚时请使用完整的音符时值拼写。
+
+Windows 使用书面拍号的分母作为其拍单位：在 6/8 中，beat 2 是第二个八分音符位置，四分音符持续两拍。Android 使用四分音符坐标：6/8 中的六个八分位置是 1、1.5、2、2.5、3 与 3.5。这是不同的坐标约定。本章示例使用 4/4，两者一致。
+
+连音时值有一个攻击，跨其书面片段保持。重复的和弦有新的攻击。Windows 可能把 2.5 拍音符显示为连音的标准时值；Android 保留其数字长度并在 MusicXML 导出时按需写连音。连音片段只有一个攻击。
+
+完整时值词是 whole、half、quarter、eighth、sixteenth 或 16th、thirty-second 或 thirty second 或 32nd、sixty-fourth 或 sixty fourth 或 64th，以及 128th。后面可以跟 note 或 notes。dotted 前缀加上原时值的一半；double dotted 加上原时值的四分之三。示例：dotted quarter note 与 double dotted half note。
+
+在 4/4 中全音符持续四拍，二分音符两拍，四分音符一拍，八分音符半拍。数字与口语的半拍长度适用于钢琴与吉他：C4 for 1.5 beats、C4 for one and a half beats 与 C4 dotted quarter note 等价。Windows 拍长度遵循书面分母；在 6/8 中四分音符是两个编号拍。
+
+普通时值可用到 128th，附点时值到 64th，双附点时值到 32nd。附点 128th 与双附点 64th 或 128th 不适合当前精确时值网格，会被拒绝。时值选择器省略那些无效选择。连音细分也必须适合受支持的精确网格。
+
+短时值词是 wn 表示 whole、hn 表示 half、qn 表示 quarter、en 表示 eighth、sn 表示 sixteenth。末尾一个点给出附点时值；末尾两个点给出双附点时值。记号 "qn." 表示附点四分音符，"hn.." 表示双附点二分音符。输入记号及其点，不要引号。
+
+斜线形式 /w、/h、/q、/e 与 /s 表示相同的五种时值。在斜线形式前放空格，如 "C4 /q"。加一个或两个点表示附点或双附点时值："/q." 表示附点四分音符，"/h.." 表示双附点二分音符。输入这些示例时不要引号。标点令人困惑时，完整时值词仍是最清楚的选择。
+
+M2 或 m2 表示 measure 2。小写 b1 或 b2.5 表示 beat 1 或 beat 2.5。大写 B1 表示第 1 八度的音乐音高 B；它不是拍指令。@1 或 @2.5 在用空格分隔时也指定拍。RH 与 LH 表示 right hand 与 left hand。V2 或 v2 表示节奏线 2，不是第二个声乐声部。除小写 b 作为拍缩写外，这些短词不区分大小写。
+
+可选等价和弦短语：measure 1 beat 1 right hand C4 plus E4 plus G4 half note；m1 b1 RH C4+E4+G4 hn。单独输入任一短语，不要在同一已占用位置输入两者。普通钢琴低音示例是 m1 b1 LH C3 wn。对于歌手，请给出完整的声乐声部名称而不是 RH 或 LH。
+
+triplet 或 triplets 把所选音符时值的三个放在两个的时间内。示例：measure 1 beat 1 C4 then D4 then E4 eighth notes triplet。这三个音符每个都是一个三连音八分音符。直接输入提供这种 3 比 2 的措辞；对于另一个受支持的连音组，在选择控件中选择明确的“实际音符数”与“普通音符数”比率。对于循环小数的拍位置请用足够位数，如 4/4 中四分音符三连音位置的 1.66666667。检查所得的拍，而不是凭眼四舍五入。
+@@FRETTED
+吉他、贝斯与尤克里里词
+
+选择确切音高或命名和弦
+
+在作曲器中，Tab 到“输入音乐”上的“描述要添加或更改的音乐”。按 Ctrl+Enter 预览，检查后按 Ctrl+Shift+Enter 应用。
+
+本地目录有 45 种吉他指法与 26 种钢琴和弦性质。在吉他上，试试 Am(add9) chord quarter 或 Cmaj9/E chord quarter。在钢琴上，试试 C4 maj9/E3 chord quarter。斜线后的音符是最低音。Cmaj9/E chord quarter 在钢琴上使用 C4 作根音、E3 作低音。阅读预览以检查你的音高或弦与品。当你想要不同的声部配置时，使用确切音高或弦-品对。
+
+对于确切的钢琴声部配置，使用 C4 plus E4 plus G4 half note、C4 + E4 + G4 half note，或 C4 together E4 together G4 half note。在 Android 上 chord 一词也组合所给的音，如 chord C4 E4 G4 half。所有列出的音共享事件时值。要选择转位，列出其实际音高，例如 E4 plus G4 plus C5 quarter。
+
+对于钢琴和弦，给出带八度的根音、性质与长度。试试 C4 major chord quarter、C4 minor chord quarter 或 F3 major seventh chord half。命名的延伸音或斜线低音可以对无八度的根音使用第 4 八度。对于 C major 这样的基本和弦，给出根音八度。
+
+完整的钢琴性质列表是 major、minor、diminished、augmented、sus2、sus4、7、major seventh、minor seventh、diminished seventh、half diminished、6、minor sixth、add9、minor add9、add11、9、major ninth、minor ninth、11、13、7b5、7#5、7b9、7#9 与 7#11。可接受的短替代包括 maj、min 或 m、dim、aug、maj7 或 major7、min7 或 m7 或 minor7、dim7、m7b5、dominant seventh 或 dominant7、sixth、m6、suspended second、suspended fourth、maj9、m9 与 m(add9)。试试 C4 maj7 chord quarter。对于特定间距或不同声部配置，明确列出音高。
+
+在标准调弦的六弦吉他声部上，G chord for 1.5 beats 与 C chord half note 从下面的本地目录选择一个有记录的指法。这些词无需 ChatGPT 即可工作。“和弦标记”字段不同：它在现有事件上标记和声，本身不添加音符。
+
+命名吉他指法要求调弦 E4 B3 G3 D3 A2 E2，第 1 弦在先。使用变调夹时明确说 chord shape，例如 G chord shape quarter，以请求相对于变调夹的该物理指法。其发声调随后更高。使用其他调弦，或想要不同声部配置时，给出确切的弦-品对。
+
+完整命名吉他指法目录
+
+G chord: 6-3, 5-2, 4-0, 3-0, 2-3, 1-3。
+
+C chord: 5-3, 4-2, 3-0, 2-1, 1-0。
+
+D chord: 4-0, 3-2, 2-3, 1-2。
+
+A chord: 5-0, 4-2, 3-2, 2-2, 1-0。
+
+E chord: 6-0, 5-2, 4-2, 3-1, 2-0, 1-0。
+
+Am chord: 5-0, 4-2, 3-2, 2-1, 1-0。
+
+Dm chord: 4-0, 3-2, 2-3, 1-1。
+
+Em chord: 6-0, 5-2, 4-2, 3-0, 2-0, 1-0。
+
+F chord: 6-1, 5-3, 4-3, 3-2, 2-1, 1-1。
+
+Bm chord: 5-2, 4-4, 3-4, 2-3, 1-2。
+
+G7 chord: 6-3, 5-2, 4-0, 3-0, 2-0, 1-1。
+
+C7 chord: 5-3, 4-2, 3-3, 2-1, 1-0。
+
+D7 chord: 4-0, 3-2, 2-1, 1-2。
+
+A7 chord: 5-0, 4-2, 3-0, 2-2, 1-0。
+
+E7 chord: 6-0, 5-2, 4-0, 3-1, 2-0, 1-0。
+
+B7 chord: 5-2, 4-1, 3-2, 2-0, 1-2。
+
+Cmaj7 chord: 5-3, 4-2, 3-0, 2-0, 1-0。
+
+Am7 chord: 5-0, 4-2, 3-0, 2-1, 1-0。
+
+Em7 chord: 6-0, 5-2, 4-2, 3-0, 2-3, 1-0。
+
+Dsus2 chord: 4-0, 3-2, 2-3, 1-0。
+
+Dsus4 chord: 4-0, 3-2, 2-3, 1-3。
+
+Asus2 chord: 5-0, 4-2, 3-2, 2-0, 1-0。
+
+Asus4 chord: 5-0, 4-2, 3-2, 2-3, 1-0。
+
+Cadd9 chord: 5-3, 4-2, 3-0, 2-3, 1-3。
+
+Gadd9 chord: 6-3, 5-2, 4-0, 3-2, 2-0, 1-3。
+
+Dadd9 chord: 5-5, 4-4, 3-2, 2-3, 1-0。
+
+Aadd9 chord: 5-0, 4-2, 3-4, 2-2, 1-0。
+
+Eadd9 chord: 6-0, 5-2, 4-4, 3-1, 2-0, 1-0。
+
+Am(add9) chord: 5-0, 4-2, 3-4, 2-1, 1-0。
+
+Dm(add9) chord: 5-5, 4-3, 3-2, 2-5, 1-5。
+
+Em(add9) chord: 6-0, 5-2, 4-4, 3-0, 2-0, 1-0。
+
+Cmaj9 chord: 5-3, 4-2, 3-4, 2-3, 1-3。
+
+Cmaj9/E chord: 6-0, 5-3, 4-5, 3-4, 2-3, 1-0。
+
+Em9 chord: 6-0, 5-2, 4-0, 3-0, 2-0, 1-2。
+
+D9 chord: 5-5, 4-4, 3-5, 2-5, 1-5。
+
+Gmaj7 chord: 6-3, 5-2, 4-0, 3-0, 2-0, 1-2。
+
+Dmaj7 chord: 4-0, 3-2, 2-2, 1-2。
+
+Dm7 chord: 4-0, 3-2, 2-1, 1-1。
+
+Amaj7 chord: 5-0, 4-2, 3-1, 2-2, 1-0。
+
+Emaj7 chord: 6-0, 5-2, 4-1, 3-1, 2-0, 1-0。
+
+C/E chord: 6-0, 5-3, 4-2, 3-0, 2-1, 1-0。
+
+G/B chord: 5-2, 4-0, 3-0, 2-0, 1-3。
+
+D/F# chord: 6-2, 4-0, 3-2, 2-3, 1-2。
+
+Fmaj7 chord: 4-3, 3-2, 2-1, 1-0。
+
+E7#9 chord: 6-0, 5-7, 4-6, 3-7, 2-8。
+
+每对表示弦号后跟品。最高的吉他弦是 1，最低是 6，品 0 是空弦。G 这样的指法使用六个所给的对。省略的弦不演奏。贝斯与尤克里里有其自己的四弦调弦；命名的六弦吉他指法不会替代到它们上。
+
+弦对、重复和弦与扫弦
+
+本课所求的确切六弦 G 声部配置是 6-3、5-2、4-0、3-0、2-3、1-3。用逗号或加号写这些对：6-3 + 5-2 + 4-0 + 3-0 + 2-3 + 1-3 for 1.5 beats。你也可以把每对拼写为 string 6 fret 3。这些是弦与品的数字，不是左手手指编号。
+
+downstrum、down strum、downstroke 与 strum down 表示从低音吉他弦向高音弦的攻击。upstrum、up strum、upstroke 与 strum up 则相反。解析器也接受常见的 downsturm 与 upsturm 拼写。播放近似分开的弦攻击；它不重现吉他手的完整物理动作。
+
+repeat chord 与 same chord 重新攻击同一描述与声部中前面的和弦。again 也重复所给的前面音高。then 开始新攻击；分号或新行也可以分隔它。当你想要特定位置时明确给出其拍。repeat chord 不指打开的乐谱中无关的和弦。
+
+带 G 扫弦、泛音与 C 的两小节
+
+measure 1 beat 1 G chord downstrum for 1.5 beats
+
+beat 2.5 upstrum repeat chord for 1 beat
+
+beat 3.5 upstrum repeat chord for 0.5 beats
+
+beat 4 downstrum repeat chord for 0.5 beats
+
+beat 4.5 upstrum repeat chord for 0.5 beats
+
+measure 2 beat 1 string 1 fret 0 natural harmonic touch fret 12 for 1.5 beats
+
+beat 2.5 C chord for 2.5 beats
+
+第一小节在 1、2.5、3.5、4 与 4.5 有攻击。其最后三个攻击各半拍。第 4 拍在此 worked 示例中使用下扫。第 2 小节以第 12 品轻触的空一弦自然泛音开始，发声 E5 持续 1.5 拍。C 指法随后持续 2.5 拍。此示例教授所指定的选择；你可以替换每个音高、指法、方向或时值。
+
+替代单行输入：measure 1 beat 1 downstroke 6-3, 5-2, 4-0, 3-0, 2-3, 1-3 for two and a half beats then upstroke repeat chord for one and a half beats。它以两个攻击填满 4/4 小节。它与上面的五攻击示例节奏不同。
+
+自然与人工泛音
+
+泛音需要基弦与品、泛音类型与轻触品。自然泛音使用空基弦。人工泛音使用按住的基音及其上方较轻的触弦。应用计算发声音高；基品与轻触品不可互换。品号相对于变调夹。
+
+自然示例：measure 1 beat 1 string 1 fret 0 natural harmonic touch fret 12 for 1.5 beats。在标准吉他上这发声 E5。空弦是 E4；触弦在第 12 品。你可以说 touching fret 12、touch at fret 12 或 node fret 12。没有类型或轻触位置的泛音请求会要求该缺失信息。
+
+人工示例：measure 1 beat 1 string 1 fret 3 artificial harmonic touch fret 15 for 1.5 beats。按住的基音是 G4，发声泛音是 G5。触弦在基音上方十二品，不是乐器上的第 12 品。检查显示基音、触弦与发声音符。
+
+支持的基音上方触弦距离是 12 表示八度；7 或 19 表示八度加五度；5 或 24 表示两个八度。对于空一弦，这些分别发声 E5、B5 与 E6。其他节点、捏泛音与半泛音不由作曲器猜测。导入的来源描述可以保留额外的泛音类型。练习声音是泛音采样近似，不是每种物理技巧的录音。
+
+Windows：在作曲器中按 Ctrl+K，输入 Add guitar harmonic，按下方向键，然后 Enter。设置 Harmonic type、Harmonic string、Harmonic base fret、Harmonic touching fret 与 Harmonic duration，然后 Tab 到 Preview harmonic 并按空格。在 Ctrl+Shift+Enter 前阅读“审核更改”。Android：在作曲器中，F3 到 Add guitar harmonic 并 Enter；F3 经过 Harmonic type: natural or artificial、Harmonic string、Harmonic base fret、Harmonic touching fret 与 Harmonic duration；F3 到 Preview harmonic 并 Enter，然后 Review 并 Accept these changes。
+
+两种类型都保留在可编辑工程与 MusicXML 导出中，带明确类型与发声音高。预览使用计算的发声音高与泛音乐器声音。更改调弦、变调夹或泛音指法仍必须与其发声音高一致。在移调泛音乐段之前明确选择新的泛音基音与触弦。
+
+击弦、勾弦与滑音
+
+在一根弦上输入两个明确的相邻音符。给第一个音符长度，然后在第二个上命名连接。击弦移到更高的品；勾弦移到更低的品。hammer off 被接受为勾弦的替代。slide up 必须更高，slide down 更低。连接从同一声部、谱表、声部（voice）与弦上紧接着的前一个音符开始。
+
+击弦示例：string 1 fret 3 for 0.5 beats then hammer on to fret 5 for 0.5 beats。hammer-on 与 hammeron 也可用。第一个音符是 G4，第二个在标准吉他上是 A4。
+
+勾弦示例：string 1 fret 5 for 0.5 beats then pull off to fret 3 for 0.5 beats。pull-off、hammer off 与 hammer-off 被接受。滑音示例：string 1 fret 3 for 0.5 beats then slide up to fret 5 for 0.5 beats。反向时，从第 5 品开始并 slide down 到第 3 品。
+
+乐谱保留两个定时音符。播放连接它们的声音并改变音高；滑音逐渐移动，而击弦与勾弦在第二次起始时改变。这是练习近似。连接的音程不能超过两个八度；更宽的乐段请重新攻击中间音符。对连接使用普通音符，不要泛音或多弦和弦。
+
+Windows 选择器：Ctrl+E 打开“选择音符与节奏”。勾选“显示更多音符选项”，然后 Tab 到“与前一吉他音符的连接”并选择空白、hammer-on、pull-off 或 slide。输入目标弦、品与时值。同一命名的连接在“编辑所选事件”中可用。Android：在文本字段外于作曲器中按 Control+E 打开“输入音乐”；F3 到 More note options 并 Enter，然后 F3 到 Connection from preceding guitar note optional。输入 hammer-on、pull-off 或 slide。预览、检查并接受。两个平台都不给连接字段分配单独快捷键。
+
+在现有的吉他、贝斯或尤克里里声部上，string 1 fret 0 输入其空一弦。本地短语也可以命名其发声音高，如标准调弦吉他上的 E4 string 1 fret 0 quarter note。如果命名的音高与调弦、变调夹、弦和品不一致，预览会被拒绝。品从变调夹数起。在输入指法之前在“声部设置”中设置调弦与变调夹。
+
+吉他弦编号 1 到 6。贝斯与尤克里里弦是 1 到 4。标准贝斯调弦是 G2 D2 A1 E1，第 1 弦在先；string 4 fret 0 发声 E1。默认高 G 尤克里里是 A4 E4 C4 G4，第 1 弦在先；低 G 把最后音高改为 G3。高 G 弦编号不遵循音高下降。不要在贝斯或尤克里里上输入吉他第六弦。五弦与六弦贝斯不受支持。
+
+本地短语可以提供一个或几个弦-品对。逗号或加号把对连接成和弦。用 then repeat chord 或 same chord 表示另一攻击，带其时值与扫弦方向。仅对标准调弦选择有记录的命名吉他指法，或为你自己的声部配置给出确切对。“和弦标记”字段仍是标签。
+
+“乐谱”上的吉他或尤克里里模式有其自己的模式字段。D 是下扫，U 是上扫，- 是休止。拨弦使用弦号；+ 连接同时拨弦，如 4+1。分开提供“演奏的弦与品”，每行一个弦/品，并选择每步的长度。完整模式必须填满一小节。对于 4/4 中可选的八分音符尤克里里拨弦，4 3 2 1 4 3 2 1 是八个相继步骤。这些模式符号属于那个工具，不属于直接描述框。已占用的时间会被拒绝。
+@@DYNAMICS
+每个有音高声部上的力度与演奏法
+
+要让乐段逐渐变响，Tab 到“输入音乐”上的“描述要添加或更改的音乐”。输入 crescendo from beat 1 to beat 2 或 get louder from beat 1 to beat 2。Ctrl+Enter 预览。阅读检查后 Ctrl+Shift+Enter 应用。该示例从 p 到 f。用 diminuendo 或 get softer 表示 f 到 p。在 Windows 上，把表现记号放在音符后的单独一行，以一起预览和应用。渐变使用带两个端点的范围。用 cresc. 表示 crescendo 或 dim. 表示 diminuendo。如果你忘了短语，在作曲器中按 Ctrl+K，输入 louder 或 softer，然后按下方向键并在相符命令上按 Enter。你可以命名两个小节并加 from mp to f 来选择级别。
+
+力度适用于钢琴、吉他与其他有音高的作曲声部，包括声乐。它们不限于你自己文件中找到的标记。在音符后输入符号，例如 C4 quarter mf，或明确标记：C4 quarter dynamic mf。dynamic 与 dynamics 或 marked 可以放在符号之前。一个事件取一个力度标记。
+
+完整的标准符号列表是 p、pp、ppp、pppp、ppppp、pppppp、f、ff、fff、ffff、fffff、ffffff、mp、mf、sf、sfp、sfpp、fp、rf、rfz、sfz、sffz、fz、n、pf、sfzp。p 系列随字母增多变弱；f 系列变响。mp 是中弱，mf 是中强。n 表示 niente，即预览中的静默。标记的改变持续到该谱表上的后续事件，直到另一标记改变它。
+
+可接受的词包括 pianississimo (ppp)、pianissimo (pp)、mezzo piano (mp)、mezzo forte (mf)、forte (f)、fortissimo (ff)、fortississimo (fff)、soft 或 softly (p)、loud 或 loudly (f)、sforzando 或 sforzato (sfz)、rinforzando 或 rinforzato (rfz)、fortepiano (fp)、sforzando piano (sfp)、sforzato piano (sfzp)，以及 niente (n)。p 请写 dynamic piano：单独的 Piano 可以是乐器声部名称。
+
+sf、sfz 与 fz 表示有力的攻击；rf 与 rfz 表示加强的攻击；sffz 表示更强的攻击。sfp 与 sfzp 稳定到 p，sfpp 到 pp，fp 从 f 向 p 变化，pf 从 p 向 f 变化。播放使用这些级别与过渡的近似。书面符号被确切保留，即使两个标记有相似的预览声音。
+
+staccato、staccatissimo、tenuto、accent、accented、strong accent、strong-accent 与 marcato 是本地词。accented 表示 accent；marcato 与 strong accent 表示 strong-accent。示例：C4 quarter staccato mf。每个事件选择一个演奏法。播放时 staccato 与 staccatissimo 缩短音符，tenuto 使其保持接近全长，重音加强其攻击。
+
+Windows：Ctrl+E 打开“输入音符”；勾选“显示更多音符选项”并 Tab 到“力度”或“演奏法”，然后用上/下选择。从音高控件按 Enter 直接加入所选音符。“编辑所选事件”提供相同选择并需要检查。Android：在作曲器字段外按 Control+E 打开音符输入；F3 到 More note options 并 Enter，然后 F3 到 Dynamic marking optional 或 Articulation optional。输入列出的符号或可接受名称。应用前预览并检查。这些字段没有专用动作快捷键。
+
+引用的指示保留任何其他音乐指令：C4 half direction "dolce e cantabile"。words、direction、instruction 与 marking 引入引用的文本。它在乐谱与 MusicXML 中保持书面文本。ritardando、fermata、rubato、con espressione、pizzicato、tremolo、let ring、palm mute 或呼吸指示等词不会仅因写在引号中就自动创建相应的演奏效果。
+
+Windows 乐段控件：在作曲器中按 Ctrl+K，输入 Expression over passage，按下方向键，然后 Enter。选择 crescendo、diminuendo、pedal 或 slur；设置声部、谱表与确切的起始/结束小节和拍。crescendo 与 diminuendo 使用“起始力度”与“结束力度”；pedal 用于钢琴，slur 有节奏线。Tab 到“预览更改”并按空格，检查，然后按 Ctrl+Shift+Enter。Android 也通过 Expression over a passage 编写这些范围：在作曲器中 F3 到该控件并 Enter。设置类型、端点、谱表、声部（voice）与力度，选择 Preview new expression，阅读 Review 并在那里按 Control+Enter 接受。没有专用动作快捷键打开范围控件。
+@@VOCAL
+带歌词与变化力度的声乐线
+
+选择声乐声部，或使用声乐乐器类型的明确命名的歌手。输入发声音符名称与八度，不要吉他弦-品对。歌手与吉他伴奏必须是分开的声部。在导入的声乐音乐中，读谱器呈现音符与八度而不带吉他弦标签；歌词仅在来源提供时出现。
+
+在空的声乐声部中使用这个 4/4 示例。每个歌词属于一个音符。以弱的完整词开始，提高级别，然后给出更强的最后攻击：
+
+measure 1 beat 1 C4 quarter dynamic piano direction "breathe before the phrase" lyric "Sing"
+
+beat 2 D4 quarter mp lyric "a"
+
+beat 3 E4 quarter mf lyric "new"
+
+beat 4 G4 quarter sfz lyric "song"
+
+替代声乐标记使用“力度与演奏法”下教授的同一完整符号列表，包括 pppppp、ffffff、sfpp、rfz、fp、pf 与 n。例如 A4 half pp lyric "Stay"，或 A4 half fortissimo lyric "Stay"。新音节或新攻击请用新事件；不要给单个和弦事件几个不同长度。
+
+播放使用无词人声。它不唱歌词、不选择换气点，也不证明歌手的音域。Windows 歌词控件可以设置段落、音节类型与延长线；Android 每个事件保留一个歌词项。对于渐进的 Windows 声乐渐强，使用带声乐声部的 Expression over passage。在 Android 上选择声乐声部，然后 F3 到 Expression over a passage 并 Enter。设置 crescendo 及其力度端点，预览、检查并在那里按 Control+Enter 接受。
+
+直接短语可以把一个引用的词或音节附加到其一个音符或和弦：measure 1 beat 1 C4 quarter note lyric "Hello"。lyric 或 lyrics（可选后跟 : 或 =）在直双引号之前被接受。该词作为完整词放在第 1 段。和弦上的歌词附加一次，不是每个音一次。
+
+对不同音符上的音节使用分开的指令。一个引用的歌词不能分布到几个音符。直双引号保护歌词或指示内的 then、分号与换行。Ctrl+L 编辑所选事件的歌词并给出段落、音节类型与延长线的控件。
+
+力度与演奏法可以在本地打字或用命名的控件设置。示例：C4 quarter note staccato mf。引用的 words 或 direction 保留其他文本，例如 C4 half direction "dolce"。弓法/弦/指法标记、竖琴踏板图与乐段范围使用其现有控件。这些分开的标记不会悄悄选择音高或指法。
+
+支持的力度符号是 p、pp、ppp、pppp、ppppp、pppppp、f、ff、fff、ffff、fffff、ffffff、mp、mf、sf、sfp、sfpp、fp、rf、rfz、sfz、sffz、fz、n、pf、sfzp。演奏法是 staccato、staccatissimo、tenuto、accent 与 strong-accent；marcato 与 accented 是可接受的替代。空表示没有这种标记。弓法与竖琴踏板选择仍是书面乐器标记，而不是物理可行性的保证。
+
+书面指示接受普通文本，包括技巧名称，而不实现新的记谱或演奏效果。声乐播放使用无词声音；输入歌词不会使它唱那些词。使用控件参考来预览与纠正每个表现记号。
+
+命名的鼓声与别名
+
+在打击乐声部上，使用命名声音代替有音高音符：measure 1 beat 1 Bass Drum 1 plus Closed Hi-Hat quarter note; beat 2 Acoustic Snare quarter note。plus 构成同时击打。对于相继击打使用带明确拍的分开指令。一个事件上的重复声音会被拒绝。书面时值不是滚奏请求。
+
+完整支持的声音名称如下。它们可以从“打击乐声音”选择或在本地短语中使用。声音名称中的连字符、下划线与空格同等对待。可见名称是最清楚的参考。
+
+Acoustic Bass Drum; Bass Drum 1; Side Stick; Acoustic Snare; Hand Clap; Electric Snare; Low Floor Tom; Closed Hi-Hat; High Floor Tom; Pedal Hi-Hat; Low Tom; Open Hi-Hat; Low-Mid Tom; Hi-Mid Tom; Crash Cymbal 1; High Tom; Ride Cymbal 1; Chinese Cymbal; Ride Bell; Tambourine; Splash Cymbal; Cowbell; Crash Cymbal 2; Vibraslap; Ride Cymbal 2; Hi Bongo; Low Bongo; Mute Hi Conga; Open Hi Conga; Low Conga; High Timbale; Low Timbale; High Agogo; Low Agogo; Cabasa; Maracas; Short Whistle; Long Whistle; Short Guiro; Long Guiro; Claves; Hi Wood Block; Low Wood Block; Mute Cuica; Open Cuica; Mute Triangle; Open Triangle。
+
+可接受的短替代：kick、kick drum 与 bass drum 表示 Bass Drum 1；snare 与 snare drum 表示 Acoustic Snare；closed hat 与 hi hat 表示 Closed Hi-Hat；open hat 表示 Open Hi-Hat。定音鼓有音高：使用其普通音符名称与八度，而不是这些无音高鼓名。
+@@CORRECTION
+速度与删除短语
+
+tempo 96、set tempo 96、tempo to 96 与 set tempo to 96 bpm 是总体速度设置的本地指令。该数字是每分钟四分音符数，20 到 300。它不选择音符时值或播放速度百分比。现有的小节特定速度设置仍可覆盖总体设置。
+
+delete selected、delete selected event、delete selected note、remove selected、remove selected event 与 remove selected note 提议删除在“乐谱”上选择的事件。在返回“输入音乐”之前选择事件。应用后这删除整个事件，包括每个同时音高及其附加歌词。要移除一个和弦音，请改为编辑该事件。
+
+高级本地删除也接受 delete event 后跟 SpeakTab 的唯一事件 ID，或 remove event 后跟该 ID；event 是可选的。事件 ID 标识乐谱中的一个事件。它不是小节号或声部名称。在“乐谱”上选择事件并使用“删除所选事件”是更清楚的普通工作流程。未知 ID 会被拒绝。
+
+更自由的 ChatGPT 请求及其限制
+
+对于没有本地短语的受支持编辑，使用“用 ChatGPT 解读”：设置、添加或移除声部、替换事件、歌词与段落、复制/插入/删除小节、移调、每小节设置、反复与受支持的表现记号。说明声部、谱表、小节范围与预期结果。未指定的细节应被澄清或解释为可见默认值。应用在呈现“应用”之前验证返回的提议。
+
+可选请求示例：在 Viola 中，只把第 2 小节第 1 拍的音符改为 D4，保留其时值与所有其他音乐。把 Cello 的第 1 到 2 小节复制到第 3 到 4 小节，不替换已占用的音符。在 Piano 中，在高音谱表节奏线 1 上添加从第 1 小节第 1 拍 p 到第 2 小节第 4 拍 f 的渐强。在指定的音符处添加第二段歌词，保留第 1 段。这些是要解读的请求示例，不是固定的本地命令或特定模型响应的保证。
+
+如果你想要创作选择，明确说明：为这些命名的声部建议四小节，或为此和弦提议声部配置。响应仍必须作为新提议的音乐被检查。在有记录的本地目录之外，仅和弦名称不能标识预期的指法或声部配置。不要把模型解释当作实际返回音符的证明。
+
+“小节工具”与直接控件无需模型即可执行相同的受支持编排工作。复制拒绝已占用的目的地；插入与删除影响所有声部的共享小节。移调移动有音高音符，保留有效的所给品格弦并移动其品；无音高鼓声保持不变。移调不会自动重写调号。反复会导出，而作曲器练习播放目前把书面小节播放一次。
+
+作曲器编辑 SpeakTab 工程与保留其相符嵌入工程的未更改自著 XML。它不编辑任意下载的乐谱，也不提供页面排版、可编辑装饰音或不受支持的高级乐器技巧。书面指令可以保留指示，但不能使不受支持的操作工作。
+
+听写短语并检查其转写
+
+在作曲器中，聚焦“描述要添加或更改的音乐”并选择“开始听写”。这使用本地 Windows 语音识别把词转写到该框中。它不执行它们。说一个清楚的音乐短语，如 measure one beat one C sharp four quarter note。完成后选择“停止听写”，然后检查转写，尤其是字母、变音记号、八度、数字与标点。
+
+使用键盘纠正转写，并在需要处提供换行、分号与引用歌词。语音识别可能把 C 听成 see 或把 four 听成 for；那些不是额外的可接受音高拼写。“预览所描述音乐”使用与打字文本相同的受支持本地措辞。“用 ChatGPT 解读”是更自由措辞的单独明确动作。
+
+说 stop dictation 不是固定的作曲器命令；使用“停止听写”按钮、作曲器“停止”动作或在活动听写期间按 Escape。停止保留转写的文本。Ctrl+S 保留未完成的文本以便重新打开。仅仅打开教程、帮助或作曲器不会开始听写或发送请求。
+
+理解被拒绝或不清楚的请求
+
+“预览所描述音乐”不理解后跟引用的剩余部分，标识其受支持本地措辞之外的词。移除或纠正那些词，使用命名的控件，或有意选择“用 ChatGPT 解读”。被拒绝描述的较早部分不会被悄悄应用。
+
+重叠表示两个事件在同一声部、谱表与节奏线上占用重叠时间。纠正拍，把音高作为一个和弦输入，仅对独立重叠节奏使用另一条节奏线，或编辑现有事件。缺失的声部或乐谱外的小节需要先有真实声部或更多小节。
+
+澄清要求缺失的音乐选择。按 F6 阅读它，F5 聚焦“你给 ChatGPT 的回复”，然后 Enter 发送。有效的预览仍只是提议。在应用前阅读完整的修改前/后结果，包括音高、时值、声部、谱表、节奏线、歌词与表现记号。如果它错误，“放弃”返回已应用乐谱。应用后“撤销”恢复更改；“保存工程”把工作副本写入磁盘。
+@@EXCHANGE
+在 Windows 与 Android 之间传递读谱
+
+SpeakTab for Windows 与 SpeakTab for Android 可以交换所选文件。每个应用保留其自己的库与练习状态。在一台设备上保存读谱不会同步另一台。使用下面的流程选择文件、将其复制到另一台设备并检查到达的内容。普通的 Windows 阅读与作曲课程不需要 Android。
+
+如果你也想要 Android 应用，从 SpeakTab 下载页获取其 APK 与原生 Word 或 RTF 指南。Android 指南从安装及其自己的控件开始；不需要 Windows 经验。在 Android 上，把更新安装在现有的公开 SpeakTab 应用之上，以保留其已保存读谱与作曲工程。
+
+Android 上的已保存 Windows 读谱
+
+在 Windows 上，当读谱打开时，文件 > 保存文件（Ctrl+S）打开保存对话框。选择“文本”并把完整的 .txt 文件保存在你可访问以便传输的文件夹中。把该文件复制到 Android。
+
+在 Android 应用中，从 Library 或 Reading 打开该 .txt。它带一个所选声部、保存的位置、相符的书签与练习备注。没有相符位置的备注出现在 General practice notes 中。已保存的 Windows 循环成为命名的练习乐段。完整的文本读谱可以从其包含的乐谱数据播放。如果 Android 报告缺少可播放数据，打开原始 Guitar Pro 或 MusicXML 乐谱以获取音频。如果你需要另一个声部或完整记谱，请保留原始文件。如果此导入是临时的，将其保存到 Your readings。
+
+要把 Windows 练习添加到原始 Android 乐谱，在 Android 中打开确切相同的受支持 Guitar Pro 或 MusicXML 文件并选择同一声部。在 Android Reading 中，打开 Practice tools，然后 Import Windows practice into this score。打开完整的 Windows .txt。Review Windows practice 显示匹配；选择 Apply practice to this score 或 Cancel and return to the score。现有的 Android 备注被保留。如果文件或声部不匹配，从该原始文件与声部保存一份新的完整 Windows 文本读谱，然后重试。把导入的临时原始文件保存到 Your readings。
+
+普通的 Word、Markdown、HTML 或文本盲文导出是可读副本，不是完整的已保存文本读谱。Android 可以打开受支持的文本或 Markdown，但那些报告不恢复完整的 Windows 练习状态。
+
+在 Windows 上继续 Android 乐谱
+
+在 Android Reading 中，选择 Music details and files，然后 Export original file。把保留的乐谱（如可用）传输到 Windows 并在读谱器中用 Ctrl+O 打开它。如被询问，选择一个声部。原始乐谱带其音乐；Android 书签、当前位置与已保存乐段保留在 Android 应用中。
+
+对于文字，在 Android Reading 中选择 Export readable reading。选择是否包括练习备注并保存纯文本报告。Music details and files 中的 Export practice notes 制作单独的仅备注报告。你可以在 Windows 上阅读任一者，但两者都不恢复 Windows 已保存读谱，也不自动导入 Android 练习备注。
+
+对于作曲的音乐，在 Android Compose music 中使用 Export applied music as MusicXML。在 Windows 作曲器中，Alt+F 然后 7 打开“导出作曲”；选择 MusicXML 乐谱。传输所得的 .musicxml 并在另一应用中打开它。MusicXML 带已应用记谱，不带未完成的输入或工程历史。保留每个可编辑工程以便继续工作。
+
+文件副本不会自动合并后续更改。如果你在每台设备上添加不同的备注，请保留两份副本。
+
+关闭与支持
+
+对于意外结果，记下活动窗口、控件、所选声部、小节与命令。阅读状态与导入通知。帮助 > 报告错误 / 给开发者发邮件（Ctrl+Shift+B）准备一份本地报告供检查；它不自动发送任何内容。在关闭 SpeakTab 或替换已安装程序文件之前，保存你当前的编排或工程。
+
+连接与计费参考
+
+1 OpenAI ChatGPT 与 API 计费：https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform
+
+2 在其他应用中使用 ChatGPT 计划：https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites
+
+3 Anthropic 聊天计划与 API 访问：https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan
+
+4 Anthropic Claude API 计费：https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage
+
+下载与更新参考
+
+对于安装或更新，遵循本手册开头的“安装并打开 SpeakTab”。项目下载页是 https://speaktab.pages.dev，发布页是 https://github.com/edenkizerccr-coder/speaktab/releases/latest。保持完整的 ZIP 包在一起。
+@@PIANOHEADER
+钢琴音符输入
+按 Ctrl+Shift+H 打开“引导教程”，其中阅读与作曲课程在一起。F1 解释有焦点的作曲器控件。
+@@PIANOEXACT
+选择确切音高或命名和弦
+
+对于确切的钢琴声部配置，使用 C4 plus E4 plus G4 half note、C4 + E4 + G4 half note，或 C4 together E4 together G4 half note。在 Android 上 chord 一词也组合所给的音，如 chord C4 E4 G4 half。所有列出的音共享事件时值。要选择转位，列出其实际音高，例如 E4 plus G4 plus C5 quarter。
+
+对于原位钢琴和弦，给出根音八度与性质：C4 major chord quarter、C4 minor chord quarter 或 F3 major seventh chord half。应用在该根音上方构建书面和弦。用根音的八度指定和弦的音区。

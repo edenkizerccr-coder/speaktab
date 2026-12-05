@@ -69,7 +69,7 @@ namespace AccessibleGuitarTabReader
         }
         private static string ScoreStaffName(string staff,List<string> staffs)
         {
-            return (AppLocale.Language=="it-IT"?"Pentagramma ":"Staff ")+staff;
+            return AppLocale.Language=="it-IT"?"Pentagramma "+staff:Loc.IsChinese?ChineseNarrationText.StaffNameText(staff):"Staff "+staff;
         }
         private string ScoreStaffNoteText(PlaybackNote note)
         {
@@ -78,11 +78,16 @@ namespace AccessibleGuitarTabReader
             if(AppLocale.Language=="it-IT")
                 return "corda "+(note.StringIndex+1)+", "+
                     (note.Fret==0?"a vuoto":"tasto "+note.Fret)+", "+pitch;
+            if(Loc.IsChinese)
+                return ChineseNarrationText.StaffNoteText(note.StringIndex,note.Fret,pitch);
             return "string "+(note.StringIndex+1)+", "+
                 (note.Fret==0?"open":"fret "+note.Fret)+", "+pitch;
         }
         private static string EnglishStaffRest(ScoreRest rest)
         {
+            if(Loc.IsChinese)
+                return ChineseNarrationText.StaffRestText(
+                    StaffNotation.ChineseDuration(StaffNotation.WrittenDuration(rest)));
             string length=StaffNotation.WrittenDuration(rest);
             if(length.EndsWith(" rest",StringComparison.OrdinalIgnoreCase))
                 length=length.Substring(0,length.Length-5);
@@ -124,11 +129,15 @@ namespace AccessibleGuitarTabReader
                 {
                     if(note.Tie&&HasTieOrigin(beat,note))continue;
                     double duration=SoundingDuration(beat,note);
-                    lines.Add(AppLocale.Language=="it-IT"
-                        ?ScoreStaffNoteText(note)+", "+
+                    if(AppLocale.Language=="it-IT")
+                        lines.Add(ScoreStaffNoteText(note)+", "+
                             ItalianMusicReadout.Duration(note,!beatChart.TimingIsInferred&&beat.PlaybackQuarter>=0)+
-                            (duration>note.Duration+0.000001?", legata oltre la durata scritta":"")
-                        :ScoreStaffNoteText(note)+", "+StaffNotation.WrittenDuration(note)+
+                            (duration>note.Duration+0.000001?", legata oltre la durata scritta":""));
+                    else if(Loc.IsChinese)
+                        lines.Add(ScoreStaffNoteText(note)+"，"+StaffNotation.ChineseDuration(StaffNotation.WrittenDuration(note))+
+                            (duration>note.Duration+0.000001?"，连音超出书面时值":""));
+                    else
+                        lines.Add(ScoreStaffNoteText(note)+", "+StaffNotation.WrittenDuration(note)+
                             (duration>note.Duration+0.000001?", tied beyond the written length":""));
                 }
                 foreach(var rest in beat.PlaybackRests.Where(r=>r.SourceStaff==staff))
@@ -139,13 +148,17 @@ namespace AccessibleGuitarTabReader
             if(lines.Count==0)
             {
                 var held=ScoreStaffHeldNotes(index,staff);
-                lines.Add(AppLocale.Language=="it-IT"
-                    ?held.Count==0?"nessuna nuova nota o pausa scritta in questo movimento":
+                if(AppLocale.Language=="it-IT")
+                    lines.Add(held.Count==0?"nessuna nuova nota o pausa scritta in questo movimento":
                         "ancora in corso: "+String.Join("; ",held.ToArray())+
-                        " da un movimento precedente; nessuna nuova nota o pausa scritta"
-                    :held.Count==0?"no note or written rest at this beat":
+                        " da un movimento precedente; nessuna nuova nota o pausa scritta");
+                else if(Loc.IsChinese)
+                    lines.Add(ChineseNarrationText.NoNoteAtBeatText(held));
+                else
+                    lines.Add(held.Count==0?"no note or written rest at this beat":
                         "holding "+String.Join("; ",held.ToArray())+" from an earlier beat; no new note or written rest");
             }
+            if(Loc.IsChinese)return ScoreStaffName(staff,staffs)+"："+String.Join("；",lines.ToArray())+"。";
             return ScoreStaffName(staff,staffs)+": "+String.Join("; ",lines.ToArray())+".";
         }
         private string ScoreStaffStatus(int index,string staff,List<string> staffs)
@@ -154,13 +167,19 @@ namespace AccessibleGuitarTabReader
             if(AppLocale.Language=="it-IT")
                 heading="Battuta "+MeasureAtPosition(index)+", movimento "+
                     beatChart.Beats[index].Beat.ToString("0.###",CultureInfo.InvariantCulture);
+            else if(Loc.IsChinese)
+                heading=PositionHasNewAttack(index)
+                    ?ChineseNarrationText.MeasureBeatHeading(MeasureAtPosition(index),beatChart.Beats[index].Beat.ToString("0.###",CultureInfo.InvariantCulture))
+                    :ChineseNarrationText.BeatHeading(beatChart.Beats[index].Beat.ToString("0.###",CultureInfo.InvariantCulture));
             else if(!staticHeadings.TryGetValue(TimeStart(index),out heading))
                 heading="Measure "+MeasureAtPosition(index)+", beat "+
                     beatChart.Beats[index].Beat.ToString("0.###",CultureInfo.InvariantCulture);
             string description=ScoreStaffRowDescription(index,staff,staffs);
             if(AppLocale.Language=="it-IT"&&!showStaffAndVoiceLabels)
                 description=description.Replace("Pentagramma "+staff+": ","");
-            return heading+". "+(showStaffAndVoiceLabels?description:
+            else if(Loc.IsChinese&&!showStaffAndVoiceLabels)
+                description=description.Replace(ChineseNarrationText.StaffNameText(staff)+"：","");
+            return heading+(Loc.IsChinese?"。":". ")+(showStaffAndVoiceLabels?description:
                 AppLocale.Language=="it-IT"?description:QuietStaffLabels(description));
         }
         private string CurrentPianoStaff(List<string> staffs)
@@ -170,8 +189,15 @@ namespace AccessibleGuitarTabReader
             if(row>=0&&row<visibleScoreStaffs.Count&&staffs.Contains(visibleScoreStaffs[row]))return visibleScoreStaffs[row];
             return staffs.Count==0?null:staffs[0];
         }
+        private string StaffNotSupplied(string staff){return AppLocale.Language=="it-IT"
+            ?"Il pentagramma "+staff+" non è presente. Posizione e selezione invariate."
+            :Loc.IsChinese
+            ?"没有第"+staff+"谱表。位置和谱表选择不变。"
+            :"Staff "+staff+" is not supplied. Position and staff selection unchanged.";}
         private string PianoStaffUnavailable(){return AppLocale.Language=="it-IT"
             ?"I comandi dei pentagrammi richiedono una lettura per pianoforte o tastiera con pentagrammi identificati. Posizione invariata."
+            :Loc.IsChinese
+            ?"钢琴谱表命令需要带谱表标识的钢琴/键盘读谱。位置不变。"
             :"Piano staff commands need a piano/keyboard reading with supplied staff labels. Position unchanged.";}
         private string PianoStaffState()
         {
@@ -182,6 +208,9 @@ namespace AccessibleGuitarTabReader
                 return "Pentagramma selezionato "+staff+" tra i pentagrammi presenti "+
                     String.Join(", ",staffs.ToArray())+"."+
                     (clef==null?"":" Chiave "+clef.Sign+", riga "+clef.Line+".");
+            if(Loc.IsChinese)
+                return ChineseNarrationText.SelectedStaffText(staff,staffs,
+                    clef==null?null:clef.Sign,clef==null?null:clef.Line);
             return "Selected staff "+staff+" of supplied staves "+String.Join(", ",staffs.ToArray())+"."+(clef==null?"":" Clef "+clef.Sign+", line "+clef.Line+".");
         }
         private string DescribePianoStaffPosition(int index,string staff)
@@ -205,6 +234,11 @@ namespace AccessibleGuitarTabReader
                             (n.Tie?", tenuta da legatura":"")+
                             (n.TieStart?", legata in avanti":""));
                     }
+                    else if(Loc.IsChinese)
+                        lines.Add(ScoreVoicePrefix(staff,n.SourceVoice)+(n.Tie?"保持 ":"")+
+                            ItalianMusicReadout.PitchLabel(StaffNotation.WrittenPitch(n,true))+"，"+
+                            StaffNotation.ChineseDuration(StaffNotation.WrittenDuration(n))+
+                            (n.Tie?"，连音保持":"")+(n.TieStart?"，连音向前":""));
                     else
                         lines.Add(ScoreVoicePrefix(staff,n.SourceVoice)+(n.Tie?"hold ":"")+
                             ItalianMusicReadout.PitchLabel(StaffNotation.WrittenPitch(n,true))+", "+
@@ -240,13 +274,19 @@ namespace AccessibleGuitarTabReader
             }
             // A duration was already given at its attack. Do not restate an
             // untied pitch merely because another staff has reached a new note.
-            if(lines.Count==0 && ongoing)return (AppLocale.Language=="it-IT"?"Pentagramma ":"Staff ")+staff+".";
+            if(lines.Count==0 && ongoing)return (AppLocale.Language=="it-IT"?"Pentagramma ":Loc.IsChinese?"第":"Staff ")+staff+(Loc.IsChinese?"谱表。":".");
             if(lines.Count==0)return "";
             if(AppLocale.Language=="it-IT")
                 return "Battuta "+MeasureAtPosition(index)+
                     (PositionHasNewAttack(index)?", movimento "+
                         current.Beat.ToString("0.###",CultureInfo.InvariantCulture):"")+
                     ". Pentagramma "+staff+": "+String.Join("; ",lines.ToArray())+".";
+            if(Loc.IsChinese)
+                return (PositionHasNewAttack(index)
+                    ?ChineseNarrationText.MeasureBeatHeading(MeasureAtPosition(index),
+                        current.Beat.ToString("0.###",CultureInfo.InvariantCulture))
+                    :ChineseNarrationText.MeasureHeading(MeasureAtPosition(index)))+
+                    "。"+ChineseNarrationText.StaffNameText(staff)+"："+String.Join("；",lines.ToArray())+"。";
             return StaffNotation.NumericBeatLabel("Measure "+MeasureAtPosition(index)+(PositionHasNewAttack(index)?", "+(Regex.Match(current.SpokenText??"",@"\bbeat\s+\d+(?:\.\d+)?(?:\s+(?:and|e|a))?\b",RegexOptions.IgnoreCase).Success?Regex.Match(current.SpokenText??"",@"\bbeat\s+\d+(?:\.\d+)?(?:\s+(?:and|e|a))?\b",RegexOptions.IgnoreCase).Value:"beat "+current.Beat):"")+". "+"Staff "+staff+": "+String.Join("; ",lines.ToArray())+".");
         }
         private string FocusPianoStaffAt(int index,string staff,bool stopPlayback=true)
@@ -276,15 +316,15 @@ namespace AccessibleGuitarTabReader
         private string SelectPianoStaff(string staff)
         {
             var staffs=PianoStaffs();if(staffs.Count==0)return PianoStaffUnavailable();
-            if(!staffs.Contains(staff))return AppLocale.Language=="it-IT"
-                ?"Il pentagramma "+staff+" non è presente. Posizione e selezione invariate."
-                :"Staff "+staff+" is not supplied. Position and staff selection unchanged.";
+            if(!staffs.Contains(staff))return StaffNotSupplied(staff);
             int current=Math.Max(0,SelectedGlobalIndex());
             if(DescribePianoStaffPosition(current,staff).Length>0)return FocusExplicitPianoStaffAt(current,staff);
             for(int i=current+1;i<PositionCount();i++)if(beatChart.Beats[i].PlaybackNotes.Any(n=>n.SourceStaff==staff)||beatChart.Beats[i].PlaybackRests.Any(r=>r.SourceStaff==staff))return FocusExplicitPianoStaffAt(i,staff);
             for(int i=current-1;i>=0;i--)if(beatChart.Beats[i].PlaybackNotes.Any(n=>n.SourceStaff==staff)||beatChart.Beats[i].PlaybackRests.Any(r=>r.SourceStaff==staff))return FocusExplicitPianoStaffAt(i,staff);
             return AppLocale.Language=="it-IT"
                 ?"Nessun evento presente nel pentagramma "+staff+". Posizione invariata."
+                :Loc.IsChinese
+                ?"第"+staff+"谱表没有事件。位置不变。"
                 :"No supplied event for staff "+staff+". Position unchanged.";
         }
         private string FocusExplicitPianoStaffAt(int index,string staff)
@@ -297,14 +337,14 @@ namespace AccessibleGuitarTabReader
         {
             var staffs=PianoStaffs();if(staffs.Count==0)return PianoStaffUnavailable();
             if(String.IsNullOrEmpty(staff))staff=CurrentPianoStaff(staffs);
-            if(!staffs.Contains(staff))return AppLocale.Language=="it-IT"
-                ?"Il pentagramma "+staff+" non è presente. Posizione e selezione invariate."
-                :"Staff "+staff+" is not supplied. Position and staff selection unchanged.";
+            if(!staffs.Contains(staff))return StaffNotSupplied(staff);
             int current=Math.Max(0,SelectedGlobalIndex()),start=direction>0?TimeEnd(current)+1:TimeStart(current)-1;
             for(int i=start;i>=0&&i<PositionCount();i+=direction)if(beatChart.Beats[i].PlaybackNotes.Any(n=>n.SourceStaff==staff&&(!n.Tie||!HasTieOrigin(beatChart.Beats[i],n))))return FocusPianoStaffAt(i,staff);
             return AppLocale.Language=="it-IT"
                 ?"Nessuna nota presente "+(direction>0?"successiva":"precedente")+
                     " nel pentagramma "+staff+". Posizione invariata."
+                :Loc.IsChinese
+                ?"第"+staff+"谱表没有"+(direction>0?"后面的":"前面的")+"音符。位置不变。"
                 :"No "+(direction>0?"later":"earlier")+" supplied note on staff "+staff+". Position unchanged.";
         }
         private string MovePianoStaffBeat(int direction)
@@ -316,6 +356,8 @@ namespace AccessibleGuitarTabReader
         {
             var staffs=ScoreGridStaffs();if(staffs.Count==0)return AppLocale.Language=="it-IT"
                 ?"La partitura non contiene due pentagrammi distinti. Posizione invariata."
+                :Loc.IsChinese
+                ?"此乐谱没有两个不同的谱表。位置不变。"
                 :"This score does not supply two distinct staves. Position unchanged.";
             return MoveSelectedScoreStaffBeat(direction,staffs,true);
         }
@@ -338,6 +380,8 @@ namespace AccessibleGuitarTabReader
             return AppLocale.Language=="it-IT"
                 ?"Nessuna nota o pausa scritta "+(direction>0?"successiva":"precedente")+
                     " nel pentagramma "+staff+". Posizione invariata."
+                :Loc.IsChinese
+                ?"第"+staff+"谱表没有"+(direction>0?"后面的":"前面的")+"音符或书面休止。位置不变。"
                 :"No "+(direction>0?"later":"earlier")+
                     " supplied note or written rest on staff "+staff+". Position unchanged.";
         }
@@ -345,14 +389,15 @@ namespace AccessibleGuitarTabReader
         {
             var staffs=PianoStaffs();if(staffs.Count==0)return PianoStaffUnavailable();
             if(String.IsNullOrEmpty(staff))staff=CurrentPianoStaff(staffs);
-            if(!staffs.Contains(staff))return AppLocale.Language=="it-IT"
-                ?"Il pentagramma "+staff+" non è presente. Posizione e selezione invariate."
-                :"Staff "+staff+" is not supplied. Position and staff selection unchanged.";
+            if(!staffs.Contains(staff))return StaffNotSupplied(staff);
             int measure=MeasureAtPosition(Math.Max(0,SelectedGlobalIndex()));var text=new StringBuilder();
-            for(int i=0;i<PositionCount();i++)if(MeasureAtPosition(i)==measure&&TimeStart(i)==i){string line=DescribePianoStaffPosition(i,staff);if(line.Length>0&&line!=ScoreStaffName(staff,staffs)+".")text.AppendLine(line);}
+            string staffOnlyLine=ScoreStaffName(staff,staffs)+(Loc.IsChinese?"。":".");
+            for(int i=0;i<PositionCount();i++)if(MeasureAtPosition(i)==measure&&TimeStart(i)==i){string line=DescribePianoStaffPosition(i,staff);if(line.Length>0&&line!=staffOnlyLine)text.AppendLine(line);}
             return text.Length==0
                 ?AppLocale.Language=="it-IT"
                     ?"Nessun evento o tenuta con ritmo affidabile nel pentagramma "+staff+" della battuta "+measure+"."
+                    :Loc.IsChinese
+                    ?"第"+measure+"小节第"+staff+"谱表没有事件，也没有时值可靠的保持音。"
                     :"No supplied staff "+staff+" events or reliably timed holds in measure "+measure+"."
                 :text.ToString();
         }
@@ -367,6 +412,8 @@ namespace AccessibleGuitarTabReader
                     ?AppLocale.Language=="it-IT"
                         ?"Nessun pentagramma "+(next<0?"precedente":"successivo")+
                             " presente. Posizione e selezione invariate."
+                        :Loc.IsChinese
+                        ?"没有"+(next<0?"上一个":"下一个")+"谱表。位置和谱表选择不变。"
                         :"No "+(next<0?"earlier":"later")+
                             " supplied staff. Position and staff selection unchanged."
                     :SelectPianoStaff(staffs[next]);
@@ -376,6 +423,8 @@ namespace AccessibleGuitarTabReader
             int number=VoiceNavigationForm.MeasureNumber(match.Groups[2].Value);
             if(number<1)return AppLocale.Language=="it-IT"
                 ?"Indica un numero di pentagramma presente. Posizione invariata."
+                :Loc.IsChinese
+                ?"请说出现有的谱表编号。位置不变。"
                 :"Say a supplied staff number. Position unchanged.";
             string staff=number.ToString(CultureInfo.InvariantCulture),action=match.Groups[1].Value;
             return action=="read staff"?ReadPianoStaffMeasure(staff):action=="next note on staff"?MovePianoStaffNote(1,staff):action=="previous note on staff"?MovePianoStaffNote(-1,staff):SelectPianoStaff(staff);
@@ -387,7 +436,7 @@ namespace AccessibleGuitarTabReader
             double selectedQuarter=beatChart!=null&&selected<beatChart.Beats.Count?beatChart.Beats[selected].PlaybackQuarter:Double.PositiveInfinity;
             bool italian=AppLocale.Language=="it-IT";
             using(var dialog=new EscapeDialog{Text=italian?"Scegli il pentagramma del pianoforte":"Choose piano staff",Width=570,Height=350,StartPosition=FormStartPosition.CenterParent}){
-                var list=new ListBox{Dock=DockStyle.Fill,AccessibleName=italian?"Pentagrammi del pianoforte presenti":"Supplied piano staves"};foreach(string staff in staffs)list.Items.Add(italian?ScoreStaffName(staff,staffs):StaffNotation.StaffName(beatChart,MeasureAtPosition(selected),staff,selectedQuarter));list.SelectedIndex=Math.Max(0,staffs.IndexOf(CurrentPianoStaff(staffs)));dialog.Controls.Add(list);
+                var list=new ListBox{Dock=DockStyle.Fill,AccessibleName=italian?"Pentagrammi del pianoforte presenti":"Supplied piano staves"};foreach(string staff in staffs)list.Items.Add(italian?ScoreStaffName(staff,staffs):Loc.IsChinese?StaffNotation.ChineseLabel(StaffNotation.StaffName(beatChart,MeasureAtPosition(selected),staff,selectedQuarter)):StaffNotation.StaffName(beatChart,MeasureAtPosition(selected),staff,selectedQuarter));list.SelectedIndex=Math.Max(0,staffs.IndexOf(CurrentPianoStaff(staffs)));dialog.Controls.Add(list);
                 var choose=new Button{Text=italian?"Scegli pentagramma":"Choose staff",Dock=DockStyle.Bottom,DialogResult=DialogResult.OK};var cancel=new Button{Text=italian?"Annulla":"Cancel",Dock=DockStyle.Bottom,DialogResult=DialogResult.Cancel};dialog.Controls.Add(choose);dialog.Controls.Add(cancel);dialog.AcceptButton=choose;dialog.CancelButton=cancel;
                 if(dialog.ShowDialog(this)==DialogResult.OK&&list.SelectedIndex>=0)AnnounceReaderStatus(SelectPianoStaff(staffs[list.SelectedIndex]));
             }

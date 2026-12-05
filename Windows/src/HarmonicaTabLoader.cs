@@ -68,25 +68,25 @@ namespace AccessibleGuitarTabReader
         public static bool TryParse(string text, out BeatChart chart, out string reason)
         {
             chart = null; reason = String.Empty;
-            if (!IsHarmonicaTab(text)) { reason = "This is not identified as harmonica tablature."; return false; }
+            if (!IsHarmonicaTab(text)) { reason = Loc.T("This is not identified as harmonica tablature."); return false; }
             string[] lines = text.Replace("\r", "").Split('\n');
             Match[] keyMatches = lines.Select(line => KeyLine.Match(line)).Where(match => match.Success).ToArray();
             if (keyMatches.Length == 0)
             {
-                reason = "In Key printed on the harmonica, choose the letter on your 10-hole diatonic harmonica. Tab to Import and read and press Space. You can also add a line such as 'Harmonica key: C' to the source.";
+                reason = Loc.T("In Key printed on the harmonica, choose the letter on your 10-hole diatonic harmonica. Tab to Import and read and press Space. You can also add a line such as 'Harmonica key: C' to the source.");
                 return false;
             }
             string key = NormalizeKey(keyMatches[0].Groups["key"].Value);
             if (keyMatches.Any(match => NormalizeKey(match.Groups["key"].Value) != key))
             {
-                reason = "This tab names more than one harmonica key. Keep one Harmonica key line matching the instrument you will use.";
+                reason = Loc.T("This tab names more than one harmonica key. Keep one Harmonica key line matching the instrument you will use.");
                 return false;
             }
             int semitones = Array.IndexOf(Keys, key);
-            if (semitones < 0) { reason = "Unsupported harmonica key. Choose C, C#, D, Eb, E, F, F#, G, Ab, A, Bb or B."; return false; }
+            if (semitones < 0) { reason = Loc.T("Unsupported harmonica key. Choose C, C#, D, Eb, E, F, F#, G, Ab, A, Bb or B."); return false; }
             if (Regex.IsMatch(text, @"\b(?:chromatic\s+harmonica|Paddy\s+Richter|alternate\s+tuning|minor\s+tuning|tremolo\s+harmonica)\b", RegexOptions.IgnoreCase))
             {
-                reason = "This tab names a chromatic or alternate-tuned harmonica. Its hole pitches are not the standard 10-hole Richter mapping. The original text is preserved; no notes were guessed.";
+                reason = Loc.T("This tab names a chromatic or alternate-tuned harmonica. Its hole pitches are not the standard 10-hole Richter mapping. The original text is preserved; no notes were guessed.");
                 return false;
             }
             string title = lines.Select(line => Regex.Match(line, @"^\s*Title\s*:\s*(?<title>.+?)\s*$", RegexOptions.IgnoreCase))
@@ -115,12 +115,12 @@ namespace AccessibleGuitarTabReader
                         current.Add(word);
                         if (IsNote(word)) supported++;
                         if (current.Count + groups.Sum(group => group.Count) > 2000)
-                        { reason = "This harmonica tab has more than 2,000 positions. Open a shorter passage."; return false; }
+                        { reason = Loc.T("This harmonica tab has more than 2,000 positions. Open a shorter passage."); return false; }
                     }
                 }
             }
             if (current.Count > 0) groups.Add(current);
-            if (supported == 0) { reason = "No supported blow or draw hole numbers were found. The original text remains available in the source editor."; return false; }
+            if (supported == 0) { reason = Loc.T("No supported blow or draw hole numbers were found. The original text remains available in the source editor."); return false; }
             if (!explicitBars)
             {
                 var tokens = groups.SelectMany(group => group).ToList();
@@ -166,7 +166,7 @@ namespace AccessibleGuitarTabReader
             result.PlaybackEndQuarter = quarter;
             if (!result.Beats.Any(step => step.PlaybackNotes.Count > 0))
             {
-                reason = "No playable Richter hole pitches were found. Unsupported symbols remain in the original source; no notes were guessed.";
+                reason = Loc.T("No playable Richter hole pitches were found. Unsupported symbols remain in the original source; no notes were guessed.");
                 return false;
             }
             if (warnings.Count > 0)

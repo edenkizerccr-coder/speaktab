@@ -1,4 +1,4 @@
-[
+﻿[
   "LoopFeedbackProbe",
   "ComposerTutorialsProbe",
   "TutorialProbe",
@@ -57,5 +57,7 @@
   "CleanNoteEntryProbe",
   "ExtendedChordReleaseProbe",
   "TextualBrailleProbe",
-  "ComposerImportProbe"
+  "ComposerImportProbe",
+  "ChineseNarrationProbe",
+  "CapoPlaybackProbe"
 ]

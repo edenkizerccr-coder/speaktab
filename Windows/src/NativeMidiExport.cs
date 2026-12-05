@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -60,12 +60,13 @@ namespace AccessibleGuitarTabReader
         }
 
         internal static byte[] Reading(string title, BeatChart chart, TabDocument tab, int[] tuning,
-            int practiceTempo, bool strum, IEnumerable<PlaybackTempo> writtenTempos, int speedPercent)
+            int practiceTempo, bool strum, IEnumerable<PlaybackTempo> writtenTempos, int speedPercent,
+            int capoOverride = -1)
         {
             if (HasWrittenTiming(chart))
                 return Score(title, new[] { chart }, writtenTempos ?? chart.PlaybackTempos, practiceTempo, speedPercent);
 
-            var playback = GuitarPlayback.Plan(chart, tab, tuning, 0, 1, practiceTempo, strum);
+            var playback = GuitarPlayback.Plan(chart, tab, tuning, 0, 1, practiceTempo, strum, -1, false, 0, capoOverride);
             var part = new Part { Name = String.IsNullOrWhiteSpace(title) ? "Reading" : title };
             foreach (var sound in playback.Sounds)
             {
@@ -120,6 +121,10 @@ namespace AccessibleGuitarTabReader
         {
             var part = new Part { Name = String.IsNullOrWhiteSpace(chart.SelectedPartName)
                 ? chart.SourceInstrumentName : chart.SelectedPartName };
+            // Written pitches already sound at the chart's baked capo; a
+            // playback capo override shifts string notes by the difference.
+            int capoShift = chart.CapoOverride >= 0
+                ? Math.Max(0, Math.Min(12, chart.CapoOverride)) - Math.Max(0, Math.Min(12, chart.Capo)) : 0;
             if (chart.HasUnmappedPercussion)
                 throw new InvalidOperationException(part.Name + " contains percussion without assigned MIDI sounds. Choose other parts or use a score with mapped percussion.");
             var held = new Dictionary<Tuple<string, string, int, int>, Note>();
@@ -162,7 +167,9 @@ namespace AccessibleGuitarTabReader
                         }
                         string instrument = String.IsNullOrWhiteSpace(note.SourceInstrumentName)
                             ? chart.SourceInstrumentName : note.SourceInstrumentName;
-                        var sounding = MakeNote(at, release, note.Midi, note.StartGain,
+                        int pitch = capoShift != 0 && note.StringIndex >= 0 && !note.IsPercussion
+                            ? Math.Max(0, Math.Min(127, note.Midi + capoShift)) : note.Midi;
+                        var sounding = MakeNote(at, release, pitch, note.StartGain,
                             note.IsPercussion, note.MidiProgram, instrument);
                         part.Notes.Add(sounding);
                         held[identity] = sounding;

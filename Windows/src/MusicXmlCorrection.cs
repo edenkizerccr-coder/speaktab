@@ -21,6 +21,20 @@ namespace AccessibleGuitarTabReader
             public string StringNumber { get { return Inner(Child(Technical,"string")); } }
             public string Describe(bool includeMeasure = true)
             {
+                if (Loc.IsChinese)
+                {
+                    string zhSound = Child(Element,"rest") != null ? "休止" :
+                        FirstNonEmpty(PitchName(Child(Element,"pitch")), "无音高音符");
+                    string zhFingering = StringNumber.Length == 0 ? "" :
+                        "，" + StringNumber + "弦，" + Inner(Child(Technical,"fret")) + "品";
+                    string zhTies = HasTie(Element,"start") ? "，连音向前" : "";
+                    if (HasTie(Element,"stop")) zhTies += "，自前一音连音";
+                    string zhLocation = (includeMeasure ? "第" + Measure + "小节，第" : "第") +
+                        Beat.ToString("0.########",CultureInfo.InvariantCulture) + "拍";
+                    return zhLocation + "。" + zhSound + zhFingering + "，" +
+                        Duration.ToString("0.########",CultureInfo.InvariantCulture) + "拍" + zhTies +
+                        "，第" + Staff + "谱表，第" + Voice + "声部。";
+                }
                 string sound = Child(Element,"rest") != null ? "Rest" :
                     FirstNonEmpty(PitchName(Child(Element,"pitch")), "Unpitched note");
                 string fingering = StringNumber.Length == 0 ? "" :
@@ -283,15 +297,15 @@ namespace AccessibleGuitarTabReader
                             review.Shown+=delegate { report.Focus(); report.Select(0,0); };
                             if (review.ShowDialog(dialog)!=DialogResult.OK) return false;
                         }
-                        using (var save=new SaveFileDialog { Title="Save corrected MusicXML copy",
+                        using (var save=new SaveFileDialog { Title=Loc.T("Save corrected MusicXML copy"),
                             Filter="MusicXML score (*.musicxml)|*.musicxml",DefaultExt="musicxml",AddExtension=true,
                             FileName=Path.GetFileNameWithoutExtension(currentPath)+" - corrected.musicxml",OverwritePrompt=false })
                         {
                             if (save.ShowDialog(dialog)!=DialogResult.OK) return false;
                             if (File.Exists(save.FileName))
-                                throw new InvalidOperationException("Choose a new filename for the corrected copy.");
+                                throw new InvalidOperationException(Loc.T("Choose a new filename for the corrected copy."));
                             proposal.Save(save.FileName);
-                            AnnounceReaderStatus("Saved "+Path.GetFileName(save.FileName)+". Ctrl+O opens the corrected copy.");
+                            AnnounceReaderStatus(Loc.T("Saved ")+Path.GetFileName(save.FileName)+Loc.T(". Ctrl+O opens the corrected copy."));
                         }
                         return true;
                     };
@@ -300,7 +314,7 @@ namespace AccessibleGuitarTabReader
             }
             catch (Exception e)
             {
-                MessageBox.Show(this,e.GetBaseException().Message,"Correct music in a copy",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show(this,e.GetBaseException().Message,Loc.T("Correct music in a copy"),MessageBoxButtons.OK,MessageBoxIcon.Information);
             }
         }
     }

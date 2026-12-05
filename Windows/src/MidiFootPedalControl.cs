@@ -379,7 +379,7 @@ namespace AccessibleGuitarTabReader
             try
             {
                 var selected = settings.FindDevice(MidiFootPedalInput.Devices());
-                if (selected == null) { AnnounceReaderStatus("Saved MIDI foot pedal is unavailable. Open Settings > Playback and practice > MIDI foot pedal control (Ctrl+Alt+F7) to select it."); return; }
+                if (selected == null) { AnnounceReaderStatus(Loc.T("Saved MIDI foot pedal is unavailable. Open Settings > Playback and practice > MIDI foot pedal control (Ctrl+Alt+F7) to select it.")); return; }
                 midiFootPedalInput = new MidiFootPedalInput(selected.Index);
                 midiFootPedalInput.Pressed += delegate(object sender, MidiPedalSignal signal) {
                     if (IsDisposed || !IsHandleCreated) return;
@@ -392,12 +392,12 @@ namespace AccessibleGuitarTabReader
                     if (IsDisposed || !IsHandleCreated) return;
                     try { BeginInvoke((MethodInvoker)delegate {
                         if (ReferenceEquals(sender, midiFootPedalInput))
-                            AnnounceReaderStatus("MIDI foot pedal disconnected. Reconnect it, then open MIDI foot pedal control with Ctrl+Alt+F7.");
+                            AnnounceReaderStatus(Loc.T("MIDI foot pedal disconnected. Reconnect it, then open MIDI foot pedal control with Ctrl+Alt+F7."));
                     }); }
                     catch (InvalidOperationException) { }
                 };
             }
-            catch (Exception error) { AnnounceReaderStatus("MIDI foot pedal unavailable. " + error.Message); }
+            catch (Exception error) { AnnounceReaderStatus(Loc.T("MIDI foot pedal unavailable. ") + error.Message); }
         }
         private void ShowMidiFootPedalSettings()
         {
@@ -438,7 +438,7 @@ namespace AccessibleGuitarTabReader
             if (!MidiFootPedalSettings.CommonActions.Contains(binding.Action))
             {
                 var command = readerShortcutActions.FirstOrDefault(a => a.Id == binding.Action && IsMidiPedalCommand(a));
-                if (command == null || !command.Item.Enabled) { AnnounceReaderStatus("This pedal action is unavailable in the current reading."); return; }
+                if (command == null || !command.Item.Enabled) { AnnounceReaderStatus(Loc.T("This pedal action is unavailable in the current reading.")); return; }
                 int before = SelectedGlobalIndex();
                 command.Item.PerformClick();
                 if (binding.Action.StartsWith("Navigate > ", StringComparison.Ordinal) &&
@@ -448,7 +448,7 @@ namespace AccessibleGuitarTabReader
             }
             if (binding.Action == "Play or pause") { AnnounceReaderStatus(ReaderPlayPause(null)); return; }
             if (binding.Action == "Stop playback") { OnStopClick(this, EventArgs.Empty); return; }
-            if (PositionCount() == 0) { AnnounceReaderStatus("Open a score before using this pedal action."); return; }
+            if (PositionCount() == 0) { AnnounceReaderStatus(Loc.T("Open a score before using this pedal action.")); return; }
             if (binding.Action == "Where am I") { AnnounceReaderStatus(ShortPositionForDisplay(Math.Max(0, SelectedGlobalIndex()))); return; }
             int prior = SelectedGlobalIndex();
             StopPlayback();

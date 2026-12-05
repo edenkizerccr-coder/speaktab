@@ -170,6 +170,41 @@ public static partial class ControlGuide {
  }
  public static string Normalize(string name){return Regex.Replace(Regex.Replace((name??"").Replace("&",""),@", Alt [A-Z0-9]$",""),@"\s*\((?:Ctrl\+[^)]*|F1|[A-Z0-9])\)$","").Trim();}
  public static ControlGuideEntry Find(string screen,string name){string normalized=Normalize(name);return entries.FirstOrDefault(e=>e.Screen==screen&&e.Names.Split('|').Any(n=>String.Equals(Normalize(n),normalized,StringComparison.OrdinalIgnoreCase)))??(screen=="Fields"?entries.FirstOrDefault(e=>e.Screen=="Fields"&&e.Names.Split('|').Any(n=>String.Equals(Normalize(n),normalized,StringComparison.OrdinalIgnoreCase))):null);}
- public static string TextFor(Control root,Control focused){string scene=root is ScoreComposerForm?"Composer":root is ComposerFields?"Fields":root is TutorialsForm?"Tutorials":root is PlaybackSettingsForm?"Playback":root is VoiceNavigationForm?"Microphone":root is ReaderShortcutSettingsForm?"Shortcuts":root is RemediationForm?"Repair":root is PracticeGuideForm?"Voice":root is TeacherVoiceSetupDialog?"Voice":root is ReaderForm?"Reader":root.Text.StartsWith("Practice drums")?"Drums":"";if(root is EscapeDialog && root.AccessibleName=="PDF reading choices")scene="Fields";for(Control nested=focused;nested!=null;nested=nested.Parent)if(nested is PracticeGuideForm){scene="Voice";break;}if(scene.Length==0)return null;for(Control c=focused;c!=null;c=c.Parent){var entry=Find(scene,c.AccessibleName);if(entry==null&&c is ButtonBase)entry=Find(scene,c.Text);if(entry!=null)return entry.Text();if(c==root)break;}return null;}
+ public static string TextFor(Control root,Control focused){string scene=root is ScoreComposerForm?"Composer":root is ComposerFields?"Fields":root is TutorialsForm?"Tutorials":root is PlaybackSettingsForm?"Playback":root is VoiceNavigationForm?"Microphone":root is ReaderShortcutSettingsForm?"Shortcuts":root is RemediationForm?"Repair":root is PracticeGuideForm?"Voice":root is TeacherVoiceSetupDialog?"Voice":root is ReaderForm?"Reader":Loc.OriginalText(root).StartsWith("Practice drums")?"Drums":"";if(root is EscapeDialog && Loc.OriginalAccessibleName(root)=="PDF reading choices")scene="Fields";for(Control nested=focused;nested!=null;nested=nested.Parent)if(nested is PracticeGuideForm){scene="Voice";break;}if(scene.Length==0)return null;for(Control c=focused;c!=null;c=c.Parent){var entry=Find(scene,Loc.OriginalAccessibleName(c));if(entry==null&&c is ButtonBase)entry=Find(scene,Loc.OriginalText(c));if(entry!=null){string zh=Loc.IsChinese?ChineseTextFor(entry):null;return zh??entry.Text();} if(c==root)break;}return null;}
+ static Dictionary<int,string[]> zhGuide;
+ public static string LocalizedText(ControlGuideEntry entry){string zh=Loc.IsChinese?ChineseTextFor(entry):null;return zh??entry.Text();}
+ static string ChineseTextFor(ControlGuideEntry entry)
+ {
+  if(zhGuide==null)
+  {
+   zhGuide=new Dictionary<int,string[]>();
+   string text=SpeakTabAppGuide.EmbeddedResourceText("SpeakTabHelp.control_guide_zh-CN");
+   if(text!=null)
+   {
+    int current=-1;string[] f=null;int section=-1;var b=new StringBuilder();
+    foreach(string raw in text.Replace("\r","").Split('\n'))
+    {
+     if(raw.StartsWith("@@ENTRY ",StringComparison.Ordinal))
+     {
+      if(f!=null&&section>=2){f[section]=b.ToString().Trim();b.Clear();}
+      int n;if(!int.TryParse(raw.Substring(8).Trim(),out n)){current=-1;f=null;section=-1;continue;}
+      current=n;f=new string[7];zhGuide[current]=f;section=0;continue;
+     }
+     if(f==null)continue;
+     if(raw=="@@USE"||raw=="@@CHOICES"||raw=="@@RESULT"||raw=="@@RECOVERY"){if(section>=2){f[section]=b.ToString().Trim();b.Clear();}section=raw=="@@USE"?3:raw=="@@CHOICES"?4:raw=="@@RESULT"?5:6;continue;}
+     if(section==0){f[0]=raw;section=1;continue;}
+     if(section==1){f[1]=raw;section=2;continue;}
+     if(section>=2)b.AppendLine(raw);
+    }
+    if(f!=null&&section>=2)f[section]=b.ToString().Trim();
+   }
+  }
+  int index=entries.IndexOf(entry);string[] zh;
+  if(index<0||!zhGuide.TryGetValue(index,out zh)||zh==null||zh[0]==null||zh[1]==null||zh[1].Length==0||zh[2]==null||zh[3]==null||zh[5]==null||zh[6]==null)return null;
+  if(!String.Equals(zh[0],entry.Screen+"|"+entry.Title,StringComparison.Ordinal))return null;
+  var t=new StringBuilder(zh[1]+"\r\n\r\n"+zh[2]+"\r\n\r\n\u5982\u4f55\u4f7f\u7528\r\n"+zh[3]);
+  if(!String.IsNullOrEmpty(zh[4]))t.Append("\r\n\r\n\u5404\u9009\u9879\u7684\u542b\u4e49\r\n"+zh[4]);
+  return t.ToString()+"\r\n\r\n\u63a5\u4e0b\u6765\u4f1a\u53d1\u751f\u4ec0\u4e48\r\n"+zh[5]+"\r\n\r\n\u5982\u679c\u6539\u53d8\u4e3b\u610f\r\n"+zh[6];
+ }
 }
 }

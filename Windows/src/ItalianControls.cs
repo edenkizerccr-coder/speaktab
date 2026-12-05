@@ -224,7 +224,6 @@ namespace AccessibleGuitarTabReader
             base.OnShown(e);
             if (italianControlsShown) return;
             italianControlsShown = true;
-            AddInterfaceLanguageMenu();
             if (AppLocale.Language != "it-IT") return;
             ItalianControls.Apply(this);
             var language = MainMenuStrip.Items.OfType<ToolStripMenuItem>()
@@ -232,7 +231,7 @@ namespace AccessibleGuitarTabReader
                 .FirstOrDefault(item => item.Name == "InterfaceLanguage");
             if (language != null)
                 language.AccessibleDescription = AppLocale.Text("reader.language.description",
-                    "Menu keys Alt S, then L. Choose English or Italian controls and music reading. Help and tutorials remain in English in this preview. The new language takes effect next time SpeakTab opens.");
+                    "Menu keys Alt S, then L. Choose English, Italian, or Chinese (Simplified) controls and music reading. Italian takes effect next time SpeakTab opens.");
             eventList.AccessibleDescription = AppLocale.Text("reader.notes.description",
                 "In a score with multiple supplied staves, Up and Down move through every item at the current beat. Left and Right follow the selected item's staff to its previous or next new note. Without a staff choice, Left and Right move through score time. Control Left and Control Right jump by measure. Alt Left and Alt Right go to chord changes.");
             detailBox.AccessibleDescription = AppLocale.Text("reader.details.description",
@@ -241,69 +240,26 @@ namespace AccessibleGuitarTabReader
                 statusBox.Text = AppLocale.Text("reader.initial.status", statusBox.Text);
         }
 
-        private void AddInterfaceLanguageMenu()
+        // The one language choice (Settings, Alt+S then L) covers
+        // English, Italian, and Chinese. English and Chinese switch
+        // instantly; Italian wording is applied at startup, so an
+        // Italian change in either direction is saved now and applied
+        // the next time SpeakTab opens.
+        private void SelectInterfaceLanguage(string value)
         {
-            var settings = MainMenuStrip.Items.OfType<ToolStripMenuItem>()
-                .FirstOrDefault(item => item.Text.Replace("&", "") == "Settings");
-            if (settings == null) return;
-            var language = new ToolStripMenuItem("Interface &language... — Alt+S, then L")
+            if (AppLocale.Language == value) return;
+            if (value != "it-IT" && AppLocale.Language != "it-IT")
             {
-                Name = "InterfaceLanguage",
-                AccessibleName = "Interface language",
-                AccessibleDescription = "Menu keys Alt S, then L. Choose English or Italian controls and music reading. Help and tutorials remain in English in this preview. The new language takes effect next time SpeakTab opens."
-            };
-            language.Click += delegate { ChooseInterfaceLanguage(); };
-            settings.DropDownItems.Add(language);
-        }
-
-        private void ChooseInterfaceLanguage()
-        {
-            bool italian = AppLocale.Language == "it-IT";
-            using (var dialog = new EscapeDialog
-            {
-                Text = italian ? "Lingua dell'interfaccia" : "Interface language",
-                AccessibleName = italian ? "Lingua dell'interfaccia" : "Interface language",
-                StartPosition = FormStartPosition.CenterParent,
-                Size = new Size(620, 285), MinimumSize = new Size(520, 250)
-            })
-            {
-                var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(15), ColumnCount = 1, RowCount = 3 };
-                layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-                layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-                layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-                layout.Controls.Add(new Label
-                {
-                    Text = italian
-                        ? "Anteprima in italiano dei controlli e della lettura musicale. Guida e tutorial restano in inglese. Il testo della fonte resta com'è scritto. La scelta avrà effetto al prossimo avvio."
-                        : "Italian controls and music reading preview. Help and tutorials remain in English; source text stays as written. Your choice takes effect the next time SpeakTab opens.",
-                    AutoSize = true, MaximumSize = new Size(560, 0)
-                }, 0, 0);
-                var choices = new ComboBox
-                {
-                    DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Top,
-                    AccessibleName = italian ? "Scegli la lingua dell'interfaccia" : "Choose interface language",
-                    TabIndex = 0
-                };
-                choices.Items.AddRange(new object[] { "English", "Italiano (anteprima)" });
-                choices.SelectedIndex = italian ? 1 : 0;
-                layout.Controls.Add(choices, 0, 1);
-                var actions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft };
-                var cancel = new Button { Text = italian ? "&Annulla" : "&Cancel", AutoSize = true, DialogResult = DialogResult.Cancel };
-                var save = new Button { Text = italian ? "&Salva" : "&Save", AutoSize = true, DialogResult = DialogResult.OK };
-                actions.Controls.Add(cancel); actions.Controls.Add(save);
-                layout.Controls.Add(actions, 0, 2);
-                dialog.Controls.Add(layout);
-                dialog.AcceptButton = save; dialog.CancelButton = cancel;
-                dialog.Shown += delegate { choices.Focus(); };
-                if (dialog.ShowDialog(this) != DialogResult.OK) return;
-                string selected = choices.SelectedIndex == 1 ? "it-IT" : "en-US";
-                bool saved = AppLocale.SavePreference(selected);
-                string message = saved
-                    ? (italian ? "Lingua salvata. Chiudi e riapri SpeakTab per applicarla." : "Language saved. Close and reopen SpeakTab to apply it.")
-                    : (italian ? "Impossibile salvare la lingua. Riprova." : "The language could not be saved. Please try again.");
-                MessageBox.Show(this, message, dialog.Text, MessageBoxButtons.OK,
-                    saved ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+                Loc.SetLanguage(value == "zh-CN" ? "zh-CN" : "en");
+                return;
             }
+            bool italian = AppLocale.Language == "it-IT";
+            bool saved = AppLocale.SavePreference(value);
+            string message = saved
+                ? (italian ? "Lingua salvata. Chiudi e riapri SpeakTab per applicarla." : Loc.T("Language saved. Close and reopen SpeakTab to apply it."))
+                : (italian ? "Impossibile salvare la lingua. Riprova." : Loc.T("The language could not be saved. Please try again."));
+            MessageBox.Show(this, message, italian ? "Lingua dell'interfaccia" : Loc.T("Interface language"), MessageBoxButtons.OK,
+                saved ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
         }
 
         private void ChooseNoteNames()

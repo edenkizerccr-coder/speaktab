@@ -31,7 +31,7 @@ namespace AccessibleGuitarTabReader
             error = String.Empty;
             if (String.IsNullOrWhiteSpace(pdfPath) || !File.Exists(pdfPath))
             {
-                error = "Automatic OCR could not find the PDF file.";
+                error = Loc.T("Automatic OCR could not find the PDF file.");
                 return false;
             }
 
@@ -47,7 +47,7 @@ namespace AccessibleGuitarTabReader
                         pageNumber++;
                         if (pageNumber > MaxPages)
                         {
-                            error = "Automatic OCR supports up to 30 pages per PDF. Split this file into smaller PDFs.";
+                            error = Loc.T("Automatic OCR supports up to 30 pages per PDF. Split this file into smaller PDFs.");
                             return false;
                         }
 
@@ -72,7 +72,7 @@ namespace AccessibleGuitarTabReader
 
                         if (result.Length + pageText.Length > MaxChars)
                         {
-                            error = "Automatic OCR found more than one million characters. Split this PDF into smaller files.";
+                            error = Loc.T("Automatic OCR found more than one million characters. Split this PDF into smaller files.");
                             return false;
                         }
                         if (result.Length > 0) result.AppendLine();
@@ -82,7 +82,7 @@ namespace AccessibleGuitarTabReader
 
                 if (result.Length == 0)
                 {
-                    error = "Automatic OCR found no readable text in this PDF.";
+                    error = Loc.T("Automatic OCR found no readable text in this PDF.");
                     return false;
                 }
                 text = result.ToString();
@@ -91,7 +91,7 @@ namespace AccessibleGuitarTabReader
             catch (Exception exception)
             {
                 if (exception is OutOfMemoryException || exception is StackOverflowException) throw;
-                error = "Automatic OCR could not read this PDF: " + exception.Message;
+                error = String.Format(Loc.T("Automatic OCR could not read this PDF: {0}"), exception.Message);
                 return false;
             }
             finally
@@ -123,13 +123,13 @@ namespace AccessibleGuitarTabReader
                 imageCount++;
                 if (imageCount > MaxImagesPerPage)
                 {
-                    error = "Automatic OCR found more than eight images on page " + pageNumber + ".";
+                    error = String.Format(Loc.T("Automatic OCR found more than eight images on page {0}."), pageNumber);
                     return false;
                 }
                 long pixelCount = (long)image.WidthInSamples * image.HeightInSamples;
                 if (pixelCount <= 0 || pixelCount > MaxImagePixels)
                 {
-                    error = "The scanned image on page " + pageNumber + " is too large for automatic OCR.";
+                    error = String.Format(Loc.T("The scanned image on page {0} is too large for automatic OCR."), pageNumber);
                     return false;
                 }
                 // Tiny logos and icons are not pages of music. OCR only images
@@ -140,12 +140,12 @@ namespace AccessibleGuitarTabReader
                 byte[] raster;
                 if (!TryGetOcrImage(image, out raster))
                 {
-                    error = "Automatic OCR could not decode the image on page " + pageNumber + ".";
+                    error = String.Format(Loc.T("Automatic OCR could not decode the image on page {0}."), pageNumber);
                     return false;
                 }
                 if (raster.Length > MaxImageBytes)
                 {
-                    error = "The scanned image on page " + pageNumber + " is too large for automatic OCR.";
+                    error = String.Format(Loc.T("The scanned image on page {0} is too large for automatic OCR."), pageNumber);
                     return false;
                 }
                 using (Pix pix = Pix.LoadFromMemory(raster))
@@ -161,8 +161,7 @@ namespace AccessibleGuitarTabReader
             }
             if (pageText.Length == 0)
             {
-                error = "Automatic OCR found no readable words on page " + pageNumber +
-                    ". Try a clearer scan at 200 to 300 dots per inch.";
+                error = String.Format(Loc.T("Automatic OCR found no readable words on page {0}. Try a clearer scan at 200 to 300 dots per inch."), pageNumber);
                 return false;
             }
             text = pageText.ToString();
@@ -225,7 +224,7 @@ namespace AccessibleGuitarTabReader
                     !ExtractResource("Ocr.eng.traineddata",
                     Path.Combine(dataDirectory, "eng.traineddata")))
                 {
-                    error = "Automatic OCR files are missing from this EXE.";
+                    error = Loc.T("Automatic OCR files are missing from this EXE.");
                     return false;
                 }
                 return true;
@@ -233,7 +232,7 @@ namespace AccessibleGuitarTabReader
             catch (Exception exception)
             {
                 if (exception is OutOfMemoryException || exception is StackOverflowException) throw;
-                error = "Automatic OCR could not prepare its offline files: " + exception.Message;
+                error = String.Format(Loc.T("Automatic OCR could not prepare its offline files: {0}"), exception.Message);
                 return false;
             }
         }

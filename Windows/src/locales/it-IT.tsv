@@ -31,7 +31,7 @@ reader.settings.saved	Letture salvate
 reader.menu.help	Aiuto
 reader.menu.voice	Voce
 reader.language.menu	Lingua dell'interfaccia... — Alt+S, poi L
-reader.language.description	Tasti del menu Alt+S, poi L. Scegli Inglese o Italiano per i controlli e la lettura musicale. La guida e i tutorial restano in inglese in questa anteprima. La nuova lingua avrà effetto al prossimo avvio di SpeakTab.
+reader.language.description	Tasti del menu Alt+S, poi L. Scegli Inglese, Italiano o Cinese (semplificato) per i controlli e la lettura musicale. L'italiano avrà effetto al prossimo avvio di SpeakTab.
 reader.tab	Lettore
 reader.tab.accessible	Scheda Lettore
 reader.tabs.accessible	Finestre SpeakTab aperte

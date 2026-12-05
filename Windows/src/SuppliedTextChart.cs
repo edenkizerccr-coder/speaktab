@@ -46,10 +46,10 @@ namespace AccessibleGuitarTabReader
 
         internal static string Describe(Line line)
         {
-            if (line == null) return "No supplied Nashville number and lyric line was found.";
-            return "Source text line " + line.SourceLine + ". Printed Nashville numbers: " +
-                String.Join(", ", line.Chords) + ". Supplied lyrics: " + line.Lyrics +
-                ". This source line is not a verified musical measure; no bar or beat timing was supplied.";
+            if (line == null) return Loc.T("No supplied Nashville number and lyric line was found.");
+            return Loc.T("Source text line ") + line.SourceLine + Loc.T(". Printed Nashville numbers: ") +
+                String.Join(", ", line.Chords) + Loc.T(". Supplied lyrics: ") + line.Lyrics +
+                Loc.T(". This source line is not a verified musical measure; no bar or beat timing was supplied.");
         }
     }
 }

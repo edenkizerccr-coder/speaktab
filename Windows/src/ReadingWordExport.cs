@@ -158,7 +158,7 @@ namespace AccessibleGuitarTabReader
     {
         private void WritePracticeWord(string path)
         {
-            ReadingWordExport.Save(path, beatChart == null ? document.Title : beatChart.Title,
+            ReadingWordExport.Save(path, beatChart == null ? document.Title : ChineseNarrationText.LocalizeTitle(beatChart.Title),
                 PracticeExchangePositions(), ExchangeIntroduction(), ExchangeSource());
         }
     }

@@ -76,12 +76,12 @@ namespace AccessibleGuitarTabReader
                 Disposed += delegate { legacy.Dispose(); };
             }
 
-            commands['R'].AccessibleDescription =
-                "Repair the currently open score with AI in SpeakTab. The original music is preserved.";
-            commands['Z'].AccessibleDescription =
-                "Prepare a correction request for the ChatGPT website. Copy or save the prepared prompt and return the corrected music to SpeakTab.";
-            commands['4'].AccessibleDescription =
-                "Open an editable correction copy of the imported music. The source file remains unchanged.";
+            commands['R'].AccessibleDescription = KeepRoute(commands['R'],
+                "Repair the currently open score with AI in SpeakTab. The original music is preserved.");
+            commands['Z'].AccessibleDescription = KeepRoute(commands['Z'],
+                "Prepare a correction request for the ChatGPT website. Copy or save the prepared prompt and return the corrected music to SpeakTab.");
+            commands['4'].AccessibleDescription = KeepRoute(commands['4'],
+                "Open an editable correction copy of the imported music. The source file remains unchanged.");
             // The reading-text review is no longer a visible File action. Its
             // original Ctrl+R key was captured before reorganizing the menu.
             var readingReview = commands['X'];
@@ -129,7 +129,7 @@ namespace AccessibleGuitarTabReader
             commands['C'].Text = "Mat&ch copied chords to score";
             matchChordsMenu = commands['C'];
             commands['C'].AccessibleName = "Match copied chords to score";
-            commands['C'].AccessibleDescription = "Match copied chord changes to a timed six-string Guitar Pro score. This does not attach a reference file.";
+            commands['C'].AccessibleDescription = KeepRoute(commands['C'], "Match copied chord changes to a timed six-string Guitar Pro score. This does not attach a reference file.");
             commands['L'].Text = "Manage reference fi&le...";
             commands['L'].AccessibleName = "Manage reference file";
             commands['L'].AccessibleDescription = KeepRoute(commands['L'], "Add or remove one separate tab, score, chord or lyric reference file for written ChatGPT and the AI teacher.");
@@ -156,7 +156,7 @@ namespace AccessibleGuitarTabReader
             string topLevelAliases = null)
         {
             var group = new ToolStripMenuItem(title + " (&" + key + ")") {
-                AccessibleName = title, AccessibleDescription = "Menu keys Alt F, then " + key
+                AccessibleName = title, AccessibleDescription = "Menu keys Alt F, then " + key + "."
             };
             foreach (char member in members)
             {

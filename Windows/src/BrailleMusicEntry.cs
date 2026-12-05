@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -8,9 +8,11 @@ namespace AccessibleGuitarTabReader
 {
     internal static class BrailleMusicEntry
     {
-        internal const string InputName = "Braille music cells or numbered dots";
-        internal const string Directions = "Enter six-dot Unicode Braille or type one dot group per cell. In numbered entry, type / at a measure boundary. In Unicode Braille, use a blank between measures. Use one line for a single-staff part. For both hands on piano or harp, start the first line with 46 345 and press Enter for the second line, which starts with 456 345. Use an octave sign for the first note of each measure and enter the same number of measures on both lines. Use Learn Braille music for examples.";
-        internal static readonly string[] Titles = { "Two measure piano melody", "Both piano hands", "Two hands with changing rhythms", "Octave changes", "Accidentals", "Sixteenth notes", "Ties across measures", "Chord intervals",
+        internal const string InputNameEn = "Braille music cells or numbered dots";
+        internal static string InputName{get{return Loc.IsChinese?"\u76f2\u6587\u97f3\u4e50\u65b9\u683c\u6216\u6570\u5b57\u70b9\u4f4d":InputNameEn;}}
+        internal const string DirectionsEn = "Enter six-dot Unicode Braille or type one dot group per cell. In numbered entry, type / at a measure boundary. In Unicode Braille, use a blank between measures. Use one line for a single-staff part. For both hands on piano or harp, start the first line with 46 345 and press Enter for the second line, which starts with 456 345. Use an octave sign for the first note of each measure and enter the same number of measures on both lines. Use Learn Braille music for examples.";
+        internal static string Directions{get{if(!Loc.IsChinese)return DirectionsEn;if(!entryZhLoaded)LoadZhEntry();return directionsZh??DirectionsEn;}}
+        internal static readonly string[] TitlesEn = { "Two measure piano melody", "Both piano hands", "Two hands with changing rhythms", "Octave changes", "Accidentals", "Sixteenth notes", "Ties across measures", "Chord intervals",
             "Work across the whole piano keyboard",
             "Tie selected chord tones",
             "Write two rhythms in one hand",
@@ -27,7 +29,7 @@ namespace AccessibleGuitarTabReader
             "Count half notes and rests",
             "Read a single bass line"
         };
-        internal static readonly string[] Lessons = {
+        internal static readonly string[] LessonsEn = {
             "Play four quarter notes per measure. C through B use 1456, 156, 1246, 12456, 1256, 246 and 2456. Dot 5 opens each measure in octave 4. Write C D E F, then G E D C.",
             "Begin the right hand with 46 345. Write C4, D4, E4 and F4 as quarter notes in measure 1, then G4, E4, D4 and C4 as quarters in measure 2. Press Enter for a new line. Begin the left hand with 456 345, then write C3 with a fifth above for measure 1 and C3 with a third above for measure 2. Each chord lasts four beats. Octave 3 is 456, C whole is 13456, the fifth is 35 and the third is 346.",
             "In the left hand, hold C3 with G3 through measure 1 and C3 with E3 through measure 2. In right-hand measure 1 write C4 dotted quarter, eighth rest and D4 half. In measure 2 write E4 and F4 eighths, G4 quarter, quarter rest and C4 quarter. Use dots 3 for the rhythm dot, 1346 for eighth rest, and 1236 for quarter rest.",
@@ -52,6 +54,41 @@ namespace AccessibleGuitarTabReader
             "Write C4 quarter, quarter rest and C4 half. Count one, silence, then hold for beats three and four.",
             "In the first measure hold C3 for four beats. In the second measure hold E3 for four beats. Use octave 3 at the start of each measure."
         };
+        static string[] titlesZh;static string[] lessonsZh;static string directionsZh;static bool entryZhLoaded;
+        internal static string[] Titles{get{if(!Loc.IsChinese)return TitlesEn;if(!entryZhLoaded)LoadZhEntry();return titlesZh;}}
+        internal static string[] Lessons{get{if(!Loc.IsChinese)return LessonsEn;if(!entryZhLoaded)LoadZhEntry();return lessonsZh;}}
+        static void LoadZhEntry()
+        {
+            entryZhLoaded=true;
+            string text=SpeakTabAppGuide.EmbeddedResourceText("SpeakTabHelp.braille_entry_zh-CN");
+            var parsedTitles=new List<string>();var parsedLessons=new List<string>();string parsedDirections=null;
+            if(text!=null)ParseZhEntry(text,ref parsedDirections,parsedTitles,parsedLessons);
+            titlesZh=new string[TitlesEn.Length];lessonsZh=new string[LessonsEn.Length];
+            for(int i=0;i<TitlesEn.Length;i++)
+            {
+                titlesZh[i]=i<parsedTitles.Count&&!String.IsNullOrEmpty(parsedTitles[i])?parsedTitles[i]:TitlesEn[i];
+                lessonsZh[i]=i<parsedLessons.Count&&!String.IsNullOrEmpty(parsedLessons[i])?parsedLessons[i]:LessonsEn[i];
+            }
+            directionsZh=parsedDirections;
+        }
+        static void ParseZhEntry(string text,ref string directions,List<string> titles,List<string> lessons)
+        {
+            int index=-1;int section=0;
+            foreach(string raw in text.Replace("\r","").Split('\n'))
+            {
+                if(raw=="@@DIRECTIONS"){section=1;continue;}
+                if(raw.StartsWith("@@LESSON ",StringComparison.Ordinal))
+                {
+                    int.TryParse(raw.Substring(9),out index);
+                    while(titles.Count<=index){titles.Add("");lessons.Add("");}
+                    section=2;continue;
+                }
+                if(raw=="@@TEXT"){section=3;continue;}
+                if(section==1){directions=raw;section=0;}
+                else if(section==2){titles[index]=raw;section=0;}
+                else if(section==3){lessons[index]=raw;section=0;}
+            }
+        }
         internal static readonly string[] Answers = {
             "5 1456 156 1246 12456 / 5 1256 1246 156 1456",
             "46 345 5 1456 156 1246 12456 / 5 1256 1246 156 1456\n456 345 456 13456 35 / 456 13456 346",
@@ -117,9 +154,9 @@ namespace AccessibleGuitarTabReader
 
         internal static string Course()
         {
-            using (var stream = typeof(BrailleMusicEntry).Assembly.GetManifestResourceStream("SpeakTabHelp.braille_music_course"))
-            using (var reader = new System.IO.StreamReader(stream))
-                return reader.ReadToEnd();
+            string text = SpeakTabAppGuide.LocalizedResourceText("SpeakTabHelp.braille_music_course");
+            if (text == null) throw new InvalidOperationException("The embedded Braille music course is missing.");
+            return text;
         }
 
         private static string DotNumbers(int cell)

@@ -75,7 +75,7 @@ namespace AccessibleGuitarTabReader
             reason = String.Empty;
             if (String.IsNullOrWhiteSpace(text))
             {
-                reason = "The file is empty.";
+                reason = Loc.T("The file is empty.");
                 return false;
             }
 
@@ -83,7 +83,7 @@ namespace AccessibleGuitarTabReader
             if (meter.Success &&
                 meter.Groups["meter"].Value.Replace(" ", String.Empty) != "4/4")
             {
-                reason = "The file states a meter other than 4/4; this guide supports four-beat bars only.";
+                reason = Loc.T("The file states a meter other than 4/4; this guide supports four-beat bars only.");
                 return false;
             }
 
@@ -127,7 +127,7 @@ namespace AccessibleGuitarTabReader
                     {
                         if (chordBars.Count >= MaxBars)
                         {
-                            chordError = "The file exceeds the 1,000-bar (4,000-beat) limit.";
+                            chordError = Loc.T("The file exceeds the 1,000-bar (4,000-beat) limit.");
                             break;
                         }
                         chordBars.Add(new NamedBar {
@@ -162,8 +162,7 @@ namespace AccessibleGuitarTabReader
                     string token = bar.Groups["chord"].Value;
                     if (!TryGetShape(token, out shape))
                     {
-                        numberedError = "Unrecognized chord name '" + token +
-                                        "' on line " + (lineIndex + 1) + ".";
+                        numberedError = String.Format(Loc.T("Unrecognized chord name '{0}' on line {1}."), token, lineIndex + 1);
                         continue;
                     }
                     int printedNumber;
@@ -176,7 +175,7 @@ namespace AccessibleGuitarTabReader
                     }
                     if (numberedBars.Count >= MaxBars)
                     {
-                        numberedError = "The file exceeds the 1,000-bar (4,000-beat) limit.";
+                        numberedError = Loc.T("The file exceeds the 1,000-bar (4,000-beat) limit.");
                         continue;
                     }
                     numberedBars.Add(new NamedBar {
@@ -293,7 +292,7 @@ namespace AccessibleGuitarTabReader
                 {
                     if (numberedBars[i].PrintedNumber != i + 1)
                     {
-                        reason = "Numbered bars must begin at 1 and continue in order.";
+                        reason = Loc.T("Numbered bars must begin at 1 and continue in order.");
                         return false;
                     }
                 }
@@ -343,13 +342,13 @@ namespace AccessibleGuitarTabReader
                 if ((!hasWords && !hasProgression || denseLegacyNotation && lyricBackedBars < 2) &&
                     !explicitChartHeading)
                 {
-                    reason = "Staff notation was found, but isolated rehearsal letters do not establish a chord chart. Use MusicXML or score recognition for the written notes.";
+                    reason = Loc.T("Staff notation was found, but isolated rehearsal letters do not establish a chord chart. Use MusicXML or score recognition for the written notes.");
                     return false;
                 }
             }
             if (selected.Count == 0)
             {
-                reason = "No explicit chord bars found. A six-string fret tab does not specify dependable chord changes or beats.";
+                reason = Loc.T("No explicit chord bars found. A six-string fret tab does not specify dependable chord changes or beats.");
                 return false;
             }
 
@@ -395,9 +394,7 @@ namespace AccessibleGuitarTabReader
                 // remains in the full description and document title.
                 chart.Beats[0].Detail += " " + notice.Trim();
             }
-            reason = "Loaded " + selected.Count +
-                     " chord positions. The file does not specify exact beats; " +
-                     "four-beat practice counts are inferred.";
+            reason = String.Format(Loc.T("Loaded {0} chord positions. The file does not specify exact beats; four-beat practice counts are inferred."), selected.Count);
             return true;
         }
 
@@ -546,14 +543,13 @@ namespace AccessibleGuitarTabReader
             {
                 if (destination.Count >= MaxBars)
                 {
-                    error = "The file exceeds the 1,000-bar (4,000-beat) limit.";
+                    error = Loc.T("The file exceeds the 1,000-bar (4,000-beat) limit.");
                     return;
                 }
                 Shape shape;
                 if (!TryGetShape(tokens[i], out shape))
                 {
-                    error = "Unrecognized chord name '" + tokens[i] +
-                            "' on line " + (lineIndex + 1) + ".";
+                    error = String.Format(Loc.T("Unrecognized chord name '{0}' on line {1}."), tokens[i], lineIndex + 1);
                     return;
                 }
                 destination.Add(new NamedBar {
