@@ -1200,3 +1200,105 @@ Reading stopped.	Lettura interrotta.
 Saved practice notes	Appunti di esercitazione salvati
 Saved practice notes with passage locations	Appunti di esercitazione salvati con posizioni dei passaggi
 Windows speech could not read the notes:	Impossibile leggere gli appunti con la voce di Windows:
+&Close reading course	&Chiudi corso di lettura
+&Next lesson	&Lezione successiva
+&Previous lesson	&Lezione precedente
+&Read selected practice lesson	&Leggi la lezione di pratica selezionata
+&Start checked practice	&Avvia pratica verificata
+Braille music feedback	Feedback della musica braille
+Braille music lesson	Lezione di musica braille
+Braille music lessons	Lezioni di musica braille
+Braille reading course position	Posizione nel corso di lettura braille
+Checked practice &exercises	Esercizi di pratica &verificati
+Checked practice exercises	Esercizi di pratica verificati
+Close reading course	Chiudi corso di lettura
+Current Braille music lesson	Lezione di musica braille corrente
+Enter the selected exercise here. Enter starts a second hand on a new line only when needed; it does not check your work. Tab to Check exercise and press Space.	Inserisci qui l'esercizio selezionato. Invio avvia una seconda mano su una nuova riga solo quando necessario; non controlla il tuo lavoro. Passa con Tab a Controlla esercizio e premi Spazio.
+Example answer in numbered dots.	Risposta di esempio in punti numerati.
+Focus the Braille music cells or numbered dots field for the selected exercise.	Porta al campo delle celle braille o dei punti numerati per l'esercizio selezionato.
+Lesson	Lezione
+Lesson and practice instructions	Istruzioni per la lezione e la pratica
+Next lesson	Lezione successiva
+Play the last complete note as you type	Riproduci l'ultima nota completa mentre digiti
+Press F, D, S, J, K and L together for dots 1 through 6. Release them to enter the cell.	Premi F, D, S, J, K e L insieme per i punti da 1 a 6. Rilasciali per inserire la cella.
+Previous lesson	Lezione precedente
+Read 22 Braille music lessons	Leggi 22 lezioni di musica braille
+Read 22 Braille music lessons...	Leggi 22 lezioni di musica braille...
+Read course &introduction	Leggi l'&introduzione del corso
+Read course introduction	Leggi l'introduzione del corso
+Read selected practice lesson	Leggi la lezione di pratica selezionata
+Read the selected exercise, music signs, worked example and example answer without entering or checking anything.	Leggi l'esercizio selezionato, i segni musicali, l'esempio svolto e la risposta di esempio senza inserire o controllare nulla.
+Read this lesson with your screen reader or Braille display. Ctrl+L focuses the lesson list; Ctrl+Page Down or Ctrl+Page Up moves between lessons.	Leggi questa lezione con il lettore di schermo o il display braille. Ctrl+L porta all'elenco delle lezioni; Ctrl+Page Down o Ctrl+Page Up si sposta tra le lezioni.
+Signs in this lesson	Segni in questa lezione
+SpeakTab - Braille music reading course	SpeakTab - Corso di lettura di musica braille
+Start checked practice	Avvia pratica verificata
+The first checked exercise is selected. Use Up or Down for another exercise, then Tab to Lesson and practice instructions. Enter the passage in Braille music cells or numbered dots and Tab to Check exercise.	Il primo esercizio verificato è selezionato. Usa Freccia su o giù per un altro esercizio, poi Tab a Istruzioni per la lezione e la pratica. Inserisci il passaggio in celle braille o punti numerati e Tab a Controlla esercizio.
+Turn on if the display sends computer Braille characters. Leave off for numbered dots or Unicode cells.	Attiva se il display invia caratteri braille del computer. Lascia disattivato per punti numerati o celle Unicode.
+Use Up and Down to choose a lesson. Ctrl+Page Down or Ctrl+Page Up moves between lessons from anywhere in this course.	Usa Freccia su e giù per scegliere una lezione. Ctrl+Page Down o Ctrl+Page Up si sposta tra le lezioni da qualsiasi punto del corso.
+Use computer Braille input	Usa l'input braille del computer
+Use six-key Braille input	Usa l'input braille a sei tasti
+Additional request (optional):	Richiesta aggiuntiva (facoltativa):
+Attachment paths copied. Paste them in the Windows upload dialog File name field.	Percorsi degli allegati copiati. Incollali nel campo Nome file della finestra di caricamento di Windows.
+ChatGPT task	Attività ChatGPT
+ChatGPT task:	Attività ChatGPT:
+Choose existing score...	Scegli spartito esistente...
+Choose original...	Scegli originale...
+Copy attachment paths	Copia i percorsi degli allegati
+Copy original file path	Copia il percorso del file originale
+Copy request and open website	Copia la richiesta e apri il sito
+Copy request for local ChatGPT Work	Copia la richiesta per ChatGPT Work locale
+Existing score for correction	Spartito esistente da correggere
+Existing score:	Spartito esistente:
+Files to attach	File da allegare
+If in-app ChatGPT repair takes too long, these prepared prompts on the ChatGPT website may be quicker. Choose the original, copy the request, attach it, then open the returned score.	Se la riparazione ChatGPT integrata richiede troppo tempo, questi prompt preparati sul sito di ChatGPT possono essere più rapidi. Scegli l'originale, copia la richiesta, allegala, poi apri lo spartito restituito.
+Included file details	Dettagli dei file inclusi
+Open attachment folder	Apri la cartella degli allegati
+Open returned file...	Apri il file restituito...
+Original file path copied. In ChatGPT's upload dialog, paste it into File name and choose Open.	Percorso del file originale copiato. Nella finestra di caricamento di ChatGPT, incollalo in Nome file e scegli Apri.
+Original file:	File originale:
+Original score	Spartito originale
+Prepare files	Prepara i file
+Repair a score in ChatGPT	Ripara uno spartito in ChatGPT
+Repair prompt	Prompt di riparazione
+Request copied. In the ChatGPT app choose Work and Work locally, then paste. The request names the original file and output folder.	Richiesta copiata. Nell'app ChatGPT scegli Work e Work locally, poi incolla. La richiesta indica il file originale e la cartella di output.
+Score repair request	Richiesta di riparazione dello spartito
+The returned score is preserved. Format conversion failed:	Lo spartito restituito è conservato. Conversione del formato non riuscita:
+&Copy reviewed report	&Copia il rapporto revisionato
+&Email bug or test results to the developer...	&Invia bug o risultati dei test al programmatore via email...
+&Save report...	&Salva rapporto...
+Alt+Tab switches to the reader while you test.	Alt+Tab passa al lettore mentre provi.
+Close test report	Chiudi rapporto di test
+Copy reviewed feature test report	Copia il rapporto di test delle funzioni revisionato
+Could not copy the report.	Impossibile copiare il rapporto.
+Could not open an email draft.	Impossibile aprire una bozza email.
+Feature test results	Risultati dei test delle funzioni
+Full report copied. Email draft opened to	Rapporto completo copiato. Bozza email aperta a
+Open email draft to the developer	Apri una bozza email al programmatore
+Record your observed results here. No music, source paths, account details or settings are collected automatically. Review your typed notes before sharing. Email copies the full report and opens a short draft to	Registra qui i risultati osservati. Nessuna musica, percorso di origine, dato dell'account o impostazione viene raccolto automaticamente. Rivedi i tuoi appunti digitati prima di condividerli. Email copia il rapporto completo e apre una breve bozza a
+Report copied.	Rapporto copiato.
+Report saved.	Rapporto salvato.
+Report was not saved.	Il rapporto non è stato salvato.
+Save reviewed feature test report to a chosen file	Salva il rapporto di test delle funzioni revisionato in un file scelto
+SpeakTab feature test report	Rapporto di test delle funzioni di SpeakTab
+Test report status	Stato del rapporto di test
+&Find another version	&Trova un'altra versione
+&Read printed sheet locally	&Leggi lo spartito stampato localmente
+Repair with &AI (optional)	Ripara con l'&IA (facoltativo)
+PDF reading choices	Scelte di lettura PDF
+PDF workflow guidance	Guida al flusso PDF
+Read or repair PDF with AI	Leggi o ripara il PDF con l'IA
+&Check again	&Controlla di nuovo
+Checking official SpeakTab releases...	Controllo delle release ufficiali di SpeakTab...
+Could not check for updates. Your installed app is unchanged.	Impossibile controllare gli aggiornamenti. L'app installata non cambia.
+Could not open the downloads page. Visit	Impossibile aprire la pagina dei download. Visita
+Download and &install	Scarica e &installa
+Downloading and verifying the complete update. Close this dialog to cancel before installation.	Download e verifica dell'aggiornamento completo. Chiudi questa finestra per annullare prima dell'installazione.
+Open official &downloads	Apri i &download ufficiali
+Open official SpeakTab downloads for a manual update	Apri i download ufficiali di SpeakTab per un aggiornamento manuale
+SpeakTab updates	Aggiornamenti di SpeakTab
+Update status	Stato dell'aggiornamento
+Update was not installed. Your current app has not been replaced.	L'aggiornamento non è stato installato. L'app corrente non è stata sostituita.
+Open a reading before exporting textual braille.	Apri una lettura prima di esportare il braille testuale.
+Textual BRF exported:	BRF testuale esportato:
+Textual braille export failed:	Esportazione del braille testuale non riuscita:
+Translating the prose reading to	Traduzione della lettura in prosa in
