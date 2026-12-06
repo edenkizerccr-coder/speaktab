@@ -134,6 +134,7 @@ reader.initial.status	Interfaccia italiana dei controlli e della lettura musical
 reader.notes.description	In uno spartito con più pentagrammi, Freccia su e giù scorrono gli elementi del movimento corrente. Freccia sinistra e destra seguono il pentagramma selezionato fino alla nota precedente o successiva. Senza una scelta del pentagramma, si spostano nel tempo dello spartito. Ctrl+Freccia sinistra e Ctrl+Freccia destra cambiano battuta. Alt+Freccia sinistra e Alt+Freccia destra passano agli accordi.
 reader.details.description	Dettagli completi del movimento selezionato. F1 spiega gli stili di lettura. Leggi il testo con NVDA, JAWS o un altro lettore di schermo.
 reader.explanation.prompt	Premi Tab dallo spartito per leggere gli attributi del movimento.
+reader.repair.description	Tasti del menu Alt F, poi 9. Riparazione significa recupero o correzione assistita di una musica importata.
 composer.window.new	Nuovo spartito — Compositore SpeakTab
 composer.window.accessible	Compositore di spartiti SpeakTab
 composer.new.score	Nuovo spartito (Ctrl+Shift+N)

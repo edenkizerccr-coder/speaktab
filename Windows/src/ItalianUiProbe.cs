@@ -146,6 +146,13 @@ internal static class ItalianUiProbe
                 .GetField("sourceBox", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(reader);
             Require(source.AccessibleDescription.StartsWith("Incolla o digita una tablatura"),
                 "tab editor description is translated: " + source.AccessibleDescription);
+            var fileMenu = reader.MainMenuStrip.Items.OfType<ToolStripMenuItem>()
+                .First(item => item.Text.Replace("&", "") == "File");
+            var repairMenu = fileMenu.DropDownItems.OfType<ToolStripMenuItem>()
+                .First(item => item.Text.Replace("&", "").StartsWith("Riparazione di PDF"));
+            Require(repairMenu.AccessibleDescription.Contains(
+                    "Riparazione significa recupero o correzione assistita"),
+                "repair description explains the term: " + repairMenu.AccessibleDescription);
             var explanationType = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.ReaderExplanationBox", true);
             string prompt = (string)explanationType
                 .GetProperty("PromptText", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null, null);
