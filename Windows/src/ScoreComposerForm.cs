@@ -3,10 +3,10 @@ namespace AccessibleGuitarTabReader {
 internal sealed class ComposerStatusBox : TextBox {
     public override string Text {
         get { return base.Text; }
-        set { base.Text = AppLocale.UiText(value) ?? value; }
+        set { base.Text = AppLocale.UiTextLoose(value); }
     }
     public void Announce(string message){
-        string text=AppLocale.UiText(message) ?? message;
+        string text=AppLocale.UiTextLoose(message);
         Text=text;AccessibleName=AppLocale.Text("composer.status.prefix","Composer status.")+" "+text;AccessibleRole=AccessibleRole.Alert;
         AccessibilityNotifyClients(AccessibleEvents.NameChange,-1);
         AccessibilityNotifyClients(AccessibleEvents.ValueChange,-1);

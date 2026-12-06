@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using AccessibleGuitarTabReader;
 
@@ -60,6 +62,7 @@ internal static class ItalianUiProbe
         CheckPlaybackDialog(select);
         CheckWelcomeDialog(select);
         CheckComposerStatus(select);
+        CheckPracticeDialog(select);
         CheckEnglishRoundTrip(english, select);
         int describedCount = 0;
         int descriptionCount = 0;
@@ -208,6 +211,28 @@ internal static class ItalianUiProbe
             Require(status.Text == "Dettatura terminata; la trascrizione è conservata.",
                 "Composer announcement is translated: " + status.Text);
             composer.Close();
+        }
+        Application.DoEvents();
+    }
+
+    private static void CheckPracticeDialog(MethodInfo select)
+    {
+        select.Invoke(null, new object[] { "it-IT" });
+        Func<string, bool, string, CancellationToken, Task<string>> ask =
+            delegate { return Task.FromResult(""); };
+        using (var form = new PracticeGuideForm("ChatGPT", "", false, ask))
+        {
+            form.Show();
+            Application.DoEvents();
+            var status = (TextBox)typeof(PracticeGuideForm)
+                .GetField("status", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form);
+            status.Text = "Could not attach reference: demo.xml";
+            Require(status.Text == "Impossibile allegare il riferimento: demo.xml",
+                "Practice status prefix is translated: " + status.Text);
+            Require(All(form).OfType<Label>().Any(label =>
+                    label.Text.StartsWith("F8 segue la modalità selezionata")),
+                "Practice introduction is translated");
+            form.Close();
         }
         Application.DoEvents();
     }

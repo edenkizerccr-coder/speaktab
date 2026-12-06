@@ -173,6 +173,29 @@ namespace AccessibleGuitarTabReader
             return null;
         }
 
+        // Status messages often append a file name or error after a known
+        // label. Translate the exact text first, then a leading label or
+        // first sentence, leaving the dynamic remainder untouched.
+        internal static string UiTextLoose(string english)
+        {
+            if (language == "en-US" || String.IsNullOrEmpty(english)) return english;
+            string exact = UiText(english);
+            if (exact != null) return exact;
+            int colon = english.IndexOf(": ", StringComparison.Ordinal);
+            if (colon > 0)
+            {
+                string head = UiText(english.Substring(0, colon + 1));
+                if (head != null) return head + english.Substring(colon + 1);
+            }
+            int dot = english.IndexOf(". ", StringComparison.Ordinal);
+            if (dot > 0)
+            {
+                string first = UiText(english.Substring(0, dot + 1));
+                if (first != null) return first + english.Substring(dot + 1);
+            }
+            return english;
+        }
+
         // Menu labels need their English access letter preserved.
         internal static string UiMenuText(string english)
         {

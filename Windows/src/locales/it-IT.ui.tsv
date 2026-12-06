@@ -619,3 +619,139 @@ Voice control lets you operate SpeakTab by speaking supported commands into your
 Voice control listening ended.	Ascolto del controllo vocale terminato.
 Voice control status, exact phrases, and current reading	Stato del controllo vocale, frasi esatte e lettura corrente
 Wake word changed for this session; could not save:	Parola di attivazione cambiata per questa sessione; impossibile salvare:
+ChatGPT answer model	Modello di risposta ChatGPT
+Close chat, Escape	Chiudi chat, Escape
+Complete SpeakTab's ChatGPT account sign-in in your browser for written questions and in-app repair.	Completa l'accesso all'account ChatGPT di SpeakTab nel browser per le domande scritte e la riparazione integrata.
+Conversation	Conversazione
+Enter a Claude Console or Google AI Studio API key for the selected service. Press Enter to load models. Website subscriptions are separate. The key is cleared when this chat closes.	Inserisci una chiave API di Claude Console o Google AI Studio per il servizio selezionato. Premi Invio per caricare i modelli. Gli abbonamenti ai siti sono separati. La chiave viene cancellata alla chiusura di questa chat.
+Press F4 to connect written ChatGPT questions first.	Premi F4 per collegare prima le domande scritte a ChatGPT.
+Resume answer speech	Riprendi la lettura della risposta
+Return to score, Control 2	Torna allo spartito, Ctrl+2
+Selected provider API key for written questions, this session only	Chiave API del fornitore selezionato per le domande scritte, solo per questa sessione
+Silence answer speech	Silenzia la lettura della risposta
+Speech controls	Controlli della voce
+Written AI questions and AI teacher	Domande scritte all'IA e insegnante IA
+Written ChatGPT account connection status	Stato della connessione all'account ChatGPT per le domande scritte
+Written ChatGPT connection:	Connessione ChatGPT per le domande scritte:
+&Conversation / send (F8)	&Conversazione / invia (F8)
+A reference file is already being read. F9 cancels.	È già in lettura un file di riferimento. F9 annulla.
+AI teacher API access key	Chiave di accesso API dell'insegnante IA
+AI teacher API access key (Ctrl+Shift+K):	Chiave di accesso API dell'insegnante IA (Ctrl+Shift+K):
+AI teacher always uses spoken replies. Speak written answers changes only the separate written question conversation.	L'insegnante IA usa sempre risposte parlate. Risposte scritte ad alta voce cambia solo la conversazione separata delle domande scritte.
+AI teacher is already listening continuously. Speak naturally; F9 stops.	L'insegnante IA è già in ascolto continuo. Parla normalmente; F9 interrompe.
+AI teacher listening continuously (F9 stops)	Insegnante IA in ascolto continuo (F9 interrompe)
+AI teacher setup could not be saved:	Impossibile salvare la configurazione dell'insegnante IA:
+AI teacher uses spoken replies. F9 ends the teacher and microphone.	L'insegnante IA usa risposte parlate. F9 termina l'insegnante e il microfono.
+AI voice	Voce IA
+Allow labelled chord suggestions	Consenti suggerimenti di accordi etichettati
+Alternate references are available on the main lesson screen.	I riferimenti alternativi sono disponibili nella schermata principale della lezione.
+Another task is running. F9 stops it before testing.	È in corso un'altra attività. F9 la interrompe prima della prova.
+Answer and voice model routing	Instradamento di risposte e modelli vocali
+Answer ready. You can ask a follow-up.	Risposta pronta. Puoi fare una domanda successiva.
+Ask ChatGPT	Chiedi a ChatGPT
+Ask music questions here. F5 focuses the question; Enter sends; F6 reads the answer. Speak	Fai qui domande musicali. F5 porta alla domanda; Invio invia; F6 legge la risposta. Parla
+ChatGPT answer	Risposta di ChatGPT
+Control Alt S toggles this saved choice. Unchecked uses the screen reader.	Ctrl+Alt+S attiva o disattiva questa scelta salvata. Se non è selezionata, usa il lettore di schermo.
+Control Alt W changes the optional ChatGPT speech output.	Ctrl+Alt+W cambia l'uscita vocale facoltativa di ChatGPT.
+Conversation / send (F8)	Conversazione / invia (F8)
+Could not answer this question.	Impossibile rispondere a questa domanda.
+Could not attach reference:	Impossibile allegare il riferimento:
+Could not finish this question.	Impossibile completare questa domanda.
+Could not recognize speech.	Impossibile riconoscere il parlato.
+Could not remember voice key:	Impossibile ricordare la chiave vocale:
+Could not start conversation:	Impossibile avviare la conversazione:
+Could not start live lesson.	Impossibile avviare la lezione dal vivo.
+Enter your OpenAI API key in AI teacher API access key to record or speak. Typed questions still work. Claude or Gemini keys and ChatGPT sign-in cannot be used as the voice key.	Inserisci la tua chiave API OpenAI in Chiave di accesso API dell'insegnante IA per registrare o parlare. Le domande digitate funzionano comunque. Le chiavi Claude o Gemini e l'accesso ChatGPT non possono essere usati come chiave vocale.
+F5 focuses this question. Enter sends.	F5 porta a questa domanda. Invio invia.
+F6 focuses the full written	F6 porta alla risposta scritta completa
+F6 focuses this answer.	F6 porta a questa risposta.
+F8 follows the selected mode: Windows voice for regular answers, or Live AI teacher with AI voice for a live lesson. The separate Voice control uses Ctrl+Alt+L for fixed commands. Ask to find a song by title and artist; the teacher can speak checked search options. Ultimate Guitar membership searches open in your browser. F9 turns off the microphone and ends the lesson. Windows voice remains available.	F8 segue la modalità selezionata: voce di Windows per le risposte normali, oppure Insegnante IA dal vivo con voce IA per una lezione dal vivo. Il Controllo vocale separato usa Ctrl+Alt+L per i comandi fissi. Chiedi di trovare un brano per titolo e artista; l'insegnante può leggere le opzioni di ricerca selezionate. Le ricerche con abbonamento Ultimate Guitar si aprono nel browser. F9 spegne il microfono e termina la lezione. La voce di Windows resta disponibile.
+Finished speaking. Ready for your next question.	Parlato terminato. Pronto per la prossima domanda.
+I heard sound but could not recognize the words. Try again, or focus the question box with F5 and type.	Ho sentito un suono ma non ho riconosciuto le parole. Riprova, oppure porta alla casella della domanda con F5 e digita.
+Lesson memory could not save:	Impossibile salvare la memoria della lezione:
+Lesson memory could not start:	Impossibile avviare la memoria della lezione:
+Lesson microphone:	Microfono della lezione:
+Live AI teacher	Insegnante IA dal vivo
+Live AI teacher (gpt-realtime-1.5, API voice)	Insegnante IA dal vivo (gpt-realtime-1.5, voce API)
+Live lesson cancelled. Microphone off.	Lezione dal vivo annullata. Microfono spento.
+Live lesson ended. Microphone off. F8 starts another lesson.	Lezione dal vivo terminata. Microfono spento. F8 avvia un'altra lezione.
+Live lesson is active or connecting. Press F9 before testing voice.	La lezione dal vivo è attiva o in connessione. Premi F9 prima di provare la voce.
+Live lesson is active. F9 stops it before changing voice settings.	La lezione dal vivo è attiva. F9 la interrompe prima di cambiare le impostazioni vocali.
+Live lesson stopped.	Lezione dal vivo interrotta.
+Live lesson stopped:	Lezione dal vivo interrotta:
+Live teacher is connecting. F9 cancels.	L'insegnante dal vivo si sta collegando. F9 annulla.
+Live teacher is connecting. Please wait, or F9 cancels.	L'insegnante dal vivo si sta collegando. Attendi, oppure F9 annulla.
+Live voice test failed:	Prova della voce dal vivo non riuscita:
+Live voice test finished. Speech began	Prova della voce dal vivo terminata. Il parlato è iniziato
+Microphone off. F8 starts conversation. AI voice uses separate API credits; Windows voice does not.	Microfono spento. F8 avvia la conversazione. La voce IA usa crediti API separati; la voce di Windows no.
+Microphone off. Recognizing your question.	Microfono spento. Riconoscimento della domanda in corso.
+Optional spoken	Parlato facoltativo
+Preparing AI voice. If delayed, Windows voice will read the answer. F9 stops.	Preparazione della voce IA. Se è lenta, la voce di Windows leggerà la risposta. F9 interrompe.
+Ready.	Pronto.
+Reference loading cancelled. Current song unchanged.	Caricamento del riferimento annullato. Il brano corrente non cambia.
+Remember AI teacher API access key securely on this Windows account	Ricorda la chiave di accesso API dell'insegnante IA in modo sicuro su questo account Windows
+Replay answer (F7)	Riproduci di nuovo la risposta (F7)
+Reply choice changed for this session, but could not save it:	Scelta della risposta cambiata per questa sessione, ma impossibile salvarla:
+Restart	Riavvia
+Restart ChatGPT question dictation after replies	Riavvia la dettatura delle domande ChatGPT dopo le risposte
+Save voice setup	Salva configurazione vocale
+Send (Enter)	Invia (Invio)
+Sending typed message to AI teacher. Please wait.	Invio del messaggio digitato all'insegnante IA. Attendi.
+Speak	Parla
+Speak ChatGPT answers	Leggi ad alta voce le risposte di ChatGPT
+Speak ChatGPT answers (off: text only)	Leggi ad alta voce le risposte di ChatGPT (disattivato: solo testo)
+Speak answers	Leggi le risposte
+Speak answers (off: screen reader only)	Leggi le risposte (disattivato: solo lettore di schermo)
+Speaking. F9 stops playback. Microphone off.	Parlato in corso. F9 interrompe la riproduzione. Microfono spento.
+Speech speed, Control Alt Up faster, Control Alt Down slower	Velocità del parlato, Ctrl+Alt+Su più veloce, Ctrl+Alt+Giù più lento
+Speed:	Velocità:
+Start AI teacher with F8 before sending it a written message.	Avvia l'insegnante IA con F8 prima di inviargli un messaggio scritto.
+Stop (F9)	Interrompi (F9)
+Stopped. Microphone off.	Interrotto. Microfono spento.
+Stopped. Microphone off. No answer arrived for this question.	Interrotto. Microfono spento. Nessuna risposta è arrivata per questa domanda.
+Teacher microphone	Microfono dell'insegnante
+Test selected voice, Control Alt T	Prova la voce selezionata, Ctrl+Alt+T
+Test voice (Ctrl+Alt+T)	Prova la voce (Ctrl+Alt+T)
+Testing live teacher voice. Microphone stays off. F9 cancels.	Prova della voce dell'insegnante dal vivo. Il microfono resta spento. F9 annulla.
+Testing live voice...	Prova della voce dal vivo...
+Testing voice...	Prova della voce...
+The selected microphone is no longer available. Choose the connected microphone in Voice settings, then F8 retries.	Il microfono selezionato non è più disponibile. Scegli il microfono collegato in Impostazioni vocali, poi F8 riprova.
+This preference belongs to ChatGPT question dictation. AI teacher listens after F8 until F9. Voice control uses Ctrl+Alt+L separately.	Questa preferenza appartiene alla dettatura delle domande ChatGPT. L'insegnante IA ascolta dopo F8 fino a F9. Il Controllo vocale usa Ctrl+Alt+L separatamente.
+This question was stopped before an answer arrived.	Questa domanda è stata interrotta prima che arrivasse una risposta.
+Voice setup saved. AI voice requires API credit separately from ChatGPT.	Configurazione vocale salvata. La voce IA richiede credito API separato da ChatGPT.
+Voice stopped.	Voce interrotta.
+Voice test cancelled. Press Test voice to try again.	Prova della voce annullata. Premi Prova la voce per riprovare.
+Voice test failed.	Prova della voce non riuscita.
+Voice test not started. Another task is running.	Prova della voce non avviata. È in corso un'altra attività.
+Waiting for the answer to this question.	In attesa della risposta a questa domanda.
+Windows voice	Voce di Windows
+Windows voice (no API charge)	Voce di Windows (nessun addebito API)
+&Close	&Chiudi
+&Forget profile	&Dimentica profilo
+AI music teacher setup	Configurazione dell'insegnante di musica IA
+AI teacher setup steps	Passaggi di configurazione dell'insegnante IA
+Automatically remember lesson conversation for each piece locally	Ricorda automaticamente la conversazione della lezione per ogni brano, localmente
+One teacher, separate guitar and piano preferences. These local preferences are sent as context when you use AI teaching. Leave any answer blank or change it later.	Un insegnante, preferenze separate per chitarra e pianoforte. Queste preferenze locali vengono inviate come contesto quando usi l'insegnamento IA. Lascia vuota qualsiasi risposta o modificala più tardi.
+Spoken &onboarding	Introduzione &parlata
+Spoken onboarding has not started	L'introduzione parlata non è iniziata
+Starting spoken onboarding. Checking the live teacher connection.	Avvio dell'introduzione parlata. Verifica della connessione con l'insegnante dal vivo.
+Teacher &profile	&Profilo dell'insegnante
+Teacher could not complete this request:	L'insegnante non ha potuto completare questa richiesta:
+Teacher profile and onboarding	Profilo e introduzione dell'insegnante
+Teacher profile saved.	Profilo dell'insegnante salvato.
+Voice &connection settings	Impostazioni di &connessione vocale
+AI teacher API access key:	Chiave di accesso API dell'insegnante IA:
+AI teacher microphone	Microfono dell'insegnante IA
+AI teacher setup status	Stato della configurazione dell'insegnante IA
+AI teacher speech speed	Velocità del parlato dell'insegnante IA
+AI teacher voice	Voce dell'insegnante IA
+AI teacher voice and key setup	Configurazione voce e chiave dell'insegnante IA
+AI voice:	Voce IA:
+Enter the AI teacher key, or uncheck Remember before saving.	Inserisci la chiave dell'insegnante IA oppure deseleziona Ricorda prima di salvare.
+Remember AI teacher API access key	Ricorda la chiave di accesso API dell'insegnante IA
+Remember this AI teacher key securely on this Windows account	Ricorda questa chiave dell'insegnante IA in modo sicuro su questo account Windows
+Review the choices, then Save or Cancel.	Rivedi le scelte, poi Salva o Annulla.
+Set the AI teacher API key, whether to remember it, voice, microphone and speech speed. Save applies the choices; Cancel keeps the earlier setup.	Imposta la chiave API dell'insegnante IA, se ricordarla, la voce, il microfono e la velocità del parlato. Salva applica le scelte; Annulla mantiene la configurazione precedente.
+Speech speed:	Velocità del parlato:
+Teacher microphone:	Microfono dell'insegnante:
+The ChatGPT account sign-in for written questions is separate. Saving here does not start the teacher microphone.	L'accesso all'account ChatGPT per le domande scritte è separato. Salvare qui non avvia il microfono dell'insegnante.
