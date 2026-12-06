@@ -140,6 +140,12 @@ internal static class ItalianUiProbe
             Application.DoEvents();
             var status = (TextBox)typeof(ReaderForm)
                 .GetField("statusBox", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(reader);
+            Require(reader.AccessibleDescription == "SpeakTab - un lettore accessibile di tablature e spartiti",
+                "main window description is translated: " + reader.AccessibleDescription);
+            var source = (TextBox)typeof(ReaderForm)
+                .GetField("sourceBox", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(reader);
+            Require(source.AccessibleDescription.StartsWith("Incolla o digita una tablatura"),
+                "tab editor description is translated: " + source.AccessibleDescription);
             var explanationType = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.ReaderExplanationBox", true);
             string prompt = (string)explanationType
                 .GetProperty("PromptText", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null, null);

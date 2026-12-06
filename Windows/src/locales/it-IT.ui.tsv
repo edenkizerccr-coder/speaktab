@@ -755,3 +755,33 @@ Set the AI teacher API key, whether to remember it, voice, microphone and speech
 Speech speed:	Velocità del parlato:
 Teacher microphone:	Microfono dell'insegnante:
 The ChatGPT account sign-in for written questions is separate. Saving here does not start the teacher microphone.	L'accesso all'account ChatGPT per le domande scritte è separato. Salvare qui non avvia il microfono dell'insegnante.
+SpeakTab - an accessible tab and score reader	SpeakTab - un lettore accessibile di tablature e spartiti
+Paste or type six-string plain text tablature, then press Control Enter to parse	Incolla o digita una tablatura testuale semplice per sei corde, poi premi Ctrl+Invio per analizzarla
+Paste chord bars or six-string text tab here, then press Control Enter to read it.	Incolla qui battute di accordi o tablatura testuale a sei corde, poi premi Ctrl+Invio per leggerla.
+Enter six notes such as E4 B3 G3 D3 A2 E2, then press Control Enter	Inserisci sei note come E4 B3 G3 D3 A2 E2, poi premi Ctrl+Invio
+Practice playback setting, separate from source-supplied tuning. Choose Standard, Drop D, half step down, or Custom.	Impostazione di riproduzione per l'esercizio, separata dall'accordatura fornita dalla fonte. Scegli Standard, Drop D, mezzo tono sotto o Personalizzata.
+Text extracted from the file, including PDFs. Press Control Enter to read it again.	Testo estratto dal file, compresi i PDF. Premi Ctrl+Invio per leggerlo di nuovo.
+The reading will appear here after you paste a compatible chart or tab and press Control Enter.	La lettura apparirà qui dopo aver incollato un prospetto o una tablatura compatibili e premuto Ctrl+Invio.
+This text chart has printed number chords and lyrics, but no verified musical measures or beats.	Questo prospetto testuale contiene accordi numerici e parole stampati, ma nessuna battuta o movimento musicale verificato.
+This text file has no chord, fret, or measure positions.	Questo file di testo non contiene posizioni di accordi, tasti o battute.
+Read the complete file with a screen reader or Braille display. Ctrl+1 returns to this text. No music positions were found.	Leggi il file completo con un lettore di schermo o un display braille. Ctrl+1 torna a questo testo. Non sono state trovate posizioni musicali.
+Read the complete supplied chart with a screen reader or Braille display. Ctrl+1 returns to this text. Ctrl+Alt+Y reads the current source line's Nashville numbers and lyrics. No musical bar or beat timing was verified.	Leggi il prospetto fornito completo con un lettore di schermo o un display braille. Ctrl+1 torna a questo testo. Ctrl+Alt+Y legge i numeri Nashville e le parole della riga di origine corrente. Non è stata verificata alcuna temporizzazione di battute o movimenti.
+Read with a screen reader's text navigation or read-all command, or with Braille	Leggi con la navigazione del testo o il comando leggi tutto del lettore di schermo, oppure con il braille
+Left and Right Arrow move through the tab. Up and Down Arrow inspect strings sounding together. Plain tab beat labels are estimates.	Freccia sinistra e destra si spostano nella tablatura. Freccia su e giù esaminano le corde che suonano insieme. Le etichette dei movimenti nella tablatura semplice sono stime.
+File > Save file (Ctrl+S) saves this reading in the folder you choose. Closing or switching asks before saving unsaved work. Press Control 2 to read the tab. Use Control A and Control C to copy this path.	File > Salva file (Ctrl+S) salva questa lettura nella cartella scelta. La chiusura o il cambio chiede prima di salvare il lavoro non salvato. Premi Ctrl+2 per leggere la tablatura. Usa Ctrl+A e Ctrl+C per copiare questo percorso.
+Open the same reference file picker as File > Manage reference file > Add reference file. Ctrl+Alt+F opens it directly.	Apri lo stesso selettore di file di riferimento di File > Gestisci il file di riferimento > Aggiungi file di riferimento. Ctrl+Alt+F lo apre direttamente.
+Return to the existing composition. Alt+W opens the same window.	Torna alla composizione esistente. Alt+W apre la stessa finestra.
+The Reader tab and the open Composer tab. Select Open Composer to return to the same composition. Alt+W also returns to it.	La scheda Lettore e la scheda Compositore aperto. Seleziona Compositore aperto per tornare alla stessa composizione. Anche Alt+W vi ritorna.
+F1 explains the control that has focus.	F1 spiega il controllo attivo.
+Music reader	Lettore musicale
+Plain-text tab or chord editor	Editor di tablature o accordi in testo semplice
+Imported tab or chord chart text	Testo di tablatura o prospetto di accordi importato
+Text only, read only	Solo testo, sola lettura
+Open Composer tab	Scheda Compositore aperto
+Music beats and notes	Movimenti e note musicali
+Measure number	Numero di battuta
+Go to measure	Vai alla battuta
+Marking and direction	Segno e direzione
+Find a marking	Trova un segno
+Close help	Chiudi aiuto
+Add reference file	Aggiungi file di riferimento
