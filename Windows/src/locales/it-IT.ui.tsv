@@ -418,3 +418,100 @@ Address added. Choose Download and open to check it.	Indirizzo aggiunto. Scegli 
 Another result is selected. Check its details, then choose Download and open.	È selezionato un altro risultato. Controlla i dettagli, poi scegli Scarica e apri.
 Could not open the Repaired Music folder.	Impossibile aprire la cartella Musica riparata.
 Import canceled because the source text changed while the file was loading.	Importazione annullata perché il testo di origine è cambiato durante il caricamento del file.
+Answer the ChatGPT question here. Enter sends your reply; Shift+Enter starts a new line. F6 reads the question again.	Rispondi qui alla domanda di ChatGPT. Invio invia la risposta; Shift+Invio inizia una nuova riga. F6 legge di nuovo la domanda.
+ChatGPT composition replies and questions	Risposte e domande di composizione di ChatGPT
+ChatGPT conversation. F6 reads the latest reply or question; use Ctrl+Home to read from the beginning. F5 focuses your answer to a question. Enter in Your reply to ChatGPT sends it; Shift+Enter inserts a new line. Proposed music still needs Review changes and Apply.	Conversazione con ChatGPT. F6 legge l'ultima risposta o domanda; usa Ctrl+Home per leggere dall'inizio. F5 porta alla tua risposta a una domanda. Invio in La tua risposta a ChatGPT la invia; Shift+Invio inserisce una nuova riga. La musica proposta richiede comunque Rivedi modifiche e Applica.
+ChatGPT has a question. F6 reads it; F5 focuses Your reply to ChatGPT. Enter in that box sends your reply. Your score is unchanged.	ChatGPT ha una domanda. F6 la legge; F5 porta a La tua risposta a ChatGPT. Invio in quella casella invia la risposta. Il tuo spartito non cambia.
+ChatGPT model for score interpretation	Modello ChatGPT per l'interpretazione dello spartito
+ChatGPT replied without proposing a score change. F6 reads the reply. Your applied score is unchanged.	ChatGPT ha risposto senza proporre una modifica allo spartito. F6 legge la risposta. Lo spartito applicato non cambia.
+Conversation cleared. Your original description and applied score are kept. Edit the description and choose Interpret with ChatGPT.	Conversazione cancellata. La descrizione originale e lo spartito applicato restano. Modifica la descrizione e scegli Interpreta con ChatGPT.
+Interpretation cancelled. Your question and unsent reply are kept; the score is unchanged.	Interpretazione annullata. La domanda e la risposta non inviata restano; lo spartito non cambia.
+No ChatGPT conversation is open. Enter notes directly, or choose Interpret with ChatGPT to start one.	Nessuna conversazione ChatGPT aperta. Inserisci le note direttamente oppure scegli Interpreta con ChatGPT per iniziare.
+No ChatGPT question is waiting. Describe a new request and choose Interpret with ChatGPT.	Nessuna domanda ChatGPT in attesa. Descrivi una nuova richiesta e scegli Interpreta con ChatGPT.
+No composer reply yet. Describe your music on Enter music and choose Interpret with ChatGPT.	Nessuna risposta del Compositore ancora. Descrivi la musica in Inserisci musica e scegli Interpreta con ChatGPT.
+No question is waiting. Describe your music on Enter music and choose Interpret with ChatGPT.	Nessuna domanda in attesa. Descrivi la musica in Inserisci musica e scegli Interpreta con ChatGPT.
+Send reply to ChatGPT (Enter in reply box)	Invia la risposta a ChatGPT (Invio nella casella di risposta)
+Your reply to ChatGPT	La tua risposta a ChatGPT
+&Interpret with ChatGPT (optional, Alt+I)	&Interpreta con ChatGPT (facoltativo, Alt+I)
+&Save project...	&Salva progetto...
+Applied score reading is first in the Tab order. Left and Right Arrow move between written positions; Up and Down Arrow choose simultaneous notes or staves; Ctrl+Page Up and Ctrl+Page Down move by measure. Ctrl+Alt+G focuses the music. Ctrl+Shift+T opens Time and key signature.	La lettura dello spartito applicato è prima nell'ordine di Tab. Freccia sinistra e destra si spostano tra le posizioni scritte; Freccia su e giù scelgono note o pentagrammi simultanei; Ctrl+Page Up e Ctrl+Page Down si spostano tra le battute. Ctrl+Alt+G porta alla musica. Ctrl+Shift+T apre Indicazione di tempo e tonalità.
+Applied score reading. Left and Right Arrow move through written positions; Up and Down Arrow choose simultaneous notes or staves; Ctrl+Page Up and Ctrl+Page Down move by measure. Enter edits the selected event; Ctrl+P plays.	Lettura dello spartito applicato. Freccia sinistra e destra si spostano tra le posizioni scritte; Freccia su e giù scelgono note o pentagrammi simultanei; Ctrl+Page Up e Ctrl+Page Down si spostano tra le battute. Invio modifica l'evento selezionato; Ctrl+P riproduce.
+Apply or discard the current proposal before adding more notes.	Applica o scarta la proposta corrente prima di aggiungere altre note.
+Bottom number of the time signature. Choose 4 for quarter-note beats, as in 4/4; choose 8 for eighth-note beats, as in 6/8.	Numero inferiore dell'indicazione di tempo. Scegli 4 per i movimenti di semiminima, come in 4/4; scegli 8 per i movimenti di croma, come in 6/8.
+ChatGPT question and unfinished reply restored. F6 reads the question; F5 answers it. Enter sends your reply.	Domanda ChatGPT e risposta non finita ripristinate. F6 legge la domanda; F5 risponde. Invio invia la risposta.
+Choose the written sharps or flats. No sharps or flats means C major or A minor.	Scegli i diesis o i bemolli scritti. Nessun diesis o bemolle significa Do maggiore o La minore.
+Complete ChatGPT sign-in in your browser, then return here. Your composition is kept.	Completa l'accesso a ChatGPT nel browser, poi torna qui. La tua composizione resta.
+Composer status.	Stato del Compositore.
+Composing reference — note entry	Riferimento per la composizione — inserimento note
+Composition in Reader —	Composizione nel Lettore —
+Ctrl+E opens note selection. Ctrl+D focuses local music description. Starting position and options opens the entry defaults. Alt+I invokes optional ChatGPT help.	Ctrl+E apre la scelta delle note. Ctrl+D porta alla descrizione musicale locale. Posizione iniziale e opzioni apre i valori predefiniti di inserimento. Alt+I richiama l'aiuto facoltativo di ChatGPT.
+Describe music to add or change. Ctrl+Enter previews it; Ctrl+Shift+Enter applies the reviewed change.	Descrivi la musica da aggiungere o modificare. Ctrl+Enter ne mostra l'anteprima; Ctrl+Shift+Enter applica la modifica esaminata.
+Dictation stopped. Review the transcript, then preview or interpret it.	Dettatura interrotta. Rivedi la trascrizione, poi mostra l'anteprima o interpretala.
+Exported applied music to	Musica applicata esportata in
+Listening. Check pitches, octaves and durations in the transcript.	Ascolto. Controlla altezze, ottave e durate nella trascrizione.
+Listening. Pause between phrases. Choose Stop dictation, review the words, then Preview or Interpret.	Ascolto. Fai una pausa tra le frasi. Scegli Interrompi dettatura, rivedi le parole, poi Anteprima o Interpreta.
+Loading models available on the saved ChatGPT connection.	Caricamento dei modelli disponibili sulla connessione ChatGPT salvata.
+Menu keys Alt F, then S. Save the editable composition and unfinished entry. Ctrl+S opens the same command.	Tasti del menu Alt F, poi S. Salva la composizione modificabile e l'inserimento non finito. Ctrl+S apre lo stesso comando.
+Menu keys Alt F, then X. Choose editable project, MusicXML, Guitar Pro or MIDI in Save as type. Ctrl+Shift+S opens this command.	Tasti del menu Alt F, poi X. Scegli progetto modificabile, MusicXML, Guitar Pro o MIDI in Salva come. Ctrl+Shift+S apre questo comando.
+Models loaded. Choose a model with Ctrl+Alt+M, then Interpret with ChatGPT. No music has been sent.	Modelli caricati. Scegli un modello con Ctrl+Alt+M, poi Interpreta con ChatGPT. Nessuna musica è stata inviata.
+Note added to the score. Ctrl+S saves it. Tab from Describe music reaches Applied score reading; Ctrl+P plays.	Nota aggiunta allo spartito. Ctrl+S la salva. Tab da Descrivi musica raggiunge la lettura dello spartito applicato; Ctrl+P riproduce.
+Notes applied. Next note:	Note applicate. Nota successiva:
+Open settings, parts, measures and expression controls. From Applied score reading, press Tab twice, then Space; Tab reaches Score settings first.	Apri impostazioni, parti, battute ed espressione. Dalla lettura dello spartito applicato, premi Tab due volte, poi Spazio; Tab raggiunge prima Impostazioni dello spartito.
+Open to change the local description's starting measure, beat, staff, rhythm line or default duration. From Describe music, press Shift+Tab, then Space. Tab reaches Entry measure first.	Apri per cambiare battuta, movimento, pentagramma, voce ritmica o durata predefinita della descrizione locale. Da Descrivi musica, premi Shift+Tab, poi Spazio. Tab raggiunge prima Battuta di inserimento.
+Opens the applied score for normal reading and playback.	Apre lo spartito applicato per la lettura e la riproduzione normali.
+Optional ChatGPT conversation, shown only after Alt+I or another deliberate question.	Conversazione ChatGPT facoltativa, mostrata solo dopo Alt+I o un'altra domanda deliberata.
+Playback and dictation stopped; any pending interpretation is cancelling.	Riproduzione e dettatura interrotte; l'interpretazione in attesa viene annullata.
+Playback preparation stopped.	Preparazione della riproduzione interrotta.
+Read the proposed change. Ctrl+Shift+Enter applies it; Discard proposal leaves the score unchanged.	Leggi la modifica proposta. Ctrl+Shift+Enter la applica; Scarta la proposta lascia lo spartito invariato.
+Read-only applied music. Ctrl+Alt+G returns to the note list; Ctrl+Alt+Enter opens Reader.	Musica applicata in sola lettura. Ctrl+Alt+G torna all'elenco delle note; Ctrl+Alt+Enter apre il Lettore.
+Returned from the Reader. Your composing project remains open.	Tornato dal Lettore. Il progetto di composizione resta aperto.
+Save as, shortcut Ctrl+Shift+S	Salva come, scorciatoia Ctrl+Shift+S
+Save project, shortcut Ctrl+S	Salva progetto, scorciatoia Ctrl+S
+Saved editable project, description and unfinished entry:	Progetto modificabile, descrizione e inserimento non finito salvati:
+Saved project, description and unfinished entry:	Progetto, descrizione e inserimento non finito salvati:
+Stop dictation	Interrompi dettatura
+Stop the current interpretation or playback preparation first.	Interrompi prima l'interpretazione o la preparazione della riproduzione corrente.
+The Composer menu is available when this window is opened from SpeakTab.	Il menu del Compositore è disponibile quando questa finestra viene aperta da SpeakTab.
+The earlier Reader view is still open and does not include the newly added notes. Finish or save its changes, close it, then choose Read score in SpeakTab again.	La vista precedente del Lettore è ancora aperta e non include le note appena aggiunte. Termina o salva le sue modifiche, chiudila, poi scegli di nuovo Leggi lo spartito in SpeakTab.
+These changes are proposed, not applied. Review them or hear the proposal, then choose Apply or Discard.	Queste modifiche sono proposte, non applicate. Rivedile o ascolta la proposta, poi scegli Applica o Scarta.
+Top number of the time signature. For 4/4, choose 4.	Numero superiore dell'indicazione di tempo. Per 4/4, scegli 4.
+Type any words you remember. Press Down Arrow or Tab to reach the results. Use Up or Down to choose and Enter to open. Escape closes the list.	Digita le parole che ricordi. Premi Freccia giù o Tab per raggiungere i risultati. Usa Freccia su o giù per scegliere e Invio per aprire. Escape chiude l'elenco.
+Your connection returned no models. Press F4 to try again, or reconnect ChatGPT from the SpeakTab menu (F10). Your composition is kept.	La connessione non ha restituito modelli. Premi F4 per riprovare, oppure ricollega ChatGPT dal menu di SpeakTab (F10). La tua composizione resta.
+Changes applied. Undo remains available.	Modifiche applicate. L'annullamento resta disponibile.
+Preparing the proposed score; changes are still not applied.	Preparazione dello spartito proposto; le modifiche non sono ancora applicate.
+Preparing the selected score measures.	Preparazione delle battute selezionate dello spartito.
+Playing the proposal. Apply is still a separate action.	Riproduzione della proposta. Applica resta un'azione separata.
+Playing the selected measures. Stop or Escape ends playback. Vocal sound is wordless; written lyrics remain in the score.	Riproduzione delle battute selezionate. Interrompi o Escape termina la riproduzione. Il suono vocale è senza parole; le parole scritte restano nello spartito.
+Dictation ended; transcript retained.	Dettatura terminata; la trascrizione è conservata.
+Project and unfinished notes reopened. Ctrl+E continues your note entry.	Progetto e note non finite riaperti. Ctrl+E continua l'inserimento delle note.
+Project reopened with your unfinished description. Continue on Enter music.	Progetto riaperto con la descrizione non finita. Continua in Inserisci musica.
+Project reopened. Choose Enter music or Ctrl+E to continue.	Progetto riaperto. Scegli Inserisci musica o Ctrl+E per continuare.
+The score changed after preview. Create a fresh preview.	Lo spartito è cambiato dopo l'anteprima. Crea una nuova anteprima.
+Preview a valid proposal first.	Mostra prima l'anteprima di una proposta valida.
+No applied change to undo.	Nessuna modifica applicata da annullare.
+No change to redo.	Nessuna modifica da ripristinare.
+Redid the last change.	Ultima modifica ripristinata.
+Undid the last applied change.	Ultima modifica applicata annullata.
+Unfinished note entry kept. Ctrl+E resumes it. Ctrl+S saves it with the project.	Inserimento delle note non finito conservato. Ctrl+E lo riprende. Ctrl+S lo salva con il progetto.
+Your changes are waiting in Review changes. Tab to Apply reviewed changes and press Space or Enter. Ctrl+Shift+Enter also applies.	Le modifiche sono in attesa in Rivedi modifiche. Passa con Tab ad Applica le modifiche esaminate e premi Spazio o Invio. Anche Ctrl+Shift+Enter applica.
+Proposed changes discarded. Your score is unchanged.	Modifiche proposte scartate. Il tuo spartito non cambia.
+Restored changes waiting for review.	Modifiche ripristinate in attesa di revisione.
+Added music. Proposed changes appear separately until you choose Apply.	Musica aggiunta. Le modifiche proposte restano separate finché non scegli Applica.
+Apply or discard the current proposal before entering notes directly.	Applica o scarta la proposta corrente prima di inserire note direttamente.
+No notes have been added to the score yet.	Non sono ancora state aggiunte note allo spartito.
+No notes or rests have been added yet.	Non sono ancora state aggiunte note o pause.
+The description changed. Preview it again before applying.	La descrizione è cambiata. Mostra di nuovo l'anteprima prima di applicare.
+This note is no longer in the score. Read the refreshed list and choose it again.	Questa nota non è più nello spartito. Leggi l'elenco aggiornato e sceglila di nuovo.
+This selection contains only rests.	Questa selezione contiene solo pause.
+Select an event to delete.	Seleziona un evento da eliminare.
+Select an event to edit.	Seleziona un evento da modificare.
+Select an applied note to edit. Left or Right Arrow moves between written positions.	Seleziona una nota applicata da modificare. Freccia sinistra o destra si sposta tra le posizioni scritte.
+The practice score has no applied notes yet.	Lo spartito di esercitazione non ha ancora note applicate.
+The Reader could not open this composition.	Il Lettore non è riuscito ad aprire questa composizione.
+This measure has no applied note at the current position.	Questa battuta non ha note applicate nella posizione corrente.
+No new notes entered. Ctrl+E opens note entry.	Nessuna nuova nota inserita. Ctrl+E apre l'inserimento delle note.
+No earlier written note on this staff.	Nessuna nota scritta precedente su questo pentagramma.
+No later written note on this staff.	Nessuna nota scritta successiva su questo pentagramma.
+Already at the first measure.	Sei già alla prima battuta.
+Already at the last measure.	Sei già all'ultima battuta.
+Applied score reading. No notes added yet.	Lettura dello spartito applicato. Non sono ancora state aggiunte note.

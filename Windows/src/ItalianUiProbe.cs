@@ -59,6 +59,7 @@ internal static class ItalianUiProbe
         CheckStatusMessages(select);
         CheckPlaybackDialog(select);
         CheckWelcomeDialog(select);
+        CheckComposerStatus(select);
         CheckEnglishRoundTrip(english, select);
         int describedCount = 0;
         int descriptionCount = 0;
@@ -186,6 +187,27 @@ internal static class ItalianUiProbe
                     box.Text == "Mostra questa introduzione a ogni avvio di SpeakTab"),
                 "Welcome startup checkbox is translated");
             welcome.Close();
+        }
+        Application.DoEvents();
+    }
+
+    private static void CheckComposerStatus(MethodInfo select)
+    {
+        select.Invoke(null, new object[] { "it-IT" });
+        using (var composer = new ScoreComposerForm())
+        {
+            composer.Show();
+            Application.DoEvents();
+            var status = (TextBox)typeof(ScoreComposerForm)
+                .GetField("status", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(composer);
+            status.Text = "Changes applied. Undo remains available.";
+            Require(status.Text == "Modifiche applicate. L'annullamento resta disponibile.",
+                "Composer status text is translated: " + status.Text);
+            status.GetType().GetMethod("Announce").Invoke(status,
+                new object[] { "Dictation ended; transcript retained." });
+            Require(status.Text == "Dettatura terminata; la trascrizione è conservata.",
+                "Composer announcement is translated: " + status.Text);
+            composer.Close();
         }
         Application.DoEvents();
     }

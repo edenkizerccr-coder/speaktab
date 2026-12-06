@@ -1,13 +1,18 @@
 using System.Speech.Recognition;using System;using System.Collections.Generic;using System.Drawing;using System.Globalization;using System.IO;using System.Linq;using System.Text;using System.Threading;using System.Threading.Tasks;using System.Windows.Forms;
 namespace AccessibleGuitarTabReader {
 internal sealed class ComposerStatusBox : TextBox {
+    public override string Text {
+        get { return base.Text; }
+        set { base.Text = AppLocale.UiText(value) ?? value; }
+    }
     public void Announce(string message){
-        Text=message;AccessibleName="Composer status. "+message;AccessibleRole=AccessibleRole.Alert;
+        string text=AppLocale.UiText(message) ?? message;
+        Text=text;AccessibleName=AppLocale.Text("composer.status.prefix","Composer status.")+" "+text;AccessibleRole=AccessibleRole.Alert;
         AccessibilityNotifyClients(AccessibleEvents.NameChange,-1);
         AccessibilityNotifyClients(AccessibleEvents.ValueChange,-1);
         AccessibilityNotifyClients(AccessibleEvents.SystemAlert,-1);
     }
-    protected override void OnTextChanged(EventArgs e){AccessibleName="Composer status";AccessibleRole=AccessibleRole.Text;base.OnTextChanged(e);}
+    protected override void OnTextChanged(EventArgs e){AccessibleName=AppLocale.Text("composer.status","Composer status");AccessibleRole=AccessibleRole.Text;base.OnTextChanged(e);}
 }
 internal sealed class ComposerAppliedScoreList : ListBox {
     readonly List<ComposerEvent> rows=new List<ComposerEvent>();
@@ -233,7 +238,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         }
         EntryDraft.PianoCursors=cursors;
     }
-    void ApplyProposal(){Stop();ScoreComposer.Require(candidate!=null&&proposalBase==ComposerJson.Write(score),"The score changed after preview. Create a fresh preview.");undo.Push(ComposerJson.Clone(score));if(undo.Count>50){var keep=undo.Take(50).Reverse().ToArray();undo.Clear();foreach(var item in keep)undo.Push(item);}redo.Clear();var continueAt=candidateUsesEntry&&EntryDraft!=null?EntryDraft.Current:(candidateUsesDescription||candidateUsesBraille)?AfterLastAdded(score,candidate):null;bool fromBraille=candidateUsesBraille;if(fromBraille)brailleDraft="";if(candidateUsesDescription){refreshing=true;request.Clear();refreshing=false;}score=candidate;if(candidateUsesEntry&&EntryDraft!=null)EntryDraft.Notes.Clear();RebasePianoEntryDraft();candidate=null;dirty=true;clarificationContext="";composerQuestion="";composerReply.Clear();ClearProposal("Changes applied. Undo remains available.");RefreshScore();tabs.SelectedIndex=0;events.Focus();if(events.Items.Count>0)events.SelectedIndex=events.Items.Count-1;if(continueAt!=null){part.SelectedIndex=score.Parts.FindIndex(p=>p.Id==continueAt.PartId);measure.Value=Math.Max(1,Math.Min(500,continueAt.Measure));beat.Text=continueAt.Beat.ToString(CultureInfo.InvariantCulture);staff.SelectedIndex=Math.Min(staff.Items.Count-1,continueAt.Staff-1);voice.SelectedIndex=continueAt.Voice-1;duration.SelectedItem=continueAt.Duration;status.Text="Notes applied. Next note: "+ComposerEntrySession.Position(score,Context())+(fromBraille?". Ctrl+K, type Braille, then Down Arrow and Enter to continue.":". Ctrl+E continues entry.");}}
+    void ApplyProposal(){Stop();ScoreComposer.Require(candidate!=null&&proposalBase==ComposerJson.Write(score),"The score changed after preview. Create a fresh preview.");undo.Push(ComposerJson.Clone(score));if(undo.Count>50){var keep=undo.Take(50).Reverse().ToArray();undo.Clear();foreach(var item in keep)undo.Push(item);}redo.Clear();var continueAt=candidateUsesEntry&&EntryDraft!=null?EntryDraft.Current:(candidateUsesDescription||candidateUsesBraille)?AfterLastAdded(score,candidate):null;bool fromBraille=candidateUsesBraille;if(fromBraille)brailleDraft="";if(candidateUsesDescription){refreshing=true;request.Clear();refreshing=false;}score=candidate;if(candidateUsesEntry&&EntryDraft!=null)EntryDraft.Notes.Clear();RebasePianoEntryDraft();candidate=null;dirty=true;clarificationContext="";composerQuestion="";composerReply.Clear();ClearProposal("Changes applied. Undo remains available.");RefreshScore();tabs.SelectedIndex=0;events.Focus();if(events.Items.Count>0)events.SelectedIndex=events.Items.Count-1;if(continueAt!=null){part.SelectedIndex=score.Parts.FindIndex(p=>p.Id==continueAt.PartId);measure.Value=Math.Max(1,Math.Min(500,continueAt.Measure));beat.Text=continueAt.Beat.ToString(CultureInfo.InvariantCulture);staff.SelectedIndex=Math.Min(staff.Items.Count-1,continueAt.Staff-1);voice.SelectedIndex=continueAt.Voice-1;duration.SelectedItem=continueAt.Duration;status.Text=AppLocale.Text("composer.notes.applied.next","Notes applied. Next note:")+" "+ComposerEntrySession.Position(score,Context())+(fromBraille?AppLocale.Text("composer.continue.braille",". Ctrl+K, type Braille, then Down Arrow and Enter to continue."):AppLocale.Text("composer.continue.entry",". Ctrl+E continues entry."));}}
     void ClearProposal(string message){candidateUsesEntry=candidateUsesDescription=candidateUsesBraille=false;candidate=null;proposalBase="";apply.Enabled=discard.Enabled=false;if(message.Length>0)status.Text=message;}
     void EditSelected(){ScoreComposer.Require(Selected()!=null,"Select an event to edit.");Preview(ComposerDialogs.Event(this,score,Context(),Selected()));}
     void DeleteSelected(){ScoreComposer.Require(Selected()!=null,"Select an event to delete.");Preview(new ComposerProposal{Explanation="Delete the selected event. The unfilled time becomes a rest.",Actions=new List<ComposerAction>{new ComposerAction{Op="delete",Id=Selected().Id}}});}
@@ -282,7 +287,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         status.Text=EntryDraft!=null?"Project and unfinished notes reopened. Ctrl+E continues your note entry.":request.Text.Length>0?"Project reopened with your unfinished description. Continue on Enter music.":"Project reopened. Choose Enter music or Ctrl+E to continue.";if(composerQuestion.Length>0){status.Text="ChatGPT question and unfinished reply restored. F6 reads the question; F5 answers it. Enter sends your reply.";}
     }
 
-    void Save(){if(String.IsNullOrEmpty(path)){SaveAs();return;}ComposerWorkspaceStore.Save(path,score,Workspace());dirty=false;RefreshScore();status.Text="Saved project, description and unfinished entry: "+path;}
+    void Save(){if(String.IsNullOrEmpty(path)){SaveAs();return;}ComposerWorkspaceStore.Save(path,score,Workspace());dirty=false;RefreshScore();status.Text=AppLocale.Text("composer.saved.project","Saved project, description and unfinished entry:")+" "+path;}
     internal SaveFileDialog ComposerSaveAsDialog(){return new SaveFileDialog{Title="Save score as",Filter="Editable SpeakTab project (*.speaktabscore)|*.speaktabscore|MusicXML score (*.musicxml)|*.musicxml|Guitar Pro score (*.gp)|*.gp|MIDI playback (*.mid)|*.mid",FilterIndex=1,FileName=SafeName(score.Settings.Title),AddExtension=true,OverwritePrompt=true};}
     static string SaveAsPath(SaveFileDialog d)
     {
@@ -301,7 +306,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
                 MessageBox.Show(this,"Replace the existing file?\r\n"+destination,"Save as",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
             switch(d.FilterIndex)
             {
-                case 1:ComposerWorkspaceStore.Save(destination,score,Workspace());path=destination;dirty=false;RefreshScore();status.Text="Saved editable project, description and unfinished entry: "+path;break;
+                case 1:ComposerWorkspaceStore.Save(destination,score,Workspace());path=destination;dirty=false;RefreshScore();status.Text=AppLocale.Text("composer.saved.editable","Saved editable project, description and unfinished entry:")+" "+path;break;
                 case 2:if(!ConfirmAppliedExport("Save as MusicXML"))return;ExportMusicXmlTo(destination);break;
                 case 3:if(!ConfirmAppliedExport("Save as Guitar Pro"))return;ExportGuitarProTo(destination);break;
                 case 4:ExportCompositionMidiTo(destination);break;
@@ -309,7 +314,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         }
     }
     bool ConfirmAppliedExport(string title){bool waiting=candidate!=null||!String.IsNullOrWhiteSpace(request.Text)||EntryDraft!=null&&(EntryDraft.Notes.Count>0||!String.IsNullOrWhiteSpace(EntryDraft.PitchText));return !waiting||MessageBox.Show(this,"Some entry is still waiting for review or Apply. Export the already-applied score only? Choose No to return and finish those notes first.",title,MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes;}
-    void ExportMusicXmlTo(string destination){string xml=ComposerMusicXml.Export(score);ComposerMusicXml.AtomicWrite(destination,xml);status.Text="Exported applied music to "+destination+". The editable project and unfinished entry remain separate.";}
+    void ExportMusicXmlTo(string destination){string xml=ComposerMusicXml.Export(score);ComposerMusicXml.AtomicWrite(destination,xml);status.Text=AppLocale.Text("composer.exported.to","Exported applied music to")+" "+destination+AppLocale.Text("composer.exported.suffix",". The editable project and unfinished entry remain separate.");}
     void Export(){if(!ConfirmAppliedExport("Export MusicXML"))return;using(var d=new SaveFileDialog{Title="Export all parts as MusicXML",Filter="MusicXML score|*.musicxml",DefaultExt="musicxml",FileName=SafeName(score.Settings.Title)+".musicxml",OverwritePrompt=true}){if(d.ShowDialog(this)!=DialogResult.OK)return;ExportMusicXmlTo(d.FileName);}}
     static string SafeName(string name){foreach(char c in Path.GetInvalidFileNameChars())name=name.Replace(c,'_');return name.Trim().Length==0?"New score":name.Trim();}
     void RefreshWrittenText(){
@@ -482,7 +487,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         }
         scorePreview=reader;
         previewMusicXml=musicXml;
-        reader.Text="Composition in Reader — "+reader.Text;
+        reader.Text=AppLocale.Text("composer.reader.title.prefix","Composition in Reader —")+" "+reader.Text;
         reader.Shown+=delegate{practiceReaderOpened=true;reader.ActivateScoreReading();};
         reader.FormClosed+=delegate
         {
@@ -640,7 +645,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
     }
     void MainMenu(){if(MainMenuStrip!=null){MainMenuStrip.Focus();if(MainMenuStrip.Items.Count>0)MainMenuStrip.Items[0].Select();return;}var main=Owner as ReaderForm;if(main==null){status.Text="The Composer menu is available when this window is opened from SpeakTab.";return;}main.Activate();if(main.MainMenuStrip!=null){main.MainMenuStrip.Focus();if(main.MainMenuStrip.Items.Count>0)main.MainMenuStrip.Items[0].Select();}}
     async Task ConnectModelsAsync(){if(pending!=null)return;if(!connection.IsConnected){pending=new CancellationTokenSource(TimeSpan.FromMinutes(5));status.Text="Complete ChatGPT sign-in in your browser, then return here. Your composition is kept.";try{await connection.SignInAsync(pending.Token);}catch(Exception e){if(!closing)status.Text=e.GetBaseException().Message;return;}finally{pending.Dispose();pending=null;}}if(!closing){await ModelsAsync();if(model.Items.Count>0)model.Focus();else status.Focus();}}
-    async Task ModelsAsync(){if(pending!=null)return;pending=new CancellationTokenSource(TimeSpan.FromMinutes(1));status.Text="Loading models available on the saved ChatGPT connection.";try{var models=await connection.ListModelsAsync(pending.Token);if(closing)return;model.Items.Clear();foreach(var m in models)model.Items.Add(m);if(model.Items.Count>0){model.SelectedIndex=0;status.Text="Models loaded. Choose a model with Ctrl+Alt+M, then Interpret with ChatGPT. No music has been sent.";}else status.Text="Your connection returned no models. Press F4 to try again, or reconnect ChatGPT from the SpeakTab menu (F10). Your composition is kept.";}catch(Exception e){if(!closing)status.Text=e.GetBaseException().Message+" Press F4 here to connect or load models. Your composition is kept.";}finally{pending.Dispose();pending=null;}}
+    async Task ModelsAsync(){if(pending!=null)return;pending=new CancellationTokenSource(TimeSpan.FromMinutes(1));status.Text="Loading models available on the saved ChatGPT connection.";try{var models=await connection.ListModelsAsync(pending.Token);if(closing)return;model.Items.Clear();foreach(var m in models)model.Items.Add(m);if(model.Items.Count>0){model.SelectedIndex=0;status.Text="Models loaded. Choose a model with Ctrl+Alt+M, then Interpret with ChatGPT. No music has been sent.";}else status.Text="Your connection returned no models. Press F4 to try again, or reconnect ChatGPT from the SpeakTab menu (F10). Your composition is kept.";}catch(Exception e){if(!closing)status.Text=e.GetBaseException().Message+AppLocale.Text("composer.model.error.suffix"," Press F4 here to connect or load models. Your composition is kept.");}finally{pending.Dispose();pending=null;}}
     async Task InterpretAsync(){await InterpretComposerAsync(composerQuestion.Length>0);}
 
     public static byte[] Render(ComposerDocument document,int from,int to,CancellationToken token){return Render(document,from,to,token,"");}
@@ -653,7 +658,7 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         var engine=new SpeechRecognitionEngine(info);dictation=engine;
         try{engine.LoadGrammar(new DictationGrammar());engine.EndSilenceTimeout=TimeSpan.FromMilliseconds(800);engine.EndSilenceTimeoutAmbiguous=TimeSpan.FromMilliseconds(1200);
             engine.SpeechRecognized+=delegate(object sender,SpeechRecognizedEventArgs e){string text=e.Result.Text;if(closing||!IsHandleCreated)return;try{BeginInvoke((MethodInvoker)delegate{if(dictation!=engine||closing)return;request.AppendText((request.Text.Length==0?"":" ")+text);status.Text="Listening. Check pitches, octaves and durations in the transcript.";});}catch(InvalidOperationException){}};
-            engine.RecognizeCompleted+=delegate(object sender,RecognizeCompletedEventArgs e){if(closing||!IsHandleCreated)return;try{BeginInvoke((MethodInvoker)delegate{if(dictation!=engine)return;StopDictation();status.Text=e.Error==null?"Dictation ended; transcript retained.":"Dictation stopped: "+e.Error.Message+". Transcript retained.";});}catch(InvalidOperationException){}};
+            engine.RecognizeCompleted+=delegate(object sender,RecognizeCompletedEventArgs e){if(closing||!IsHandleCreated)return;try{BeginInvoke((MethodInvoker)delegate{if(dictation!=engine)return;StopDictation();status.Text=e.Error==null?"Dictation ended; transcript retained.":String.Format(AppLocale.Text("composer.dictation.stopped.error","Dictation stopped: {0}. Transcript retained."),e.Error.Message);});}catch(InvalidOperationException){}};
             engine.SetInputToDefaultAudioDevice();engine.RecognizeAsync(RecognizeMode.Multiple);dictate.Text="Stop dictation";status.Text="Listening. Pause between phrases. Choose Stop dictation, review the words, then Preview or Interpret.";request.Focus();
         }catch{StopDictation();throw;}
     }
