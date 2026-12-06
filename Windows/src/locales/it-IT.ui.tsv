@@ -555,3 +555,36 @@ Slurs connect actual note onsets in one voice; they do not join notes as ties. P
 String	Corda
 Supply a voicing, for example string 6 fret 0 on one line and string 1 fret 0 on another. D and U are down/up strums; - is a rest. Picking uses string numbers: 6 3 2 1 6 3 2 1. Join simultaneous plucks with +. For ukulele use only strings 1 through 4; an optional eighth-note picking pattern is 4 3 2 1 4 3 2 1. The pattern must fill each selected measure exactly. It adds notes; occupied time is rejected.	Fornisci una disposizione, per esempio corda 6 tasto 0 su una riga e corda 1 tasto 0 su un'altra. D e U sono pennate in giù e in su; - è una pausa. Il picking usa i numeri delle corde: 6 3 2 1 6 3 2 1. Unisci i pizzichi simultanei con +. Per l'ukulele usa solo le corde da 1 a 4; un esempio facoltativo di schema di crome è 4 3 2 1 4 3 2 1. Lo schema deve riempire esattamente ogni battuta selezionata. Aggiunge note; il tempo occupato viene rifiutato.
 Type the word or syllable sung on this selected note. single means a complete word; begin is its first syllable; middle is an interior syllable; end is its last syllable. Example: Hel with begin on one note, lo with end on the next. The example is optional. Verse selects a separate line of lyrics: leave 1 for ordinary entry. Word continues over later notes writes an extender for one syllable held across notes; do not repeat the word on those notes. Empty text removes only this verse here. Preview change, then Apply reviewed changes saves the edit to the working score; Ctrl+S saves the project. Playback uses a wordless voice.	Digita la parola o la sillaba cantata su questa nota selezionata. single significa una parola completa; begin è la sua prima sillaba; middle è una sillaba interna; end è la sua ultima sillaba. Esempio: Hel con begin su una nota, lo con end sulla successiva. L'esempio è facoltativo. Verso seleziona una riga separata di testo: lascia 1 per l'inserimento normale. Parola continua sulle note successive scrive un'estensione per una sillaba tenuta attraverso le note; non ripetere la parola su quelle note. Il testo vuoto rimuove solo questo verso qui. Anteprima modifica, poi Applica le modifiche esaminate salva la modifica nello spartito di lavoro; Ctrl+S salva il progetto. La riproduzione usa una voce senza parole.
+Browser download instructions and import status	Istruzioni per il download dal browser e stato dell'importazione
+Choose downloaded file	Scegli il file scaricato
+Import selected download	Importa il download selezionato
+New downloaded Guitar Pro files	Nuovi file Guitar Pro scaricati
+Stop waiting and return to music	Interrompi l'attesa e torna alla musica
+Ultimate Guitar: sign in, download and import	Ultimate Guitar: accedi, scarica e importa
+Use Alt+Tab to reach your normal browser. Sign in to Ultimate Guitar there, open a Guitar Pro arrangement, and use the site's Export/download control when available. Save the Guitar Pro file into	Usa Alt+Tab per raggiungere il browser normale. Accedi a Ultimate Guitar, apri un arrangiamento Guitar Pro e usa il controllo Esporta/Scarica del sito quando disponibile. Salva il file Guitar Pro in
+Choose the letter printed on your standard 10-hole Richter diatonic harmonica. This is the instrument key, not necessarily the song key.	Scegli la lettera stampata sulla tua armonica diatonica Richter standard a 10 fori. È la tonalità dello strumento, non necessariamente quella del brano.
+Enter a line such as +4 -4 4 -4 | +5 r -5. The original text is preserved in the reading.	Inserisci una riga come +4 -4 4 -4 | +5 r -5. Il testo originale è conservato nella lettura.
+Harmonica tab instructions	Istruzioni per la tablatura di armonica
+Import and read	Importa e leggi
+Key printed on harmonica:	Tonalità stampata sull'armonica:
+Key printed on the harmonica	Tonalità stampata sull'armonica
+Paste harmonica hole-number tablature	Incolla la tablatura con i numeri dei fori dell'armonica
+Standard 10-hole Richter tuning. +4 or 4 means hole 4 blow; -4 means hole 4 draw. Use spaces between symbols, | for a barline and r for a rest. A supported bend uses apostrophe or b, such as -4'. Each symbol gets one inferred practice beat because plain tab does not specify exact rhythm. Unsupported symbols remain in the source and are announced without guessed notes.	Accordatura Richter standard a 10 fori. +4 o 4 significa foro 4 soffiato; -4 significa foro 4 aspirato. Usa spazi tra i simboli, | per una stanghetta e r per una pausa. Un bend supportato usa l'apostrofo o b, come -4'. Ogni simbolo riceve un movimento di esercizio stimato perché la tablatura semplice non specifica il ritmo esatto. I simboli non supportati restano nella fonte e vengono annunciati senza note ipotizzate.
+&Paste clipboard	&Incolla dagli appunti
+Copy the actual tab or chord text from the page. If the page contains only the music, Ctrl+A selects it; then press Ctrl+C. On a mixed page, select only the music text and press Ctrl+C. Return here, choose Paste clipboard (Alt+A), then Tab to Import text and press Space. Text inside a picture cannot be copied this way.	Copia il testo effettivo della tablatura o degli accordi dalla pagina. Se la pagina contiene solo la musica, Ctrl+A la seleziona; poi premi Ctrl+C. In una pagina mista, seleziona solo il testo della musica e premi Ctrl+C. Torna qui, scegli Incolla dagli appunti (Alt+A), poi passa con Tab a Importa testo e premi Spazio. Il testo dentro un'immagine non può essere copiato in questo modo.
+Import text	Importa testo
+Paste and import status	Stato di incolla e importazione
+Paste clipboard	Incolla dagli appunti
+Paste tab or chord text from a page	Incolla tablatura o testo di accordi da una pagina
+Paste the actual tab or chord chart text here	Incolla qui il testo effettivo della tablatura o del prospetto di accordi
+Paste the music text, then Tab to Import text and press Space.	Incolla il testo della musica, poi passa con Tab a Importa testo e premi Spazio.
+Tab or chord text found. Tab to Import text and press Space.	Trovato testo di tablatura o accordi. Passa con Tab a Importa testo e premi Spazio.
+This looks like an API key. Do not paste keys into a music import box.	Sembra una chiave API. Non incollare chiavi in una casella di importazione musicale.
+&Cancel	&Annulla
+&Read this part	&Leggi questa parte
+Available musical parts	Parti musicali disponibili
+Choose musical part	Scegli la parte musicale
+Choose musical part -	Scegli la parte musicale -
+Explanation of selected musical part	Spiegazione della parte musicale selezionata
+This score has no supplied note, rest or marking events in its instrument parts.	Questo spartito non contiene eventi di note, pause o segni nelle sue parti strumentali.
+Use Up and Down Arrow to choose a musical part, then press Enter.	Usa Freccia su e giù per scegliere una parte musicale, poi premi Invio.
