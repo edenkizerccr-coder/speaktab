@@ -923,3 +923,174 @@ Continue saved PDF repair	Continua la riparazione PDF salvata
 Open saved repair	Apri la riparazione salvata
 Saved PDF repairs by music filename	Riparazioni PDF salvate per nome del file musicale
 Saved repair progress and next passage	Avanzamento della riparazione salvata e prossimo passaggio
+AI found	L'IA ha trovato
+Normal search found no usable result and automatic AI search could not complete:	La ricerca normale non ha trovato risultati utilizzabili e la ricerca IA automatica non è riuscita a completarsi:
+Normal search found no usable result. Searching with your connected AI automatically, then checking the actual music…	La ricerca normale non ha trovato risultati utilizzabili. Ricerca automatica con l'IA collegata, poi controllo della musica reale…
+Search ended before an importable result was confirmed. No music was saved; this does not mean the song is unavailable.	La ricerca è terminata prima che fosse confermato un risultato importabile. Nessuna musica è stata salvata; questo non significa che il brano non sia disponibile.
+&Download and open	&Scarica e apri
+&Search on website	&Cerca sul sito
+Cancel lookup or download	Annulla ricerca o download
+Catalogue lookup could not finish:	Impossibile completare la ricerca nel catalogo:
+Could not open the website:	Impossibile aprire il sito:
+Download and open chosen score file	Scarica e apri il file dello spartito scelto
+Download cancelled. Nothing opened.	Download annullato. Nulla è stato aperto.
+Downloading	Download in corso
+File to download	File da scaricare
+File to download:	File da scaricare:
+Find notation	Trova notazione
+Find written scores by composer or title. Source chooses a collection or website; instrument keywords can narrow website results but do not verify the parts in a score. OpenScore lists downloadable MusicXML, MuseScore and PDF files here. Website searches open in your browser. Check the parts after opening a file in SpeakTab.	Trova spartiti scritti per compositore o titolo. Fonte sceglie una raccolta o un sito; le parole chiave dello strumento possono restringere i risultati del sito ma non verificano le parti nello spartito. OpenScore elenca qui file MusicXML, MuseScore e PDF scaricabili. Le ricerche sui siti si aprono nel browser. Controlla le parti dopo aver aperto un file in SpeakTab.
+Lookup cancelled. No score downloaded.	Ricerca annullata. Nessuno spartito scaricato.
+Lookup stopped. Completed results remain available.	Ricerca interrotta. I risultati completati restano disponibili.
+MuseScore page	Pagina MuseScore
+OpenScore pieces	Brani OpenScore
+OpenScore results — arrows choose a piece; Enter downloads the chosen file:	Risultati OpenScore — le frecce scelgono un brano; Invio scarica il file scelto:
+Opened a source website page in your browser. No score was opened or saved in SpeakTab. Choose a permitted MusicXML, MuseScore or PDF download there, return here, then Open downloaded file.	Aperta una pagina del sito di origine nel browser. Nessuno spartito è stato aperto o salvato in SpeakTab. Scegli lì un download MusicXML, MuseScore o PDF consentito, torna qui, poi Apri il file scaricato.
+Original PDF edition on IMSLP	Edizione PDF originale su IMSLP
+Reading the OpenScore catalogue.	Lettura del catalogo OpenScore.
+Score lookup status	Stato della ricerca dello spartito
+Score result details and download guidance	Dettagli del risultato e guida al download
+Search an OpenScore collection, choose a piece and a file first.	Cerca prima una raccolta OpenScore, scegli un brano e un file.
+Search selected score source	Cerca nella fonte di spartiti selezionata
+The Samples folder is missing. Extract the complete Windows package or get Samples.zip from the latest GitHub release. The repository also has a Samples folder.	La cartella Samples manca. Estrai il pacchetto Windows completo oppure scarica Samples.zip dall'ultima release GitHub. Anche il repository ha una cartella Samples.
+The file could not be downloaded:	Impossibile scaricare il file:
+Cancel recognition	Annulla riconoscimento
+Cancel recognition before opening ChatGPT website recovery.	Annulla il riconoscimento prima di aprire il recupero dal sito di ChatGPT.
+Cancel recognition first, then choose Fix reading with AI in SpeakTab.	Annulla prima il riconoscimento, poi scegli Correggi la lettura con l'IA in SpeakTab.
+Checking selectable chords, lyrics and tablature before staff recognition.	Controllo di accordi, parole e tablature selezionabili prima del riconoscimento del pentagramma.
+Checking the selected source before local recognition.	Controllo della fonte selezionata prima del riconoscimento locale.
+Choose PDF, image or MusicXML	Scegli PDF, immagine o MusicXML
+Choose PDF, image or MusicXML to begin.	Scegli PDF, immagine o MusicXML per iniziare.
+Choose a PDF, image or MusicXML file. Check the recovered notes before reading or playing them. For missing or incorrect music, choose Fix reading with AI in SpeakTab or Use ChatGPT website instead.	Scegli un file PDF, immagine o MusicXML. Controlla le note recuperate prima di leggerle o riprodurle. Per musica mancante o errata, scegli Correggi la lettura con l'IA in SpeakTab oppure Usa il sito di ChatGPT.
+Choose recognized score	Scegli lo spartito riconosciuto
+Could not open recognized score:	Impossibile aprire lo spartito riconosciuto:
+Could not save recognized score:	Impossibile salvare lo spartito riconosciuto:
+Export selected staff as text	Esporta il pentagramma selezionato come testo
+Fix reading with AI in SpeakTab	Correggi la lettura con l'IA in SpeakTab
+Import PDF or scanned music	Importa PDF o musica scansionata
+LOCAL RECOGNITION REVIEW REQUIRED. All recognized parts and measures are retained in this file; original-page coverage and note accuracy are not certified. If something seems wrong, try available AI help or ask someone who can help correct it.	REVISIONE DEL RICONOSCIMENTO LOCALE NECESSARIA. Tutte le parti e le battute riconosciute sono conservate in questo file; la copertura delle pagine originali e l'accuratezza delle note non sono certificate. Se qualcosa sembra sbagliato, prova l'aiuto IA disponibile o chiedi a qualcuno che possa correggerlo.
+Local recognition activity	Attività di riconoscimento locale
+Local recognition elapsed time	Tempo trascorso del riconoscimento locale
+Local recognition finished and saved	Riconoscimento locale terminato e salvato
+Local recognition is idle.	Il riconoscimento locale è inattivo.
+Local recognition progress	Avanzamento del riconoscimento locale
+No reading was opened.	Nessuna lettura è stata aperta.
+Open the original file first so it can be selected for repair.	Apri prima il file originale così può essere selezionato per la riparazione.
+Read and play recovered music	Leggi e riproduci la musica recuperata
+Read selected score	Leggi lo spartito selezionato
+Recognition stopped before a reading was opened. You do not need to save anything in this window. Your original is unchanged. Next: choose Fix reading with AI in SpeakTab to have the connected assistant inspect the original. You can also try local recognition again with a clearer scan. Partial files, if any, are not confirmed readings.	Riconoscimento interrotto prima che una lettura fosse aperta. Non devi salvare nulla in questa finestra. L'originale non cambia. Poi: scegli Correggi la lettura con l'IA in SpeakTab per far esaminare l'originale all'assistente collegato. Puoi anche riprovare il riconoscimento locale con una scansione più chiara. I file parziali, se presenti, non sono letture confermate.
+Recognize or open a score first. No score is ready to save.	Riconosci o apri prima uno spartito. Nessuno spartito è pronto per il salvataggio.
+Recognizing printed music locally. This may take several minutes. Cancel recognition is available.	Riconoscimento della musica stampata in locale. Può richiedere diversi minuti. Annulla riconoscimento è disponibile.
+Return to SpeakTab	Torna a SpeakTab
+Save music as MusicXML (Ctrl+S)	Salva la musica come MusicXML (Ctrl+S)
+Saved all recognized parts and measures to	Tutte le parti e le battute riconosciute salvate in
+Selected written note details	Dettagli della nota scritta selezionata
+Separate recognized scores	Spartiti riconosciuti separati
+Sheet music	Spartito
+Sheet music recognition status	Stato del riconoscimento dello spartito
+Text copy saved for the selected part and staff:	Copia testuale salvata per la parte e il pentagramma selezionati:
+Use ChatGPT website instead	Usa invece il sito di ChatGPT
+Written notes and rests in selected measure	Note e pause scritte nella battuta selezionata
+Title:	Titolo:
+AI returned	L'IA ha restituito
+Add a music page or file address	Aggiungi l'indirizzo di una pagina o di un file musicale
+Add a page or file address	Aggiungi un indirizzo di pagina o file
+Add to results	Aggiungi ai risultati
+All music includes tabs, chord charts and notation scores. Other choices narrow the material after the first search.	Tutta la musica include tablature, prospetti di accordi e spartiti di notazione. Le altre scelte restringono il materiale dopo la prima ricerca.
+Checking actual files and chart text. Unusable, paid and blocked results are hidden by default.	Controllo dei file e del testo dei prospetti. I risultati inutilizzabili, a pagamento o bloccati sono nascosti per impostazione predefinita.
+Could not open Songs folder:	Impossibile aprire la cartella Brani:
+Could not open browser:	Impossibile aprire il browser:
+Each row names its material and access. Enter downloads and opens checked music in SpeakTab. A row marked Website page opens only in your browser and saves no score.	Ogni riga indica materiale e accesso. Invio scarica e apre la musica selezionata in SpeakTab. Una riga contrassegnata come pagina web si apre solo nel browser e non salva spartiti.
+Guided search and import	Ricerca e importazione guidate
+Have a music file already? Close search with Escape. In the Reader press Ctrl+O and open it from wherever you saved it.	Hai già un file musicale? Chiudi la ricerca con Escape. Nel Lettore premi Ctrl+O e aprilo da dove l'hai salvato.
+If the browser shows selectable tab or chord text, copy it and use Paste page text (Ctrl+Shift+V). Complete any purchase or sign-in on the source site. Check that it provides a PDF, Guitar Pro, or MusicXML file. Back in this window, Tab to Open downloaded file and press Space to choose the file. To use File, Open (Ctrl+O) in the Reader, close search with Escape.	Se il browser mostra tablatura o testo di accordi selezionabile, copialo e usa Incolla il testo della pagina (Ctrl+Shift+V). Completa acquisti o accessi sul sito di origine. Controlla che offra un file PDF, Guitar Pro o MusicXML. Torna in questa finestra, passa con Tab a Apri il file scaricato e premi Spazio per scegliere il file. Per usare File > Apri (Ctrl+O) nel Lettore, chiudi la ricerca con Escape.
+Material to find	Materiale da trovare
+Music page or file HTTPS address	Indirizzo HTTPS della pagina o del file musicale
+Only checked importable music	Solo musica importabile selezionata
+Open source in browser (&D)	Apri la fonte nel browser (&D)
+Opened	Aperto
+Paste the HTTPS address you found. It will become a selectable row; Download and open checks it for a file or chart text.	Incolla l'indirizzo HTTPS trovato. Diventerà una riga selezionabile; Scarica e apri lo controlla per un file o testo di prospetto.
+Return to search	Torna alla ricerca
+Search and import steps	Passaggi di ricerca e importazione
+Select a result or example page first.	Seleziona prima un risultato o una pagina di esempio.
+Songs folder:	Cartella Brani:
+Source filter	Filtro della fonte
+That page is marked as an excerpt or preview. Nothing was downloaded. Open its source in your browser if you want to inspect it.	Quella pagina è contrassegnata come estratto o anteprima. Nulla è stato scaricato. Apri la sua fonte nel browser se vuoi esaminarla.
+The linked file could not be read. The source page has chart text you can save instead.	Impossibile leggere il file collegato. La pagina di origine ha testo di prospetto che puoi salvare.
+This address did not provide importable music. Open its source page and use Paste page text (Ctrl+Shift+V) if it has selectable notation.	Questo indirizzo non ha fornito musica importabile. Apri la sua pagina di origine e usa Incolla il testo della pagina (Ctrl+Shift+V) se contiene notazione selezionabile.
+This source is marked as an excerpt or preview. Nothing was saved. Search for a complete score or open a local structured score instead.	Questa fonte è contrassegnata come estratto o anteprima. Nulla è stato salvato. Cerca uno spartito completo o apri invece uno spartito strutturato locale.
+Could not save pasted text:	Impossibile salvare il testo incollato:
+That page is marked as an excerpt or preview. Open a complete score before pasting it as a full reading.	Quella pagina è contrassegnata come estratto o anteprima. Apri uno spartito completo prima di incollarlo come lettura intera.
+AI connection	Connessione IA
+AI returned no usable, sourced page links. Try a song title or another model. Nothing was downloaded.	L'IA non ha restituito collegamenti a pagine utilizzabili con fonti. Prova con il titolo di un brano o un altro modello. Nulla è stato scaricato.
+AI searches the web and returns source pages to your results list. Select a result there and choose Download and open. This uses your connected AI account; web search availability depends on the selected model and account.	L'IA cerca sul web e restituisce pagine di origine all'elenco dei risultati. Seleziona lì un risultato e scegli Scarica e apri. Usa l'account IA collegato; la disponibilità della ricerca web dipende dal modello e dall'account selezionati.
+AI song or artist search	Ricerca IA di brani o artisti
+AI song search	Ricerca IA di brani
+AI song search progress and errors	Avanzamento ed errori della ricerca IA di brani
+AI web search could not complete.	Impossibile completare la ricerca web con l'IA.
+API key, if used:	Chiave API, se usata:
+Address copied	Indirizzo copiato
+Browser page requested	Pagina del browser richiesta
+Choose another way to get this song	Scegli un altro modo per ottenere questo brano
+Choose the music to save	Scegli la musica da salvare
+Complete sign-in in your browser, then return here.	Completa l'accesso nel browser, poi torna qui.
+Connect ChatGPT and select a model first.	Collega ChatGPT e seleziona prima un modello.
+Connect ChatGPT for AI song search	Collega ChatGPT per la ricerca IA di brani
+Connect ChatGPT, or choose your API key. Your existing reader connection is reused when available.	Collega ChatGPT oppure scegli la tua chiave API. La connessione esistente del lettore viene riutilizzata quando disponibile.
+Copy address	Copia l'indirizzo
+Could not connect.	Impossibile connettersi.
+Could not load models.	Impossibile caricare i modelli.
+Download problem and recovery options	Problema di download e opzioni di recupero
+Download selected file	Scarica il file selezionato
+Downloadable file links found on the source page	Collegamenti a file scaricabili trovati nella pagina di origine
+Enter a song or artist.	Inserisci un brano o un artista.
+Enter your API key first.	Inserisci prima la tua chiave API.
+Loading models for the connected ChatGPT account.	Caricamento dei modelli per l'account ChatGPT collegato.
+Model for AI song search	Modello per la ricerca IA di brani
+Model:	Modello:
+OpenAI API key for this search session only	Chiave API OpenAI solo per questa sessione di ricerca
+Requested browser address	Indirizzo del browser richiesto
+Return to results	Torna ai risultati
+Search cancelled or timed out. Nothing was downloaded.	Ricerca annullata o scaduta. Nulla è stato scaricato.
+Search live sources with AI and return a list	Cerca in fonti live con l'IA e restituisci un elenco
+Search with AI	Cerca con l'IA
+Searching music sources with AI.	Ricerca della musica nelle fonti con l'IA.
+Song or artist to find:	Brano o artista da trovare:
+Windows was asked to open this address. Use Alt+Tab to reach your browser. If no page opened, copy the address below into your browser. For results inside SpeakTab, use Search with AI.	Windows è stato invitato ad aprire questo indirizzo. Usa Alt+Tab per raggiungere il browser. Se non si è aperta alcuna pagina, copia l'indirizzo qui sotto nel browser. Per i risultati dentro SpeakTab, usa Cerca con l'IA.
+&Keep reading open	&Mantieni aperta la lettura
+&Leave without saving	&Esci senza salvare
+&Remove reference	&Rimuovi riferimento
+&Save reading	&Salva lettura
+&Show in folder	&Mostra nella cartella
+Add &reference file	Aggiungi file di &riferimento
+C&ancel	&Annulla
+C&lose	&Chiudi
+Cop&y path	Copia &percorso
+Copy original pa&th	Copia il percorso &originale
+Copy the recorded path of the linked original music file, even if the file has moved.	Copia il percorso registrato del file musicale originale collegato, anche se il file è stato spostato.
+Could not copy linked original path:	Impossibile copiare il percorso dell'originale collegato:
+Could not show linked original in its folder:	Impossibile mostrare l'originale collegato nella sua cartella:
+Keep the open score as your main reading. Add reference file attaches one separate tab, score, chord sheet or lyric sheet for written ChatGPT or the live AI teacher to compare. The reference may supply notes, chord names, lyrics, sections or directions missing from the score. SpeakTab does not merge the files or line up their measures. Check key, capo, tuning, part and section order before relying on a difference. Save the reading as Text with Ctrl+S to keep the reference.	Mantieni lo spartito aperto come lettura principale. Aggiungi file di riferimento allega una tablatura, uno spartito, un prospetto di accordi o un testo separati che ChatGPT scritto o l'insegnante IA dal vivo possono confrontare. Il riferimento può fornire note, nomi di accordi, parole, sezioni o indicazioni mancanti nello spartito. SpeakTab non unisce i file né allinea le loro battute. Controlla tonalità, capotasto, accordatura, parte e ordine delle sezioni prima di fidarti di una differenza. Salva la lettura come Text con Ctrl+S per conservare il riferimento.
+Linked original is missing from its recorded path:	L'originale collegato manca dal percorso registrato:
+Main score and reference file explanation	Spiegazione dello spartito principale e del file di riferimento
+Manage reference file	Gestisci il file di riferimento
+My readings	Le mie letture
+New Text saves start in	I nuovi salvataggi Text iniziano in
+No saved readings yet. Close this window, open an original music file with Ctrl+O, and press Ctrl+S when you want to keep its fresh reading. The next saved arrangement will appear here.	Nessuna lettura salvata. Chiudi questa finestra, apri un file musicale originale con Ctrl+O e premi Ctrl+S quando vuoi conservarne la lettura. Il prossimo arrangiamento salvato apparirà qui.
+Open &library folder	Apri la cartella della &libreria
+Open score file (&1)	Apri il file dello spartito (&1)
+Practice history was not updated:	La cronologia di esercitazione non è stata aggiornata:
+Previous lesson summary	Riepilogo della lezione precedente
+R&esume saved reading	&Riprendi la lettura salvata
+Reading was not saved:	La lettura non è stata salvata:
+Reference could not attach:	Impossibile allegare il riferimento:
+Reference removed from this reading. Save with Ctrl+S to remember its removal. No original files deleted.	Riferimento rimosso da questa lettura. Salva con Ctrl+S per ricordarne la rimozione. Nessun file originale è stato eliminato.
+Save current reading	Salva la lettura corrente
+Save current reading question	Domanda sul salvataggio della lettura corrente
+Saved reading path copied.	Percorso della lettura salvata copiato.
+Saved reading status	Stato della lettura salvata
+Saved readings folder was not changed:	La cartella delle letture salvate non è stata cambiata:
+Saved songs and arrangements	Brani e arrangiamenti salvati
+Sho&w linked original in folder	&Mostra l'originale collegato nella cartella
+Show the music source that was linked when this reading was saved. The source may be unavailable if it has moved.	Mostra la fonte musicale collegata quando questa lettura è stata salvata. La fonte può non essere disponibile se è stata spostata.
+Show the selected saved Text reading in File Explorer. This is the copy that reopens with its chosen part and reading state.	Mostra la lettura Text salvata selezionata in Esplora file. È la copia che si riapre con la parte e lo stato di lettura scelti.
+Start saved reading &over	&Ricomincia la lettura salvata
