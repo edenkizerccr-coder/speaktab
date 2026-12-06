@@ -51,7 +51,7 @@ namespace AccessibleGuitarTabReader
             layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            layout.Controls.Add(new Label { Text = "Welcome to SpeakTab\r\nRead, practise and write music.", AutoSize = true, Dock = DockStyle.Fill }, 0, 0);
+            layout.Controls.Add(new Label { Text = AppLocale.Text("welcome.heading", "Welcome to SpeakTab\r\nRead, practise and write music."), AutoSize = true, Dock = DockStyle.Fill }, 0, 0);
             topics = new ListBox { Dock = DockStyle.Fill, AccessibleName = "Introduction topics", IntegralHeight = false, TabIndex = 0 };
             topics.Items.AddRange(Topics);
             page = new TextBox { Dock = DockStyle.Fill, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, AccessibleName = "Introduction text", TabIndex = 1 };

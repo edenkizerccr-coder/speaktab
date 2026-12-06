@@ -120,7 +120,9 @@ namespace AccessibleGuitarTabReader
     }
     public class EscapeDialog : Form
     {
-        protected override void OnShown(EventArgs e){if(TopLevel)ShortcutAccess.Buttons(this);base.OnShown(e);ScoreWindowNavigation.Attach(this);}
+        private bool italianApplied;
+        protected override void OnShown(EventArgs e){if(TopLevel)ShortcutAccess.Buttons(this);base.OnShown(e);ScoreWindowNavigation.Attach(this);
+            if(!italianApplied){italianApplied=true;ItalianControls.Apply(this);}}
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if(keyData==(Keys.Control|Keys.D2)&&!Modal&&ScoreWindowNavigation.Return(this))return true;
@@ -469,7 +471,8 @@ namespace AccessibleGuitarTabReader
             savedFileBox.AccessibleName = "Saved description text file path";
             savedFileBox.AccessibleRole = AccessibleRole.Text;
             savedFileBox.AccessibleDescription = "File > Save file (Ctrl+S) saves this reading in the folder you choose. Closing or switching asks before saving unsaved work. Press Control 2 to read the tab. Use Control A and Control C to copy this path.";
-            savedFileBox.Text = "No text file saved for this reading yet. Press Ctrl+S to save one.";
+            savedFileBox.Text = AppLocale.Text("reader.no.saved.file",
+                "No text file saved for this reading yet. Press Ctrl+S to save one.");
             savedFileBox.TabIndex = 13;
             savedFileRow.Controls.Add(savedFileBox, 1, 0);
             layout.Controls.Add(savedFileRow, 0, 12);savedFileRow.Visible=false;layout.RowStyles[12].Height=0;
@@ -2161,7 +2164,7 @@ namespace AccessibleGuitarTabReader
                 : structuredScore
                   ? displayName + " loaded. Left and Right Arrow follow new notes on the selected item's staff when supplied; otherwise they move through score time. Ctrl+Right jumps to the next measure."
                   : displayName + " loaded. Left and Right Arrow move through beats across all measures; Ctrl+Right jumps to the next measure.";
-            if (!String.IsNullOrWhiteSpace(chart.SelectedPartName)) introLabel.Text += " Musical part: " + chart.SelectedPartName + ".";
+            if (!String.IsNullOrWhiteSpace(chart.SelectedPartName)) introLabel.Text += " " + AppLocale.Text("reader.musical.part", "Musical part:") + " " + chart.SelectedPartName + ".";
             if (chart.AvailablePartNames != null && chart.AvailablePartNames.Count > 1)
                 introLabel.Text += " This score has " + chart.AvailablePartNames.Count + " readable musical parts. Ctrl+T lists and chooses them.";
             else if (!String.IsNullOrWhiteSpace(chart.SelectedPartName))
@@ -3592,7 +3595,8 @@ namespace AccessibleGuitarTabReader
         {
             activeWorkspace=null;savedWorkspaceContent=null;
             lastSavedPath = null;
-            savedFileBox.Text = "No text file saved for this reading yet. Press Ctrl+S to save one.";
+            savedFileBox.Text = AppLocale.Text("reader.no.saved.file",
+                "No text file saved for this reading yet. Press Ctrl+S to save one.");
         }
 
         private string SafeReadingStem()

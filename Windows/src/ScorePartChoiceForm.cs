@@ -16,8 +16,10 @@ namespace AccessibleGuitarTabReader
             bool openingChoice = false)
         {
             if (parts == null) throw new ArgumentNullException("parts");
-            Text = (openingChoice ? "Choose a part for the opened score - " : "Choose musical part - ") + title;
-            AccessibleName = "Choose musical part";
+            Text = (openingChoice
+                ? AppLocale.Text("part.choice.opened.title", "Choose a part for the opened score -")
+                : AppLocale.Text("part.choice.title", "Choose musical part -")) + " " + title;
+            AccessibleName = AppLocale.Text("part.choice.accessible", "Choose musical part");
             StartPosition = FormStartPosition.CenterParent;
             ShowInTaskbar = false;
             FormBorderStyle = FormBorderStyle.Sizable;
@@ -32,11 +34,12 @@ namespace AccessibleGuitarTabReader
             heading.Size = new Size(610, 48);
             heading.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             heading.Text = parts.Length == 1
-                ? "This score has one readable musical part."
+                ? AppLocale.Text("part.choice.one", "This score has one readable musical part.")
                 : openingChoice
-                  ? "This score has " + parts.Length + " readable musical parts. " +
-                    "Choose a part with Up or Down Arrow and press Enter. Escape cancels opening."
-                  : "This score has " + parts.Length + " readable musical parts. Choose one to read.";
+                  ? String.Format(AppLocale.Text("part.choice.opened.many",
+                      "This score has {0} readable musical parts. Choose a part with Up or Down Arrow and press Enter. Escape cancels opening."), parts.Length)
+                  : String.Format(AppLocale.Text("part.choice.many",
+                      "This score has {0} readable musical parts. Choose one to read."), parts.Length);
             Controls.Add(heading);
 
             partList = new ListBox();
@@ -45,18 +48,19 @@ namespace AccessibleGuitarTabReader
             partList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             partList.IntegralHeight = false;
             partList.HorizontalScrollbar = true;
-            partList.AccessibleName = "Musical parts in the score";
+            partList.AccessibleName = AppLocale.Text("part.choice.parts.accessible", "Musical parts in the score");
             partList.AccessibleDescription = openingChoice
-                ? "Use Up and Down Arrow to choose a part. Press Enter to read it, or Escape to cancel opening."
-                : "Use Up and Down Arrow to choose a part. Press Enter to read it or Escape to return to the current part.";
+                ? AppLocale.Text("part.choice.opened.desc", "Use Up and Down Arrow to choose a part. Press Enter to read it, or Escape to cancel opening.")
+                : AppLocale.Text("part.choice.desc", "Use Up and Down Arrow to choose a part. Press Enter to read it or Escape to return to the current part.");
             int currentIndex = currentPartIndex >= 0 && currentPartIndex < parts.Length ? currentPartIndex : 0;
             for (int i = 0; i < parts.Length; i++)
             {
                 bool current = currentPartIndex >= 0
                     ? i == currentPartIndex
                     : String.Equals(parts[i], currentPartName, StringComparison.OrdinalIgnoreCase);
-                partList.Items.Add((current && !openingChoice ? "Current part. " : String.Empty) +
-                    "Part " + (i + 1) + ": " + parts[i]);
+                partList.Items.Add((current && !openingChoice
+                        ? AppLocale.Text("part.choice.current", "Current part.") + " " : String.Empty) +
+                    String.Format(AppLocale.Text("part.choice.item", "Part {0}:"), i + 1) + " " + parts[i]);
                 if (current) currentIndex = i;
             }
             if (parts.Length > 0) partList.SelectedIndex = currentIndex;
@@ -71,7 +75,7 @@ namespace AccessibleGuitarTabReader
             Controls.Add(partList);
 
             var readButton = new Button();
-            readButton.Text = "&Read this part";
+            readButton.Text = AppLocale.Text("part.choice.read", "&Read this part");
             readButton.Location = new Point(386, 267);
             readButton.Size = new Size(120, 28);
             readButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;

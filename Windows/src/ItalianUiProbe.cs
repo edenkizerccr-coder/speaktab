@@ -1,0 +1,241 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Windows.Forms;
+using AccessibleGuitarTabReader;
+
+// Checks the Italian UI catalog without a screen reader. It covers the Reader
+// menu labels, menu descriptions, Settings explanations and a round trip back
+// to English.
+internal static class ItalianUiProbe
+{
+    private sealed class MenuEntry
+    {
+        public string Text;
+        public string Description;
+    }
+
+    [STAThread]
+    private static void Main()
+    {
+        var locale = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale", true);
+        var select = locale.GetMethod("Select", BindingFlags.Static | BindingFlags.NonPublic);
+        var english = Menu("en-US", select);
+        var italian = Menu("it-IT", select);
+        Require(english.Count == italian.Count, "the menu keeps its shape in Italian");
+
+        var allowedSame = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "File", "Vibrato", "ChatGPT, Claude and Gemini", "AI teacher", "Voice control",
+            "Settings", "Reading", "Playback and practice", "Keyboard", "Saved readings",
+            "Help", "Playback", "Practice", "Navigate", "Score", "Enter music"
+        };
+        var untranslated = new List<string>();
+        for (int i = 0; i < english.Count; i++)
+        {
+            if (String.IsNullOrEmpty(english[i].Text)) continue;
+            if (english[i].Text == italian[i].Text && !allowedSame.Contains(english[i].Text))
+                untranslated.Add(english[i].Text);
+        }
+        Require(untranslated.Count == 0,
+            "every Reader menu label is translated or explicitly allowed: " + String.Join(" | ", untranslated.ToArray()));
+
+        string[] described =
+        {
+            "File", "Navigate", "Playback", "Practice", "Help",
+            "Pitch-only reading...", "Show staff and voice labels...", "Pitch labels...",
+            "Playback parts...", "Customize keyboard shortcuts...", "Show welcome guide at startup..."
+        };
+        foreach (string text in described)
+        {
+            int index = english.FindIndex(item => item.Text == text);
+            Require(index >= 0, "menu item is present: " + text);
+            Require(english[index].Description != italian[index].Description,
+                "menu description is translated: " + text);
+        }
+
+        CheckSettingsExplanations(select);
+        CheckStatusMessages(select);
+        CheckPlaybackDialog(select);
+        CheckWelcomeDialog(select);
+        CheckEnglishRoundTrip(english, select);
+        int describedCount = 0;
+        int descriptionCount = 0;
+        int bodyCount = 0;
+        int bodyTranslated = 0;
+        var missingBodies = new List<string>();
+        for (int i = 0; i < english.Count; i++)
+        {
+            if (String.IsNullOrEmpty(english[i].Description)) continue;
+            descriptionCount++;
+            if (english[i].Description != italian[i].Description) describedCount++;
+            string enBody = Body(english[i].Description);
+            string itBody = Body(italian[i].Description);
+            if (enBody.Length == 0) continue;
+            bodyCount++;
+            if (enBody != itBody) bodyTranslated++;
+            else missingBodies.Add(enBody);
+        }
+        Console.WriteLine("Italian descriptions: " + describedCount + " of " + descriptionCount + " menu descriptions.");
+        Console.WriteLine("Italian explanation bodies: " + bodyTranslated + " of " + bodyCount + ".");
+        Require(describedCount == descriptionCount, "every Reader menu description is translated");
+        Require(bodyTranslated == bodyCount,
+            "every Reader menu explanation body is translated: " + String.Join(" | ", missingBodies.ToArray()));
+        Console.WriteLine("Italian Reader menu labels, descriptions, Settings explanations and English round trip passed.");
+    }
+
+    private static string Body(string description)
+    {
+        if (String.IsNullOrEmpty(description) || !description.StartsWith("Menu keys ", StringComparison.Ordinal))
+            return description ?? "";
+        int dot = description.IndexOf(". ", StringComparison.Ordinal);
+        return dot < 0 ? "" : description.Substring(dot + 2);
+    }
+
+    private static void CheckSettingsExplanations(MethodInfo select)
+    {
+        select.Invoke(null, new object[] { "it-IT" });
+        Type type = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.ReaderSettingDialog", true);
+        var constructor = type.GetConstructors(BindingFlags.Instance | BindingFlags.NonPublic).Single();
+        var notes = typeof(ReaderForm).GetMethod("SettingNotes", BindingFlags.Static | BindingFlags.NonPublic);
+        string[] names =
+        {
+            "Pitch-only reading", "Show staff and voice labels", "Pitch labels", "Concise explanations",
+            "Compact string-fret pairs (2-0 = string 2 open)", "Skip empty measures during navigation",
+            "Skip Beat attributes", "Playback settings", "Default speed, tempo and guitar options...",
+            "Apply playback defaults to this reading", "Follow playback", "Play notes as you move",
+            "Four-beat count-in before playback", "Use automatic SoundFont", "Choose SoundFont file...",
+            "Use built-in sounds", "SoundFont acoustic guitar", "Original acoustic guitar",
+            "Playback parts...", "Voice control settings", "Voice settings",
+            "Add alternate lesson reference file...", "Choose AI voice", "Teacher profile and spoken onboarding...",
+            "Speak ChatGPT answers on/off", "Restart ChatGPT dictation after replies", "Choose model",
+            "Connect ChatGPT", "Refresh models", "Customize keyboard shortcuts...",
+            "Set up Braille for JAWS...", "Show welcome guide at startup"
+        };
+        foreach (string name in names)
+        {
+            string explanation = (string)notes.Invoke(null, new object[] { name });
+            using (var dialog = (Form)constructor.Invoke(new object[] { name, explanation, null, null, 0, false }))
+            {
+                var panel = dialog.Controls.OfType<TableLayoutPanel>().Single();
+                var help = panel.Controls.OfType<TextBox>().Single(t => t.ReadOnly && t.Multiline);
+                Require(help.Text != explanation, "Settings explanation is translated: " + name);
+                Require(help.AccessibleName.EndsWith(" spiegazione", StringComparison.Ordinal),
+                    "Settings explanation name is translated: " + name);
+            }
+        }
+    }
+
+    private static void CheckStatusMessages(MethodInfo select)
+    {
+        select.Invoke(null, new object[] { "it-IT" });
+        using (var reader = ReaderProbeSetup.Create())
+        {
+            reader.Show();
+            Application.DoEvents();
+            var status = (TextBox)typeof(ReaderForm)
+                .GetField("statusBox", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(reader);
+            var announce = typeof(ReaderForm)
+                .GetMethod("AnnounceReaderStatus", BindingFlags.Instance | BindingFlags.NonPublic);
+            announce.Invoke(reader, new object[] { "Playback stopped." });
+            Require(status.Text == "Riproduzione interrotta.",
+                "status announcement is translated: " + status.Text);
+            status.Text = "Current explanation copied.";
+            Require(status.Text == "Spiegazione corrente copiata.",
+                "status text is translated: " + status.Text);
+            reader.Close();
+        }
+        Application.DoEvents();
+    }
+
+    private static void CheckPlaybackDialog(MethodInfo select)
+    {
+        select.Invoke(null, new object[] { "it-IT" });
+        using (var dialog = new PlaybackSettingsForm(100, 90, false))
+        {
+            dialog.Show();
+            Application.DoEvents();
+            Require(All(dialog).OfType<Label>().Any(label =>
+                    label.Text == "Velocità di riproduzione, percentuale (100 = normale):"),
+                "Playback speed label is translated");
+            var sound = All(dialog).OfType<ComboBox>().Single(combo =>
+                combo.AccessibleName == "Suono dello strumento per questa lettura");
+            Require(Convert.ToString(sound.Items[0]) == "Automatico (usa lo strumento dello spartito)",
+                "Automatic instrument choice is translated");
+            Require(All(dialog).OfType<Button>().Any(button => button.Text.Replace("&", "") == "Applica"),
+                "Playback dialog Apply button is translated");
+            dialog.Close();
+        }
+        Application.DoEvents();
+    }
+
+    private static void CheckWelcomeDialog(MethodInfo select)
+    {
+        select.Invoke(null, new object[] { "it-IT" });
+        using (var welcome = new WelcomeForm(true))
+        {
+            welcome.Show();
+            Application.DoEvents();
+            var topics = All(welcome).OfType<ListBox>().Single();
+            Require(Convert.ToString(topics.Items[0]) == "Che cosa può fare SpeakTab",
+                "Welcome topic list is translated");
+            Require(All(welcome).OfType<Label>().Any(label => label.Text.StartsWith("Benvenuto in SpeakTab")),
+                "Welcome heading is translated");
+            Require(All(welcome).OfType<CheckBox>().Any(box =>
+                    box.Text == "Mostra questa introduzione a ogni avvio di SpeakTab"),
+                "Welcome startup checkbox is translated");
+            welcome.Close();
+        }
+        Application.DoEvents();
+    }
+
+    private static IEnumerable<Control> All(Control root)
+    {
+        yield return root;
+        foreach (Control child in root.Controls)
+            foreach (Control item in All(child)) yield return item;
+    }
+
+    private static void CheckEnglishRoundTrip(List<MenuEntry> baseline, MethodInfo select)
+    {
+        var restored = Menu("en-US", select);
+        Require(restored.Count == baseline.Count, "English menu shape is restored");
+        for (int i = 0; i < baseline.Count; i++)
+        {
+            Require(restored[i].Text == baseline[i].Text, "English menu text is restored: " + baseline[i].Text);
+            Require(restored[i].Description == baseline[i].Description,
+                "English menu description is restored: " + baseline[i].Text);
+        }
+    }
+
+    private static List<MenuEntry> Menu(string language, MethodInfo select)
+    {
+        select.Invoke(null, new object[] { language });
+        var result = new List<MenuEntry>();
+        using (var reader = ReaderProbeSetup.Create())
+        {
+            reader.Show();
+            Application.DoEvents();
+            Walk(reader.MainMenuStrip.Items, result);
+            reader.Close();
+        }
+        Application.DoEvents();
+        return result;
+    }
+
+    private static void Walk(ToolStripItemCollection items, List<MenuEntry> result)
+    {
+        foreach (ToolStripItem item in items)
+        {
+            result.Add(new MenuEntry { Text = item.Text.Replace("&", ""), Description = item.AccessibleDescription ?? "" });
+            var menu = item as ToolStripMenuItem;
+            if (menu != null && menu.HasDropDownItems) Walk(menu.DropDownItems, result);
+        }
+    }
+
+    private static void Require(bool condition, string label)
+    {
+        if (!condition) throw new InvalidOperationException(label);
+    }
+}

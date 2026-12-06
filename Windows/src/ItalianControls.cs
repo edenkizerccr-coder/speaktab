@@ -57,6 +57,15 @@ namespace AccessibleGuitarTabReader
             { "Next beat", "reader.next.beat" },
             { "Play or pause", "reader.play.pause" },
             { "Stop", "common.stop" },
+            { "Cancel", "common.cancel" },
+            { "Close", "common.close" },
+            { "Apply", "common.apply" },
+            { "Save", "common.save" },
+            { "Continue", "common.continue" },
+            { "Yes", "common.yes" },
+            { "No", "common.no" },
+            { "Browse...", "common.browse" },
+            { "Back", "common.back" },
             { "Guided tutorials...", "reader.guided.tutorials" },
             { "User guide", "reader.user.guide" },
             { "Keyboard commands", "reader.keyboard.reference" },
@@ -156,9 +165,18 @@ namespace AccessibleGuitarTabReader
         internal static string Translate(string value, bool preserveAccessLetter)
         {
             if (AppLocale.Language != "it-IT" || String.IsNullOrEmpty(value)) return value;
+            string normalized = Normalized(value);
             string key;
-            if (!TextKeys.TryGetValue(Normalized(value), out key)) return value;
-            return preserveAccessLetter ? AppLocale.MenuText(key, value) : AppLocale.Text(key, value);
+            if (TextKeys.TryGetValue(normalized, out key))
+                return preserveAccessLetter ? AppLocale.MenuText(key, value) : AppLocale.Text(key, value);
+            // The UI catalog is keyed by the English text itself. It covers
+            // menus, dialogs and descriptions that have no semantic key yet.
+            if (!preserveAccessLetter)
+            {
+                string ui = AppLocale.UiText(value);
+                return ui == null ? value : ui;
+            }
+            return AppLocale.UiMenuText(value);
         }
 
         private static string TranslateAccessible(string value)
@@ -172,6 +190,41 @@ namespace AccessibleGuitarTabReader
                 return translated == before ? value : translated + value.Substring(suffix);
             }
             return Translate(value, false);
+        }
+
+        // Menu descriptions begin with the keyboard route and then explain the
+        // command. Translate the route mechanically and the explanation from
+        // the explanation or UI catalog, so a translated setting note also
+        // translates the matching menu description.
+        private static string TranslateDefinition(string value)
+        {
+            if (AppLocale.Language != "it-IT" || String.IsNullOrEmpty(value)) return value;
+            string whole = Translate(value, false);
+            if (whole != value) return whole;
+            if (!value.StartsWith("Menu keys ", StringComparison.Ordinal)) return value;
+            int dot = value.IndexOf(". ", StringComparison.Ordinal);
+            string route;
+            string body;
+            if (dot < 0)
+            {
+                route = value;
+                body = "";
+            }
+            else
+            {
+                route = value.Substring(0, dot + 1);
+                body = value.Substring(dot + 2);
+            }
+            string localizedRoute = ("Tasti del menu " + route.Substring("Menu keys ".Length))
+                .Replace(", then ", ", poi ");
+            if (body.Length == 0) return localizedRoute;
+            string localizedBody = AppLocale.ExplanationText(body);
+            if (localizedBody == body)
+            {
+                string ui = AppLocale.UiText(body);
+                if (ui != null) localizedBody = ui;
+            }
+            return localizedRoute + " " + localizedBody;
         }
 
         internal static void Apply(Control root)
@@ -189,6 +242,19 @@ namespace AccessibleGuitarTabReader
                 control.Text = Translate(control.Text, true);
             control.AccessibleName = TranslateAccessible(control.AccessibleName);
             control.AccessibleDescription = Translate(control.AccessibleDescription, false);
+            // ListBox entries are display text: Welcome topics and similar
+            // lists can be translated without affecting stored command data.
+            var list = control as ListBox;
+            if (list != null)
+            {
+                for (int i = 0; i < list.Items.Count; i++)
+                {
+                    string item = list.Items[i] as string;
+                    if (item == null) continue;
+                    string translated = Translate(item, false);
+                    if (translated != item) list.Items[i] = translated;
+                }
+            }
             foreach (Control child in control.Controls) ApplyControl(child);
         }
 
@@ -205,9 +271,18 @@ namespace AccessibleGuitarTabReader
                     : menu == null ? "" : menu.ShortcutKeyDisplayString;
                 item.AccessibleName = Normalized(translated) +
                     (String.IsNullOrEmpty(shortcut) ? "" : ", " + shortcut);
-                if (!String.IsNullOrEmpty(item.AccessibleDescription) && item.AccessibleDescription.StartsWith("Menu keys ", StringComparison.Ordinal))
-                    item.AccessibleDescription = ("Tasti del menu " + item.AccessibleDescription.Substring("Menu keys ".Length))
-                        .Replace(", then ", ", poi ");
+            }
+            else
+            {
+                string accessible = TranslateAccessible(item.AccessibleName);
+                if (accessible != item.AccessibleName) item.AccessibleName = accessible;
+            }
+            string description = item.AccessibleDescription;
+            if (!String.IsNullOrEmpty(description))
+            {
+                string translatedDescription = TranslateDefinition(description);
+                if (translatedDescription != description)
+                    item.AccessibleDescription = translatedDescription;
             }
             var parent = item as ToolStripMenuItem;
             if (parent != null)

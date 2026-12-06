@@ -1,8 +1,15 @@
-# SpeakTab Italian catalog. Keys are stable; values are UTF-8 Italian text.
+﻿# SpeakTab Italian catalog. Keys are stable; values are UTF-8 Italian text.
 # Menu values omit ampersands. AppLocale.MenuText preserves existing access letters.
 common.cancel	Annulla
 common.close	Chiudi
 common.help	Aiuto
+common.apply	Applica
+common.save	Salva
+common.continue	Continua
+common.yes	Sì
+common.no	No
+common.browse	Sfoglia...
+common.back	Indietro
 reader.menu.file	File
 reader.menu.navigate	Naviga
 reader.menu.playback	Riproduzione
@@ -64,9 +71,60 @@ reader.tuning.selector	Scelta dell'accordatura per la riproduzione
 reader.tuning.custom.label	Personalizzata, dall'acuto al grave:
 reader.tuning.custom.accessible	Note delle corde a vuoto personalizzate, dall'acuto al grave
 reader.status	Stato
+reader.status.name	Stato del lettore
 reader.status.accessible	Stato corrente dell'app
 reader.saved.path.label	Percorso del file di testo salvato (Ctrl+5):
 reader.saved.path.accessible	Percorso del file di testo della lettura salvata
+reader.musical.part	Parte musicale:
+reader.no.saved.file	Nessun file di testo salvato ancora per questa lettura. Premi Ctrl+S per salvarne uno.
+welcome.heading	Benvenuto in SpeakTab\r\nLeggi, esercitati e scrivi musica.
+shortcut.no.match	Nessuna azione corrispondente.
+shortcut.basic.remains	La scorciatoia di base resta {0}. Scegli un'altra azione per aggiungere il tuo tasto.
+shortcut.current	{0}. Scorciatoia corrente: {1}.
+shortcut.press.first	Premi prima la combinazione desiderata in Nuova scorciatoia.
+shortcut.assigned	Assegnata {0} a {1}. Salva e chiudi per conservarla.
+shortcut.cleared	Scorciatoia cancellata. Salva e chiudi per conservare questa modifica.
+shortcut.restored	Le scorciatoie predefinite facoltative sono state ripristinate. I tasti di base restano. Salva e chiudi per conservare il ripristino, oppure Annulla per scartarlo.
+shortcut.not.saved	Le scorciatoie non sono state salvate. {0}
+shortcut.error.retired	Questo vecchio comando è stato ritirato. Usa il suo controllo attuale in Impostazioni o Aiuto.
+shortcut.error.basic	Questa scorciatoia di base resta assegnata. Scegli un'azione contrassegnata Non assegnata o La tua scorciatoia.
+shortcut.error.invalid	Scegli Ctrl o Alt con un altro tasto, oppure un tasto funzione. I tasti Menu, finestra di dialogo, Windows, Ins e Bloc Maiusc restano disponibili per Windows e i lettori di schermo.
+shortcut.error.reserved	Quel tasto è riservato al comportamento esistente di lettura o modifica del testo. Scegli un altro tasto.
+shortcut.error.assigned	Già assegnato a {0}. Cancella prima quell'assegnazione facoltativa oppure scegli un altro tasto.
+music.tempo.summary.written	Tempo scritto alla posizione selezionata: {0} BPM. I BPM di esercizio non sostituiscono il tempo scritto dello spartito. Usa la velocità di riproduzione per rallentare o accelerare questo spartito; i successivi cambi di tempo scritti restano validi.
+music.tempo.summary.practice	Tempo di esercizio alla posizione selezionata: {0} BPM. Qui non si applica un tempo scritto.
+music.tempo.summary.effective	Tempo effettivo alla velocità di riproduzione del {0} percento: {1} BPM.
+music.tempo.summary.timed	La spaziatura scritta delle note e le pause sono conservate.
+music.tempo.summary.estimated	La temporizzazione è una stima per l'esercizio, non un ritmo verificato del brano.
+playback.automatic.instrument	Automatico (usa lo strumento dello spartito)
+playback.sound.guitar.acoustic	Suono: chitarra acustica. Il SoundFont del lettore in Impostazioni sceglie la banca; i due suoni di chitarra funzionano solo in modalità integrata.
+playback.sound.piano	Suono: riproduzione di pianoforte o tastiera.
+playback.sound.guitar	Suono: riproduzione di chitarra. Il SoundFont del lettore in Impostazioni sceglie la banca sonora.
+playback.sound.named	Suono: {0}.
+playback.sound.choose	Scegli un suono dello strumento per questa lettura.
+playback.sound.suffix	 I ritmi e le pause scritti vengono usati quando disponibili. Le ripetizioni di stanghetta e i finali numerati supportati vengono riprodotti come scritti. Altri salti e tecniche espressive possono essere approssimativi.
+palette.count	{0} di {1} comandi e tasti contestuali mostrati.
+palette.none	Nessun comando corrispondente. Prova un'azione, un nome di menu o un tasto come Ctrl+P.
+palette.detail	{0}\r\nTastiera: {1}\r\nPosizione: {2}\r\n{3}
+palette.keyboard.menu	Usa i tasti del menu sotto.
+palette.run	Premi Invio o Esegui il comando selezionato per scegliere questa azione del menu.
+palette.context	Questo tasto funziona nel controllo o nella finestra indicati; usalo lì.
+palette.unavailable	{0} non è disponibile nello stato corrente del lettore.
+palette.menu.route	Il percorso del menu è disponibile dal lettore SpeakTab.
+part.choice.opened.title	Scegli una parte per lo spartito aperto -
+part.choice.title	Scegli la parte musicale -
+part.choice.accessible	Scegli la parte musicale
+part.choice.one	Questo spartito ha una sola parte musicale leggibile.
+part.choice.opened.many	Questo spartito ha {0} parti musicali leggibili. Scegli una parte con Freccia su o giù e premi Invio. Escape annulla l'apertura.
+part.choice.many	Questo spartito ha {0} parti musicali leggibili. Scegline una da leggere.
+part.choice.parts.accessible	Parti musicali nello spartito
+part.choice.opened.desc	Usa Freccia su e giù per scegliere una parte. Premi Invio per leggerla, oppure Escape per annullare l'apertura.
+part.choice.desc	Usa Freccia su e giù per scegliere una parte. Premi Invio per leggerla o Escape per tornare alla parte corrente.
+part.choice.current	Parte corrente.
+part.choice.item	Parte {0}:
+part.choice.read	Leggi questa parte
+tabsearch.initial.all	Inserisci un artista o compositore, un titolo, oppure entrambi, poi scegli Cerca ora. La prima ricerca controlla tablature, prospetti di accordi e spartiti di notazione. Ctrl+L passa ai risultati.
+tabsearch.initial.gtptabs	File Guitar Pro di GTPtabs selezionati. Inserisci il brano e l'artista, poi scegli Cerca ora. Scegli un'altra fonte per tablature PDF, prospetti testuali o pagine web. Ctrl+Shift+V apre Incolla il testo della pagina.
 reader.intro	Ctrl+O: apri musica.\r\nAlt+F, poi F: trova musica.
 reader.initial.status	Anteprima in italiano dei controlli e della lettura musicale. Guida e tutorial restano in inglese. Ctrl+O apre un file.
 reader.notes.description	In uno spartito con più pentagrammi, Freccia su e giù scorrono gli elementi del movimento corrente. Freccia sinistra e destra seguono il pentagramma selezionato fino alla nota precedente o successiva. Senza una scelta del pentagramma, si spostano nel tempo dello spartito. Ctrl+Freccia sinistra e Ctrl+Freccia destra cambiano battuta. Alt+Freccia sinistra e Alt+Freccia destra passano agli accordi.

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace AccessibleGuitarTabReader
 {
@@ -11,8 +12,18 @@ namespace AccessibleGuitarTabReader
     internal static class AppLocale
     {
         private const string ItalianResource = "SpeakTab.Locale.it-IT";
+        // The UI catalog is keyed by the English text that the app displays.
+        // It lets a translator cover menus, dialogs and descriptions without
+        // touching C# code. The semantic catalog above remains for text that
+        // contains runtime values.
+        private const string ItalianUiResource = "SpeakTab.Locale.it-IT.ui";
+        private const string ItalianExplainResource = "SpeakTab.Locale.it-IT.explain";
         private static readonly Lazy<Dictionary<string, string>> Italian =
             new Lazy<Dictionary<string, string>>(LoadItalian);
+        private static readonly Lazy<Dictionary<string, string>> ItalianUi =
+            new Lazy<Dictionary<string, string>>(LoadItalianUi);
+        private static readonly Lazy<Dictionary<string, string>> ItalianExplain =
+            new Lazy<Dictionary<string, string>>(LoadItalianExplain);
         private static string language = "en-US";
         // Null follows the language default; an explicit choice is independent of it.
         private static bool? pitchSolfege;
@@ -108,6 +119,8 @@ namespace AccessibleGuitarTabReader
             {
                 // Force catalog validation before enabling Italian in a future build.
                 var catalog = Italian.Value;
+                var uiCatalog = ItalianUi.Value;
+                var explanationCatalog = ItalianExplain.Value;
                 language = "it-IT";
                 return;
             }
@@ -131,6 +144,11 @@ namespace AccessibleGuitarTabReader
         {
             if (language == "en-US") return Text(key, english);
             string translated = Text(key, english);
+            return AddAccessLetter(english, translated, key);
+        }
+
+        private static string AddAccessLetter(string english, string translated, string key)
+        {
             if (translated.IndexOf('&') >= 0)
                 throw new InvalidDataException("Italian menu text must not set a new access letter: " + key);
             int marker = english.IndexOf('&');
@@ -138,6 +156,46 @@ namespace AccessibleGuitarTabReader
             char access = Char.ToUpperInvariant(english[marker + 1]);
             int at = translated.IndexOf(access.ToString(), StringComparison.OrdinalIgnoreCase);
             return at >= 0 ? translated.Insert(at, "&") : translated + " (&" + access + ")";
+        }
+
+        // English UI text that has no semantic key can still be translated
+        // through the UI catalog. Returns null when there is no entry.
+        internal static string UiText(string english)
+        {
+            if (language == "en-US" || String.IsNullOrEmpty(english)) return null;
+            string key = UiKey(english);
+            string value;
+            if (ItalianUi.Value.TryGetValue(key, out value)) return value;
+            // Dialogs often show a menu caption without its final ellipsis.
+            if (ItalianUi.Value.TryGetValue(key + "...", out value)) return value;
+            if (key.EndsWith("...", StringComparison.Ordinal) &&
+                ItalianUi.Value.TryGetValue(key.Substring(0, key.Length - 3).TrimEnd(), out value)) return value;
+            return null;
+        }
+
+        // Menu labels need their English access letter preserved.
+        internal static string UiMenuText(string english)
+        {
+            string translated = UiText(english);
+            if (translated == null) return english;
+            return AddAccessLetter(english, translated, "UI:" + english);
+        }
+
+        // Read-only setting explanations use their own catalog because a
+        // dialog title and its explanation can be the same English words.
+        internal static string ExplanationText(string english)
+        {
+            if (language == "en-US" || String.IsNullOrEmpty(english)) return english;
+            string value;
+            return ItalianExplain.Value.TryGetValue(english.Trim(), out value) ? value : english;
+        }
+
+        // The same trim used when a menu caption is matched: ampersands and
+        // an automatically appended single-letter access suffix are ignored.
+        internal static string UiKey(string value)
+        {
+            string plain = (value ?? "").Replace("&", "");
+            return Regex.Replace(plain, @"\s+\([A-Z0-9]\)$", "").Trim();
         }
 
         internal static IList<string> MissingKeys(IEnumerable<string> required)
@@ -150,10 +208,25 @@ namespace AccessibleGuitarTabReader
 
         private static Dictionary<string, string> LoadItalian()
         {
+            return LoadCatalog(ItalianResource);
+        }
+
+        private static Dictionary<string, string> LoadItalianUi()
+        {
+            return LoadCatalog(ItalianUiResource);
+        }
+
+        private static Dictionary<string, string> LoadItalianExplain()
+        {
+            return LoadCatalog(ItalianExplainResource);
+        }
+
+        private static Dictionary<string, string> LoadCatalog(string resourceName)
+        {
             var result = new Dictionary<string, string>(StringComparer.Ordinal);
-            using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(ItalianResource))
+            using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName))
             {
-                if (stream == null) throw new FileNotFoundException("Embedded Italian catalog is missing.", ItalianResource);
+                if (stream == null) throw new FileNotFoundException("Embedded Italian catalog is missing.", resourceName);
                 using (var reader = new StreamReader(stream, new UTF8Encoding(false, true), true))
                 {
                     string line;
@@ -164,11 +237,11 @@ namespace AccessibleGuitarTabReader
                         if (line.Length == 0 || line[0] == '#') continue;
                         int tab = line.IndexOf('\t');
                         if (tab < 1 || tab == line.Length - 1 || line.IndexOf('\t', tab + 1) >= 0)
-                            throw new InvalidDataException("Invalid Italian catalog row " + number + ".");
+                            throw new InvalidDataException("Invalid Italian catalog row " + number + " in " + resourceName + ".");
                         string key = line.Substring(0, tab);
                         string text = line.Substring(tab + 1).Replace("\\r", "\r").Replace("\\n", "\n");
                         if (String.IsNullOrWhiteSpace(key) || String.IsNullOrWhiteSpace(text) || result.ContainsKey(key))
-                            throw new InvalidDataException("Invalid or repeated Italian catalog key at row " + number + ".");
+                            throw new InvalidDataException("Invalid or repeated Italian catalog key at row " + number + " in " + resourceName + ".");
                         result.Add(key, text);
                     }
                 }

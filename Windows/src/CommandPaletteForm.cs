@@ -121,7 +121,8 @@ namespace AccessibleGuitarTabReader
                 int previous = selected == null ? -1 : results.Items.IndexOf(selected);
                 if (results.Items.Count > 0) results.SelectedIndex = previous >= 0 ? previous : 0;
             } finally { results.EndUpdate(); }
-            count.Text = results.Items.Count + " of " + all.Count + " commands and contextual keys shown.";
+            count.Text = String.Format(AppLocale.Text("palette.count", "{0} of {1} commands and contextual keys shown."),
+                results.Items.Count, all.Count);
             DescribeSelection();
         }
 
@@ -130,18 +131,23 @@ namespace AccessibleGuitarTabReader
             var entry = results.SelectedItem as CommandPaletteEntry;
             run.Enabled = entry != null && entry.CanRun && entry.MenuItem.Enabled;
             detail.Text = entry == null
-                ? "No matching command. Try an action, menu name, or key such as Ctrl+P."
-                : entry.Name + "\r\nKeyboard: " + (String.IsNullOrWhiteSpace(entry.Keys) ? "Use the menu keys below." : entry.Keys)
-                    + "\r\nLocation: " + entry.Location + "\r\n" + entry.Note
-                    + (entry.CanRun ? "\r\nPress Enter or Run selected command to choose this menu action."
-                        : "\r\nThis key works in the named control or dialog; use it there.");
+                ? AppLocale.Text("palette.none", "No matching command. Try an action, menu name, or key such as Ctrl+P.")
+                : String.Format(AppLocale.Text("palette.detail",
+                    "{0}\r\nKeyboard: {1}\r\nLocation: {2}\r\n{3}"),
+                    entry.Name,
+                    String.IsNullOrWhiteSpace(entry.Keys)
+                        ? AppLocale.Text("palette.keyboard.menu", "Use the menu keys below.") : entry.Keys,
+                    entry.Location, entry.Note) +
+                    (entry.CanRun
+                        ? "\r\n" + AppLocale.Text("palette.run", "Press Enter or Run selected command to choose this menu action.")
+                        : "\r\n" + AppLocale.Text("palette.context", "This key works in the named control or dialog; use it there."));
         }
 
         private void RunSelection()
         {
             var entry = results.SelectedItem as CommandPaletteEntry;
             if (entry == null || !entry.CanRun) { DescribeSelection(); return; }
-            if (!entry.MenuItem.Enabled) { detail.Text = entry.Name + " is unavailable in the current reader state."; return; }
+            if (!entry.MenuItem.Enabled) { detail.Text = String.Format(AppLocale.Text("palette.unavailable", "{0} is unavailable in the current reader state."), entry.Name); return; }
             ToolStripMenuItem command = entry.MenuItem;
             Close();
             if (!reader.IsDisposed && reader.IsHandleCreated)
@@ -182,7 +188,7 @@ namespace AccessibleGuitarTabReader
                 if (!String.IsNullOrWhiteSpace(menuKeys) &&
                     !String.Equals(direct, menuKeys, StringComparison.OrdinalIgnoreCase))
                     keys += (keys.Length > 0 ? "; " : "") + menuKeys;
-                string note="The menu route is available from the SpeakTab reader.";
+                string note=AppLocale.Text("palette.menu.route", "The menu route is available from the SpeakTab reader.");
                 if(path=="Navigate > Next chord change")note="Alt+Right Arrow moves directly to the next written or inferred chord change, skipping a held continuation. Alt+Left Arrow moves back. These keys work throughout the main reader without opening a menu. Ctrl+2 returns to the music list.";
                 if(name=="Printed lyrics at this beat")note="Lyrics only for the selected beat or chord. Focus moves to Reader status with the full supplied lyric text, without notes or strings. Read with screen-reader text commands or Braille; Ctrl+2 returns to the same music position. A message says when no words are supplied here.";
                 commands.Add(new CommandPaletteEntry(name, keys, path, note, item));

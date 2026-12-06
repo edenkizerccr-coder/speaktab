@@ -210,8 +210,8 @@ namespace AccessibleGuitarTabReader
         public static string Validate(IList<ReaderShortcutAction> actions, ReaderShortcutAction action, Keys key)
         {
             if(action.Item!=null && action.Item.Text.StartsWith("Retired command;",StringComparison.Ordinal))
-                return "This old command was retired. Use its current Settings or Help control instead.";
-            if(action.BasicKey!=Keys.None)return "This basic shortcut stays assigned. Choose an action marked Unassigned or Your shortcut.";
+                return AppLocale.Text("shortcut.error.retired","This old command was retired. Use its current Settings or Help control instead.");
+            if(action.BasicKey!=Keys.None)return AppLocale.Text("shortcut.error.basic","This basic shortcut stays assigned. Choose an action marked Unassigned or Your shortcut.");
             if(key==Keys.None)return null;
             Keys code=key&Keys.KeyCode;
             bool modified=(key&(Keys.Control|Keys.Alt))!=Keys.None;
@@ -221,11 +221,11 @@ namespace AccessibleGuitarTabReader
                 code==Keys.Insert||code==Keys.CapsLock||code==Keys.Tab||code==Keys.Escape||code==Keys.Enter||
                 (key&Keys.Alt)!=0&&(key&Keys.Control)==0&&(key&Keys.Shift)==0 ||
                 (code==Keys.F4&&(key&Keys.Alt)!=0) || (code==Keys.Delete&&(key&(Keys.Control|Keys.Alt))==(Keys.Control|Keys.Alt)))
-                return "Choose Ctrl or Alt with another key, or a function key. Menu, dialog, Windows, Insert and Caps Lock keys stay available for Windows and screen readers.";
+                return AppLocale.Text("shortcut.error.invalid","Choose Ctrl or Alt with another key, or a function key. Menu, dialog, Windows, Insert and Caps Lock keys stay available for Windows and screen readers.");
             Keys[] reserved={Keys.Control|Keys.C,Keys.Control|Keys.V,Keys.Control|Keys.X,Keys.Control|Keys.A,Keys.Control|Keys.Z,Keys.Control|Keys.Y,Keys.Control|Keys.F,Keys.Control|Keys.L,Keys.Control|Keys.D,Keys.Control|Keys.Enter,Keys.Control|Keys.Shift|Keys.V,Keys.Control|Keys.Shift|Keys.A,Keys.Control|Keys.Left,Keys.Control|Keys.Right,Keys.Control|Keys.Home,Keys.Control|Keys.End,Keys.Alt|Keys.Left,Keys.Alt|Keys.Right,Keys.Control|Keys.Shift|Keys.Left,Keys.Control|Keys.Shift|Keys.Right,Keys.Control|Keys.Shift|Keys.Home,Keys.Control|Keys.Shift|Keys.End,Keys.Shift|Keys.F10};
-            if(reserved.Contains(key))return "That key is reserved for existing reading or text-editing behavior. Choose another key.";
+            if(reserved.Contains(key))return AppLocale.Text("shortcut.error.reserved","That key is reserved for existing reading or text-editing behavior. Choose another key.");
             var other=actions.FirstOrDefault(a=>!Object.ReferenceEquals(a,action)&&a.Key==key);
-            return other==null?null:"Already assigned to "+other.DisplayId+". Clear that optional assignment first, or choose another key.";
+            return other==null?null:String.Format(AppLocale.Text("shortcut.error.assigned","Already assigned to {0}. Clear that optional assignment first, or choose another key."),other.DisplayId);
         }
     }
     public partial class ReaderForm
@@ -577,12 +577,12 @@ namespace AccessibleGuitarTabReader
             assign=new Button{Text="&Assign",AutoSize=true,AccessibleName="Assign shortcut, Alt A"};clear=new Button{Text="&Clear selected shortcut",AutoSize=true,AccessibleName="Clear selected optional shortcut, Alt C"};input.Controls.Add(assign);input.Controls.Add(clear);layout.Controls.Add(input,0,3);
             status=new TextBox{ReadOnly=true,Multiline=true,Dock=DockStyle.Fill,ScrollBars=ScrollBars.Vertical,AccessibleName="Shortcut assignment result",AccessibleRole=AccessibleRole.Text};layout.Controls.Add(status,0,4);
             var buttons=new FlowLayoutPanel{AutoSize=true,Dock=DockStyle.Fill};var reset=new Button{Text="&Restore optional defaults",AutoSize=true,AccessibleName="Restore optional default shortcuts, Alt R"};var save=new Button{Text="&Save and close",AutoSize=true,AccessibleName="Save shortcuts and close, Alt S"};var cancel=new Button{Text="Cancel",AutoSize=true,DialogResult=DialogResult.Cancel,AccessibleName="Cancel shortcut changes"};buttons.Controls.AddRange(new Control[]{reset,save,cancel});layout.Controls.Add(buttons,0,5);CancelButton=cancel;
-            search.TextChanged+=delegate{RefreshActions(null);};actions.SelectedIndexChanged+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;bool editable=a!=null&&a.BasicKey==Keys.None;newKey.Enabled=assign.Enabled=clear.Enabled=editable;pending=Keys.None;newKey.Text="";status.Text=a==null?"No matching actions.":a.BasicKey!=Keys.None?"Basic shortcut remains "+ReaderShortcutAction.KeyText(a.Key)+". Choose another action to add your own key.":a.DisplayId+". Current shortcut: "+ReaderShortcutAction.KeyText(a.Key)+".";};
+            search.TextChanged+=delegate{RefreshActions(null);};actions.SelectedIndexChanged+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;bool editable=a!=null&&a.BasicKey==Keys.None;newKey.Enabled=assign.Enabled=clear.Enabled=editable;pending=Keys.None;newKey.Text="";status.Text=a==null?AppLocale.Text("shortcut.no.match","No matching actions."):a.BasicKey!=Keys.None?String.Format(AppLocale.Text("shortcut.basic.remains","Basic shortcut remains {0}. Choose another action to add your own key."),ReaderShortcutAction.KeyText(a.Key)):String.Format(AppLocale.Text("shortcut.current","{0}. Current shortcut: {1}."),a.DisplayId,ReaderShortcutAction.KeyText(a.Key));};
             newKey.KeyDown+=delegate(object sender,KeyEventArgs e){if(e.KeyCode==Keys.Tab||e.KeyCode==Keys.Escape)return;e.SuppressKeyPress=true;if(e.KeyCode==Keys.ControlKey||e.KeyCode==Keys.ShiftKey||e.KeyCode==Keys.Menu)return;pending=e.KeyData;newKey.Text=ReaderShortcutAction.KeyText(pending);};
-            assign.Click+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;if(a==null)return;string error=pending==Keys.None?"Press the desired combination in New shortcut first.":ReaderShortcutStore.Validate(Actions,a,pending);if(error!=null){status.Text=error;status.Focus();return;}a.Key=pending;RefreshActions(a.Id);status.Text="Assigned "+ReaderShortcutAction.KeyText(a.Key)+" to "+a.DisplayId+". Save and close to keep it.";status.Focus();};
-            clear.Click+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;if(a==null||a.BasicKey!=Keys.None)return;a.Key=Keys.None;RefreshActions(a.Id);status.Text="Shortcut cleared. Save and close to keep this change.";status.Focus();};
-            reset.Click+=delegate{foreach(var a in Actions.Where(a=>a.BasicKey==Keys.None))a.Key=a.DefaultKey;RefreshActions(null);status.Text="Optional default shortcuts are restored. Basic keys remain. Save and close to keep this reset, or Cancel to discard it.";status.Focus();};
-            save.Click+=delegate{try{ReaderShortcutStore.Save(path,Actions);DialogResult=DialogResult.OK;Close();}catch(Exception e){status.Text="Shortcuts were not saved. "+e.Message;status.Focus();}};
+            assign.Click+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;if(a==null)return;string error=pending==Keys.None?AppLocale.Text("shortcut.press.first","Press the desired combination in New shortcut first."):ReaderShortcutStore.Validate(Actions,a,pending);if(error!=null){status.Text=error;status.Focus();return;}a.Key=pending;RefreshActions(a.Id);status.Text=String.Format(AppLocale.Text("shortcut.assigned","Assigned {0} to {1}. Save and close to keep it."),ReaderShortcutAction.KeyText(a.Key),a.DisplayId);status.Focus();};
+            clear.Click+=delegate{var a=actions.SelectedItem as ReaderShortcutAction;if(a==null||a.BasicKey!=Keys.None)return;a.Key=Keys.None;RefreshActions(a.Id);status.Text=AppLocale.Text("shortcut.cleared","Shortcut cleared. Save and close to keep this change.");status.Focus();};
+            reset.Click+=delegate{foreach(var a in Actions.Where(a=>a.BasicKey==Keys.None))a.Key=a.DefaultKey;RefreshActions(null);status.Text=AppLocale.Text("shortcut.restored","Optional default shortcuts are restored. Basic keys remain. Save and close to keep this reset, or Cancel to discard it.");status.Focus();};
+            save.Click+=delegate{try{ReaderShortcutStore.Save(path,Actions);DialogResult=DialogResult.OK;Close();}catch(Exception e){status.Text=String.Format(AppLocale.Text("shortcut.not.saved","Shortcuts were not saved. {0}"),e.Message);status.Focus();}};
             Shown+=delegate{search.Focus();};RefreshActions(null);
         }
         private void RefreshActions(string selected)
