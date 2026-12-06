@@ -1094,3 +1094,39 @@ Sho&w linked original in folder	&Mostra l'originale collegato nella cartella
 Show the music source that was linked when this reading was saved. The source may be unavailable if it has moved.	Mostra la fonte musicale collegata quando questa lettura è stata salvata. La fonte può non essere disponibile se è stata spostata.
 Show the selected saved Text reading in File Explorer. This is the copy that reopens with its chosen part and reading state.	Mostra la lettura Text salvata selezionata in Esplora file. È la copia che si riapre con la parte e lo stato di lettura scelti.
 Start saved reading &over	&Ricomincia la lettura salvata
+Could not list musical parts.	Impossibile elencare le parti musicali.
+Could not open	Impossibile aprire
+Could not play:	Impossibile riprodurre:
+Could not read that musical part.	Impossibile leggere quella parte musicale.
+File loaded. Chord bars become a beat guide; six-string fret tab beat labels are estimated from spacing.	File caricato. Le battute di accordi diventano una guida ai movimenti; le etichette dei movimenti nella tablatura a sei corde sono stimate dalla spaziatura.
+Finding musical parts in	Ricerca delle parti musicali in
+Harmonica tab could not be played.	Impossibile riprodurre la tablatura di armonica.
+Loading	Caricamento
+Musical part was not changed.	La parte musicale non è stata cambiata.
+No compatible chord-bar chart or six-string tab was found.	Nessun prospetto di battute di accordi o tablatura a sei corde compatibile trovato.
+No composition is open. Choose New score to create one.	Nessuna composizione aperta. Scegli Nuovo spartito per crearne una.
+No playable reading was imported. Ctrl+Shift+B reports the problem; F2 finds another version; Ctrl+1 reviews the extracted text.	Nessuna lettura riproducibile importata. Ctrl+Shift+B segnala il problema; F2 trova un'altra versione; Ctrl+1 esamina il testo estratto.
+No readable positions. Open a compatible file or copy its chord chart. Press F2 for examples.	Nessuna posizione leggibile. Apri un file compatibile o copia il suo prospetto di accordi. Premi F2 per esempi.
+No verified music positions were imported from this PDF.	Nessuna posizione musicale verificata importata da questo PDF.
+Open a chart before playing.	Apri un prospetto prima di riprodurre.
+Open music and select a score position first.	Apri la musica e seleziona prima una posizione nello spartito.
+PDF reading selection canceled. The previous reading is unchanged.	Selezione della lettura PDF annullata. La lettura precedente non cambia.
+Paste a compatible chord-bar chart or six-string tab, then press Ctrl+Enter.	Incolla un prospetto di battute di accordi o una tablatura a sei corde compatibili, poi premi Ctrl+Invio.
+Paste chord bars or six-string tab text, then press Ctrl+Enter. Press F2 for file examples.	Incolla battute di accordi o tablatura a sei corde, poi premi Ctrl+Invio. Premi F2 per esempi di file.
+Playback sound:	Suono di riproduzione:
+Playback stopped. Ctrl+P starts from the selected position.	Riproduzione interrotta. Ctrl+P parte dalla posizione selezionata.
+Please wait for the current file to finish loading before choosing a musical part.	Attendi che il file corrente finisca di caricarsi prima di scegliere una parte musicale.
+Reading the chosen musical part. Please wait.	Lettura della parte musicale scelta. Attendi.
+Saved PDF repair could not be opened.	Impossibile aprire la riparazione PDF salvata.
+Saved reading path copied. Press Ctrl+5 to read it again.	Percorso della lettura salvata copiato. Premi Ctrl+5 per leggerlo di nuovo.
+Supplied Nashville numbers and lyrics are available by source line. No musical bar or beat timing was verified.	Numeri Nashville e parole forniti disponibili per riga di origine. Non è stata verificata alcuna temporizzazione di battute o movimenti.
+Supplied Nashville numbers and lyrics loaded as text. Ctrl+1 reads the chart; Ctrl+Alt+Y reads one source line.	Numeri Nashville e parole forniti caricati come testo. Ctrl+1 legge il prospetto; Ctrl+Alt+Y legge una riga di origine.
+Text chart loaded with	Prospetto testuale caricato con
+Text file loaded for reading. Ctrl+1 returns to the complete text.	File di testo caricato per la lettura. Ctrl+1 torna al testo completo.
+Text loaded for reading. No chord, fret, or measure positions were found.	Testo caricato per la lettura. Non sono state trovate posizioni di accordi, tasti o battute.
+Text loaded for reading. No chord, fret, or measure positions were found. Ctrl+1 reads the complete text.	Testo caricato per la lettura. Non sono state trovate posizioni di accordi, tasti o battute. Ctrl+1 legge il testo completo.
+The chord guide is loaded. Use Up and Down Arrow to move by beat.	La guida agli accordi è caricata. Usa Freccia su e giù per spostarti per movimento.
+The description text file could not be created automatically.	Impossibile creare automaticamente il file di testo della descrizione.
+The tab was read, but its description text file could not be saved.	La tablatura è stata letta, ma il suo file di testo della descrizione non è stato salvato.
+This PDF may contain real tablature or notation, but the reader could not recover reliable string/fret positions or a chord chart. Extracted text alone is not a successful music import. Use Help > Report a bug (Ctrl+Shift+B), or try a Guitar Pro/MusicXML version.	Questo PDF può contenere tablatura o notazione reale, ma il lettore non è riuscito a recuperare posizioni affidabili di corda/tasto o un prospetto di accordi. Il solo testo estratto non è un'importazione musicale riuscita. Usa Aiuto > Segnala un bug (Ctrl+Shift+B), oppure prova una versione Guitar Pro/MusicXML.
+This part contains only rests or no playable pitches. Choose a part with notes using Ctrl+T.	Questa parte contiene solo pause o nessuna altezza riproducibile. Scegli una parte con note usando Ctrl+T.

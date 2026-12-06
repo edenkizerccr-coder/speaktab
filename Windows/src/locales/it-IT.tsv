@@ -135,6 +135,13 @@ reader.notes.description	In uno spartito con più pentagrammi, Freccia su e giù
 reader.details.description	Dettagli completi del movimento selezionato. F1 spiega gli stili di lettura. Leggi il testo con NVDA, JAWS o un altro lettore di schermo.
 reader.explanation.prompt	Premi Tab dallo spartito per leggere gli attributi del movimento.
 reader.repair.description	Tasti del menu Alt F, poi 9. Riparazione significa recupero o correzione assistita di una musica importata.
+reader.could.not.open	Impossibile aprire {0}. {1} Premi Ctrl+R per spiegazioni e scelte.
+reader.finding.parts	Ricerca delle parti musicali in {0}. Attendi.
+reader.text.chart.loaded	Prospetto testuale caricato con {0} righe di numeri e parole. Ctrl+1 legge il prospetto; Ctrl+Alt+Y legge la riga di origine selezionata. Non è stata verificata alcuna temporizzazione di battute o movimenti.
+reader.chat.window.title	SpeakTab - Domande scritte di {0}
+reader.chat.tab.written	Domande scritte di {0}
+reader.chat.tab.teacher	Insegnante IA
+reader.window.title	SpeakTab - {0}
 composer.window.new	Nuovo spartito — Compositore SpeakTab
 composer.window.accessible	Compositore di spartiti SpeakTab
 composer.new.score	Nuovo spartito (Ctrl+Shift+N)

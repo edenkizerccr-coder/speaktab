@@ -166,6 +166,9 @@ internal static class ItalianUiProbe
             status.Text = "Current explanation copied.";
             Require(status.Text == "Spiegazione corrente copiata.",
                 "status text is translated: " + status.Text);
+            status.Text = "Playback stopped. Ctrl+P starts from the selected position.";
+            Require(status.Text == "Riproduzione interrotta. Ctrl+P parte dalla posizione selezionata.",
+                "playback status is translated: " + status.Text);
             reader.Close();
         }
         Application.DoEvents();

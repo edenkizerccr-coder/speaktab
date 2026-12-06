@@ -307,7 +307,7 @@ namespace AccessibleGuitarTabReader
             };
             mainChat.SpeechMuteChanged += value => AnnounceReaderStatus(value ? "ChatGPT speech silenced." : "ChatGPT speech resumed.");
             chatWindow = new Form {
-                Text = "SpeakTab - Written " + mainChat.WrittenServiceName + " questions",
+                Text = String.Format(AppLocale.Text("reader.chat.window.title", "SpeakTab - Written {0} questions"), mainChat.WrittenServiceName),
                 AccessibleName = "Written " + mainChat.WrittenServiceName + " questions",
                 StartPosition = FormStartPosition.CenterParent,
                 ClientSize = new Size(800, 660),
@@ -317,8 +317,10 @@ namespace AccessibleGuitarTabReader
             };
             chatWindow.Controls.Add(mainChat);
             mainChat.ConversationTabChanged += written => {
-                string title = written ? "Written " + mainChat.WrittenServiceName + " questions" : "AI teacher";
-                chatWindow.Text = "SpeakTab - " + title;
+                string title = written
+                    ? String.Format(AppLocale.Text("reader.chat.tab.written", "Written {0} questions"), mainChat.WrittenServiceName)
+                    : AppLocale.Text("reader.chat.tab.teacher", "AI teacher");
+                chatWindow.Text = String.Format(AppLocale.Text("reader.window.title", "SpeakTab - {0}"), title);
                 chatWindow.AccessibleName = title;
                 if (written && !mainChat.FocusingWrittenQuestion)
                     AnnounceActiveTeacherAfterChatNavigation();
@@ -1806,7 +1808,8 @@ namespace AccessibleGuitarTabReader
             }
             int generation = ++openGeneration;
             loadingFile = true;
-            statusBox.Text = "Finding musical parts in " + beatChart.Title + ". Please wait.";
+            statusBox.Text = String.Format(AppLocale.Text("reader.finding.parts",
+                "Finding musical parts in {0}. Please wait."), beatChart.Title);
             statusBox.Focus();
             Task<PartInspectionResult> inspection = Task.Factory.StartNew(delegate
             {
@@ -2644,8 +2647,9 @@ namespace AccessibleGuitarTabReader
                 if (isPdf) message += " " + PdfNoMusicGuidance(result);
                 lastImportProblem = message;
                 currentPath = path;
-                statusBox.Text = "Could not open " + Path.GetFileName(path) + ". " + message +
-                    " Press Ctrl+R for explanations and choices.";
+                statusBox.Text = String.Format(AppLocale.Text("reader.could.not.open",
+                    "Could not open {0}. {1} Press Ctrl+R for explanations and choices."),
+                    Path.GetFileName(path), message);
                 OfferImportRecovery(path, statusBox.Text, isPdf && CanOfferLocalSheetReader(path));
                 return;
             }
@@ -2859,7 +2863,8 @@ namespace AccessibleGuitarTabReader
                             introLabel.Text = "Supplied Nashville numbers and lyrics loaded as text. Ctrl+1 reads the chart; Ctrl+Alt+Y reads one source line.";
                             eventList.AccessibleDescription = "This text chart has printed number chords and lyrics, but no verified musical measures or beats.";
                             detailBox.Text = "Supplied Nashville numbers and lyrics are available by source line. No musical bar or beat timing was verified.";
-                            statusBox.Text = "Text chart loaded with " + numberLines.Count + " number-and-lyric lines. Ctrl+1 reads the chart; Ctrl+Alt+Y reads the selected source line. No musical bar or beat timing was verified.";
+                            statusBox.Text = String.Format(AppLocale.Text("reader.text.chart.loaded",
+                "Text chart loaded with {0} number-and-lyric lines. Ctrl+1 reads the chart; Ctrl+Alt+Y reads the selected source line. No musical bar or beat timing was verified."), numberLines.Count);
                         }
                         else
                         {
@@ -3770,7 +3775,7 @@ namespace AccessibleGuitarTabReader
                 ShowWorkWindow(new KeyboardReferenceForm(text));
                 return;
             }
-            ShowWorkWindow(new HelpForm(text, "SpeakTab - " + title, title + " text"));
+            ShowWorkWindow(new HelpForm(text, String.Format(AppLocale.Text("reader.window.title", "SpeakTab - {0}"), title), title + " text"));
         }
 
         private void ShowHelp()
