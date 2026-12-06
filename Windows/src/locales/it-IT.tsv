@@ -38,7 +38,7 @@ reader.settings.saved	Letture salvate
 reader.menu.help	Aiuto
 reader.menu.voice	Voce
 reader.language.menu	Lingua dell'interfaccia... — Alt+S, poi L
-reader.language.description	Tasti del menu Alt+S, poi L. Scegli Inglese o Italiano per i controlli e la lettura musicale. La guida e i tutorial restano in inglese in questa anteprima. La nuova lingua avrà effetto al prossimo avvio di SpeakTab.
+reader.language.description	Tasti del menu Alt+S, poi L. Scegli Inglese o Italiano per i controlli e la lettura musicale. La guida e i tutorial restano in inglese. La nuova lingua avrà effetto al prossimo avvio di SpeakTab.
 reader.tab	Lettore
 reader.tab.accessible	Scheda Lettore
 reader.tabs.accessible	Finestre SpeakTab aperte
@@ -130,7 +130,7 @@ part.choice.read	Leggi questa parte
 tabsearch.initial.all	Inserisci un artista o compositore, un titolo, oppure entrambi, poi scegli Cerca ora. La prima ricerca controlla tablature, prospetti di accordi e spartiti di notazione. Ctrl+L passa ai risultati.
 tabsearch.initial.gtptabs	File Guitar Pro di GTPtabs selezionati. Inserisci il brano e l'artista, poi scegli Cerca ora. Scegli un'altra fonte per tablature PDF, prospetti testuali o pagine web. Ctrl+Shift+V apre Incolla il testo della pagina.
 reader.intro	Ctrl+O: apri musica.\r\nAlt+F, poi F: trova musica.
-reader.initial.status	Anteprima in italiano dei controlli e della lettura musicale. Guida e tutorial restano in inglese. Ctrl+O apre un file.
+reader.initial.status	Interfaccia italiana dei controlli e della lettura musicale. Guida e tutorial restano in inglese. Ctrl+O apre un file.
 reader.notes.description	In uno spartito con più pentagrammi, Freccia su e giù scorrono gli elementi del movimento corrente. Freccia sinistra e destra seguono il pentagramma selezionato fino alla nota precedente o successiva. Senza una scelta del pentagramma, si spostano nel tempo dello spartito. Ctrl+Freccia sinistra e Ctrl+Freccia destra cambiano battuta. Alt+Freccia sinistra e Alt+Freccia destra passano agli accordi.
 reader.details.description	Dettagli completi del movimento selezionato. F1 spiega gli stili di lettura. Leggi il testo con NVDA, JAWS o un altro lettore di schermo.
 reader.explanation.prompt	Premi Tab dallo spartito per leggere gli attributi del movimento.
@@ -207,7 +207,7 @@ composer.model.error.suffix	 Premi F4 qui per connettere o caricare i modelli. L
 composer.dictation.stopped.error	Dettatura interrotta: {0}. La trascrizione è conservata.
 composer.written.accessible	Note già aggiunte, vista testuale normale, Ctrl+Alt+R
 composer.entry.intro	Usa Scegli note e ritmo (Ctrl+E) per inserire note direttamente. Oppure descrivi la musica qui e premi Ctrl+Enter per vedere l'anteprima.
-composer.initial.status	Anteprima in italiano dei controlli e della lettura musicale. Guida e tutorial restano in inglese. Nuovo spartito per pianoforte: 4/4, nessun diesis o bemolle, 88 semiminime al minuto, quattro battute. Usa Nuovo spartito per scegliere parti, tempo e tonalità. Ctrl+Shift+T cambia tempo e tonalità. Ctrl+K apre i comandi.
+composer.initial.status	Interfaccia italiana dei controlli e della lettura musicale. Guida e tutorial restano in inglese. Nuovo spartito per pianoforte: 4/4, nessun diesis o bemolle, 88 semiminime al minuto, quattro battute. Usa Nuovo spartito per scegliere parti, tempo e tonalità. Ctrl+Shift+T cambia tempo e tonalità. Ctrl+K apre i comandi.
 composer.staff.single.choice	Pentagramma unico (pentagramma 1)
 composer.staff.upper.piano	Pentagramma superiore del pianoforte (pentagramma 1)
 composer.staff.lower.piano	Pentagramma inferiore del pianoforte (pentagramma 2)

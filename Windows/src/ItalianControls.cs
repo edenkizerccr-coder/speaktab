@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -307,7 +307,7 @@ namespace AccessibleGuitarTabReader
                 .FirstOrDefault(item => item.Name == "InterfaceLanguage");
             if (language != null)
                 language.AccessibleDescription = AppLocale.Text("reader.language.description",
-                    "Menu keys Alt S, then L. Choose English or Italian controls and music reading. Help and tutorials remain in English in this preview. The new language takes effect next time SpeakTab opens.");
+                    "Menu keys Alt S, then L. Choose English or Italian controls and music reading. Help and tutorials remain in English. The new language takes effect next time SpeakTab opens.");
             eventList.AccessibleDescription = AppLocale.Text("reader.notes.description",
                 "In a score with multiple supplied staves, Up and Down move through every item at the current beat. Left and Right follow the selected item's staff to its previous or next new note. Without a staff choice, Left and Right move through score time. Control Left and Control Right jump by measure. Alt Left and Alt Right go to chord changes.");
             detailBox.AccessibleDescription = AppLocale.Text("reader.details.description",
@@ -325,7 +325,7 @@ namespace AccessibleGuitarTabReader
             {
                 Name = "InterfaceLanguage",
                 AccessibleName = "Interface language",
-                AccessibleDescription = "Menu keys Alt S, then L. Choose English or Italian controls and music reading. Help and tutorials remain in English in this preview. The new language takes effect next time SpeakTab opens."
+                AccessibleDescription = "Menu keys Alt S, then L. Choose English or Italian controls and music reading. Help and tutorials remain in English. The new language takes effect next time SpeakTab opens."
             };
             language.Click += delegate { ChooseInterfaceLanguage(); };
             settings.DropDownItems.Add(language);
@@ -349,8 +349,8 @@ namespace AccessibleGuitarTabReader
                 layout.Controls.Add(new Label
                 {
                     Text = italian
-                        ? "Anteprima in italiano dei controlli e della lettura musicale. Guida e tutorial restano in inglese. Il testo della fonte resta com'è scritto. La scelta avrà effetto al prossimo avvio."
-                        : "Italian controls and music reading preview. Help and tutorials remain in English; source text stays as written. Your choice takes effect the next time SpeakTab opens.",
+                        ? "Controlli e lettura musicale in italiano. Guida e tutorial restano in inglese. Il testo della fonte resta com'è scritto. La scelta avrà effetto al prossimo avvio."
+                        : "Italian controls and music reading. Help and tutorials remain in English; source text stays as written. Your choice takes effect the next time SpeakTab opens.",
                     AutoSize = true, MaximumSize = new Size(560, 0)
                 }, 0, 0);
                 var choices = new ComboBox
@@ -359,7 +359,7 @@ namespace AccessibleGuitarTabReader
                     AccessibleName = italian ? "Scegli la lingua dell'interfaccia" : "Choose interface language",
                     TabIndex = 0
                 };
-                choices.Items.AddRange(new object[] { "English", "Italiano (anteprima)" });
+                choices.Items.AddRange(new object[] { "English", "Italiano" });
                 choices.SelectedIndex = italian ? 1 : 0;
                 layout.Controls.Add(choices, 0, 1);
                 var actions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Bottom, FlowDirection = FlowDirection.RightToLeft };
