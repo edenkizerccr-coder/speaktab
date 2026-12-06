@@ -14,6 +14,10 @@ namespace AccessibleGuitarTabReader
         private string currentText = String.Empty;
         private bool materializing;
         private const string Prompt = "Press Tab from the score to read the beat attributes.";
+        private static string PromptText
+        {
+            get { return AppLocale.Text("reader.explanation.prompt", Prompt); }
+        }
         public override string Text
         {
             get { return materializing ? base.Text : currentText ?? String.Empty; }
@@ -35,12 +39,12 @@ namespace AccessibleGuitarTabReader
         protected override void OnLeave(EventArgs e)
         {
             base.OnLeave(e);
-            Materialize(Prompt);
+            Materialize(PromptText);
         }
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
-            Materialize(Focused ? Text : Prompt);
+            Materialize(Focused ? Text : PromptText);
         }
     }
     // Announce only explicit operation results, not every score-selection update.

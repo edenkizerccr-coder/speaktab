@@ -133,6 +133,7 @@ reader.intro	Ctrl+O: apri musica.\r\nAlt+F, poi F: trova musica.
 reader.initial.status	Anteprima in italiano dei controlli e della lettura musicale. Guida e tutorial restano in inglese. Ctrl+O apre un file.
 reader.notes.description	In uno spartito con più pentagrammi, Freccia su e giù scorrono gli elementi del movimento corrente. Freccia sinistra e destra seguono il pentagramma selezionato fino alla nota precedente o successiva. Senza una scelta del pentagramma, si spostano nel tempo dello spartito. Ctrl+Freccia sinistra e Ctrl+Freccia destra cambiano battuta. Alt+Freccia sinistra e Alt+Freccia destra passano agli accordi.
 reader.details.description	Dettagli completi del movimento selezionato. F1 spiega gli stili di lettura. Leggi il testo con NVDA, JAWS o un altro lettore di schermo.
+reader.explanation.prompt	Premi Tab dallo spartito per leggere gli attributi del movimento.
 composer.window.new	Nuovo spartito — Compositore SpeakTab
 composer.window.accessible	Compositore di spartiti SpeakTab
 composer.new.score	Nuovo spartito (Ctrl+Shift+N)

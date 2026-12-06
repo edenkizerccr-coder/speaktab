@@ -140,6 +140,11 @@ internal static class ItalianUiProbe
             Application.DoEvents();
             var status = (TextBox)typeof(ReaderForm)
                 .GetField("statusBox", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(reader);
+            var explanationType = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.ReaderExplanationBox", true);
+            string prompt = (string)explanationType
+                .GetProperty("PromptText", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null, null);
+            Require(prompt == "Premi Tab dallo spartito per leggere gli attributi del movimento.",
+                "explanation prompt is translated: " + prompt);
             var announce = typeof(ReaderForm)
                 .GetMethod("AnnounceReaderStatus", BindingFlags.Instance | BindingFlags.NonPublic);
             announce.Invoke(reader, new object[] { "Playback stopped." });
