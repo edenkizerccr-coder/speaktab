@@ -18,12 +18,15 @@ namespace AccessibleGuitarTabReader
         // contains runtime values.
         private const string ItalianUiResource = "SpeakTab.Locale.it-IT.ui";
         private const string ItalianExplainResource = "SpeakTab.Locale.it-IT.explain";
+        private const string ItalianWelcomeResource = "SpeakTab.Locale.it-IT.welcome";
         private static readonly Lazy<Dictionary<string, string>> Italian =
             new Lazy<Dictionary<string, string>>(LoadItalian);
         private static readonly Lazy<Dictionary<string, string>> ItalianUi =
             new Lazy<Dictionary<string, string>>(LoadItalianUi);
         private static readonly Lazy<Dictionary<string, string>> ItalianExplain =
             new Lazy<Dictionary<string, string>>(LoadItalianExplain);
+        private static readonly Lazy<Dictionary<string, string>> ItalianWelcome =
+            new Lazy<Dictionary<string, string>>(LoadItalianWelcome);
         private static string language = "en-US";
         // Null follows the language default; an explicit choice is independent of it.
         private static bool? pitchSolfege;
@@ -121,6 +124,7 @@ namespace AccessibleGuitarTabReader
                 var catalog = Italian.Value;
                 var uiCatalog = ItalianUi.Value;
                 var explanationCatalog = ItalianExplain.Value;
+                var welcomeCatalog = ItalianWelcome.Value;
                 language = "it-IT";
                 return;
             }
@@ -213,6 +217,15 @@ namespace AccessibleGuitarTabReader
             return ItalianExplain.Value.TryGetValue(english.Trim(), out value) ? value : english;
         }
 
+        // Long welcome pages are kept out of the line-based UI catalog because
+        // they contain many paragraphs and their English source is huge.
+        internal static string WelcomePage(int index, string english)
+        {
+            if (language == "en-US" || String.IsNullOrEmpty(english)) return english;
+            string value;
+            return ItalianWelcome.Value.TryGetValue("welcome.page." + index, out value) ? value : english;
+        }
+
         // The same trim used when a menu caption is matched: ampersands and
         // an automatically appended single-letter access suffix are ignored.
         internal static string UiKey(string value)
@@ -242,6 +255,11 @@ namespace AccessibleGuitarTabReader
         private static Dictionary<string, string> LoadItalianExplain()
         {
             return LoadCatalog(ItalianExplainResource);
+        }
+
+        private static Dictionary<string, string> LoadItalianWelcome()
+        {
+            return LoadCatalog(ItalianWelcomeResource);
         }
 
         private static Dictionary<string, string> LoadCatalog(string resourceName)

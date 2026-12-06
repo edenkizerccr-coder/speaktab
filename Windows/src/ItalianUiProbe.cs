@@ -210,6 +210,13 @@ internal static class ItalianUiProbe
             Require(All(welcome).OfType<CheckBox>().Any(box =>
                     box.Text == "Mostra questa introduzione a ogni avvio di SpeakTab"),
                 "Welcome startup checkbox is translated");
+            var pageBox = All(welcome).OfType<TextBox>().First(box => box.Multiline && box.ReadOnly);
+            Require(pageBox.Text.StartsWith("SpeakTab per Windows"),
+                "Welcome page text is translated: " + pageBox.Text.Substring(0, Math.Min(60, pageBox.Text.Length)));
+            topics.SelectedIndex = 5;
+            Application.DoEvents();
+            Require(pageBox.Text.StartsWith("Riproduzione >"),
+                "later Welcome page is translated: " + pageBox.Text.Substring(0, Math.Min(60, pageBox.Text.Length)));
             welcome.Close();
         }
         Application.DoEvents();
