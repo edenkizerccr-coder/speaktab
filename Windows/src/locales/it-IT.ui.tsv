@@ -1302,3 +1302,95 @@ Open a reading before exporting textual braille.	Apri una lettura prima di espor
 Textual BRF exported:	BRF testuale esportato:
 Textual braille export failed:	Esportazione del braille testuale non riuscita:
 Translating the prose reading to	Traduzione della lettura in prosa in
+Your keyboard shortcuts are saved. Basic keys are unchanged. Use Ctrl+2 to return to the score.	Le scorciatoie da tastiera sono salvate. I tasti di base non cambiano. Usa Ctrl+2 per tornare allo spartito.
+Export music files	Esporta file musicali
+Find music	Trova musica
+Import tab from web address	Importa tablatura da un indirizzo web
+Match copied chord changes to a timed six-string Guitar Pro score. This does not attach a reference file.	Abbina i cambi di accordo copiati a uno spartito Guitar Pro a sei corde con temporizzazione. Questo non allega un file di riferimento.
+Open file	Apri file
+Save file	Salva file
+MusicXML saved to	MusicXML salvato in
+Beat attributes	Attributi del movimento
+Changes practice playback only. The preceding Tuning report states whether the source supplies a tuning.	Modifica solo la riproduzione dell'esercizio. Il rapporto Accordatura precedente indica se la fonte fornisce un'accordatura.
+Edit playback tuning	Modifica l'accordatura di riproduzione
+SpeakTab - Tuning	SpeakTab - Accordatura
+Tuning and source availability	Accordatura e disponibilità nella fonte
+Tuning entry guidance and validation	Guida e verifica dell'inserimento dell'accordatura
+User-provided tuning (high to low):	Accordatura fornita dall'utente (dall'acuto al grave):
+User-provided tuning, high to low	Accordatura fornita dall'utente, dall'acuto al grave
+Interface language	Lingua dell'interfaccia
+Checking alternate online song source. Current song remains open.	Controllo di una fonte di brani alternativa online. Il brano corrente resta aperto.
+Creating a corrected copy from your conversation. You can continue talking; F9 cancels. Original preserved.	Creazione di una copia corretta dalla conversazione. Puoi continuare a parlare; F9 annulla. Originale conservato.
+Reading alternate lesson source. Your current song remains open.	Lettura della fonte alternativa della lezione. Il brano corrente resta aperto.
+Standard MIDI File.	File MIDI standard.
+Could not export MIDI.	Impossibile esportare il MIDI.
+Exporting all applied parts as MIDI.	Esportazione di tutte le parti applicate come MIDI.
+MIDI saved to	MIDI salvato in
+Open a reading and choose the musical part to export.	Apri una lettura e scegli la parte musicale da esportare.
+VOICE CONTROL WITHOUT AN AI ACCOUNT Ctrl+Alt+L toggles local Voice control. Voice control > Voice control window shows its listening status. Speak a supported reader command, such as next measure or stop music. It uses Windows English speech recognition and microphone permission. It needs no AI account.	CONTROLLO VOCALE SENZA ACCOUNT IA. Ctrl+Alt+L attiva o disattiva il Controllo vocale locale. Controllo vocale > Finestra del controllo vocale mostra il suo stato di ascolto. Pronuncia un comando supportato del lettore, come battuta successiva o interrompi musica. Usa il riconoscimento vocale inglese di Windows e il permesso del microfono. Non richiede un account IA.
+Beats (Ctrl+2):	Movimenti (Ctrl+2):
+Full details of the selected beat. F1 explains the reading styles.	Dettagli completi del movimento selezionato. F1 spiega gli stili di lettura.
+Could not import the link.	Impossibile importare il collegamento.
+Could not load SoundFont.	Impossibile caricare il SoundFont.
+Note preview unavailable.	Anteprima delle note non disponibile.
+Play notes as you move	Riproduci le note mentre ti sposti
+Reader SoundFont selected.	SoundFont del lettore selezionato.
+Nashville numbers on for this reading in	Numeri Nashville attivi per questa lettura in
+Could not play the checked parts.	Impossibile riprodurre le parti selezionate.
+Open an original MusicXML, MuseScore or Guitar Pro score with several parts to choose a mix.	Apri uno spartito originale MusicXML, MuseScore o Guitar Pro con più parti per scegliere un mix.
+Playback parts saved. Ctrl+Shift+M plays them from the selected position.	Parti di riproduzione salvate. Ctrl+Shift+M le riproduce dalla posizione selezionata.
+Preparing the checked parts. Escape cancels.	Preparazione delle parti selezionate. Escape annulla.
+Speed percent	Percentuale di velocità
+Use Up and Down to choose a part. Press Space to check or uncheck it.	Usa Freccia su e giù per scegliere una parte. Premi Spazio per selezionarla o deselezionarla.
+Enter opens a highlighted Settings group; Reading then selects Pitch-only reading. Right Arrow on the first-level Settings list opens Help, the next top-level menu. Help > Find a command is Alt+H, then F, or Ctrl+Alt+P.	Invio apre un gruppo di Impostazioni evidenziato; Lettura seleziona poi Lettura delle sole altezze. Freccia destra sull'elenco di primo livello delle Impostazioni apre Aiuto, il menu di livello superiore successivo. Aiuto > Trova un comando è Alt+H, poi F, oppure Ctrl+Alt+P.
+Open welcome guide now	Apri ora la guida di benvenuto
+Playback defaults applied to this reading. Speed	Valori predefiniti di riproduzione applicati a questa lettura. Velocità
+Matching copied chord chart agrees.	Il prospetto di accordi copiato corrisponde.
+Pitch labels.	Etichette delle altezze.
+Choose a part with Up or Down Arrow, then press Enter to read it.	Scegli una parte con Freccia su o giù, poi premi Invio per leggerla.
+Could not list the score's readable parts.	Impossibile elencare le parti leggibili dello spartito.
+Current musical part kept:	Parte musicale corrente mantenuta:
+Musical part	Parte musicale
+Opening cancelled. Choose a part when you reopen the score.	Apertura annullata. Scegli una parte quando riapri lo spartito.
+Play the checked parts from the current position. All parts are checked the first time.	Riproduci le parti selezionate dalla posizione corrente. La prima volta tutte le parti sono selezionate.
+Please wait for the current score to finish loading before choosing a musical part.	Attendi che lo spartito corrente finisca di caricarsi prima di scegliere una parte musicale.
+Audio stopped. Select Read displayed text to hear the current lesson.	Audio interrotto. Seleziona Leggi il testo visualizzato per ascoltare la lezione corrente.
+Braille music checked exercises	Esercizi verificati di musica braille
+Braille music reading lessons	Lezioni di lettura di musica braille
+Choose a lesson. Read one step or show the whole lesson. Checked practice is optional.	Scegli una lezione. Leggi un passaggio o mostra tutta la lezione. La pratica verificata è facoltativa.
+Close tutorials	Chiudi i tutorial
+Finished reading	Lettura terminata
+Lesson audio stopped.	Audio della lezione interrotto.
+Next step	Passaggio successivo
+Open the 22 Braille music reading lessons. Closing them returns to this Guided tutorials window and keeps your selected topic.	Apri le 22 lezioni di lettura di musica braille. Chiudendole torni a questa finestra Tutorial guidati e mantieni l'argomento selezionato.
+Open the 23 interactive Braille music exercises. Closing them returns to this Guided tutorials window and keeps your selected topic.	Apri i 23 esercizi interattivi di musica braille. Chiudendoli torni a questa finestra Tutorial guidati e mantieni l'argomento selezionato.
+Opens the separate exercises. Your guided topic stays selected.	Apre gli esercizi separati. L'argomento guidato resta selezionato.
+Previous step	Passaggio precedente
+Read displayed text	Leggi il testo visualizzato
+Read with a screen reader's text navigation or read-all command, or a Braille display; Read displayed text uses Windows voice	Leggi con la navigazione del testo o il comando leggi tutto del lettore di schermo, oppure con un display braille; Leggi il testo visualizzato usa la voce di Windows
+Reading and composing written lessons are together. Braille music reading lessons and checked exercises have their own buttons after the lesson text.	Le lezioni scritte di lettura e composizione sono insieme. Le lezioni di lettura di musica braille e gli esercizi verificati hanno pulsanti separati dopo il testo della lezione.
+Show whole lesson	Mostra tutta la lezione
+SpeakTab - Guided tutorials	SpeakTab - Tutorial guidati
+Stop tutorial audio	Interrompi l'audio del tutorial
+Tutorial audio status	Stato audio del tutorial
+Tutorial steps	Passaggi del tutorial
+Tutorial topics	Argomenti del tutorial
+Using tutorials	Uso dei tutorial
+Windows voice could not read this lesson.	Impossibile leggere questa lezione con la voce di Windows.
+Close keyboard reference	Chiudi il riferimento tastiera
+Close user guide	Chiudi il manuale utente
+Could not open the Word manual.	Impossibile aprire il manuale Word.
+Could not open the browser guide.	Impossibile aprire la guida nel browser.
+Guide headings	Intestazioni della guida
+Guide opened in your browser.	Guida aperta nel browser.
+Guide section	Sezione della guida
+Guide status	Stato della guida
+Keyboard topic text	Testo dell'argomento della tastiera
+Keyboard topics	Argomenti della tastiera
+Open full Word manual	Apri il manuale Word completo
+Open guide with headings in browser	Apri la guida con le intestazioni nel browser
+SpeakTab - Keyboard shortcuts	SpeakTab - Scorciatoie da tastiera
+SpeakTab - User guide	SpeakTab - Manuale utente
+The Word manual is missing. Keep its Guides folder with SpeakTab.exe.	Il manuale Word manca. Tieni la sua cartella Guides accanto a SpeakTab.exe.
+Word manual opened.	Manuale Word aperto.
+The introduction preference could not be saved. Settings > Show welcome guide at startup remains available.	Impossibile salvare la preferenza dell'introduzione. Impostazioni > Mostra la guida di benvenuto all'avvio resta disponibile.
