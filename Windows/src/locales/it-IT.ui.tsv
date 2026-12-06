@@ -588,3 +588,34 @@ Choose musical part -	Scegli la parte musicale -
 Explanation of selected musical part	Spiegazione della parte musicale selezionata
 This score has no supplied note, rest or marking events in its instrument parts.	Questo spartito non contiene eventi di note, pause o segni nelle sue parti strumentali.
 Use Up and Down Arrow to choose a musical part, then press Enter.	Usa Freccia su e giù per scegliere una parte musicale, poi premi Invio.
+&Clear selected action	&Cancella l'azione selezionata
+&Enable MIDI foot pedal control	&Attiva il controllo con pedale MIDI
+&Learn selected action	&Impara l'azione selezionata
+&Save	&Salva
+Choose a MIDI input, select an action, then choose Learn selected action and press its pedal.	Scegli un ingresso MIDI, seleziona un'azione, poi scegli Impara l'azione selezionata e premi il suo pedale.
+Find a pedal action	Trova un'azione del pedale
+For private speech, set your screen reader's audio output to your earphones. This setting does not change Windows sound devices. Test your pedal and audio before playing.	Per l'ascolto privato, imposta l'uscita audio del lettore di schermo sulle cuffie. Questa impostazione non cambia i dispositivi audio di Windows. Prova il pedale e l'audio prima di suonare.
+MIDI foot pedal control	Controllo con pedale MIDI
+MIDI foot pedal unavailable.	Pedale MIDI non disponibile.
+MIDI input device	Dispositivo di ingresso MIDI
+MIDI pedal status	Stato del pedale MIDI
+Pedal actions and assigned messages	Azioni del pedale e messaggi assegnati
+Pedal actions and assigned messages. Type a name above to narrow the list.	Azioni del pedale e messaggi assegnati. Digita un nome sopra per restringere l'elenco.
+&Exact phrases	&Frasi esatte
+&Return to music (keep microphone state)	&Torna alla musica (mantieni stato microfono)
+&Speak command replies with Windows voice (off: screen reader only)	&Leggi le risposte ai comandi con la voce di Windows (disattivato: solo lettore di schermo)
+&Start listening	&Avvia ascolto
+Command replies use your screen reader.	Le risposte ai comandi usano il lettore di schermo.
+Could not perform that command.	Impossibile eseguire quel comando.
+Exact voice command phrases	Frasi esatte dei comandi vocali
+Heard:	Sentito:
+Require SpeakTab &wake word before reader commands	Richiedi la parola di &attivazione SpeakTab prima dei comandi del lettore
+Require SpeakTab wake word before reader commands	Richiedi la parola di attivazione SpeakTab prima dei comandi del lettore
+S&top listening	In&terrompi ascolto
+Voice control feedback is text only; use your screen reader controls to stop reading. Voice control remains	Il feedback del controllo vocale è solo testo; usa i controlli del lettore di schermo per interrompere la lettura. Il controllo vocale resta
+Voice control feedback uses the screen reader only	Il feedback del controllo vocale usa solo il lettore di schermo
+Voice control is listening for supported spoken commands.	Il controllo vocale è in ascolto dei comandi parlati supportati.
+Voice control lets you operate SpeakTab by speaking supported commands into your microphone. Use it when your hands are on your instrument: move to a measure, play or stop music, change speed, set a loop or request a description. Results appear as text for your screen reader or Braille display; Voice control adds no separate app voice. Press Ctrl+Alt+L or choose Start listening; read the status to confirm. Say what can I say for suggestions, then next for more. Exact phrases lists all commands. Stop listening turns Voice control off; Return to music keeps its state. AI teacher is separate: F8 starts it, F9 ends it. F12 silences or resumes automatic note, beat and measure announcements during playback; music and teacher speech continue.	Il controllo vocale ti permette di usare SpeakTab pronunciando comandi supportati nel microfono. Usalo quando hai le mani sullo strumento: passa a una battuta, riproduci o interrompi la musica, cambia velocità, imposta una ripetizione o chiedi una descrizione. I risultati compaiono come testo per il lettore di schermo o il display braille; il controllo vocale non aggiunge una voce separata dell'app. Premi Ctrl+Alt+L o scegli Avvia ascolto; leggi lo stato per confermare. Di' cosa posso dire per i suggerimenti, poi successivo per altri. Frasi esatte elenca tutti i comandi. Interrompi ascolto disattiva il controllo vocale; Torna alla musica mantiene il suo stato. L'insegnante IA è separato: F8 lo avvia, F9 lo termina. F12 silenzia o ripristina gli annunci automatici di note, movimenti e battute durante la riproduzione; musica e voce dell'insegnante continuano.
+Voice control listening ended.	Ascolto del controllo vocale terminato.
+Voice control status, exact phrases, and current reading	Stato del controllo vocale, frasi esatte e lettura corrente
+Wake word changed for this session; could not save:	Parola di attivazione cambiata per questa sessione; impossibile salvare:
