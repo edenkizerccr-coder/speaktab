@@ -1130,3 +1130,73 @@ The description text file could not be created automatically.	Impossibile creare
 The tab was read, but its description text file could not be saved.	La tablatura è stata letta, ma il suo file di testo della descrizione non è stato salvato.
 This PDF may contain real tablature or notation, but the reader could not recover reliable string/fret positions or a chord chart. Extracted text alone is not a successful music import. Use Help > Report a bug (Ctrl+Shift+B), or try a Guitar Pro/MusicXML version.	Questo PDF può contenere tablatura o notazione reale, ma il lettore non è riuscito a recuperare posizioni affidabili di corda/tasto o un prospetto di accordi. Il solo testo estratto non è un'importazione musicale riuscita. Usa Aiuto > Segnala un bug (Ctrl+Shift+B), oppure prova una versione Guitar Pro/MusicXML.
 This part contains only rests or no playable pitches. Choose a part with notes using Ctrl+T.	Questa parte contiene solo pause o nessuna altezza riproducibile. Scegli una parte con note usando Ctrl+T.
+&Enable loop	&Attiva ripetizione
+&Increase playback speed automatically after complete loop repetitions	&Aumenta automaticamente la velocità di riproduzione dopo ripetizioni complete della ripetizione
+&Keep exact current loop endpoints	&Mantieni esatti gli estremi correnti della ripetizione
+Choose one measure or a range, set a steady loop speed, or turn on automatic speed increases. Cancel keeps the existing loop and speed.	Scegli una battuta o un intervallo, imposta una velocità costante per la ripetizione oppure attiva gli aumenti automatici di velocità. Annulla mantiene la ripetizione e la velocità esistenti.
+Current loop state and endpoints	Stato ed estremi correnti della ripetizione
+Current playback speed:	Velocità di riproduzione corrente:
+Increase playback speed automatically after complete loop repetitions	Aumenta automaticamente la velocità di riproduzione dopo ripetizioni complete della ripetizione
+Keep exact current loop endpoints, including partial beats	Mantieni esatti gli estremi correnti della ripetizione, compresi i movimenti parziali
+Loop measures	Ripeti battute
+Loop measures and automatic speed increases	Ripeti battute e aumenti automatici di velocità
+&Close and stop	&Chiudi e interrompi
+&Start / apply	&Avvia / applica
+Drum playback status	Stato della riproduzione della batteria
+Drum rhythm	Ritmo della batteria
+Drum tempo in BPM	Tempo della batteria in BPM
+Drum volume percent	Volume della batteria in percentuale
+Drums could not start:	Impossibile avviare la batteria:
+Practice drums	Batteria di esercitazione
+Quarter-note BPM except 6/8, which uses dotted quarters.	BPM di semiminima, tranne 6/8 che usa semiminime con punto.
+S&top	I&nterrompi
+Tempo, BPM	Tempo, BPM
+Volume, percent	Volume, percentuale
+Could not go to the saved position:	Impossibile passare alla posizione salvata:
+Import practice notes	Importa appunti di esercitazione
+No saved	Nessun appunto salvato
+Practice notes to import	Appunti di esercitazione da importare
+Practice-note import stopped:	Importazione degli appunti di esercitazione interrotta:
+Review Markdown practice notes	Rivedi gli appunti di esercitazione Markdown
+The matching original score and part must be open. Markdown brings practice notes to that score; it does not replace the score file. Import adds comments only. Existing notes, music and bookmarks are kept.	Lo spartito originale e la parte corrispondenti devono essere aperti. Markdown porta gli appunti di esercitazione in quello spartito; non sostituisce il file dello spartito. L'importazione aggiunge solo commenti. Gli appunti, la musica e i segnalibri esistenti restano.
+Bookmark saved at	Segnalibro salvato in
+Bookmark unavailable:	Segnalibro non disponibile:
+Bookmarks unavailable:	Segnalibri non disponibili:
+Close compact notation key, Alt+C	Chiudi la legenda della notazione compatta, Alt+C
+Compact notation key	Legenda della notazione compatta
+Compact string-fret pairs	Coppie corda-tasto compatte
+Could not save personal note:	Impossibile salvare l'appunto personale:
+Could not save practice position:	Impossibile salvare la posizione di esercitazione:
+Could not save reading preferences:	Impossibile salvare le preferenze di lettura:
+Current score notation key	Legenda della notazione dello spartito corrente
+Delete selected bookmark	Elimina il segnalibro selezionato
+Go to bookmark	Vai al segnalibro
+Loop enabled from	Ripetizione attivata da
+Loop start set at	Inizio della ripetizione impostato a
+No bookmarks for this version of the file.	Nessun segnalibro per questa versione del file.
+No bookmarks yet. Use Bookmark this position.	Nessun segnalibro. Usa Aggiungi un segnalibro in questa posizione.
+Open a music file from disk and select a position before adding notes.	Apri un file musicale dal disco e seleziona una posizione prima di aggiungere appunti.
+Open music before choosing a loop.	Apri la musica prima di scegliere una ripetizione.
+Open music to review its import summary.	Apri la musica per rivedere il riepilogo dell'importazione.
+Personal note saved at	Appunto personale salvato in
+Personal note:	Appunto personale:
+Personal practice note	Appunto personale di esercitazione
+Practice position saved for this file, if available.	Posizione di esercitazione salvata per questo file, se disponibile.
+Save note	Salva appunto
+Saved bookmarks	Segnalibri salvati
+Saved bookmarks by measure and beat	Segnalibri salvati per battuta e movimento
+Saved practice position unavailable:	Posizione di esercitazione salvata non disponibile:
+Choose an exercise. Read all steps, or open a task and check your work.	Scegli un esercizio. Leggi tutti i passaggi oppure apri un compito e controlla il tuo lavoro.
+Practice lesson	Lezione di esercitazione
+SpeakTab checked practice exercises	Esercizi di esercitazione verificati di SpeakTab
+&Read notes with Windows voice (stops AI)	&Leggi gli appunti con la voce di Windows (interrompe l'IA)
+&Stop audio	&Interrompi audio
+AI conversation and reading stopped.	Conversazione IA e lettura interrotte.
+AI conversation stopped. Reading saved notes.	Conversazione IA interrotta. Lettura degli appunti salvati.
+Finished reading saved notes. AI remains off. Start the teacher again when needed.	Lettura degli appunti salvati terminata. L'IA resta disattivata. Avvia di nuovo l'insegnante quando serve.
+Practice note audio status	Stato audio degli appunti di esercitazione
+Read notes uses Windows voice and stops the AI conversation. Stop audio ends reading aloud; F9 stops both. Escape closes this window.	Leggi gli appunti usa la voce di Windows e interrompe la conversazione IA. Interrompi audio termina la lettura ad alta voce; F9 interrompe entrambe. Escape chiude questa finestra.
+Reading stopped.	Lettura interrotta.
+Saved practice notes	Appunti di esercitazione salvati
+Saved practice notes with passage locations	Appunti di esercitazione salvati con posizioni dei passaggi
+Windows speech could not read the notes:	Impossibile leggere gli appunti con la voce di Windows:
