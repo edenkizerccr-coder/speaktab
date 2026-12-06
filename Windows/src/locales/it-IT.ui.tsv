@@ -785,3 +785,141 @@ Marking and direction	Segno e direzione
 Find a marking	Trova un segno
 Close help	Chiudi aiuto
 Add reference file	Aggiungi file di riferimento
+Decoded Guitar Pro data, all decoded tracks (not original binary bytes):	Dati Guitar Pro decodificati, tutte le tracce decodificate (non i byte binari originali):
+Original document XML extracted from archive:	XML del documento originale estratto dall'archivio:
+&Close answer	&Chiudi risposta
+&Copy email report	&Copia il rapporto via email
+&Email report to the developer	&Invia il rapporto al programmatore
+&Return to song	&Torna al brano
+&Save problem report	&Salva il rapporto del problema
+AI answer failed.	Risposta IA non riuscita.
+AI model	Modello IA
+Allow AI chord guesses and alternative fingerings, clearly labelled	Consenti ipotesi di accordi e diteggiature alternative dell'IA, chiaramente etichettate
+Answer provider: offline, ChatGPT, OpenAI API, Claude API, or Gemini API	Fornitore della risposta: offline, ChatGPT, API OpenAI, API Claude o API Gemini
+Answer text	Testo della risposta
+Ask or correct this reading	Chiedi o correggi questa lettura
+Asking. Please wait.	Invio in corso. Attendi.
+ChatGPT plan connection could not be completed.	Impossibile completare la connessione al piano ChatGPT.
+Check the source or OCR text with Ctrl+1. You can edit this beat's announcement and full explanation here, then save the correction. The original score is never changed.	Controlla la fonte o il testo OCR con Ctrl+1. Puoi modificare qui l'annuncio del movimento e la spiegazione completa, poi salvare la correzione. Lo spartito originale non viene mai cambiato.
+Close answer and return to your question	Chiudi la risposta e torna alla domanda
+Connected to ChatGPT	Connesso a ChatGPT
+Correction saved. This beat will use your wording when you reopen the file. The original score was not changed.	Correzione salvata. Questo movimento userà le tue parole quando riaprirai il file. Lo spartito originale non è stato cambiato.
+Could not load ChatGPT models.	Impossibile caricare i modelli ChatGPT.
+Could not open an email draft:	Impossibile aprire una bozza email:
+Could not save the problem report.	Impossibile salvare il rapporto del problema.
+Describe the problem, then save the report or open an email draft.	Descrivi il problema, poi salva il rapporto o apri una bozza email.
+Describe what is wrong with this reading	Descrivi che cosa non va in questa lettura
+Editable full explanation for this beat	Spiegazione completa modificabile per questo movimento
+Editable short beat announcement	Annuncio breve modificabile del movimento
+Enter the OpenAI model ID for your API account.	Inserisci l'ID del modello OpenAI per il tuo account API.
+Enter your	Inserisci la tua
+How to handle this reading	Come gestire questa lettura
+Latest answer or request status. F6 opens the full answer.	Ultima risposta o stato della richiesta. F6 apre la risposta completa.
+Loading Gemini models from Google AI Studio.	Caricamento dei modelli Gemini da Google AI Studio.
+Loading models from Anthropic.	Caricamento dei modelli da Anthropic.
+Open an email bug report draft to the developer for review; Alt E	Apri una bozza di segnalazione bug via email al programmatore per la revisione; Alt+E
+OpenAI API key for this session only	Chiave API OpenAI solo per questa sessione
+Opening music automatically saves a reopenable accessible-reading TXT beside it when possible. An identical existing reading is reused. Ctrl+5 reads its path; Ctrl+O can reopen that saved TXT. Ctrl+S saves an explicit copy. Older prose-only reports may require the original music. Save correction here keeps edited wording for this file.	Aprire la musica salva automaticamente, quando possibile, un file TXT di lettura accessibile riapribile accanto ad essa. Una lettura identica esistente viene riutilizzata. Ctrl+5 ne legge il percorso; Ctrl+O può riaprire quel TXT salvato. Ctrl+S salva una copia esplicita. I vecchi rapporti solo testuali possono richiedere la musica originale. Salva correzione qui conserva il testo modificato per questo file.
+Press Continue with ChatGPT and authorize this app in your system browser first.	Premi Continua con ChatGPT e autorizza questa app nel browser di sistema.
+Press Enter to answer this question. Control Enter also works.	Premi Invio per rispondere a questa domanda. Funziona anche Ctrl+Invio.
+Problem report saved locally at	Rapporto del problema salvato localmente in
+Problem report status	Stato del rapporto del problema
+Question about this reading	Domanda su questa lettura
+Report copied. Paste it into an email to	Rapporto copiato. Incollalo in un'email a
+Save problem report	Salva il rapporto del problema
+The AI request timed out. Your chart is still open. Try again or choose another provider.	La richiesta IA è scaduta. Il tuo prospetto è ancora aperto. Riprova o scegli un altro fornitore.
+This is wrong - find out why	Questo è sbagliato - scopri perché
+Type a question first.	Digita prima una domanda.
+Type a question, then press Answer question.	Digita una domanda, poi premi Rispondi alla domanda.
+Update request saved at	Richiesta di aggiornamento salvata in
+Waiting for an AI answer. Press F6 to check the answer.	In attesa di una risposta IA. Premi F6 per controllare la risposta.
+Waiting for answer - Ask or correct this reading	In attesa della risposta - Chiedi o correggi questa lettura
+What is wrong? Add details if you can, then save the problem report. Save keeps a local diagnostic report. Email opens a draft to edenkizer0718@gmail.com for you to review and send, without collecting song contents, source paths, API keys or login details.	Che cosa non va? Aggiungi dettagli se puoi, poi salva il rapporto del problema. Salva conserva un rapporto diagnostico locale. Email apre una bozza a edenkizer0718@gmail.com da rivedere e inviare, senza raccogliere contenuti dei brani, percorsi dei file, chiavi API o dati di accesso.
+Your system browser will ask you to authorize this app. Return here when it says to return to SpeakTab. This may take a few minutes.	Il browser di sistema ti chiederà di autorizzare questa app. Torna qui quando dice di tornare a SpeakTab. Potrebbero volerci alcuni minuti.
+gpt-6-luna	gpt-6-luna
+&Open repaired score in reader	&Apri lo spartito riparato nel lettore
+&Use latest reading	&Usa l'ultima lettura
+AI returned text only. No verified chord, note, beat, or measure positions were recovered. Choose Open returned text in reader to read it with Ctrl+1, then compare the words with the original. The original file is unchanged.	L'IA ha restituito solo testo. Non sono state recuperate posizioni verificate di accordi, note, movimenti o battute. Scegli Apri il testo restituito nel lettore per leggerlo con Ctrl+1, poi confronta le parole con l'originale. Il file originale non cambia.
+All passages received. Joining the saved passages.	Tutti i passaggi ricevuti. Unione dei passaggi salvati.
+Assistant:	Assistente:
+Cancel repair	Annulla riparazione
+Cancel the current repair before opening ChatGPT website recovery.	Annulla la riparazione corrente prima di aprire il recupero dal sito di ChatGPT.
+ChatGPT sign-in could not finish:	Impossibile completare l'accesso a ChatGPT:
+ChatGPT sign-in stopped or timed out. Your selected file and request are kept. Choose Connect or reconnect ChatGPT to try again; nothing was sent for repair.	Accesso a ChatGPT interrotto o scaduto. Il file e la richiesta selezionati restano. Scegli Collega o ricollega ChatGPT per riprovare; non è stato inviato nulla per la riparazione.
+Choose &file	Scegli &file
+Choose Continue unfinished repair before retrying flagged passages.	Scegli Continua riparazione non finita prima di riprovare i passaggi segnalati.
+Complete ChatGPT sign-in in your browser, then return here.	Completa l'accesso a ChatGPT nel browser, poi torna qui.
+Connect or reconnect ChatGPT	Collega o ricollega ChatGPT
+Continue unfinished repair	Continua riparazione non finita
+Copy repair report	Copia il rapporto di riparazione
+Copy saved repair path	Copia il percorso della riparazione salvata
+Could not copy the repair report:	Impossibile copiare il rapporto di riparazione:
+Could not copy the saved repair path:	Impossibile copiare il percorso della riparazione salvata:
+Could not open the latest reading.	Impossibile aprire l'ultima lettura.
+Effort:	Impegno:
+Elapsed time	Tempo trascorso
+Elapsed time:	Tempo trascorso:
+Elapsed time: 00:00:00	Tempo trascorso: 00:00:00
+File or request changed. Sending now starts a separate repair. Previous progress files are preserved; use Load saved PDF repair to continue the original request. For a correction to the received draft, use F8 and Ctrl+Shift+Enter instead of editing this initial request.	File o richiesta cambiati. Inviare ora avvia una riparazione separata. I file di avanzamento precedenti restano; usa Carica riparazione PDF salvata per continuare la richiesta originale. Per correggere la bozza ricevuta, usa F8 e Ctrl+Shift+Enter invece di modificare questa richiesta iniziale.
+In-app PDF repair offers a saved ChatGPT account connection or a Claude or Gemini API key. Choose the repair assistant and model before sending. Prepared prompts on the ChatGPT website are a separate route if needed. After a first pass, follow its next steps. In this repair window, F8 focuses your correction message. In the main reader, F8 starts the AI teacher. Editing the initial request below starts a separate repair.	La riparazione PDF integrata offre una connessione salvata all'account ChatGPT oppure una chiave API Claude o Gemini. Scegli l'assistente di riparazione e il modello prima di inviare. I prompt preparati sul sito di ChatGPT sono un percorso separato se necessario. Dopo il primo passaggio, segui i suoi passi successivi. In questa finestra di riparazione, F8 porta al messaggio di correzione. Nel lettore principale, F8 avvia l'insegnante IA. Modificare la richiesta iniziale qui sotto avvia una riparazione separata.
+Investigate and correct the existing recovered score against every original page. Automatically address the detected warnings and look for other omitted or incorrect notes, rhythms, rests, voices, ties, chord symbols and lyrics. I do not have to identify errors or supply a repair list. Preserve all already-correct material and every part and staff. Report exact changes and unresolved ranges.	Esamina e correggi lo spartito recuperato esistente rispetto a ogni pagina originale. Gestisci automaticamente gli avvisi rilevati e cerca altre note, ritmi, pause, voci, legature, simboli di accordo e parole omessi o errati. Non devo indicare gli errori né fornire un elenco di riparazioni. Conserva tutto il materiale già corretto e ogni parte e pentagramma. Riporta le modifiche esatte e gli intervalli irrisolti.
+Latest reading selected. F6 opens repair details.	Ultima lettura selezionata. F6 apre i dettagli della riparazione.
+Load &models	Carica &modelli
+Load saved PDF repair...	Carica riparazione PDF salvata...
+Loading available models…	Caricamento dei modelli disponibili…
+Model, effort and cost guidance	Guida su modello, impegno e costo
+Models loaded. Choose a model supporting this file, then Send file to AI for repair.	Modelli caricati. Scegli un modello che supporti questo file, poi Invia il file all'IA per la riparazione.
+Music file to repair	File musicale da riparare
+No saved ChatGPT connection is available. Choose Connect or reconnect ChatGPT here, or use F4 on the main screen. You can also choose a provider API key here.	Nessuna connessione ChatGPT salvata disponibile. Scegli Collega o ricollega ChatGPT qui, oppure usa F4 nella schermata principale. Puoi anche scegliere qui una chiave API del fornitore.
+Partial repair details, F6	Dettagli della riparazione parziale, F6
+Provider API key:	Chiave API del fornitore:
+Reading the selected source for AI repair…	Lettura della fonte selezionata per la riparazione IA…
+Ready. Choose a file and model, then Send file to AI for repair. Files up to 20 MB; PDFs up to 20 pages.	Pronto. Scegli un file e un modello, poi Invia il file all'IA per la riparazione. File fino a 20 MB; PDF fino a 20 pagine.
+Rebuilding cancelled. Saved passages are kept.	Ricostruzione annullata. I passaggi salvati restano.
+Recover an accurate accessible reading. Fix missing or scrambled music and lyrics. Preserve the original written notation, separate parts, tuning and lyrics. Explain incomplete or uncertain passages.	Recupera una lettura accessibile accurata. Correggi musica e parole mancanti o confuse. Conserva la notazione scritta originale, le parti separate, l'accordatura e le parole. Spiega i passaggi incompleti o incerti.
+Repair assistant	Assistente di riparazione
+Repair fla&gged passages	Ripara i passaggi se&gnalati
+Repair model	Modello di riparazione
+Repair music with AI in SpeakTab	Ripara la musica con l'IA in SpeakTab
+Repair reasoning effort	Impegno di ragionamento della riparazione
+Repair received. Checking whether its score can open in the reader…	Riparazione ricevuta. Controllo se il suo spartito può aprirsi nel lettore…
+Repair status	Stato della riparazione
+Repair stopped.	Riparazione interrotta.
+Repaired score forma&t:	&Formato dello spartito riparato:
+Repaired score format, Alt+T	Formato dello spartito riparato, Alt+T
+Saved	Salvato
+Saved PDF progress is available. Choose Continue unfinished repair to keep completed passages and send only the unprocessed range.	L'avanzamento PDF salvato è disponibile. Scegli Continua riparazione non finita per conservare i passaggi completati e inviare solo l'intervallo non elaborato.
+Saved provisional	Provvisorio salvato
+Saved repair could not be loaded.	Impossibile caricare la riparazione salvata.
+Saved repair path copied.	Percorso della riparazione salvata copiato.
+Send file to AI for &repair (F5)	Invia il file all'IA per la &riparazione (F5)
+Sending	Invio
+Session-only provider API key	Chiave API del fornitore solo per la sessione
+The targeted retry is finished. Some details remain uncertain. Alt+O opens the saved reading. F6 explains what remains.	Il nuovo tentativo mirato è terminato. Alcuni dettagli restano incerti. Alt+O apre la lettura salvata. F6 spiega che cosa resta.
+The targeted retry is finished. Some details remain uncertain. Alt+U uses the latest reading. F6 opens repair details.	Il nuovo tentativo mirato è terminato. Alcuni dettagli restano incerti. Alt+U usa l'ultima lettura. F6 apre i dettagli della riparazione.
+Use ChatGPT website (Ctrl+Shift+R)	Usa il sito di ChatGPT (Ctrl+Shift+R)
+What should the AI recover or repair? Include a page, part or measure range if needed. Recover all readable music, timing, markings and written instructions.	Che cosa deve recuperare o riparare l'IA? Includi una pagina, una parte o un intervallo di battute se necessario. Recupera tutta la musica leggibile, la temporizzazione, i segni e le istruzioni scritte.
+What the AI should repair	Che cosa deve riparare l'IA
+A repair-conversation reply is still pending. Your new message remains in its field.	Una risposta della conversazione di riparazione è ancora in attesa. Il nuovo messaggio resta nel suo campo.
+Choose the original file and a repair model before sending a message.	Scegli il file originale e un modello di riparazione prima di inviare un messaggio.
+Conversation remains in this window, but its recovery copy could not be saved:	La conversazione resta in questa finestra, ma la sua copia di recupero non è stata salvata:
+Describe what seems wrong in Message to AI repair (F8), then choose this correction action.	Descrivi che cosa sembra sbagliato in Messaggio alla riparazione IA (F8), poi scegli questa azione di correzione.
+Message to AI repair, F8	Messaggio alla riparazione IA, F8
+Repair conversation, F7	Conversazione di riparazione, F7
+Repair score using conversation (Ctrl+Shift+Enter)	Ripara lo spartito usando la conversazione (Ctrl+Shift+Enter)
+Return to score, keep repair open (Ctrl+2)	Torna allo spartito, mantieni aperta la riparazione (Ctrl+2)
+Saved score progress is intact; the conversation recovery copy could not be read:	L'avanzamento dello spartito salvato è intatto; la copia di recupero della conversazione non è leggibile:
+Send repair message (Ctrl+Enter)	Invia il messaggio di riparazione (Ctrl+Invio)
+Read these notes. Escape or Close returns to the score. File, PDF and score repair, Review repair notes opens them again.	Leggi queste note. Escape o Chiudi torna allo spartito. File, PDF e riparazione dello spartito, Rivedi le note di riparazione le apre di nuovo.
+Repair notes	Note di riparazione
+Review repair notes	Rivedi le note di riparazione
+Could not save the selected format:	Impossibile salvare il formato selezionato:
+No recovered MusicXML master is ready yet. Finish the repair or rebuild the saved reading first.	Nessun master MusicXML recuperato è ancora pronto. Termina la riparazione o ricostruisci prima la lettura salvata.
+Save in selected format (&Z)	Salva nel formato selezionato (&Z)
+Saved format from the current recovered music. No AI request was sent.	Formato salvato dalla musica recuperata corrente. Nessuna richiesta IA è stata inviata.
+Wait for the current repair or conversation to finish before saving another format.	Attendi che la riparazione o la conversazione corrente finisca prima di salvare un altro formato.
+Choose the music you want to continue or rebuild.	Scegli la musica che vuoi continuare o ricostruire.
+Continue saved PDF repair	Continua la riparazione PDF salvata
+Open saved repair	Apri la riparazione salvata
+Saved PDF repairs by music filename	Riparazioni PDF salvate per nome del file musicale
+Saved repair progress and next passage	Avanzamento della riparazione salvata e prossimo passaggio
