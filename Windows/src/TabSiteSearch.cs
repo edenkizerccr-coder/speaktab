@@ -36,14 +36,14 @@ namespace AccessibleGuitarTabReader
 
         private void StartSiteSearch(string engine)
         {
-            if (downloadPending != null) { statusBox.Text = "Finish or cancel the current download before searching again."; return; }
+            if (downloadPending != null) { Loc.SetText(statusBox, "Finish or cancel the current download before searching again."); return; }
             string artist = artistBox.Text.Trim(), song = songBox.Text.Trim();
             SplitNaturalSearch(ref artist, ref song);
             string query = (artist + " " + song).Trim();
-            if (query.Length == 0) { statusBox.Text = "Enter an artist, a song title, or both."; artistBox.Focus(); return; }
+            if (query.Length == 0) { Loc.SetText(statusBox, "Enter an artist, a song title, or both."); artistBox.Focus(); return; }
             StopSiteSearch();
             TabSource oneSource = sourceBox.SelectedItem as TabSource;
-            if(oneSource==null && !allMusicMode){statusBox.Text="Choose a named source first.";return;}
+            if(oneSource==null && !allMusicMode){Loc.SetText(statusBox,"Choose a named source first.");return;}
             if (IsBrowserOnly(oneSource))
             {
                 searchGeneration++;
@@ -52,7 +52,7 @@ namespace AccessibleGuitarTabReader
                 OnLinkSelected(this, EventArgs.Empty);
                 string address=SearchUrl(oneSource,query,formatBox.SelectedIndex);
                 if(oneSource.Domain=="ultimate-guitar.com")OpenUltimateGuitarDownload(address);
-                else if(OpenBrowser(address,oneSource.Name+" download route"))statusBox.Text+="\r\n"+SourceDownloadHelp(oneSource);
+                else if(OpenBrowser(address,oneSource.Name+Loc.T(" download route")))statusBox.Text+="\r\n"+SourceDownloadHelp(oneSource);
                 statusBox.Focus();
                 return;
             }
@@ -107,8 +107,8 @@ namespace AccessibleGuitarTabReader
                         if (completed.Status == TaskStatus.RanToCompletion)
                         {
                             SearchBatch batch = completed.Result;
-                            if (!String.IsNullOrEmpty(batch.Failure)) { failedCount++; searchNotes.Add(batch.Failure); }
-                            if (!String.IsNullOrEmpty(batch.Note)) searchNotes.Add(batch.Note);
+                            if (!String.IsNullOrEmpty(batch.Failure)) { failedCount++; searchNotes.Add(Loc.T(batch.Failure)); }
+                            if (!String.IsNullOrEmpty(batch.Note)) searchNotes.Add(Loc.T(batch.Note));
                             var relevant = new List<TabLink>();
                             foreach (TabLink link in batch.Links)
                                 if (!IsKnownIncompleteSource(link.Url) &&
@@ -116,7 +116,7 @@ namespace AccessibleGuitarTabReader
                             List<TabLink> checkedLinks;
                             try { checkedLinks = await CheckCandidatesAsync(relevant, token); }
                             catch (OperationCanceledException) { checkedLinks = new List<TabLink>(); }
-                            catch (Exception) { checkedLinks = new List<TabLink>(); failedCount++; searchNotes.Add("Candidate check could not complete; try another source."); }
+                            catch (Exception) { checkedLinks = new List<TabLink>(); failedCount++; searchNotes.Add(Loc.T("Candidate check could not complete; try another source.")); }
                             if(IsDisposed || generation!=searchGeneration)return;hiddenCount+=batch.Links.Count-checkedLinks.Count;
                             foreach (TabLink link in checkedLinks)
                             {
@@ -131,9 +131,9 @@ namespace AccessibleGuitarTabReader
                         else if (completed.IsCanceled && !searchDeadlineNoted)
                         {
                             searchDeadlineNoted = true;
-                            searchNotes.Add("Public lookup stopped after "+(allMusicMode?"45":"30")+" seconds. Browser search and any already found results remain available.");
+                            searchNotes.Add(Loc.T("Public lookup stopped after ")+(allMusicMode?"45":"30")+Loc.T(" seconds. Browser search and any already found results remain available."));
                         }
-                        else if (!completed.IsCanceled) { failedCount++; searchNotes.Add("A lookup could not complete. Try another search button."); }
+                        else if (!completed.IsCanceled) { failedCount++; searchNotes.Add(Loc.T("A lookup could not complete. Try another search button.")); }
                         searchesRemaining--;
                         if (linksBox.SelectedIndex < 0 && linksBox.Items.Count > 0) linksBox.SelectedIndex = 0;
                         UpdateSearchStatus();
@@ -182,7 +182,7 @@ namespace AccessibleGuitarTabReader
                         Source=source,Title=score.Composer+" — "+score.Title,Url=file.Url,
                         Kind="OpenScore notation file",ContentType="Notation score",
                         AccessType="Public catalogue file",Access="Public file listing",
-                        Reading="The catalogue lists "+file.Name+". SpeakTab checks the file before offering it as music."
+                        Reading=Loc.T("The catalogue lists ")+file.Name+Loc.T(". SpeakTab checks the file before offering it as music.")
                     });
                 }
                 batch.Note=matches.Length==0
@@ -211,8 +211,8 @@ namespace AccessibleGuitarTabReader
                 Kind = "Browser search", ContentType = "Search page",
                 AccessType = "Browser only", BrowserOnly = true,
                 Reading = directUltimate
-                    ? "Search Ultimate Guitar with your own membership. This row is a browser search, not a downloadable score. If the site offers a supported file, download it there and use Open downloaded file."
-                    : "This opens a Google search restricted to " + source.Name + ". It is a route to inspect that site's pages, not a verified music file. Import-checked results appear separately when available."
+                    ? Loc.T("Search Ultimate Guitar with your own membership. This row is a browser search, not a downloadable score. If the site offers a supported file, download it there and use Open downloaded file.")
+                    : Loc.T("This opens a Google search restricted to ") + source.Name + Loc.T(". It is a route to inspect that site's pages, not a verified music file. Import-checked results appear separately when available.")
             });
         }
 
@@ -564,7 +564,7 @@ namespace AccessibleGuitarTabReader
                             batch.Links.Add(new TabLink { Source = source, Url = canonical, Title = title, ContentType = type, TypeFromListing = true,
                                 Kind = paid ? "Live paid arrangement listing" : "Live song catalog", AccessType = paid ? "Paid" : "Public chart page",
                                 Access = paid ? "Purchase on Musicnotes. Verify this arrangement offers a downloadable PDF, including any PDF add-on, before paying. After purchase, use Open downloaded file. Standard notation needs music recognition; it is not guitar tab." : "Site listing; Download and open checks the actual notation before saving.",
-                                Reading = (paid ? "Arrangement listed by Musicnotes: " + rowText + ". " : "") + source.ReadingExplanation });
+                                Reading = (paid ? Loc.T("Arrangement listed by Musicnotes: ") + rowText + Loc.T(". ") : "") + source.ReadingExplanation });
                         }
                     }
                     foreach (PageLink link in HtmlLinks(html, url))
@@ -663,7 +663,7 @@ namespace AccessibleGuitarTabReader
                 if (source.Domain == "guitartabsexplorer.com" && !Regex.IsMatch(uri.AbsolutePath, @"^/[^/]+/[^/]+-(?:tab|chords|crd|intro|solo)$")) continue;
                 bool paid = source.Domain == "musicnotes.com";
                 batch.Links.Add(new TabLink { Source = source, Url = target, Title = link.Title,
-                    Kind = engine + " result", ContentType = ClassifyListing(link.Title, target), TypeFromListing = true,
+                    Kind = engine + Loc.T(" result"), ContentType = ClassifyListing(link.Title, target), TypeFromListing = true,
                     AccessType = paid ? "Paid" : "Access unconfirmed",
                     Access = paid ? "Check that the arrangement includes a PDF download before buying." : "Search listing. Download and open checks whether this page has a usable file or chart.",
                     Reading = source.ReadingExplanation });

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -121,7 +121,7 @@ namespace AccessibleGuitarTabReader
                         return "No playable music found. Current reading preserved.";
                 }
                 if(importGeneration!=openGeneration||importOriginal!=currentPath||originalText!=sourceBox.Text||sourceBox.Modified)return "Reading changed while importing; current reading preserved.";
-                if(!ConfirmDiscard())return "Switch cancelled; current reading remains open.";
+                if(!ConfirmDiscard())return Loc.T("Switch cancelled; current reading remains open.");
                 SavePracticePosition();StopPlayback();StopPracticeDrums();openGeneration++;FinishOpenPath(path,parsed);
                 return PositionCount()>0 ? "Opened replacement reading: "+path+". Original file preserved. Coverage and musical accuracy are not established by opening a file. Seek help if something seems wrong." : "Import did not provide playable positions: "+lastImportProblem;
             }
@@ -130,8 +130,8 @@ namespace AccessibleGuitarTabReader
                 int referenceGeneration=++lessonReferenceGeneration;
                 string path;
                 using(var stopKeys=new LessonPickerStopKeys(()=>QueueChatShortcut(Keys.F9)))
-                using(var picker=new OpenFileDialog{Title="Add reference file",Filter="Music references|*.txt;*.tab;*.text;*.pdf;*.gp;*.gpx;*.gp3;*.gp4;*.gp5;*.musicxml;*.xml;*.mxl;*.mscz;*.mscx|All files|*.*"}){if(picker.ShowDialog(this)!=DialogResult.OK)return "No reference file selected. Current reading unchanged.";path=picker.FileName;}
-                statusBox.Text="Reading alternate lesson source. Your current song remains open.";
+                using(var picker=new OpenFileDialog{Title=Loc.T("Add reference file"),Filter="Music references|*.txt;*.tab;*.text;*.pdf;*.gp;*.gpx;*.gp3;*.gp4;*.gp5;*.musicxml;*.xml;*.mxl;*.mscz;*.mscx|All files|*.*"}){if(picker.ShowDialog(this)!=DialogResult.OK)return "No reference file selected. Current reading unchanged.";path=picker.FileName;}
+                statusBox.Text=Loc.T("Reading alternate lesson source. Your current song remains open.");
                 var reference=await LessonReference.LoadAsync(path,token);token.ThrowIfCancellationRequested();if(referenceGeneration!=lessonReferenceGeneration)return "A newer reference choice superseded this load; current reference preserved.";lessonReference=reference;
                 return "Alternate reference attached: "+reference.Label+". It is separate from the current arrangement. Use get_reference_reading to compare; do not silently replace one arrangement with another.";
             }
@@ -139,7 +139,7 @@ namespace AccessibleGuitarTabReader
             if(name=="load_reference_url")
             {
                 int referenceGeneration=++lessonReferenceGeneration;
-                string url=InAppRemediation.Str(args,"url");statusBox.Text="Checking alternate online song source. Current song remains open.";
+                string url=InAppRemediation.Str(args,"url");statusBox.Text=Loc.T("Checking alternate online song source. Current song remains open.");
                 var reference=await LessonSourceSearch.LoadUrlAsync(url,token);token.ThrowIfCancellationRequested();if(referenceGeneration!=lessonReferenceGeneration)return "A newer reference choice superseded this online load; current reference preserved.";lessonReference=reference;
                 return "Online reference attached separately: "+reference.Label+" from "+url+". Use get_reference_reading. Validate song, tuning, capo, section and arrangement before proposing changes.";
             }
@@ -219,13 +219,13 @@ namespace AccessibleGuitarTabReader
                     parsed.Chart.Title=selected.Title;
                 if(startingOpen!=openGeneration || !String.Equals(startingPath,currentPath,StringComparison.OrdinalIgnoreCase) || sourceBox.Text!=songStartingText)
                     return "Your reading changed while the selected music loaded. Nothing was saved or opened.";
-                if(!ConfirmDiscard())return "Your unsaved edits remain open. Nothing was saved or opened.";
+                if(!ConfirmDiscard())return Loc.T("Your unsaved edits remain open. Nothing was saved or opened.");
                 string saved=SongDownloads.Save(page,selected.Title,SongDownloads.LibraryFolder,pageText);
                 SavePracticePosition();StopPlayback();openGeneration++;FinishOpenPath(saved,parsed);
                 if(!String.IsNullOrWhiteSpace(lastImportProblem) || PositionCount()==0)
                     return "The selected music was downloaded to "+saved+", but the reader could not open playable positions. "+lastImportProblem;
                 lessonSongOptions.Clear();
-                return "Opened "+selected.Title+" as a new reading. Source: "+selected.Url+". "+
+                return Loc.T("Opened ")+selected.Title+" as a new reading. Source: "+selected.Url+". "+
                     (selected.IsFullSong?"Full-song coverage was verified. ":"Full-song coverage has not been verified; this arrangement may be incomplete. ")+
                     "If its notes or timing seem wrong, try available AI help or work with someone who can help correct them.";
             }
@@ -270,7 +270,7 @@ namespace AccessibleGuitarTabReader
                     var attachment=await Task.Run(()=>InAppRemediation.Load(original),deadline.Token);
                     if(LessonHash(original)!=hash)return "The original source changed while it was being prepared. No correction was sent. Please retry with the intended source.";
                     string request=BuildLessonCorrectionRequest(issue,currentContext,referenceText);
-                    statusBox.Text="Creating a corrected copy from your conversation. You can continue talking; F9 cancels. Original preserved.";
+                    statusBox.Text=Loc.T("Creating a corrected copy from your conversation. You can continue talking; F9 cancels. Original preserved.");
                     RepairResult result;
                     if(lessonRepairOverride!=null)result=await lessonRepairOverride(attachment,request,deadline.Token);
                     else

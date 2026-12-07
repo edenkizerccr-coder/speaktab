@@ -148,10 +148,10 @@ namespace AccessibleGuitarTabReader
                     string path = Path.Combine(folder, "UserGuide-" + Guid.NewGuid().ToString("N") + ".html");
                     File.WriteAllText(path, UserGuideDocument.ToHtml(guide), new UTF8Encoding(false));
                     Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
-                    status.Text = "Guide opened in your browser.";
+                    status.Text = Loc.T("Guide opened in your browser.");
                     status.Visible = true;
                 }
-                catch (Exception ex) { status.Text = "Could not open the browser guide. " + ex.Message; status.Visible = true; status.Focus(); }
+                catch (Exception ex) { status.Text = Loc.T("Could not open the browser guide. ") + ex.Message; status.Visible = true; status.Focus(); }
             };
             var word = new Button { Text = "Open full &Word manual", AutoSize = true,
                 AccessibleName = "Open full Word manual", TabIndex = 1 };
@@ -169,18 +169,18 @@ namespace AccessibleGuitarTabReader
                     string path = paths.FirstOrDefault(File.Exists);
                     if (path == null)
                     {
-                        status.Text = "The Word manual is missing. Keep its Guides folder with SpeakTab.exe.";
+                        status.Text = Loc.T("The Word manual is missing. Keep its Guides folder with SpeakTab.exe.");
                         status.Visible = true;
                         status.Focus();
                         return;
                     }
                     Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
-                    status.Text = "Word manual opened.";
+                    status.Text = Loc.T("Word manual opened.");
                     status.Visible = true;
                 }
                 catch (Exception ex)
                 {
-                    status.Text = "Could not open the Word manual. " + ex.Message;
+                    status.Text = Loc.T("Could not open the Word manual. ") + ex.Message;
                     status.Visible = true;
                     status.Focus();
                 }

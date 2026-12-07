@@ -103,7 +103,7 @@ namespace AccessibleGuitarTabReader
             if (String.IsNullOrWhiteSpace(notes))
             {
                 AnnounceReaderStatus(String.IsNullOrWhiteSpace(problem)
-                    ? "No repair notes are available for the current reading."
+                    ? Loc.T("No repair notes are available for the current reading.")
                     : problem);
                 return;
             }

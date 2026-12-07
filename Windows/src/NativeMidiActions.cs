@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -34,7 +34,7 @@ namespace AccessibleGuitarTabReader
             if (exportingReadingMidi) return;
             if (loadingFile || !HasReading())
             {
-                statusBox.Text = "Open a reading and choose the musical part to export.";
+                statusBox.Text = Loc.T("Open a reading and choose the musical part to export.");
                 statusBox.Focus();
                 return;
             }
@@ -62,11 +62,12 @@ namespace AccessibleGuitarTabReader
             string destination = MidiSaveDialog.Choose(this, "Export MIDI", stem);
             if (destination == null) return;
             var tab = document;
-            var tuning = (int[])openMidiNotes.Clone();
+            var tuning = (int[])PlaybackTuning().Clone();
+            int playbackCapo = PlaybackCapo();
             int bpm = practiceBpm;
             bool strum = practiceStrum;
             exportingReadingMidi = true;
-            statusBox.Text = "Exporting MIDI.";
+            statusBox.Text = Loc.T("Exporting MIDI.");
             statusBox.Focus();
             try
             {
@@ -99,18 +100,18 @@ namespace AccessibleGuitarTabReader
                             note = " Used the selected part's tempo information.";
                         }
                     }
-                    if (data == null) data = NativeMidiExport.Reading(title, exportChart, tab, tuning, bpm, strum, tempos, speed);
+                    if (data == null) data = NativeMidiExport.Reading(title, exportChart, tab, tuning, bpm, strum, tempos, speed, playbackCapo);
                     NativeMidiExport.Save(destination, data);
-                    if (!written) return " Timing follows the practice settings.";
+                    if (!written) return Loc.T(" Timing follows the practice settings.");
                     return note + (!tempos.Any(t => t.Quarter <= 0 && t.Bpm > 0)
-                        ? " No starting tempo was written. The export uses the practice tempo scaled by the export speed." : "");
+                        ? Loc.T(" No starting tempo was written. The export uses the practice tempo scaled by the export speed.") : "");
                 });
-                if (!IsDisposed) AnnounceReaderStatus("MIDI saved to " + destination + " at " + speed + " percent speed." + timing);
+                if (!IsDisposed) AnnounceReaderStatus(Loc.T("MIDI saved to ") + destination + Loc.T(" at ") + speed + Loc.T(" percent speed.") + timing);
             }
             catch (Exception error)
             {
                 if (RecoveryHandoff.IsFatal(error)) throw;
-                if (!IsDisposed) AnnounceReaderStatus("Could not export MIDI. " + error.Message);
+                if (!IsDisposed) AnnounceReaderStatus(Loc.T("Could not export MIDI. ") + error.Message);
             }
             finally { exportingReadingMidi = false; }
         }
@@ -137,18 +138,18 @@ namespace AccessibleGuitarTabReader
         private async System.Threading.Tasks.Task ExportCompositionMidiToAsync(string destination)
         {
             exportingCompositionMidi = true;
-            status.Text = "Exporting all applied parts as MIDI.";
+            status.Text = Loc.T("Exporting all applied parts as MIDI.");
             status.Focus();
             try
             {
                 var snapshot = ComposerJson.Clone(score);
                 await Task.Run(() => NativeMidiExport.Save(destination, NativeMidiExport.Composition(snapshot)));
-                if (!IsDisposed) status.Text = "MIDI saved to " + destination + ". Exported all applied parts.";
+                if (!IsDisposed) status.Text = Loc.T("MIDI saved to ") + destination + Loc.T(". Exported all applied parts.");
             }
             catch (Exception error)
             {
                 if (RecoveryHandoff.IsFatal(error)) throw;
-                if (!IsDisposed) status.Text = "Could not export MIDI. " + error.Message;
+                if (!IsDisposed) status.Text = Loc.T("Could not export MIDI. ") + error.Message;
             }
             finally { exportingCompositionMidi = false; }
         }

@@ -5,7 +5,18 @@ class ReleaseHelpProbe {
  string[] titles={"User guide","Keyboard shortcuts","Release notes","Feature audit and testing","Screen reader hands-on check","Package verification","Feature walkthrough"};
  foreach(string file in ReleaseHelp.Documents){File.WriteAllText(Path.Combine(folder,file),"Original help fixture: "+file,Encoding.UTF8);Check(ReleaseHelp.Load(folder,file)=="Original help fixture: "+file,"Exact document contents");}
  string sub=Path.Combine(folder,"src");Directory.CreateDirectory(sub);Check(ReleaseHelp.Load(sub,ReleaseHelp.Documents[0]).Contains("Original help fixture"),"Developer parent documents");
- File.Delete(Path.Combine(folder,ReleaseHelp.Documents[0]));Check(ReleaseHelp.Load(folder,ReleaseHelp.Documents[0]).Contains("missing"),"Missing document explanation");
+ // Single-exe deliveries have no loose documents: the embedded copy serves.
+ File.Delete(Path.Combine(folder,ReleaseHelp.Documents[0]));string embeddedGuide=ReleaseHelp.Load(folder,ReleaseHelp.Documents[0]);Check(embeddedGuide.Length>1000&&embeddedGuide.Contains("SpeakTab")&&!embeddedGuide.Contains("Original help fixture")&&!embeddedGuide.Contains("missing"),"Embedded fallback without loose files");
+ string empty=Path.Combine(folder,"empty");Directory.CreateDirectory(empty);string embeddedKeys=ReleaseHelp.Load(empty,"Keyboard Shortcuts.txt");Check(embeddedKeys.Length>1000&&!embeddedKeys.Contains("missing"),"Embedded keyboard reference without loose files");
+ // Press Release has no shipped file or embedded resource: missing message.
+ Check(ReleaseHelp.Load(empty,"Press Release.txt").Contains("missing"),"Missing document explanation");
+ // Chinese mode prefers the embedded zh-CN text and localizes the missing message.
+ Loc.SetLanguage("zh-CN");try{
+  string zhKeys=ReleaseHelp.Load(empty,"Keyboard Shortcuts.txt");Check(zhKeys.Length>1000&&zhKeys.Contains("快捷"),"Embedded zh-CN keyboard reference preferred");
+  Check(ReleaseHelp.Load(empty,"Press Release.txt").Contains("缺少"),"Missing message localized");
+  File.WriteAllText(Path.Combine(empty,"Keyboard Shortcuts zh-CN.txt"),"Loose zh marker",Encoding.UTF8);Check(ReleaseHelp.Load(empty,"Keyboard Shortcuts.txt")=="Loose zh marker","Loose zh-CN file still wins");
+ }finally{Loc.SetLanguage("en-US");}
+ Check(ReleaseHelp.Load(empty,"Keyboard Shortcuts.txt")=="Original help fixture: Keyboard Shortcuts.txt"||ReleaseHelp.Load(empty,"Keyboard Shortcuts.txt").Length>1000,"English mode after language restore");
  bool rejected=false;try{ReleaseHelp.Load(folder,"../private.txt");}catch(ArgumentException){rejected=true;}Check(rejected,"Only release documents allowed");
  using(var reader=ReaderProbeSetup.Create()){
  reader.Show();Application.DoEvents();var menu=reader.MainMenuStrip.Items.OfType<ToolStripMenuItem>().Single(m=>m.Text.Replace("&","")=="Help");

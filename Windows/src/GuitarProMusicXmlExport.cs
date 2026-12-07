@@ -78,13 +78,13 @@ namespace AccessibleGuitarTabReader
 
         private async Task ExportOpenGuitarProAsMusicXml()
         {
-            if (guitarProExportRunning) { AnnounceReaderStatus("Guitar Pro export is already running."); return; }
+            if (guitarProExportRunning) { AnnounceReaderStatus(Loc.T("Guitar Pro export is already running.")); return; }
             string source = new[] { currentPath, savedOriginalScorePath, OriginalScoreForParts(currentPath, savedSourceExtension) }
                 .FirstOrDefault(path => !String.IsNullOrEmpty(path) && IsGuitarProPath(path) && File.Exists(path));
             if (source == null)
             {
                 using (var choose = new OpenFileDialog {
-                    Title = "Choose a Guitar Pro score to export as MusicXML",
+                    Title = Loc.T("Choose a Guitar Pro score to export as MusicXML"),
                     Filter = "Guitar Pro scores|*.gp;*.gpx;*.gp5;*.gp4;*.gp3",
                     CheckFileExists = true, RestoreDirectory = true
                 })
@@ -97,7 +97,7 @@ namespace AccessibleGuitarTabReader
             if (converter == null)
             {
                 using (var locate = new OpenFileDialog {
-                    Title = "Locate MuseScore Studio 4 for MusicXML export", FileName = "MuseScore4.exe",
+                    Title = Loc.T("Locate MuseScore Studio 4 for MusicXML export"), FileName = "MuseScore4.exe",
                     Filter = "MuseScore Studio 4|MuseScore4.exe", CheckFileExists = true, RestoreDirectory = true
                 })
                 {
@@ -108,7 +108,7 @@ namespace AccessibleGuitarTabReader
             }
             string output;
             using (var save = new SaveFileDialog {
-                Title = "Export Guitar Pro as MusicXML", Filter = "MusicXML score|*.musicxml",
+                Title = Loc.T("Export Guitar Pro as MusicXML"), Filter = "MusicXML score|*.musicxml",
                 DefaultExt = "musicxml", AddExtension = true, RestoreDirectory = true,
                 FileName = Path.GetFileNameWithoutExtension(source) + ".musicxml",
                 InitialDirectory = Path.GetDirectoryName(source)
@@ -119,24 +119,24 @@ namespace AccessibleGuitarTabReader
             }
             if (!Path.GetExtension(output).Equals(".musicxml", StringComparison.OrdinalIgnoreCase))
             {
-                MessageBox.Show(this, "Use a .musicxml filename for the exported score.", "Export Guitar Pro as MusicXML");
+                MessageBox.Show(this, Loc.T("Use a .musicxml filename for the exported score."), Loc.T("Export Guitar Pro as MusicXML"));
                 return;
             }
             guitarProExportRunning = true;
             try
             {
-                AnnounceReaderStatus("Exporting the Guitar Pro score as MusicXML.");
+                AnnounceReaderStatus(Loc.T("Exporting the Guitar Pro score as MusicXML."));
                 await Task.Run(() => GuitarProMusicXmlExport.Export(converter, source, output));
                 if (IsDisposed || Disposing) return;
-                AnnounceReaderStatus("MusicXML saved to " + output);
-                if (MessageBox.Show(this, "MusicXML saved. Open the exported score in SpeakTab?",
-                    "Export Guitar Pro as MusicXML", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                AnnounceReaderStatus(Loc.T("MusicXML saved to ") + output);
+                if (MessageBox.Show(this, Loc.T("MusicXML saved. Open the exported score in SpeakTab?"),
+                    Loc.T("Export Guitar Pro as MusicXML"), MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
                     OpenPath(output);
             }
             catch (Exception ex)
             {
                 if (!IsDisposed && !Disposing)
-                    MessageBox.Show(this, ex.Message, "Export Guitar Pro as MusicXML", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(this, ex.Message, Loc.T("Export Guitar Pro as MusicXML"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             finally { guitarProExportRunning = false; }
         }

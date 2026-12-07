@@ -16,6 +16,47 @@ namespace AccessibleGuitarTabReader
         private static readonly string[] Letters =
             { "C", "C sharp", "D", "E flat", "E", "F", "F sharp", "G", "A flat", "A", "B flat", "B" };
 
+        // Chinese names for the generated General MIDI percussion labels.
+        // Source-supplied custom names that are not standard GM names pass
+        // through unchanged.
+        internal static string ChinesePercussionNames(string result)
+        {
+            var names = new[] {
+                new[]{"Acoustic Bass Drum","原声底鼓"}, new[]{"Bass Drum 1","底鼓1"},
+                new[]{"Side Stick","边击"}, new[]{"Acoustic Snare","原声小军鼓"},
+                new[]{"Hand Clap","拍手"}, new[]{"Electric Snare","电子小军鼓"},
+                new[]{"Low Floor Tom","低落地通鼓"}, new[]{"Closed Hi-Hat","闭合踩镲"},
+                new[]{"High Floor Tom","高落地通鼓"}, new[]{"Pedal Hi-Hat","踩镲踏板"},
+                new[]{"Low-Mid Tom","中低通鼓"}, new[]{"Hi-Mid Tom","中高通鼓"},
+                new[]{"Low Tom","低通鼓"}, new[]{"Open Hi-Hat","开放踩镲"},
+                new[]{"Crash Cymbal 1","吊镲1"}, new[]{"Crash Cymbal 2","吊镲2"},
+                new[]{"Ride Cymbal 1","叮叮镲1"}, new[]{"Ride Cymbal 2","叮叮镲2"},
+                new[]{"High Tom","高通鼓"}, new[]{"Chinese Cymbal","中国镲"},
+                new[]{"Ride Bell","镲铃"}, new[]{"Tambourine","铃鼓"},
+                new[]{"Splash Cymbal","水镲"}, new[]{"Cowbell","牛铃"},
+                new[]{"Vibraslap","颤音器"}, new[]{"Hi Bongo","高邦戈鼓"},
+                new[]{"Low Bongo","低邦戈鼓"}, new[]{"Mute Hi Conga","闷高康加鼓"},
+                new[]{"Open Hi Conga","开高康加鼓"}, new[]{"Low Conga","低康加鼓"},
+                new[]{"High Timbale","高天巴鼓"}, new[]{"Low Timbale","低天巴鼓"},
+                new[]{"High Agogo","高阿哥哥铃"}, new[]{"Low Agogo","低阿哥哥铃"},
+                new[]{"Cabasa","卡巴萨"}, new[]{"Maracas","沙锤"},
+                new[]{"Short Whistle","短哨"}, new[]{"Long Whistle","长哨"},
+                new[]{"Short Guiro","短刮瓜"}, new[]{"Long Guiro","长刮瓜"},
+                new[]{"Claves","音棒"}, new[]{"Hi Wood Block","高木鱼"},
+                new[]{"Low Wood Block","低木鱼"}, new[]{"Mute Cuica","闷库伊卡鼓"},
+                new[]{"Open Cuica","开库伊卡鼓"}, new[]{"Mute Triangle","闷三角铁"},
+                new[]{"Open Triangle","开三角铁"},
+                new[]{"Snare drum","小军鼓"}, new[]{"Bass drum","底鼓"},
+                new[]{"Kick drum","底鼓"}, new[]{"Snare hit","小军鼓击打"}
+            };
+            foreach (var pair in names)
+                result = Regex.Replace(result, @"\b" + Regex.Escape(pair[0]) + @"\b", pair[1], RegexOptions.IgnoreCase);
+            result = Regex.Replace(result, @"\bPercussion hit (\d+)\b", "打击乐击打$1", RegexOptions.IgnoreCase);
+            result = Regex.Replace(result, @"\bPercussion hit\b", "打击乐击打", RegexOptions.IgnoreCase);
+            result = Regex.Replace(result, @"\bHit in ", "击打（声部：", RegexOptions.IgnoreCase);
+            return result;
+        }
+
         internal static string NoteName(int midi)
         {
             if (midi < 0 || midi > 127) return AppLocale.Language == "it-IT" ? "altezza non disponibile" : "pitch unavailable";
@@ -56,23 +97,45 @@ namespace AccessibleGuitarTabReader
                 match => WrittenName(Regex.Replace(match.Groups["pitch"].Value,
                     @"\s+double\s+sharp(?=-?\d+$)", "##", RegexOptions.IgnoreCase)
                     .Replace(" sharp", "#").Replace(" flat", "b"))) : generatedLabel;
-            return AppLocale.Language == "it-IT"
-                ? Regex.Replace(changed, @"\bsounds\b", "suona", RegexOptions.IgnoreCase)
-                : changed;
+            if (AppLocale.Language == "it-IT")
+                return Regex.Replace(changed, @"\bsounds\b", "suona", RegexOptions.IgnoreCase);
+            if (Loc.IsChinese)
+            {
+                // Pitch labels keep letter+octave (C5); only the
+                // generated English wrappers around them localize.
+                changed = Regex.Replace(changed, @"(?<=[A-Ga-g]) double sharp(?=-?\d)", "##",
+                    RegexOptions.IgnoreCase);
+                changed = Regex.Replace(changed, @"(?<=[A-Ga-g]) double flat(?=-?\d)", "bb",
+                    RegexOptions.IgnoreCase);
+                changed = Regex.Replace(changed, @"(?<=[A-Ga-g]) sharp(?=-?\d)", "#",
+                    RegexOptions.IgnoreCase);
+                changed = Regex.Replace(changed, @"(?<=[A-Ga-g]) flat(?=-?\d)", "b",
+                    RegexOptions.IgnoreCase);
+                changed = Regex.Replace(changed, @"\(sounds ([^)]+)\)", "（实际音高$1）",
+                    RegexOptions.IgnoreCase);
+                changed = Regex.Replace(changed, @"\bpitch not supplied\b", "未提供音高",
+                    RegexOptions.IgnoreCase);
+                changed = Regex.Replace(changed, @"\bpitch unavailable\b", "音高不可用",
+                    RegexOptions.IgnoreCase);
+                changed = Regex.Replace(changed, @"\bUnpitched percussion\b", "无音高打击乐",
+                    RegexOptions.IgnoreCase);
+                changed = ChinesePercussionNames(changed);
+            }
+            return changed;
         }
 
         internal static string Pitch(PlaybackNote note)
         {
-            if (note == null) return AppLocale.Language == "it-IT" ? "altezza non disponibile" : "pitch unavailable";
+            if (note == null) return AppLocale.Language == "it-IT" ? "altezza non disponibile" : Loc.IsChinese ? "音高不可用" : "pitch unavailable";
             if (note.IsPercussion)
                 return String.IsNullOrWhiteSpace(note.UnpitchedName)
-                    ? (AppLocale.Language == "it-IT" ? "percussione senza altezza" : "unpitched percussion")
-                    : note.UnpitchedName.Trim();
+                    ? (AppLocale.Language == "it-IT" ? "percussione senza altezza" : Loc.IsChinese ? "无音高打击乐" : "unpitched percussion")
+                    : Loc.IsChinese ? ChinesePercussionNames(note.UnpitchedName.Trim()) : note.UnpitchedName.Trim();
             int writtenMidi = note.WrittenMidi >= 0 ? note.WrittenMidi : note.Midi;
             string written = String.IsNullOrWhiteSpace(note.WrittenPitchName)
                 ? NoteName(writtenMidi) : WrittenName(note.WrittenPitchName);
             return note.WrittenMidi >= 0 && note.WrittenMidi != note.Midi
-                ? written + (AppLocale.Language == "it-IT" ? " (suona " : " (sounds ") + NoteName(note.Midi) + ")" : written;
+                ? written + (AppLocale.Language == "it-IT" ? " (suona " : Loc.IsChinese ? "（实际音高" : " (sounds ") + NoteName(note.Midi) + (Loc.IsChinese ? "）" : ")") : written;
         }
 
         internal static string KeySignature(string source)

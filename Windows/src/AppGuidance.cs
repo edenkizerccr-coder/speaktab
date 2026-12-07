@@ -34,15 +34,40 @@ namespace AccessibleGuitarTabReader
         };
         public static readonly string[] Documents = { "user_guide", "keyboard_shortcuts", "release_notes", "feature_audit", "hands_on_checks", "package_verification", "feature_walkthrough" };
         private static readonly Dictionary<string, string> documents = new Dictionary<string, string>();
+        // Read one embedded text resource; null when the resource is absent.
+        // The reader uses UTF-8 with BOM detection, the same encoding the
+        // Chinese resource files are written in.
+        public static string EmbeddedResourceText(string resourceName)
+        {
+            using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName))
+            {
+                if (stream == null) return null;
+                using (var reader = new StreamReader(stream, Encoding.UTF8, true)) return reader.ReadToEnd();
+            }
+        }
+        // Language-aware embedded text: the zh-CN variant when Chinese is
+        // active and that resource exists, otherwise the base resource.
+        // Returns null only when neither exists, so callers can fall back
+        // to English literals instead of showing a blank.
+        public static string LocalizedResourceText(string baseName)
+        {
+            if (Loc.IsChinese)
+            {
+                string zh = EmbeddedResourceText(baseName + "_zh-CN");
+                if (zh != null) return zh;
+            }
+            return EmbeddedResourceText(baseName);
+        }
         public static string Document(string name)
         {
             if (!Documents.Contains(name)) throw new ArgumentException("Choose a documented SpeakTab reference: " + String.Join(", ", Documents));
+            string cacheKey = name + (Loc.IsChinese ? ":zh-CN" : ":en");
             lock (documents) {
                 string text;
-                if (!documents.TryGetValue(name, out text)) {
-                    using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("SpeakTabHelp." + name))
-                    { if (stream == null) throw new InvalidOperationException("The embedded SpeakTab reference is missing: " + name); using (var reader = new StreamReader(stream, Encoding.UTF8, true)) text = reader.ReadToEnd(); }
-                    documents[name] = text;
+                if (!documents.TryGetValue(cacheKey, out text)) {
+                    text = LocalizedResourceText("SpeakTabHelp." + name);
+                    if (text == null) throw new InvalidOperationException("The embedded SpeakTab reference is missing: " + name);
+                    documents[cacheKey] = text;
                 }
                 return text;
             }

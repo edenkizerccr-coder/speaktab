@@ -105,6 +105,8 @@ namespace AccessibleGuitarTabReader
             AcceptButton = play;
             CancelButton = cancel;
             Shown += delegate { if (exportMidi && names.Length == 1) exportSpeed.Focus(); else parts.Focus(); };
+            // Plain Form (not EscapeDialog): no OnShown translation hook.
+            Loc.ApplyToForm(this);
         }
 
         private static void AddButton(FlowLayoutPanel panel, string name, Action action)
@@ -491,7 +493,7 @@ namespace AccessibleGuitarTabReader
             string path = PlaybackPartsSource();
             if (path == null || loadingFile)
             {
-                statusBox.Text = "Open an original MusicXML, MuseScore or Guitar Pro score with several parts to choose a mix.";
+                statusBox.Text = Loc.T("Open an original MusicXML, MuseScore or Guitar Pro score with several parts to choose a mix.");
                 statusBox.Focus();
                 return;
             }
@@ -549,7 +551,7 @@ namespace AccessibleGuitarTabReader
             bool countIn = countInEnabled;
             try
             {
-                statusBox.Text = "Preparing the checked parts. Escape cancels.";
+                statusBox.Text = Loc.T("Preparing the checked parts. Escape cancels.");
                 var info = new FileInfo(path);
                 long length = info.Length;
                 DateTime writeTime = info.LastWriteTimeUtc;
@@ -587,7 +589,7 @@ namespace AccessibleGuitarTabReader
             {
                 if (MixStillCurrent(pending, reading)) {
                     StopPlaybackCore(false,false);
-                    ShowPlaybackError("Could not play the checked parts. " + error.Message);
+                    ShowPlaybackError(Loc.T("Could not play the checked parts. ") + error.Message);
                 }
             }
             finally

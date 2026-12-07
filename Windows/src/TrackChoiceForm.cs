@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -46,7 +46,7 @@ namespace AccessibleGuitarTabReader
         {
             if (choices == null) throw new ArgumentNullException("choices");
             Text = "Choose musical part - " + choices.Title;
-            AccessibleName = "Choose musical part";
+            Loc.SetAccessibleName(this, "Choose musical part");
             StartPosition = FormStartPosition.CenterParent;
             ShowInTaskbar = false;
             FormBorderStyle = FormBorderStyle.Sizable;
@@ -62,8 +62,8 @@ namespace AccessibleGuitarTabReader
             heading.Size = new Size(710, 48);
             heading.Anchor = AnchorStyles.Top | AnchorStyles.Left |
                              AnchorStyles.Right;
-            heading.Text = choices.Title + ". " + choices.Parts.Count +
-                " instrument tracks in this Guitar Pro file. Choose the musical part you want to read.";
+            heading.Text = choices.Title + Loc.T(". ") + choices.Parts.Count +
+                Loc.T(" instrument tracks in this Guitar Pro file. Choose the musical part you want to read.");
             Controls.Add(heading);
 
             partList = new ListBox();
@@ -141,7 +141,7 @@ namespace AccessibleGuitarTabReader
                 readButton.Enabled = false;
             }
             Shown += delegate { partList.Focus(); };
-            heading.Text = choices.Title + ". " + partList.Items.Count + " readable musical parts. Supplied staves, voices and rests remain in each reading.";
+            heading.Text = choices.Title + Loc.T(". ") + partList.Items.Count + Loc.T(" readable musical parts. Supplied staves, voices and rests remain in each reading.");
         }
 
         private void UpdateHelp()
@@ -150,13 +150,8 @@ namespace AccessibleGuitarTabReader
             if (item == null) return;
             GuitarProPartChoice part = item.Part;
             helpBox.Text = part.NamedChordCount == 0
-                ? "This part has no written chord names. The reader can describe " +
-                  "its notes, rests, beats and supplied strings or frets, but cannot give dependable " +
-                  "change-to-chord announcements from this score. For chord " +
-                  "changes, open a chord sheet with named chords."
-                : "This part has " + part.NamedChordCount + " written chord " +
-                  "markings. The reader announces those chord changes at " +
-                  "their scored beats, along with the supplied notation.";
+                ? Loc.T("This part has no written chord names. The reader can describe its notes, rests, beats and supplied strings or frets, but cannot give dependable change-to-chord announcements from this score. For chord changes, open a chord sheet with named chords.")
+                : Loc.T("This part has ") + part.NamedChordCount + Loc.T(" written chord markings. The reader announces those chord changes at their scored beats, along with the supplied notation.");
         }
 
         private void AcceptPart()

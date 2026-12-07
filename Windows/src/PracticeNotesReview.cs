@@ -52,18 +52,18 @@ namespace AccessibleGuitarTabReader {
    status=new TextBox{ReadOnly=true,Multiline=true,Dock=DockStyle.Fill,AccessibleName="Practice note audio status",Text="Ready."};layout.Controls.Add(status,0,2);
    var buttons=new FlowLayoutPanel{AutoSize=true,Dock=DockStyle.Fill};layout.Controls.Add(buttons,0,3);
    var read=new Button{Text="&Read notes with Windows voice (stops AI)",AutoSize=true};read.Click+=async delegate{await ReadAsync();};buttons.Controls.Add(read);
-   var stop=new Button{Text="&Stop audio",AutoSize=true};stop.Click+=delegate{StopAudio();status.Text="Reading stopped.";};buttons.Controls.Add(stop);
+   var stop=new Button{Text="&Stop audio",AutoSize=true};stop.Click+=delegate{StopAudio();Loc.SetText(status,"Reading stopped.");};buttons.Controls.Add(stop);
    var close=new Button{Text="&Close",AutoSize=true,DialogResult=DialogResult.Cancel};buttons.Controls.Add(close);CancelButton=close;
   }
   private void StopAudio(){if(playback!=null)playback.Cancel();}
   private async Task ReadAsync(){
-   StopAudio();stopTeacher();var current=new CancellationTokenSource();playback=current;status.Text="AI conversation stopped. Reading saved notes.";
-   try{await speak(notes,current.Token);if(!IsDisposed&&!current.IsCancellationRequested)status.Text="Finished reading saved notes. AI remains off. Start the teacher again when needed.";}
+   StopAudio();stopTeacher();var current=new CancellationTokenSource();playback=current;Loc.SetText(status,"AI conversation stopped. Reading saved notes.");
+   try{await speak(notes,current.Token);if(!IsDisposed&&!current.IsCancellationRequested)Loc.SetText(status,"Finished reading saved notes. AI remains off. Start the teacher again when needed.");}
    catch(OperationCanceledException){}
-   catch(Exception ex){if(!IsDisposed)status.Text="Windows speech could not read the notes: "+ex.Message+". The full saved text remains available above.";}
+   catch(Exception ex){if(!IsDisposed)status.Text=Loc.T("Windows speech could not read the notes: ")+ex.Message+Loc.T(". The full saved text remains available above.");}
    finally{if(Object.ReferenceEquals(playback,current))playback=null;current.Dispose();}
   }
-  protected override bool ProcessCmdKey(ref Message message,Keys keys){if(keys==Keys.F9){stopTeacher();StopAudio();status.Text="AI conversation and reading stopped.";return true;}return base.ProcessCmdKey(ref message,keys);}
+  protected override bool ProcessCmdKey(ref Message message,Keys keys){if(keys==Keys.F9){stopTeacher();StopAudio();Loc.SetText(status,"AI conversation and reading stopped.");return true;}return base.ProcessCmdKey(ref message,keys);}
   protected override void Dispose(bool disposing){if(disposing)StopAudio();base.Dispose(disposing);}
  }
 }

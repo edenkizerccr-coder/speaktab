@@ -138,6 +138,27 @@ namespace AccessibleGuitarTabReader
                 default: return "";
             }
         }
+        public static string EasierShapeChinese(string chord, int[] tuning)
+        {
+            if (tuning == null || !tuning.SequenceEqual(new[] { 64, 59, 55, 50, 45, 40 })) return "";
+            string symbol = (chord ?? "").Trim();
+            switch (symbol)
+            {
+                case "F":
+                    return "建议的 F 指法（无横按）：4弦3品（无名指），3弦2品（中指），2弦1品（食指）。只弹4、3、2弦。这是较小的 F 把位。";
+                case "F#": case "Gb":
+                    return "建议的 " + symbol + " 指法（无横按）：4弦4品（无名指），3弦3品（中指），2弦2品（食指）。只弹4、3、2弦；较小的把位。";
+                case "Bm":
+                    return "建议的 Bm 指法（无横按）：4弦4品（小指），3弦4品（无名指），2弦3品（中指），1弦2品（食指）。避开5、6弦；较小的把位。";
+                case "Cm":
+                    return "建议的 Cm 指法（无横按）：4弦5品（小指），3弦5品（无名指），2弦4品（中指），1弦3品（食指）。避开5、6弦；较小的把位。";
+                case "Bb": case "A#":
+                    return "建议的 " + symbol + " 指法（无完整横按）：4弦3品（食指），3弦3品（中指），2弦3品（无名指）。只弹这三根弦；较小的把位。";
+                case "B":
+                    return "建议的 B 指法（无完整横按）：4弦4品（食指），3弦4品（中指），2弦4品（无名指）。只弹这三根弦；较小的把位。";
+                default: return "";
+            }
+        }
         public static string EasierShapeItalian(string chord, int[] tuning)
         {
             if (tuning == null || !tuning.SequenceEqual(new[] { 64, 59, 55, 50, 45, 40 })) return "";

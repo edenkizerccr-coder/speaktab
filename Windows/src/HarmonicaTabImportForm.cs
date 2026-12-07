@@ -56,13 +56,13 @@ namespace AccessibleGuitarTabReader
             {
                 if (key.SelectedIndex < 0)
                 {
-                    MessageBox.Show(this, "Choose the key printed on the harmonica before importing.", "Harmonica key", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(this, Loc.T("Choose the key printed on the harmonica before importing."), Loc.T("Harmonica key"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     key.Focus(); return;
                 }
                 BeatChart parsed; string reason;
                 if (!HarmonicaTabLoader.TryParse(ImportText, out parsed, out reason))
                 {
-                    MessageBox.Show(this, reason, "Read harmonica tab", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(this, reason, Loc.T("Read harmonica tab"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     tab.Focus(); return;
                 }
                 DialogResult = DialogResult.OK;
@@ -73,6 +73,8 @@ namespace AccessibleGuitarTabReader
             Controls.Add(layout);
             CancelButton = cancel;
             Shown += delegate { key.Focus(); };
+            // Plain Form (not EscapeDialog): no OnShown translation hook.
+            Loc.ApplyToForm(this);
         }
     }
 

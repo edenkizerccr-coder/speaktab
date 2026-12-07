@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace AccessibleGuitarTabReader
@@ -71,7 +72,7 @@ namespace AccessibleGuitarTabReader
             Note("B", "quarter", "2456", "one beat")
         };
 
-        internal static readonly BrailleCourseLesson[] Lessons = {
+        internal static readonly BrailleCourseLesson[] LessonsEn = {
             new BrailleCourseLesson(20,
                 "Start with three music signs: octave 4 is dot 5, C quarter is dots 1456, and quarter rest is dots 1236. In numbered entry, put a space between cells. This lesson uses one 4/4 measure, with each note or rest taking one quarter-note beat. Read the worked example, then enter the different order requested below.",
                 "5 1456 1456 1236 1456 reads C4 quarter, C4 quarter, quarter rest, C4 quarter. The octave sign takes no musical time. Use the same three signs in a different order for the exercise.",
@@ -198,6 +199,48 @@ namespace AccessibleGuitarTabReader
                 Sign("Chord tie", "46 14", "Tie all tones of the chord through the next chord."), RightHand, LeftHand, Piano, Forte, PedalDown, PedalUp,
                 Sign("Full-measure in-accord", "126 345", "Begin the lower voice on the same staff at beat one."), Dot, EighthRest, QuarterRest)
         };
+        internal static BrailleCourseLesson[] Lessons{get{return Loc.IsChinese?LessonsZh:LessonsEn;}}
+        static BrailleCourseLesson[] lessonsZh;
+        private static BrailleCourseLesson[] LessonsZh{get{if(lessonsZh==null)LoadZh();return lessonsZh;}}
+        static void LoadZh()
+        {
+            var zh=new BrailleCourseLesson[LessonsEn.Length];
+            string text=SpeakTabAppGuide.EmbeddedResourceText("SpeakTabHelp.braille_course_zh-CN");
+            var parsed=new List<BrailleCourseLesson>();
+            if(text!=null)ParseZhCourse(text,parsed);
+            for(int i=0;i<LessonsEn.Length;i++)
+            {
+                if(i<parsed.Count&&parsed[i]!=null&&parsed[i].Exercise==LessonsEn[i].Exercise&&parsed[i].Signs.Length==LessonsEn[i].Signs.Length)
+                {
+                    bool dotsOk=true;
+                    for(int j=0;j<LessonsEn[i].Signs.Length;j++)if(parsed[i].Signs[j].Dots!=LessonsEn[i].Signs[j].Dots){dotsOk=false;break;}
+                    zh[i]=dotsOk?parsed[i]:LessonsEn[i];
+                }
+                else zh[i]=LessonsEn[i];
+            }
+            lessonsZh=zh;
+        }
+        static void ParseZhCourse(string text,List<BrailleCourseLesson> lessons)
+        {
+            int exercise=-1;string explanation=null,example=null,exampleDots=null;var signs=new List<BrailleTeachingSign>();int section=0;
+            foreach(string raw in text.Replace("\r","").Split('\n'))
+            {
+                if(raw.StartsWith("@@LESSON ",StringComparison.Ordinal))
+                {
+                    if(exercise>=0)lessons.Add(new BrailleCourseLesson(exercise,explanation??"",example??"",exampleDots??"",signs.ToArray()));
+                    int.TryParse(raw.Substring(9),out exercise);explanation=example=exampleDots=null;signs=new List<BrailleTeachingSign>();section=0;continue;
+                }
+                if(raw=="@@EXPLANATION"){section=1;continue;}
+                if(raw=="@@EXAMPLE"){section=2;continue;}
+                if(raw=="@@DOTS"){section=3;continue;}
+                if(raw=="@@SIGNS"){section=4;continue;}
+                if(section==1)explanation=explanation==null?raw:explanation+"\n"+raw;
+                else if(section==2)example=example==null?raw:example+"\n"+raw;
+                else if(section==3)exampleDots=exampleDots==null?raw:exampleDots+"\n"+raw;
+                else if(section==4){var parts=raw.Split('|');if(parts.Length==3)signs.Add(new BrailleTeachingSign(parts[0],parts[1],parts[2]));}
+            }
+            if(exercise>=0)lessons.Add(new BrailleCourseLesson(exercise,explanation??"",example??"",exampleDots??"",signs.ToArray()));
+        }
     }
 }
 

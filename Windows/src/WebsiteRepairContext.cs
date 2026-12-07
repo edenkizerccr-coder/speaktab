@@ -1,4 +1,4 @@
-﻿using System;using System.IO;using System.Text;using System.Linq;using System.Collections.Generic;
+using System;using System.IO;using System.Text;using System.Linq;using System.Collections.Generic;
 using System.Windows.Forms;
 namespace AccessibleGuitarTabReader {
  public sealed class WebsiteRepairFiles {
@@ -51,7 +51,7 @@ namespace AccessibleGuitarTabReader {
     if(chart.AvailablePartNames.Count>0)info.AppendLine("Known parts: "+String.Join(", ",chart.AvailablePartNames));
     info.AppendLine("Reader measure positions: "+chart.PlaybackMeasures.Count+". These can differ from printed measure labels.");
     info.AppendLine("Playable note records in selected part: "+chart.Beats.Sum(b=>b.PlaybackNotes.Count));
-    if(chart.PdfTotalPages>0)info.AppendLine("PDF pages recorded in reading: "+chart.PdfReadPages+" of "+chart.PdfTotalPages+"; this count is not independent coverage verification.");
+    if(chart.PdfTotalPages>0)info.AppendLine("PDF pages recorded in reading: "+chart.PdfReadPages+Loc.T(" of ")+chart.PdfTotalPages+"; this count is not independent coverage verification.");
     if(chart.SourceStringCount>0)info.AppendLine("Source string count: "+chart.SourceStringCount);
     info.AppendLine("Timing inferred: "+chart.TimingIsInferred);
     if(!String.IsNullOrWhiteSpace(chart.ImportNotice))info.AppendLine("Import/coverage notes: "+chart.ImportNotice);
@@ -114,6 +114,6 @@ namespace AccessibleGuitarTabReader {
  }
  public sealed partial class ReaderForm {
   private WebsiteRepairContext CurrentWebsiteRepairContext(){return WebsiteRepairContext.ForWebsite(currentPath,beatChart,activeWorkspace,Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Saved Readings","AI Repairs"));}
-  private void PrepareWebsiteRepair(){try{var context=CurrentWebsiteRepairContext();ShowWebsiteRepairWindow(context.OriginalPath,context);}catch(Exception ex){if(RecoveryHandoff.IsFatal(ex))throw;MessageBox.Show(this,"Could not prepare the score context: "+ex.Message,"Prepare repair on ChatGPT website",MessageBoxButtons.OK,MessageBoxIcon.Warning);}}
+  private void PrepareWebsiteRepair(){try{var context=CurrentWebsiteRepairContext();ShowWebsiteRepairWindow(context.OriginalPath,context);}catch(Exception ex){if(RecoveryHandoff.IsFatal(ex))throw;MessageBox.Show(this,Loc.T("Could not prepare the score context: ")+ex.Message,Loc.T("Prepare repair on ChatGPT website"),MessageBoxButtons.OK,MessageBoxIcon.Warning);}}
  }
 }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -262,6 +262,15 @@ namespace AccessibleGuitarTabReader
         public int ChordLyricCueVersion;
         public bool UsesScoreChordInference;
         public int[] OpenMidiNotes;
+        // Capo fret baked into this chart's pitches by its loader (0 =
+        // none): OpenMidiNotes and PlaybackNote Midi already sound at capo
+        // pitch, so playback shifts only by the difference from the
+        // effective capo.
+        public int Capo;
+        // The user's playback capo override for this reading; -1 = use Capo.
+        public int CapoOverride = -1;
+        public bool ShouldSerializeCapo() { return Capo > 0; }
+        public bool ShouldSerializeCapoOverride() { return CapoOverride >= 0; }
         public bool TuningIsSupplied;
         // Zero retains historical readings. A supplied fretted part can have
         // fewer than six strings; unused internal fret slots are not strings.

@@ -1,4 +1,4 @@
-# SpeakTab for Windows User Guide
+﻿# SpeakTab for Windows User Guide
 
 ## Introduction
 
@@ -542,6 +542,10 @@ At a bend or slide, read Beat attributes for the amount or destination when the 
 ### Checking fretted part tuning and capo
 
 For a fretted part, Tuning reports the pitch of each open string and a positive capo fret if supplied by the score. With a capo, fret 0 still names an open string.
+
+Playback sounds at capo pitch. A tab written in C fingering with a capo on fret 2 sounds in D, exactly as played with the capo on the guitar, while reading still reports the written strings and frets. SpeakTab detects a capo stated in a text tab header, such as "Capo fret 2", "Capo: 2" or a Chinese capo statement, and reads the capo from MusicXML and Guitar Pro scores. When playback starts with a capo, the playback announcement names it, for example "Capo 2: playing at sounding pitch."
+
+If a file states no capo, or the stated capo does not match your guitar, open Practice, then Capo for playback (Alt+R, then K), and set the capo fret from 0 to 12; 0 turns the capo off. The dialog also reports the detected capo. The setting is kept with the reading's practice state, takes effect on the next playback, and is announced when applied. Piano and percussion parts never shift; only string-derived sounds move.
 
 - Ctrl+4: Open Tuning.
 

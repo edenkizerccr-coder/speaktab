@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -34,10 +34,49 @@ namespace AccessibleGuitarTabReader
     {
         public const int SampleRate = 44100;
         private static readonly Lazy<Dictionary<int, float[]>> samples = new Lazy<Dictionary<int, float[]>>(LoadSamples, true);
-        public static GuitarPlaybackPlan Plan(BeatChart chart, TabDocument tab, int[] tuning, int start, double speed, int practiceBpm, bool practiceStrum, int endExclusive = -1, bool allowSilence = false, double previewSeconds = 0)
+        // Capo already baked into a chart's pitches by its loader.
+        private static int BakedCapo(BeatChart chart)
+        {
+            return chart == null ? 0 : Math.Max(0, Math.Min(12, chart.Capo));
+        }
+
+        // Capo playback should sound at: the override when given, else the
+        // chart's baked capo, else the tab's detected capo. String-derived
+        // sounds shift by effective minus baked; piano and percussion never
+        // shift, and reading narration is untouched.
+        private static int EffectiveCapo(BeatChart chart, TabDocument tab, int capoOverride)
+        {
+            if (capoOverride >= 0) return Math.Max(0, Math.Min(12, capoOverride));
+            if (chart != null && chart.Capo > 0) return BakedCapo(chart);
+            if (tab != null) return Math.Max(0, Math.Min(12, tab.Capo));
+            return BakedCapo(chart);
+        }
+
+        private static int ShiftedMidi(PlaybackNote note, int capoShift)
+        {
+            return capoShift != 0 && note.StringIndex >= 0 && !note.IsPercussion
+                ? note.Midi + capoShift : note.Midi;
+        }
+
+        private static int ShiftedLegatoTarget(PlaybackNote note, int capoShift)
+        {
+            return capoShift != 0 && note.LegatoTarget >= 0 && note.StringIndex >= 0 && !note.IsPercussion
+                ? note.LegatoTarget + capoShift : note.LegatoTarget;
+        }
+
+        private static string CapoNotice(int effectiveCapo)
+        {
+            return effectiveCapo > 0
+                ? String.Format(Loc.T("Capo {0}: playing at sounding pitch."), effectiveCapo)
+                : String.Empty;
+        }
+
+        public static GuitarPlaybackPlan Plan(BeatChart chart, TabDocument tab, int[] tuning, int start, double speed, int practiceBpm, bool practiceStrum, int endExclusive = -1, bool allowSilence = false, double previewSeconds = 0, int capoOverride = -1)
         {
             var plan = new GuitarPlaybackPlan();
             speed = Math.Max(.25, Math.Min(2, speed)); practiceBpm = Math.Max(30, Math.Min(240, practiceBpm));
+            int effectiveCapo = EffectiveCapo(chart, tab, capoOverride);
+            int capoShift = effectiveCapo - BakedCapo(chart);
             bool timed = chart != null && chart.Beats.Count > 0 && chart.Beats.All(b => b.PlaybackQuarter >= 0);
             int count = chart != null ? chart.Beats.Count : tab == null ? 0 : tab.Events.Count;
             if (count == 0 || start < 0 || start >= count) throw new InvalidOperationException("Choose a position in an open reading.");
@@ -50,7 +89,7 @@ namespace AccessibleGuitarTabReader
             bool hasForm=timed&&endExclusive<0&&chart.PlaybackMeasures.Any(m=>m.Form!=null);
             if (timed && endExclusive < 0 && (hasForm||chart.PlaybackMeasures.Any(m => m.RepeatEnd)))
             {
-                GuitarPlaybackPlan repeated = PlanWrittenRepeats(chart, start, speed, practiceBpm, allowSilence);
+                GuitarPlaybackPlan repeated = PlanWrittenRepeats(chart, start, speed, practiceBpm, allowSilence, capoShift, effectiveCapo);
                 if (repeated != null) return repeated;
             }
             var tempos = chart == null ? new List<PlaybackTempo>() : chart.PlaybackTempos.Where(t=>t.Bpm>0).OrderBy(t=>t.Quarter).ToList();
@@ -69,9 +108,10 @@ namespace AccessibleGuitarTabReader
                     foreach(var note in step.PlaybackNotes)
                     {
                         double duration = Math.Max(.025,time(quarter+Math.Max(.01,note.Duration))-time(quarter));
+                        int midi = ShiftedMidi(note, capoShift);
                         string identity = (note.SourceStaff??"")+"|"+(note.SourceVoice??"")+"|"+(note.StringIndex >= 0 ? "s"+note.StringIndex : "p"+note.Midi);
                         GuitarSound prior;
-                        if (note.Tie && sustained.TryGetValue(identity,out prior) && prior.Midi == note.Midi && prior.Start+prior.Duration >= at-.04)
+                        if (note.Tie && sustained.TryGetValue(identity,out prior) && prior.Midi == midi && prior.Start+prior.Duration >= at-.04)
                         { prior.Duration = Math.Max(prior.Duration,at+duration-prior.Start); continue; }
                         double offset = WrittenStrokeOffset(step, note, duration, speed);
                         double attackAt = at + offset;
@@ -83,7 +123,7 @@ namespace AccessibleGuitarTabReader
                             prior.Duration = Math.Max(.005,attackAt-prior.Start);
                             prior.ReleaseSeconds = .012;
                         }
-                        var sound = new GuitarSound{Midi=note.Midi,StringIndex=note.StringIndex,Start=attackAt,Duration=duration-offset,InstrumentName=String.IsNullOrWhiteSpace(note.SourceInstrumentName)?chart.SourceInstrumentName:note.SourceInstrumentName,IsPercussion=note.IsPercussion,MidiProgram=note.MidiProgram,LegatoTarget=note.LegatoTarget,PitchCurve=note.PitchCurve,Gain=note.StartGain,EndGainRatio=note.EndGain/Math.Max(.01,note.StartGain)};
+                        var sound = new GuitarSound{Midi=midi,StringIndex=note.StringIndex,Start=attackAt,Duration=duration-offset,InstrumentName=String.IsNullOrWhiteSpace(note.SourceInstrumentName)?chart.SourceInstrumentName:note.SourceInstrumentName,IsPercussion=note.IsPercussion,MidiProgram=note.MidiProgram,LegatoTarget=ShiftedLegatoTarget(note,capoShift),PitchCurve=note.PitchCurve,Gain=note.StartGain,EndGainRatio=note.EndGain/Math.Max(.01,note.StartGain)};
                         if(!sound.IsPercussion&&!String.IsNullOrEmpty(note.Vibrato))sound.PitchCurve=PitchVibrato.Curve(sound.PitchCurve,sound.Duration,note.Vibrato);
                         int channel;
                         if (chart.IsMidiImport && Int32.TryParse(note.SourceVoice, out channel) && channel >= 1 && channel <= 16)
@@ -104,7 +144,7 @@ namespace AccessibleGuitarTabReader
                         throw new InvalidOperationException("This reading supplies string and fret positions but not every required open-string pitch. The written music remains readable; confirm the source tuning before playback.");
                     for(int s=Math.Min(frets.Length,tuning.Length)-1;s>=0;s--) if(frets[s]>=0)
                     {
-                        var sound=new GuitarSound{Midi=tuning[s]+frets[s],StringIndex=s,Start=at+(chordGuide?n++*.012:0),Duration=duration,Gain=chordGuide && step.Beat!=1?.8:1};
+                        var sound=new GuitarSound{Midi=tuning[s]+frets[s]+capoShift,StringIndex=s,Start=at+(chordGuide?n++*.012:0),Duration=duration,Gain=chordGuide && step.Beat!=1?.8:1};
                         plan.Sounds.Add(sound);
                     }
                 }
@@ -123,6 +163,8 @@ namespace AccessibleGuitarTabReader
             if(!timed && chart!=null && chart.TimingIsInferred && practiceStrum) plan.Notice += " Steady down-strums are a practice suggestion.";
             if(plan.Sounds.Count==0 && !allowSilence && !(chart==null && tab.Events.Skip(start).Take(count-start).All(e=>e.IsRest))) throw new InvalidOperationException("This reading has no playable pitches or determined chord fingerings. Open a tab with notes or a chart with usable fingerings.");
             if(hasForm)plan.Notice="The encoded playback jump could not be resolved. Playing written order once.";
+            string capoNotice = CapoNotice(effectiveCapo);
+            if (capoNotice.Length > 0) plan.Notice += " " + capoNotice;
             return plan;
         }
 
@@ -132,7 +174,7 @@ namespace AccessibleGuitarTabReader
         }
 
         private static GuitarPlaybackPlan PlanWrittenRepeats(BeatChart chart, int start,
-            double speed, int practiceBpm, bool allowSilence)
+            double speed, int practiceBpm, bool allowSilence, int capoShift, int effectiveCapo)
         {
             bool hasForm=chart.PlaybackMeasures.Any(m=>m.Form!=null);
             List<int> order = hasForm ? EncodedJumpOrder(chart.PlaybackMeasures) : WrittenMeasureOrder(chart.PlaybackMeasures);
@@ -175,10 +217,11 @@ namespace AccessibleGuitarTabReader
                     {
                         double duration = Math.Max(.025,
                             time(quarter + Math.Max(.01, note.Duration)) - time(quarter));
+                        int midi = ShiftedMidi(note, capoShift);
                         string identity = (note.SourceStaff??"")+"|"+(note.SourceVoice??"")+"|"+(note.StringIndex >= 0 ? "s"+note.StringIndex : "p"+note.Midi);
                         GuitarSound prior;
                         if (note.Tie && sustained.TryGetValue(identity, out prior) &&
-                            prior.Midi == note.Midi && prior.Start + prior.Duration >= at - .04)
+                            prior.Midi == midi && prior.Start + prior.Duration >= at - .04)
                         {
                             prior.Duration = Math.Max(prior.Duration,
                                 at + duration - prior.Start);
@@ -192,10 +235,10 @@ namespace AccessibleGuitarTabReader
                             prior.Duration = Math.Max(.005, attackAt - prior.Start);
                             prior.ReleaseSeconds = .012;
                         }
-                        var sound = new GuitarSound { Midi = note.Midi,
+                        var sound = new GuitarSound { Midi = midi,
                             StringIndex = note.StringIndex, Start = attackAt, Duration = duration-offset,
                             InstrumentName = String.IsNullOrWhiteSpace(note.SourceInstrumentName) ? chart.SourceInstrumentName : note.SourceInstrumentName,
-                            IsPercussion = note.IsPercussion, MidiProgram = note.MidiProgram, PitchCurve=note.PitchCurve,LegatoTarget=note.LegatoTarget,Gain=note.StartGain,EndGainRatio=note.EndGain/Math.Max(.01,note.StartGain) };
+                            IsPercussion = note.IsPercussion, MidiProgram = note.MidiProgram, PitchCurve=note.PitchCurve,LegatoTarget=ShiftedLegatoTarget(note,capoShift),Gain=note.StartGain,EndGainRatio=note.EndGain/Math.Max(.01,note.StartGain) };
                         if(!sound.IsPercussion&&!String.IsNullOrEmpty(note.Vibrato))sound.PitchCurve=PitchVibrato.Curve(sound.PitchCurve,sound.Duration,note.Vibrato);
                         plan.Sounds.Add(sound);
                         sustained[identity] = sound;
@@ -217,6 +260,8 @@ namespace AccessibleGuitarTabReader
             plan.Notice = "Playing written note timing, rests, tempo and repeat marks at " +
                 Math.Round(speed * 100) + (hasForm ? " percent, following the encoded score jump." :
                 " percent. Expressive techniques are approximate.");
+            string capoNotice = CapoNotice(effectiveCapo);
+            if (capoNotice.Length > 0) plan.Notice += " " + capoNotice;
             if (plan.Sounds.Count == 0 && !allowSilence) throw new InvalidOperationException(
                 "This reading has no playable pitches or determined chord fingerings. Open a tab with notes or a chart with usable fingerings.");
             return plan;

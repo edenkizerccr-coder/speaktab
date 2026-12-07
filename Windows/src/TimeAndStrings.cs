@@ -32,15 +32,17 @@ namespace AccessibleGuitarTabReader
                 string supplied=StaffNotation.VoicePrefix(beatChart,staff,voice);
                 return AppLocale.Language=="it-IT"
                     ?System.Text.RegularExpressions.Regex.Replace(supplied,@"\bVoice\b","Voce")
+                    :Loc.IsChinese
+                    ?System.Text.RegularExpressions.Regex.Replace(supplied,@"Voice (\d+): ","第$1声部：")
                     :supplied;
             }
             if(String.IsNullOrWhiteSpace(voice))return String.Empty;
             if(staticScoreInstrument!="Piano/keyboard")
-                return (AppLocale.Language=="it-IT"?"Voce ":"Voice ")+voice+": ";
+                return (AppLocale.Language=="it-IT"?"Voce ":Loc.IsChinese?"第":"Voice ")+voice+(Loc.IsChinese?"声部：":": ");
             List<string> voices;
             if(staticScoreVoices==null||!staticScoreVoices.TryGetValue(staff??String.Empty,out voices)||voices.Count<=1)return String.Empty;
-            return (AppLocale.Language=="it-IT"?"Voce ":"Voice ")+
-                (voices.IndexOf(voice)+1).ToString(CultureInfo.InvariantCulture)+": ";
+            return (AppLocale.Language=="it-IT"?"Voce ":Loc.IsChinese?"第":"Voice ")+
+                (voices.IndexOf(voice)+1).ToString(CultureInfo.InvariantCulture)+(Loc.IsChinese?"声部：":": ");
         }
         private void PrepareStaticScoreVoices()
         {
@@ -125,7 +127,7 @@ namespace AccessibleGuitarTabReader
                     for(int row=0;row<staged.Items.Count;row++)
                     {
                         string text=Convert.ToString(staged.Items[row]);
-                        string prefix=HeadingWithStroke(currentScoreHeading,currentStrokeCue)+". ";
+                        string prefix=HeadingWithStroke(currentScoreHeading,currentStrokeCue)+HeadingSeparator();
                         if(text.StartsWith(prefix,StringComparison.Ordinal))
                             text=text.Substring(prefix.Length);
                         labels.Add(text);
@@ -140,7 +142,7 @@ namespace AccessibleGuitarTabReader
                         if (recallStyleNavigation && strings[row] >= 0) continue;
 
                         string heading=row==first?HeadingWithStroke(currentScoreHeading,currentStrokeCue):currentScoreHeading;
-                        labels[row]=heading+". "+labels[row];
+                        labels[row]=heading+HeadingSeparator()+labels[row];
                     }
                 }
             }
@@ -172,13 +174,8 @@ namespace AccessibleGuitarTabReader
             eventList.SelectedIndex=labels.Count==0?-1:staticFirstRow[positions[0]];
             eventList.EndUpdate();
             staticScoreRowsReady=true;
-            eventList.AccessibleName=AppLocale.Language=="it-IT"?"Note e accordi":"Notes and chords";
-            eventList.AccessibleDescription=AppLocale.Language=="it-IT"
-                ?"Freccia su e giù scorrono tutte le righe del movimento corrente. Freccia sinistra e destra seguono il pentagramma selezionato oppure scorrono tutti i movimenti. Ctrl+freccia sinistra e destra spostano di battuta. Tab legge la spiegazione completa."
-                :"Up and Down move through every row at the current beat. Left and Right follow the selected staff when one is selected; otherwise they move through all beats. Ctrl Left and Right jump by measure. Tab reads the full explanation.";
-            listLabel.Text=AppLocale.Language=="it-IT"
-                ?"Note della partitura per movimento. Su/Giù: ogni riga del movimento. Sinistra/Destra: nuove note del pentagramma selezionato, quando disponibili."
-                :"Score notes by beat. Up and Down: every row at this beat. Left and Right: new notes on the selected staff when available.";
+            if(AppLocale.Language=="it-IT"){eventList.AccessibleName="Note e accordi";eventList.AccessibleDescription="Freccia su e gi\u00f9 scorrono tutte le righe del movimento corrente. Freccia sinistra e destra seguono il pentagramma selezionato oppure scorrono tutti i movimenti. Ctrl+freccia sinistra e destra spostano di battuta. Tab legge la spiegazione completa.";listLabel.Text="Note della partitura per movimento. Su/Gi\u00f9: ogni riga del movimento. Sinistra/Destra: nuove note del pentagramma selezionato, quando disponibili.";}
+            else{Loc.SetAccessibleName(eventList,"Notes and chords");Loc.SetAccessibleDescription(eventList,"Up and Down move through every row at the current beat. Left and Right follow the selected staff when one is selected; otherwise they move through all beats. Ctrl Left and Right jump by measure. Tab reads the full explanation.");Loc.SetText(listLabel,"Score notes by beat. Up and Down: every row at this beat. Left and Right: new notes on the selected staff when available.");}
         }
         private void SelectStaticScoreRows(int choiceIndex,int requestedPosition,bool focusPositions)
         {
@@ -311,6 +308,11 @@ namespace AccessibleGuitarTabReader
                 }
             return staff;
         }
+        private static string BeatNumberFromTiming(string timing)
+        {
+            var m=System.Text.RegularExpressions.Regex.Match(timing??"",@"beat\s+(\d+(?:\.\d+)?)",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            return m.Success?m.Groups[1].Value:"1";
+        }
         private string StringAtTime(int position,int stringIndex,bool compactNavigation,out bool hasDuration)
         {
             var frets=new SortedSet<int>();
@@ -339,24 +341,26 @@ namespace AccessibleGuitarTabReader
                             string duration=AppLocale.Language=="it-IT"
                                 ?ItalianMusicReadout.Duration(note,beatChart.Beats[i].PlaybackQuarter>=0)
                                 :StaffNotation.WrittenDuration(note);
+                            if(Loc.IsChinese)duration=StaffNotation.ChineseDuration(duration);
                             if(!mutedDurations.Contains(duration))mutedDurations.Add(duration);
                         }
                         else if(AppLocale.Language!="it-IT")
                         {
                             string duration=WrittenBeatLength(beatChart.Beats[i].SpokenText);
+                            if(Loc.IsChinese)duration=StaffNotation.ChineseDuration(duration);
                             if(duration.Length>0&&!mutedDurations.Contains(duration))mutedDurations.Add(duration);
                         }
                     }
                 }
             }
-            string prefix=(AppLocale.Language=="it-IT"?"Corda ":"String ")+(stringIndex+1)+": ";
+            string prefix=AppLocale.Language=="it-IT"?"Corda "+(stringIndex+1)+": ":Loc.IsChinese?(stringIndex+1)+"弦：":"String "+(stringIndex+1)+": ";
             string mutedLength = mutedDurations.Count == 0 ? String.Empty : ", " + String.Join(" / ", mutedDurations);
             hasDuration = frets.Count > 0 ? ShortStringLength(position, stringIndex).Length > 0 : mutedLength.Length > 0;
             if (compactNavigation && recallStyleNavigation)
             {
                 if (frets.Count > 0)
-                    return String.Join("; ", frets.Select(fret => StringPitchAtTime(position, stringIndex, fret))) + ".";
-                return unpitched.Count == 0 ? null : prefix + String.Join("; ", unpitched.Distinct()) + ".";
+                    return String.Join("; ", frets.Select(fret => StringPitchAtTime(position, stringIndex, fret))) + (Loc.IsChinese?"。":".");
+                return unpitched.Count == 0 ? null : prefix + String.Join("; ", unpitched.Distinct().Select(u=>Loc.IsChinese?ChineseUnpitched(u):u)) + (Loc.IsChinese?"。":".");
             }
 
             string tieNotice="";if(beatChart!=null){bool starts=Enumerable.Range(TimeStart(position),TimeEnd(position)-TimeStart(position)+1).Any(i=>beatChart.Beats[i].PlaybackNotes.Any(n=>n.StringIndex==stringIndex&&(!n.Tie||!HasTieOrigin(beatChart.Beats[i],n))&&(n.TieStart||SoundingDuration(beatChart.Beats[i],n)>n.Duration+0.000001)));if(starts)tieNotice=" Tied.";}
@@ -378,6 +382,25 @@ namespace AccessibleGuitarTabReader
                     (f==0?"a vuoto":"tasto "+f)+", "+StringPitchAtTime(position,stringIndex,f)+
                     ItalianShortStringLength(position,stringIndex,f)).ToArray())+cues+tied+
                     (frets.Count>1?". Più note su questa corda; leggere la spiegazione completa.":".");
+            }
+            if(Loc.IsChinese)
+            {
+                string cues=ChineseShortTechniqueCues(ShortStringTechniqueCues(position,stringIndex));
+                string tied=tieNotice.Length>0?"，连音":"";
+                string zhPrefix=(stringIndex+1)+"弦：";
+                if(compactNavigation&&CompactPairsActive)
+                {
+                    string pair=(stringIndex+1).ToString(CultureInfo.InvariantCulture)+"-";
+                    if(frets.Count>0)return String.Join("; ",frets.Select(f=>pair+f.ToString(CultureInfo.InvariantCulture)+
+                        ChineseShortStringLength(position,stringIndex,f)).ToArray())+tied+cues+"。";
+                    return unpitched.Count>0?pair+"x"+mutedLength+cues+"。":null;
+                }
+                if(frets.Count==0)return unpitched.Count==0?null:
+                    zhPrefix+String.Join("; ",unpitched.Distinct().Select(u=>ChineseUnpitched(u)).ToArray())+mutedLength+cues+"。";
+                return zhPrefix+String.Join("; ",frets.Select(f=>
+                    (f==0?"空弦":f+"品")+"，"+StringPitchAtTime(position,stringIndex,f)+
+                    ChineseShortStringLength(position,stringIndex,f)).ToArray())+cues+tied+
+                    (frets.Count>1?"。此弦有多个音；请读完整说明。":"。");
             }
             if(compactNavigation&&CompactPairsActive)
             {
@@ -408,6 +431,93 @@ namespace AccessibleGuitarTabReader
             }
             return lengths.Count==0?String.Empty:", "+String.Join(" / ",lengths.ToArray());
         }
+        private string ChineseShortStringLength(int position,int stringIndex,int fret=-1)
+        {
+            if(beatChart==null||beatChart.TimingIsInferred)return String.Empty;
+            var lengths=new List<string>();
+            for(int index=TimeStart(position);index<=TimeEnd(position);index++)
+            {
+                var step=beatChart.Beats[index];
+                if(fret>=0&&(step.Frets==null||step.Frets.Length<=stringIndex||
+                    step.Frets[stringIndex]!=fret))continue;
+                foreach(var note in step.PlaybackNotes.Where(n=>n.StringIndex==stringIndex))
+                {
+                    if(note.Tie&&HasTieOrigin(step,note))continue;
+                    string length=StaffNotation.ChineseDuration(StaffNotation.WrittenDuration(note));
+                    if(note.Duration>0&&!lengths.Contains(length))lengths.Add(length);
+                }
+            }
+            return lengths.Count==0?String.Empty:", "+String.Join(" / ",lengths.ToArray());
+        }
+        private static string ChineseUnpitched(string value)
+        {
+            if(String.Equals(value,"muted",StringComparison.OrdinalIgnoreCase))return "闷音";
+            var harmonic=System.Text.RegularExpressions.Regex.Match(value??"", @"^harmonic at fret (\d+)$",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if(harmonic.Success)return harmonic.Groups[1].Value+"品泛音";
+            return value;
+        }
+        private static string ChineseShortTechniqueCues(string source)
+        {
+            if(String.IsNullOrEmpty(source))return String.Empty;
+            var terms=new[]{
+                new[]{"hammer-on/pull-off","击弦/勾弦"},
+                new[]{"hammer-on","击弦"},
+                new[]{"pull-off","勾弦"},
+                new[]{"natural harmonic","自然泛音"},
+                new[]{"artificial harmonic","人工泛音"},
+                new[]{"ghost note","幽灵音"},
+                new[]{"palm muted","手掌闷音"},
+                new[]{"palm mute","手掌闷音"},
+                new[]{"strong accent","强重音"},
+                new[]{"detached legato","断连音"},
+                new[]{"arpeggiated chord","琶音和弦"},
+                new[]{"breath mark","呼吸记号"},
+                new[]{"open string","空弦"},
+                new[]{"slide up","上滑音"},
+                new[]{"slide down","下滑音"},
+                new[]{"up bow","上弓"},
+                new[]{"down bow","下弓"},
+                new[]{"staccatissimo","特断音"},
+                new[]{"staccato","断音"},
+                new[]{"spiccato","跳弓"},
+                new[]{"tenuto","保持音"},
+                new[]{"fermata","延长记号"},
+                new[]{"caesura","停顿记号"},
+                new[]{"harmonic","泛音"},
+                new[]{"accent","重音"},
+                new[]{"slide","滑音"},
+                new[]{"bend","推弦"},
+                new[]{"release","释放"},
+                new[]{"vibrato","颤音"},
+                new[]{"scoop","上滑入音"},
+                new[]{"plop","下滑入音"},
+                new[]{"doit","上滑出音"},
+                new[]{"falloff","下滑出音"},
+                new[]{"stopped","按弦"},
+                new[]{"slur","连音线"},
+                new[]{"tap","点弦"},
+                new[]{"let ring","延音"}
+            };
+            string result=source;
+            foreach(var term in terms)
+                result=System.Text.RegularExpressions.Regex.Replace(result,
+                    System.Text.RegularExpressions.Regex.Escape(term[0]),term[1],
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"to fret (\d+)","到$1品",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"written fingering (\d+)","书面指法$1",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"written accidental (\S+)","书面变音记号$1",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"notehead diamond","菱形符头",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"notehead x\b","叉形符头",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"notehead triangle","三角形符头",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"notehead slash","斜线符头",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"notehead square","方形符头",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"notehead (\S+)","符头$1",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"\(start\)","（开始）",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"\(stop\)","（结束）",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"\bstart\b","开始",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            result=System.Text.RegularExpressions.Regex.Replace(result,@"\bdestination\b","目标",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            return result;
+        }
         private static string ItalianShortTechniqueCues(string source)
         {
             if(String.IsNullOrEmpty(source))return String.Empty;
@@ -437,7 +547,7 @@ namespace AccessibleGuitarTabReader
                     .SelectMany(b=>b.PlaybackNotes).Where(n=>n.StringIndex==stringIndex&&(n.Fret<0||n.Fret==fret)).Select(n=>ReadingStringPitch(n.Midi, n)).Distinct().ToArray();
                 if(notes.Length>0)return String.Join(" / ",notes);
             }
-            return stringIndex<openMidiNotes.Length&&openMidiNotes[stringIndex]>=0?ReadingStringPitch(openMidiNotes[stringIndex]+fret):"pitch not supplied";
+            return stringIndex<openMidiNotes.Length&&openMidiNotes[stringIndex]>=0?ReadingStringPitch(openMidiNotes[stringIndex]+fret):Loc.IsChinese?"未提供音高":"pitch not supplied";
         }
         private static string WrittenBeatLength(string speech)
         {
@@ -507,6 +617,15 @@ namespace AccessibleGuitarTabReader
                     ?"Battuta "+choice.Number+(PositionHasNewAttack(position)?", movimento "+positionBeat:"")
                     :"Movimento "+positionBeat;
             }
+            else if(Loc.IsChinese)
+            {
+                string beatNumber=BeatNumberFromTiming(timing);
+                heading=readerMeasureEntry
+                    ?(PositionHasNewAttack(position)
+                        ?ChineseNarrationText.MeasureBeatHeading(choice.Number,beatNumber)
+                        :ChineseNarrationText.MeasureHeading(choice.Number))
+                    :ChineseNarrationText.BeatHeading(beatNumber);
+            }
             else
                 heading=readerMeasureEntry?"Measure "+choice.Number+
                     (PositionHasNewAttack(position)?", "+timing:""):
@@ -544,6 +663,13 @@ namespace AccessibleGuitarTabReader
                             if(sounding>note.Duration+0.000001)row+=", legata";
                             if(note.StringIndex>=0 && note.StringIndex<1000)row+=", corda "+(note.StringIndex+1);
                         }
+                        else if(Loc.IsChinese)
+                        {
+                            row=(note.Tie?"保持 ":"")+pitch+"，"+StaffNotation.ChineseDuration(StaffNotation.WrittenDuration(note));
+                            if(note.Tie)row+="，连音保持";
+                            if(sounding>note.Duration+0.000001)row+="，连音";
+                            if(note.StringIndex>=0 && note.StringIndex<1000)row+="，"+(note.StringIndex+1)+"弦";
+                        }
                         else
                         {
                             row=(note.Tie?"Hold ":"")+pitch+", "+(note.IsGrace?"grace note":StaffNotation.WrittenDuration(note));
@@ -554,10 +680,15 @@ namespace AccessibleGuitarTabReader
                     }
 
                     if (showStaffAndVoiceLabels && !beatChart.IsMidiImport)
+                    {
+                        string staffHead;
+                        if(Loc.IsChinese)staffHead="第"+note.SourceStaff+"谱表：";
+                        else if(AppLocale.Language=="it-IT")staffHead="Pentagramma "+note.SourceStaff+": ";
+                        else staffHead="Staff "+note.SourceStaff+": ";
                         row = String.IsNullOrWhiteSpace(note.SourceStaff) ? ScoreVoicePrefix(note.SourceStaff, note.SourceVoice) + row :
-                            (AppLocale.Language=="it-IT"?"Pentagramma ":"Staff ") + note.SourceStaff + ": " +
-                            ScoreVoicePrefix(note.SourceStaff, note.SourceVoice) + row;
-                    eventList.Items.Add(row+".");visiblePositionIndexes.Add(position);visibleStringIndexes.Add(1000+note.Midi);visibleScoreStaffs.Add(note.SourceStaff);pitchRows=true;
+                            staffHead + ScoreVoicePrefix(note.SourceStaff, note.SourceVoice) + row;
+                    }
+                    eventList.Items.Add(row+(Loc.IsChinese?"。":"."));visiblePositionIndexes.Add(position);visibleStringIndexes.Add(1000+note.Midi);visibleScoreStaffs.Add(note.SourceStaff);pitchRows=true;
                 }
                 var restRows=new HashSet<string>();
                 for(int i=TimeStart(position);i<=TimeEnd(position);i++)foreach(var rest in beatChart.Beats[i].PlaybackRests){
@@ -567,6 +698,9 @@ namespace AccessibleGuitarTabReader
                                 ScoreVoicePrefix(rest.SourceStaff,rest.SourceVoice):String.Empty)+
                             ItalianMusicReadout.Duration(rest,!beatChart.TimingIsInferred&&
                                 beatChart.Beats[i].PlaybackQuarter>=0)+"."
+                        :Loc.IsChinese
+                        ?(showStaffAndVoiceLabels?StaffNotation.ChineseLabel(StaffNotation.Label(beatChart,beatChart.Beats[i].Bar,
+                            rest.SourceStaff,rest.SourceVoice)):String.Empty)+StaffNotation.ChineseDuration(StaffNotation.WrittenDuration(rest))+"。"
                         :(showStaffAndVoiceLabels?StaffNotation.Label(beatChart,beatChart.Beats[i].Bar,
                             rest.SourceStaff,rest.SourceVoice):String.Empty)+StaffNotation.WrittenDuration(rest)+".";
                     if(!restRows.Add(row))continue;
@@ -575,7 +709,7 @@ namespace AccessibleGuitarTabReader
             }
             bool restPresent=beatChart!=null&&Enumerable.Range(TimeStart(position),TimeEnd(position)-TimeStart(position)+1).Any(i=>beatChart.Beats[i].PlaybackRests.Count>0);
             if(AppLocale.Language!="it-IT"&&!pitchRows&&!restPresent&&timingDuration.Length>0&&
-                (!stringRows||!allStringLengths))heading+="; "+timingDuration;
+                (!stringRows||!allStringLengths))heading+=Loc.IsChinese?"；"+StaffNotation.ChineseDuration(timingDuration):"; "+timingDuration;
             var markings=new List<string>();
             var positionLyrics=new List<string>();
             var positionStrokes=new List<string>();
@@ -584,11 +718,21 @@ namespace AccessibleGuitarTabReader
             if(beatChart==null && position==choice.PositionIndexes[0] &&
                 !String.IsNullOrWhiteSpace(choice.InferredChord))
             {
-                markings.Add(choice.InferredChord.IndexOf(" or ",StringComparison.OrdinalIgnoreCase)>=0
-                    ? (AppLocale.Language=="it-IT"?"Possibili accordi dedotti dalle note: ":"Chord candidates from notes: ")+
-                        choice.InferredChord+(AppLocale.Language=="it-IT"?" (non scritti)":" (not printed)")
-                    : (AppLocale.Language=="it-IT"?"Accordo dedotto ":"Inferred chord ")+
-                        choice.InferredChord+(AppLocale.Language=="it-IT"?" (non scritto)":" (not printed)"));
+                bool several=choice.InferredChord.IndexOf(" or ",StringComparison.OrdinalIgnoreCase)>=0;
+                string inferredMark;
+                if(AppLocale.Language=="it-IT")
+                    inferredMark=several
+                        ?"Possibili accordi dedotti dalle note: "+choice.InferredChord+" (non scritti)"
+                        :"Accordo dedotto "+choice.InferredChord+" (non scritto)";
+                else if(Loc.IsChinese)
+                    inferredMark=several
+                        ?String.Format(Loc.T("Chord candidates from notes: {0} (not printed)"),choice.InferredChord)
+                        :String.Format(Loc.T("Inferred chord {0} (not printed)"),choice.InferredChord);
+                else
+                    inferredMark=several
+                        ?"Chord candidates from notes: "+choice.InferredChord+" (not printed)"
+                        :"Inferred chord "+choice.InferredChord+" (not printed)";
+                markings.Add(inferredMark);
                 chordChangeAtTime=true;
             }
             int markStart=beatChart==null?position:TimeStart(position);
@@ -604,12 +748,14 @@ namespace AccessibleGuitarTabReader
                     {
                         string notation=ReaderNotation(step.NotationContext);
                         markings.Add(AppLocale.Language=="it-IT"
-                            ?ItalianNotationContext(notation,step.CurrentWrittenKeySignature):notation);
+                            ?ItalianNotationContext(notation,step.CurrentWrittenKeySignature)
+                            :Loc.IsChinese?ChineseNotationContext(notation,step.CurrentWrittenKeySignature):notation);
                     }
                     if(!String.IsNullOrWhiteSpace(step.Section)&&(i==0||step.Section!=beatChart.Beats[i-1].Section))
-                        markings.Add((AppLocale.Language=="it-IT"?"Sezione: ":"Section: ")+ReaderNotation(step.Section));
+                        markings.Add((AppLocale.Language=="it-IT"?"Sezione: ":Loc.IsChinese?"段落：":"Section: ")+ReaderNotation(step.Section));
                     positionStrokes.AddRange(AppLocale.Language=="it-IT"
                         ?WrittenPatterns.StrokeCues(step.WrittenStroke).Select(WrittenPatterns.ItalianStrokeCue)
+                        :Loc.IsChinese?WrittenPatterns.StrokeCues(step.WrittenStroke).Select(WrittenPatterns.ChineseStrokeCue)
                         :WrittenPatterns.StrokeCues(step.WrittenStroke));
                     string instruction=ShortSourceInstructions(step);
                     var dynamic=NavigationDynamic.Match(instruction);
@@ -625,20 +771,21 @@ namespace AccessibleGuitarTabReader
                     if(beatChart.TimingIsInferred && beatChart.ChordLyricCueVersion>=1 &&
                         step.Beat==1 && !String.IsNullOrWhiteSpace(step.ChordName))
                     {
-                        markings.Add((AppLocale.Language=="it-IT"?"Accordo scritto ":"Printed chord ")+
-                            step.ChordName+NashvilleForChord(i,step.ChordName));
+                        markings.Add((AppLocale.Language=="it-IT"?"Accordo scritto ":Loc.IsChinese?String.Format(Loc.T("Printed chord {0}"),step.ChordName):"Printed chord ")+
+                            (Loc.IsChinese?String.Empty:step.ChordName)+NashvilleForChord(i,step.ChordName));
                         chordChangeAtTime=true;
                     }
                     else if(step.IsChange && !String.IsNullOrWhiteSpace(step.ChordName))
                     {
-                        markings.Add((AppLocale.Language=="it-IT"?"Cambio di accordo a ":"Chord change to ")+
-                            step.ChordName+NashvilleForChord(i,step.ChordName));
+                        markings.Add((AppLocale.Language=="it-IT"?"Cambio di accordo a ":Loc.IsChinese?String.Format(Loc.T("Chord change to {0}"),step.ChordName):"Chord change to ")+
+                            (Loc.IsChinese?String.Empty:step.ChordName)+NashvilleForChord(i,step.ChordName));
                         chordChangeAtTime=true;
                     }
                     if(step.IsInferredChange && !String.IsNullOrWhiteSpace(step.InferredChordName))
                     {
                         markings.Add(AppLocale.Language=="it-IT"
                             ?"Possibile cambio a "+step.InferredChordName+" (dedotto dalle note)"
+                            :Loc.IsChinese?String.Format(Loc.T("Possible change to {0} (inferred from notes)"),step.InferredChordName)
                             :"Possible change to "+step.InferredChordName+" (inferred from notes)");
                         chordChangeAtTime=true;
                     }
@@ -647,6 +794,7 @@ namespace AccessibleGuitarTabReader
                     {
                         string label=(AppLocale.Language=="it-IT"
                             ?step.LyricIsVocal?"Testo cantato: ":"Testo sotto le note: "
+                            :Loc.IsChinese?(step.LyricIsVocal?"歌词：":"音符下方的文字：")
                             :step.LyricIsVocal?"Lyrics: ":"Text beneath notes: ")+
                             lyric.Replace("\r\n"," / ");
                         if(!positionLyrics.Contains(label))positionLyrics.Add(label);
@@ -658,13 +806,17 @@ namespace AccessibleGuitarTabReader
                         ?repeat.Value.StartsWith("repeat starts",StringComparison.OrdinalIgnoreCase)
                             ?"La ripetizione inizia qui"
                             :"Fine ripetizione, "+System.Text.RegularExpressions.Regex.Match(repeat.Value,@"\d+").Value+" esecuzioni"
+                        :Loc.IsChinese
+                        ?repeat.Value.StartsWith("repeat starts",StringComparison.OrdinalIgnoreCase)
+                            ?"反复从这里开始"
+                            :"反复结束，共"+System.Text.RegularExpressions.Regex.Match(repeat.Value,@"\d+").Value+"遍"
                         :repeat.Value);
                 if(beatChart==null||!System.Text.RegularExpressions.Regex.IsMatch(speech??String.Empty,@"\bstring\s+\d+\b",System.Text.RegularExpressions.RegexOptions.IgnoreCase))
                 foreach(System.Text.RegularExpressions.Match mark in System.Text.RegularExpressions.Regex.Matches(
                     speech??String.Empty,
                     @"(?i)\b(?:hammer-on/pull-off(?: start| destination)?|hammer-on|pull-off|slide|bend|vibrato|harmonic|palm muted|ghost note|staccato|accent)\b"))
                     markings.Add(AppLocale.Language=="it-IT"
-                        ?ItalianShortTechniqueCues(mark.Value):mark.Value);
+                        ?ItalianShortTechniqueCues(mark.Value):Loc.IsChinese?ChineseShortTechniqueCues(mark.Value):mark.Value);
             }
             if(markings.Count>0)
             {
@@ -699,15 +851,16 @@ namespace AccessibleGuitarTabReader
                 if (beatChart != null)
                     summary = ReaderNotation(WrittenPatterns.WithoutStrokeLabel(summary ?? String.Empty, beatChart.Beats[position].WrittenStroke));
                 if(System.Text.RegularExpressions.Regex.IsMatch(summary??"",@"\brest\b",System.Text.RegularExpressions.RegexOptions.IgnoreCase))
-                    summary=AppLocale.Language=="it-IT"?"Pausa.":"Rest.";
+                    summary=AppLocale.Language=="it-IT"?"Pausa.":Loc.IsChinese?"休止。":"Rest.";
                 if(String.IsNullOrWhiteSpace(summary))
                     summary=beatChart!=null && !String.IsNullOrWhiteSpace(beatChart.Beats[position].ChordName)
                         ?beatChart.Beats[position].ChordName+NashvilleForChord(position,beatChart.Beats[position].ChordName)+
-                            (AppLocale.Language=="it-IT"?" accordo.":" chord.")
+                            (AppLocale.Language=="it-IT"?" accordo.":Loc.IsChinese?"和弦。":" chord.")
                         :AppLocale.Language=="it-IT"
                             ?"Posizione senza altezza indicata. Leggere la spiegazione completa."
+                            :Loc.IsChinese?"无音高位置。请读完整说明。"
                             :"Unpitched position. Read the full explanation.";
-                eventList.Items.Add(Brief(summary,240));visiblePositionIndexes.Add(position);visibleStringIndexes.Add(-1);visibleScoreStaffs.Add(null);
+                eventList.Items.Add(Brief(Loc.IsChinese?TranslateBeatChartDisplay(summary):summary,240));visiblePositionIndexes.Add(position);visibleStringIndexes.Add(-1);visibleScoreStaffs.Add(null);
             }
             int nextRow=chordChangeAtTime?0:selectedString>=0?visibleStringIndexes.IndexOf(selectedString):-1;
             if(nextRow<0)nextRow=0;
@@ -730,23 +883,26 @@ namespace AccessibleGuitarTabReader
             }
             int headingRow=currentStrokeCue.Length>0?0:nextRow;
             if (!recallStyleNavigation || visibleStringIndexes[headingRow] < 0)
-                eventList.Items[headingRow]=HeadingWithStroke(heading,currentStrokeCue)+". "+eventList.Items[headingRow];
+                eventList.Items[headingRow]=HeadingWithStroke(heading,currentStrokeCue)+HeadingSeparator()+eventList.Items[headingRow];
             eventList.SelectedIndex=nextRow;
             eventList.EndUpdate();
             currentScoreHeading=heading;
             if(buildingStaticScoreRows){changingMeasure=false;return;}
-            string listName=AppLocale.Language=="it-IT"?"Note e accordi":"Notes and chords";
+            string caption;
+            if(AppLocale.Language=="it-IT"){
+            string listName="Note e accordi";
             if(eventList.AccessibleName!=listName)eventList.AccessibleName=listName;
-            eventList.AccessibleDescription=AppLocale.Language=="it-IT"
-                ?(pitchRows?"Freccia su e giù leggono le note simultanee. ":"Freccia su e giù leggono le corde dello stesso momento. ")+
-                    "Freccia sinistra e destra seguono il pentagramma selezionato alla nota successiva o precedente, quando disponibile; altrimenti scorrono la musica. Ctrl+freccia sinistra e destra spostano di battuta. Tab legge la spiegazione completa."
-                :(pitchRows?"Up and Down read simultaneous score notes at this time. ":"Up and Down read strings at this same time. ")+
-                    "Left and Right follow the selected staff to its next or previous new note when available; otherwise they move through score time. Ctrl Left and Right jump by measure. Tab reads the full explanation.";
-            string caption=AppLocale.Language=="it-IT"
-                ?pitchRows?"Note del movimento. Su/Giù: note; Sinistra/Destra: pentagramma selezionato quando disponibile."
-                    :"Corde del movimento. Su/Giù: corde; Sinistra/Destra: pentagramma selezionato quando disponibile."
-                :pitchRows?"Notes at this beat. Up/Down: notes; Left/Right: selected staff when available."
-                    :"Strings at this beat. Up/Down: strings; Left/Right: selected staff when available.";
+            eventList.AccessibleDescription=(pitchRows?"Freccia su e gi\u00f9 leggono le note simultanee. ":"Freccia su e gi\u00f9 leggono le corde dello stesso momento. ")+
+                    "Freccia sinistra e destra seguono il pentagramma selezionato alla nota successiva o precedente, quando disponibile; altrimenti scorrono la musica. Ctrl+freccia sinistra e destra spostano di battuta. Tab legge la spiegazione completa.";
+            caption=pitchRows?"Note del movimento. Su/Gi\u00f9: note; Sinistra/Destra: pentagramma selezionato quando disponibile."
+                    :"Corde del movimento. Su/Gi\u00f9: corde; Sinistra/Destra: pentagramma selezionato quando disponibile.";
+            }
+            else{
+            if(Loc.AccessibleNameOriginal(eventList)!="Notes and chords")Loc.SetAccessibleName(eventList,"Notes and chords");
+            Loc.SetAccessibleDescription(eventList,(pitchRows?"Up and Down read simultaneous score notes at this time. ":"Up and Down read strings at this same time. ")+"Left and Right follow the selected staff to its next or previous new note when available; otherwise they move through score time. Ctrl Left and Right jump by measure. Tab reads the full explanation.");
+            caption=pitchRows?Loc.T("Notes at this beat. Up/Down: notes; Left/Right: selected staff when available.")
+                    :Loc.T("Strings at this beat. Up/Down: strings; Left/Right: selected staff when available.");
+            }
             if(listLabel.Text!=caption)listLabel.Text=caption;
             changingMeasure=false;
             bool priorProgrammatic=programmaticScoreSelection;
@@ -759,12 +915,20 @@ namespace AccessibleGuitarTabReader
         {
             string selected=Convert.ToString(eventList.SelectedItem);
             return selected.StartsWith(currentScoreHeading+". ",StringComparison.Ordinal)
+                || selected.StartsWith(currentScoreHeading+"。",StringComparison.Ordinal)
                 || selected.StartsWith(currentScoreHeading+"; ",StringComparison.Ordinal)
-                ? selected : currentScoreHeading+". "+selected;
+                || selected.StartsWith(currentScoreHeading+"；",StringComparison.Ordinal)
+                ? selected : currentScoreHeading+HeadingSeparator()+selected;
         }
         private static string HeadingWithStroke(string heading,string cue)
         {
-            return cue.Length==0?heading:heading+"; "+cue;
+            return cue.Length==0?heading:heading+(Loc.IsChinese?"；":"; ")+cue;
+        }
+        // Separator between a composed heading and the row text that
+        // follows it in the same list item.
+        private static string HeadingSeparator()
+        {
+            return Loc.IsChinese?"。":". ";
         }
     }
 }

@@ -55,7 +55,39 @@ namespace AccessibleGuitarTabReader {
    },RegexOptions.IgnoreCase);
    if(Regex.IsMatch(raw,@"\b(?:do not play again|don.t play again|tied continuation|tie continuation|tied from previous|parenthesized TAB)\b",RegexOptions.IgnoreCase))raw=String.Empty;
    PrepareContinuingTechniques();if(!continuingData)return raw;
-   raw=Regex.Replace(raw,@"\bBeat vibrato (?:Slight|Wide)\.?\s*","",RegexOptions.IgnoreCase).Trim();int index=beatChart.Beats.IndexOf(step);return (raw+" "+(index<0?"":continuingRows[index])).Trim();
+   raw=Regex.Replace(raw,@"\bBeat vibrato (?:Slight|Wide)\.?\s*","",RegexOptions.IgnoreCase).Trim();int index=beatChart.Beats.IndexOf(step);string combined=(raw+" "+(index<0?"":continuingRows[index])).Trim();return Loc.IsChinese?ChineseContinuingText(combined):combined;
+  }
+  // Display-time Chinese for the generated continuing-technique
+  // sentences above. Author prose in the same string is untouched:
+  // only the exact generated sentence shapes are rewritten.
+  private static string ChineseContinuingText(string text){
+   string result=text;
+   result=Regex.Replace(result,@"Palm muted \(string (\d+)\)\.","手掌闷音（第$1弦）。",RegexOptions.IgnoreCase);
+   result=Regex.Replace(result,@"Palm mute off \(string (\d+)\)\.","手掌闷音结束（第$1弦）。",RegexOptions.IgnoreCase);
+   result=Regex.Replace(result,@"(?<mark>[A-Za-z][A-Za-z \-]*) starts \(string (?<n>\d+)\)\.",m=>ChineseMarkName(m.Groups["mark"].Value)+"开始（第"+m.Groups["n"].Value+"弦）。",RegexOptions.IgnoreCase);
+   result=Regex.Replace(result,@"(?<mark>[A-Za-z][A-Za-z \-]*) ends \(string (?<n>\d+)\) before this position\.",m=>ChineseMarkName(m.Groups["mark"].Value)+"在此位置前结束（第"+m.Groups["n"].Value+"弦）。",RegexOptions.IgnoreCase);
+   result=Regex.Replace(result,@"(?<mark>[A-Za-z][A-Za-z \-]*) ends \(string (?<n>\d+)\) after this note's written duration\.",m=>ChineseMarkName(m.Groups["mark"].Value)+"在该音书面时值后结束（第"+m.Groups["n"].Value+"弦）。",RegexOptions.IgnoreCase);
+   result=Regex.Replace(result,@"(?<mark>[A-Za-z][A-Za-z \-]*) starts\.",m=>ChineseMarkName(m.Groups["mark"].Value)+"开始。",RegexOptions.IgnoreCase);
+   result=Regex.Replace(result,@"(?<mark>[A-Za-z][A-Za-z \-]*) ends before this position\.",m=>ChineseMarkName(m.Groups["mark"].Value)+"在此位置前结束。",RegexOptions.IgnoreCase);
+   result=Regex.Replace(result,@"(?<mark>[A-Za-z][A-Za-z \-]*) ends after this note's written duration\.",m=>ChineseMarkName(m.Groups["mark"].Value)+"在该音书面时值后结束。",RegexOptions.IgnoreCase);
+   return result;
+  }
+  private static string ChineseMarkName(string mark){
+   string name=(mark??"").Trim().ToLowerInvariant();
+   if(name=="vibrato")return "颤音";
+   if(name=="slight vibrato")return "轻颤音";
+   if(name=="wide vibrato")return "宽颤音";
+   if(name=="palm mute"||name=="palm muted")return "手掌闷音";
+   if(name=="let ring")return "延音";
+   if(name=="slide")return "滑音";
+   if(name=="bend")return "推弦";
+   if(name=="harmonic")return "泛音";
+   if(name=="tap")return "点弦";
+   if(name=="staccato")return "断音";
+   if(name=="accent")return "重音";
+   if(name=="hammer-on")return "击弦";
+   if(name=="pull-off")return "勾弦";
+   return mark.Trim();
   }
   private bool SuppressContinuingTechnique(string value){PrepareContinuingTechniques();return !explicitFullBeatDetails&&continuingData&&Regex.IsMatch(value.Trim(),@"^(?:(?:slight|wide) vibrato|palm mute(?:d)?|let ring)$",RegexOptions.IgnoreCase);}
   private static readonly Regex NavigationDynamic=new Regex(@"^(?<mark>p{1,3}|f{1,3}|mp|mf)\.(?:\s+|$)");
@@ -71,6 +103,21 @@ namespace AccessibleGuitarTabReader {
     case "ff":name="fortissimo";break;
     case "fff":name="fortississimo";break;
     default:name=symbol;break;
+   }
+   if(Loc.IsChinese){
+    string zhName;
+    switch(symbol.ToLowerInvariant()){
+     case "ppp":zhName="极弱弱";break;
+     case "pp":zhName="很弱";break;
+     case "p":zhName="弱";break;
+     case "mp":zhName="中弱";break;
+     case "mf":zhName="中强";break;
+     case "f":zhName="强";break;
+     case "ff":zhName="很强";break;
+     case "fff":zhName="极强强";break;
+     default:zhName=name;break;
+    }
+    return "力度："+zhName+(String.Equals(zhName,symbol,StringComparison.OrdinalIgnoreCase)?"":" ("+symbol+")");
    }
    string label=AppLocale.Language=="it-IT"?"Dinamica: ":"Dynamic: ";
    return label+name+(String.Equals(name,symbol,StringComparison.OrdinalIgnoreCase)?"":" ("+symbol+")");

@@ -1,0 +1,294 @@
+@@LESSON 0
+读 MusicXML 乐谱
+@@STEP
+按 Tab 到“打开本步骤的任务”，按空格键，打开三小节 MusicXML 练习乐谱。按 Ctrl+2 聚焦音乐。右方向键移到下一个书面位置，包括休止符。按一次右方向键，再按 Tab 打开完整拍属性。听第 1 小节 1.75 拍处的书面休止符。左方向键回到上一个书面位置。
+@@RESULT
+所选位置是第 1 小节 1.75 拍处的书面休止符，完整拍属性获得焦点。
+@@STEP
+按 Ctrl+2 回到音乐，再按一次左方向键。所选位置是第 1 小节第 1 拍的第一个 C 和弦。
+@@RESULT
+第 1 小节第 1 拍的第一个 C 和弦被选中。
+@@STEP
+按 Alt+右方向键移到下一个和弦变化。第 2 小节重复 C，所以下一个变化的和弦是第 3 小节第 1 拍的 G。第二个 C 必须跳过。
+@@RESULT
+变化的 G 和弦在第 3 小节第 1 拍被选中。
+@@STEP
+在那个 G 和弦处，按 F11 打开“我在哪里？”。在状态文字里读位置。如果离开了，用 Ctrl+2 与 Alt+右方向键从第一个 C 回到 G。
+@@RESULT
+“我在哪里？”报告第 3 小节第 1 拍，G 仍被选中。
+@@STEP
+在同一个 G 和弦处，按 Ctrl+F11 查看该位置的拍速。本小节书面拍速是 90 BPM；报告还给出有效播放拍速。
+@@RESULT
+状态报告书面拍速 90 BPM 与所选 G 和弦处的有效拍速。
+@@STEP
+按 Ctrl+3，按你选的详细样式查看所选位置的讲解。这聚焦讲解。音乐上的 Tab 给出完整拍属性。
+@@RESULT
+所选样式的讲解在 G 和弦处获得焦点。
+@@STEP
+按 Ctrl+2 回到音乐，再按 Alt+左方向键移到上一个和弦变化。第 2 小节的 C 重复第 1 小节的 C，所以上一个变化的和弦是第 1 小节的第一个 C。
+@@RESULT
+第 1 小节第 1 拍的第一个 C 和弦被选中。
+@@STEP
+按 Ctrl+PageDown 移到下一小节的第一个书面位置。左方向键与右方向键在书面位置之间移动，包括 1.75 拍处的休止符；Ctrl+PageDown 与 Ctrl+PageUp 在小节之间移动。
+@@RESULT
+第 2 小节第 1 拍重复的 C 和弦被选中。
+@@STEP
+按 Ctrl+PageUp 回到第 1 小节的第一个书面位置。
+@@RESULT
+第 1 小节第 1 拍的第一个 C 和弦被选中。
+
+@@LESSON 1
+播放与停止
+@@STEP
+“打开本步骤的任务”聚焦练习乐谱。按 Ctrl+P，等播放开始。
+@@RESULT
+应用开始钢琴播放。
+@@STEP
+用“打开本步骤的任务”或 Alt+Tab 回到读谱器。按 Ctrl+Shift+P，即使短示例已经播完。
+@@RESULT
+读谱器收到“停止”，播放停止。
+
+@@LESSON 2
+循环一个小节
+@@STEP
+“打开本步骤的任务”打开“循环一段小节”。读谱器快捷键是 Ctrl+Shift+9。按 Tab 到“循环包括的第一小节”与“循环包括的最后一小节”，都设为 1。按 Tab 走过选择，关闭渐进提速，再按 Tab 到“启用循环”，按空格键。
+@@RESULT
+保存的循环覆盖整个第 1 小节。
+@@STEP
+回到读谱器。用字母上方的 0 按 Ctrl+Shift+0 清除循环。在“练习”菜单里，Alt+R 再按 C 也清除它。清除前也可以用 Ctrl+P 听循环，用 Ctrl+Shift+P 停止播放。
+@@RESULT
+读谱器不再有循环范围。
+
+@@LESSON 3
+保存笔记与书签
+@@STEP
+“打开本步骤的任务”打开第 1 小节第 1 拍的练习笔记。Ctrl+Shift+Y 从读谱器打开同一个编辑器。输入提醒，再按 Tab 到“保存笔记”，按空格键。删除笔记时，清除它的文字，再选择一次“保存笔记”。
+@@RESULT
+第 1 小节第 1 拍保存了一条非空练习笔记。
+@@STEP
+回到读谱器，按 Ctrl+B 给这个位置加书签。
+@@RESULT
+第 1 小节第 1 拍有最新的书签。
+@@STEP
+按 Ctrl+PageDown 离开书签。
+@@RESULT
+第 2 小节第 1 拍。
+@@STEP
+按 Ctrl+Shift+J 回到最近的书签。
+@@RESULT
+读谱器回到第 1 小节第 1 拍。
+
+@@LESSON 4
+作曲并检查标记音乐
+@@STEP
+写自己的乐谱时，在读谱器或作曲器里按 Ctrl+Shift+N。在作曲器里，也可以按 Tab 到“新建乐谱”，按空格键。在模板选择器里，在“声部”里用上或下方向键，再按 Tab 到“新建乐谱”，按空格键。本练习按 Tab 到“打开本步骤的任务”，按空格键，使用它单独的练习乐谱。按 Tab 到“输入音乐”上的“描述要添加或改动的音乐”。如果选中了另一页，先用 Ctrl+Tab 切换到“输入音乐”。例如，输入 m1 b1 C4 qn p 再输入 D4 qn。也可以写 measure 1 beat 1 C4 quarter note p then D4 quarter note。现在添加渐强，按 Enter 换行，输入 crescendo from beat 1 to beat 2。检查查找这些音符与 p 标记。按 Ctrl+Enter 预览。在“检查改动”里，按 Tab 到“应用检查过的改动”，按空格键或 Enter。Ctrl+Shift+Enter 是直接快捷键。
+@@RESULT
+第 1 小节第 1 拍有 C4 四分音符，标记弱音（p），第 2 拍接着是 D4 四分音符。
+@@STEP
+渐强指逐渐变响。如果已经随音符一起添加了渐强，选择“检查本步骤并继续”。否则，按 Tab 到“打开本步骤的任务”，按空格键。想用选择，按 Ctrl+K 打开作曲器命令，输入 louder，按方向键下，在“添加渐强”上按 Enter。按 Tab 走过字段。选择“钢琴”与上谱表，把“开始小节”与“结束小节”设为 1，“开始拍”设为 1，“结束拍”设为 2。“起始力度”保持 p，“结束力度”保持 f。按 Tab 到“预览改动”，按空格键。想输入文字，在“描述要添加或改动的音乐”里输入 crescendo from beat 1 to beat 2，按 Ctrl+Enter。也可以用 get louder 或 cresc. 代替 crescendo。想把音符与渐强一起输入，把渐强指示单独放在音符下面一行，预览整个输入。读“检查改动”，再按 Ctrl+Shift+Enter，或按 Tab 到“应用检查过的改动”，按空格键。
+@@RESULT
+两个音符之间应用了一个渐强。
+@@STEP
+按 Tab 到“打开本步骤的任务”，按空格键。练习作曲在 SpeakTab 读谱器里打开。按 Ctrl+2 聚焦音乐。用左与右在书面位置之间移动，Ctrl+Page Up 与 Ctrl+Page Down 按小节移动，Tab 看完整描述。按 Ctrl+P 播放，Ctrl+Shift+P 停止。作曲器保持打开可用。预览打开时 Alt+Tab 切换窗口。在读谱器预览里按 Alt+F4 回到作曲器，再按 Alt+Tab 回到课程，选择“检查本步骤并继续”。
+@@RESULT
+练习乐谱已在可导航的读谱器里打开。
+@@STEP
+“打开本步骤的任务”聚焦“乐谱”选项卡上“按小节顺序排列的创作音乐”。如需用 Ctrl+Tab 直到选中“乐谱”，按 Tab 到列表。用上或下选择第 1 小节第 2 拍的 D4。按 Tab 到“删除所选事件”，按空格键。检查“检查改动”只写了那个事件，再应用。在“检查改动”里，按 Tab 到“应用检查过的改动”，按空格键或 Enter。Ctrl+Shift+Enter 是直接快捷键。想从和弦里删除一个音高，改用“编辑所选事件”。
+@@RESULT
+D4 不见了。标记的 C4 保留。
+@@STEP
+回到练习作曲器。聚焦“乐谱”列表或一个普通按钮，按 Ctrl+Z。也可以按 Tab 到“撤销”，按空格键。文本字段之外按 Ctrl+Y 重做已应用的改动。
+@@RESULT
+D4 回到标记的 C4 旁边。
+
+@@LESSON 5
+找书面力度
+@@STEP
+在读谱器里按 Ctrl+Shift+D 到下一个书面力度，再按 Tab 看完整拍详情。Ctrl+2 回到音乐。
+@@RESULT
+第 1 小节第 2 拍，中强。
+@@STEP
+再按一次 Ctrl+Shift+D。右方向键与左方向键在书面位置之间移动，Ctrl+PageDown 或 Ctrl+PageUp 在每个结果周围按小节移动。
+@@RESULT
+第 2 小节第 2 拍，弱音。
+@@STEP
+按 Ctrl+Alt+D 找上一个书面力度。
+@@RESULT
+又是第 1 小节第 2 拍。
+
+@@LESSON 6
+按拍跨小节循环
+@@STEP
+在读谱器里从开头按一次右方向键，再按 Ctrl+Shift+1 设置循环起点。Ctrl+PageDown 移到第 2 小节的第一拍。按 Ctrl+Shift+2 设置终点并开启重复。
+@@RESULT
+循环从第 1 小节第 2 拍开始，到第 2 小节第 1 拍结束。
+@@STEP
+用 Ctrl+P 试听乐段，Ctrl+Shift+P 停止。用字母上方的 0 按 Ctrl+Shift+0 清除循环。在“练习”菜单里，Alt+R 再按 C 也清除它。
+@@RESULT
+循环不再有起点或终点。
+
+@@LESSON 7
+删除一个书签并保留笔记
+@@STEP
+在第 1 小节第 1 拍按 Ctrl+Shift+Y，输入一条练习提醒，再按 Tab 到“保存笔记”，按空格键。笔记属于该拍。
+@@RESULT
+开头拍保存了一条练习笔记。
+@@STEP
+在同一位置按 Ctrl+B。这在练习笔记旁边保存一个书签。
+@@RESULT
+开头拍有最新的书签。
+@@STEP
+按 Alt+Shift+K 打开“选择一个已保存的书签”。用上或下选择开头书签。按 Tab 到“删除所选书签”，按空格键。具名确认出现时，按 Tab 到“是”，按空格键。
+@@RESULT
+书签不见了，笔记保留。
+
+@@LESSON 8
+清除一条练习提醒
+@@STEP
+按 Ctrl+Shift+Y，输入提醒，再按 Tab 到“保存笔记”，按空格键。
+@@RESULT
+开头拍有一条练习提醒。
+@@STEP
+再按一次 Ctrl+Shift+Y。在笔记字段里按 Ctrl+A 再按 Delete。按 Tab 到“保存笔记”，按空格键。
+@@RESULT
+练习提醒已清除。
+
+@@LESSON 9
+输入并撤销一个钢琴音符
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 C4 quarter
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+开头处应用了一个 C4 四分音符。
+@@STEP
+在“乐谱”选项卡上，聚焦创作列表，或按 Tab 到“撤销”，按空格键。文本字段之外按 Ctrl+Z 执行同一操作。
+@@RESULT
+已应用的音符不见了。
+@@STEP
+在文本字段之外按 Ctrl+Y，或按 Tab 到“重做”，按空格键。
+@@RESULT
+C4 四分音符回来了。
+
+@@LESSON 10
+在持续低音上写分数节奏
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 left hand C3 whole note
+measure 1 beat 1 right hand C4 plus E4 plus G4 for 1.5 beats
+beat 2.5 E4 eighth note
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+下谱表 C3 持续四拍。上谱表和弦持续一拍半，E4 在 2.5 拍开始。
+
+@@LESSON 11
+扫弦并重复吉他和弦
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 downstrum 6-3 plus 5-2 plus 4-0 plus 3-0 plus 2-3 plus 1-3 for 2.5 beats then upstroke repeat chord for 1.5 beats
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+同一个六弦和弦在第 1 拍下扫，在第 3.5 拍上扫。
+
+@@LESSON 12
+写一个自然泛音
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 string 1 fret 0 natural harmonic touch fret 12 for 1 beat
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+1 弦空弦在 12 品触弦，发 E5 音，持续一拍。
+
+@@LESSON 13
+写一个吉他击弦
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 string 1 fret 3 eighth then hammer-on to fret 5 eighth
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+1 弦上的两个八分音符用 3 品再用 5 品，第二个音符带击弦。
+
+@@LESSON 14
+添加一个演唱词与力度
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 C4 quarter mf lyric "blue"
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+C4 四分音符带有中强与演唱词 blue。
+
+@@LESSON 15
+写宽幅小提琴揉弦
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 C4 half wide vibrato
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+小提琴声部有一个带宽幅揉弦的二分音符。
+
+@@LESSON 16
+标记小提琴运弓方向
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 A4 quarter
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+小提琴声部应用了一个 A4 四分音符。
+@@STEP
+按 Ctrl+Tab 直到选中“乐谱”。按 Tab 到“按小节顺序排列的创作音乐”，用上或下选择 A4。按 Tab 或 Shift+Tab 到“弦或竖琴标记”，按空格键。按 Tab 到“运弓方向”，选择“下弓”。按 Tab 到“预览改动”，按空格键。读检查。在“检查改动”里，按 Tab 到“应用检查过的改动”，按空格键或 Enter。Ctrl+Shift+Enter 是直接快捷键。
+@@RESULT
+同一个 A4 带有一个下弓标记。
+
+@@LESSON 17
+写竖琴踏板图示
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 C4 quarter
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+竖琴声部应用了一个 C4 四分音符。
+@@STEP
+按 Ctrl+Tab 直到选中“乐谱”。按 Tab 到“按小节顺序排列的创作音乐”，选择 C4。按 Tab 或 Shift+Tab 到“弦或竖琴标记”，按空格键。按 Tab 到“在此位置写七踏板设置”，按空格键。B 设为 -1，F 设为 1，其余保持 0。按 Tab 到“预览改动”，按空格键。读检查。在“检查改动”里，按 Tab 到“应用检查过的改动”，按空格键或 Enter。Ctrl+Shift+Enter 是直接快捷键。
+@@RESULT
+C4 保持它的音高，带有全部七个踏板设置，包括降 B 与升 F。
+
+@@LESSON 18
+写具名鼓打击
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 Bass Drum 1 plus Closed Hi-Hat quarter
+measure 1 beat 2 Acoustic Snare quarter
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+Bass Drum 1 与 Closed Hi-Hat 同时开始。Acoustic Snare 在第 2 拍开始。
+
+@@LESSON 19
+写有音高定音鼓
+@@STEP
+选择“打开本步骤的任务”，使用它单独的练习乐谱。在“输入音乐”上输入下面的示例，保持换行。
+
+measure 1 beat 1 D2 quarter then A2 quarter
+
+按 Ctrl+Enter 预览音乐。读“检查改动”，再用 Ctrl+Shift+Enter 应用它。预览需要修正时，选择“放弃提议”。文本字段之外按 Ctrl+Z 撤销已应用的改动。
+@@RESULT
+定音鼓在第 1 拍演奏 D2，第 2 拍演奏 A2。
