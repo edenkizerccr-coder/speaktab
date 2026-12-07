@@ -4,13 +4,15 @@ SpeakTab is an accessible music reader and composer for Windows, with a separate
 
 ## Download the apps
 
-- **Windows 1.0.93:** [Download the complete Windows ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab-Windows.zip). Extract it before opening `SpeakTab.exe`.
+- **Windows 1.0.95:** [Download the complete Windows ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.95/SpeakTab-Windows.zip). Extract it before opening `SpeakTab.exe`.
 - **Android 15 or later:** [Download the main Android beta](https://github.com/edenkizerccr-coder/speaktab/releases/download/android-v0.6.12-beta5/SpeakTab-0.6.12-beta5.apk).
 - **Android 12–14:** [Download the compatibility beta](https://github.com/edenkizerccr-coder/speaktab/releases/download/android-compat-v0.6.12-beta4/SpeakTab-0.6.12-beta4.apk).
 
 The [SpeakTab website](https://speaktab.pages.dev/) explains the editions and links directly to their downloads. **Code** on GitHub is for developers; **Releases** holds the ready-to-use apps.
 
-## Windows 1.0.93
+## Windows 1.0.95
+
+In **Find song tabs and chord charts** (**F2**), checked music downloads use the music title first in the filename. **Playback > Stop** (**Ctrl+Shift+P** or **Alt+P, then S**) returns focus to the selected Reader beat. Imported nylon guitar parts can play with the included classical guitar recordings when automatic sounds are selected; choose the Reader sound with **Alt+S, then P, then R**.
 
 Open a reading, then press **Ctrl+S** for **File > Save file**. Choose Text to save a reading you can reopen with **Ctrl+O**. The visible **My readings** menu entry has been removed. **Ctrl+Shift+F8** reports current playback speed; **Ctrl+Shift+L** opens one-measure loop settings with steady or automatic speed choices.
 
@@ -22,7 +24,7 @@ Written questions can use a ChatGPT account, a Claude API key, or a Google AI St
 
 ## Help and keyboard commands
 
-Download the current [Word manual](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.User.Manual.docx) or [RTF manual](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.User.Manual.rtf). The [Windows keyboard reference in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.Windows.Keyboard.Shortcuts.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.Windows.Keyboard.Shortcuts.rtf) lists the commands, one key and action per line.
+Download the current [Word manual](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.95/SpeakTab.User.Manual.docx) or [RTF manual](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.95/SpeakTab.User.Manual.rtf). The [Windows keyboard reference in Word](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.95/SpeakTab.Windows.Keyboard.Shortcuts.docx) and [RTF](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.95/SpeakTab.Windows.Keyboard.Shortcuts.rtf) lists the commands, one key and action per line.
 
 For Android 15 or later, use the main beta5 [Word guide](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.Android.User.Guide.0.6.12-beta5-2026-12-04.docx), [RTF guide](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.Android.User.Guide.0.6.12-beta5-2026-12-04.rtf), [Word keyboard reference](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.Android.Keyboard.Shortcuts.0.6.12-beta5-2026-12-04.docx), or [RTF keyboard reference](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.Android.Keyboard.Shortcuts.0.6.12-beta5-2026-12-04.rtf).
 

@@ -1168,8 +1168,8 @@ namespace AccessibleGuitarTabReader
             if (e.KeyCode == Keys.Escape)
             {
                 if(chatWindow.Visible){mainChat.CloseChat();ReturnToReading();e.SuppressKeyPress=true;return;}
-                StopPlayback();
-                e.Handled = true;
+                OnStopClick(sender,e);
+                e.SuppressKeyPress = true;
                 return;
             }
             if (e.KeyData == (Keys.Control | Keys.Enter))
@@ -1241,7 +1241,29 @@ namespace AccessibleGuitarTabReader
         private void OnAttachChordClick(object sender, EventArgs e) { AttachCopiedChordChart(); }
         private void OnParseClick(object sender, EventArgs e) { ReadTextAndSave(); }
         private void OnPlayClick(object sender, EventArgs e) { ReaderPlayPause(null); }
-        private void OnStopClick(object sender, EventArgs e) { StopPlayback();StopPracticeDrums();if (IsLessonFile) lessonStopped = true;AnnounceReaderStatus("Playback stopped."); }
+        private void OnStopClick(object sender, EventArgs e)
+        {
+            StopPlayback();
+            StopPracticeDrums();
+            if (IsLessonFile) lessonStopped = true;
+            // Keep the ordinary Stop result in status for later review, but return
+            // keyboard and screen-reader focus to the selected musical row.
+            ReturnToReading();
+        }
+
+        private void ShowPlaybackError(string message)
+        {
+            statusBox.Text = message;
+            try
+            {
+                MessageBox.Show(this, message, "SpeakTab playback error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (!IsDisposed && IsHandleCreated) ReturnToReading();
+            }
+        }
         private void OnExportClick(object sender, EventArgs e) { SaveReadingWithFormat(); }
         private void OnOpenSavedClick(object sender, EventArgs e) { OpenSavedReading(); }
         private void OnShowSavedFolderClick(object sender, EventArgs e) { ShowSavedReadingFolder(); }
@@ -1524,7 +1546,10 @@ namespace AccessibleGuitarTabReader
                 statusBox.Text = direction > 0 ? "End of score." : "Beginning of score.";
                 return;
             }
-            GoToGlobalPosition(next, focusPositions);
+            var priorIntent=scoreRowNavigationIntent;
+            scoreRowNavigationIntent=direction<0?ScoreRowNavigationIntent.PreviousNote:ScoreRowNavigationIntent.Default;
+            try{GoToGlobalPosition(next, focusPositions);}
+            finally{scoreRowNavigationIntent=priorIntent;}
             AnnounceSkippedMeasures(skipped);
         }
 
@@ -2003,7 +2028,7 @@ namespace AccessibleGuitarTabReader
             if (!Enabled) return "Finish the open dialog before navigating the reader.";
             string offlineResult = HandleAdditionalOfflineCommand(command);
             if (offlineResult != null) return offlineResult;
-            if(command=="stop" || command=="stop music") { StopPlayback();StopPracticeDrums();return "Playback stopped."; }
+            if(command=="stop" || command=="stop music") { OnStopClick(this,EventArgs.Empty);return "Playback stopped."; }
             if(command=="pause") return ReaderPlayPause(true);
             if(command=="talk to guide") { BeginInvoke((MethodInvoker)async delegate { await HandleChatShortcut(Keys.F5); });return "Ask ChatGPT is open. Type a question and press Enter."; }
             if(PositionCount()==0)return "Open a chart first.";
@@ -3099,7 +3124,14 @@ namespace AccessibleGuitarTabReader
         private void GoToChordChange(int direction)
         {
             int target = FindChordChange(SelectedGlobalIndex(), direction);
-            if (target >= 0) { GoToGlobalPosition(target, true); return; }
+            if (target >= 0)
+            {
+                var priorIntent=scoreRowNavigationIntent;
+                scoreRowNavigationIntent=ScoreRowNavigationIntent.ChordChange;
+                try{GoToGlobalPosition(target, true);}
+                finally{scoreRowNavigationIntent=priorIntent;}
+                return;
+            }
             FocusScore();
             string boundary = direction > 0 ? "No later written or inferred chord change." : "No earlier written or inferred chord change.";
             statusBox.Text = boundary;
@@ -3183,6 +3215,8 @@ namespace AccessibleGuitarTabReader
                 var bank = await SelectedSoundFont();
                 pending.Token.ThrowIfCancellationRequested();
                 bool originalGuitar = originalAcousticGuitar;
+                bool automaticNylon = readerSoundFontPreference.Length == 0 ||
+                    readerSoundFontPreference == BuiltInSoundFontPreference;
                 await Task.Run(() =>
                 {
                     var chart = reading;
@@ -3210,22 +3244,22 @@ namespace AccessibleGuitarTabReader
                         return;
                     }
                     var instrument = chart ?? new BeatChart { SourceInstrumentName = "Acoustic guitar" };
-                    bool useOriginal = bank == null && originalGuitar &&
-                        (chart == null || PlaybackSoundSettings.Instrument(chart) == "Guitar");
-                    if (!useOriginal && !useEnhancedGuitar)
+                    bool useOriginal = MultiInstrumentPlayback.UseOriginalGuitarSamples(chart, originalGuitar, bank != null);
+                    bool useNylon = MultiInstrumentPlayback.UseRecordedNylonSamples(chart, automaticNylon);
+                    if (!useOriginal && !useNylon && !useEnhancedGuitar)
                     {
                         StreamReaderPlayback(preparedPlan, pending, speedNotice, 2,
                             MultiInstrumentPlayback.PcmBlocks(preparedPlan, instrument, pending.Token, bank, true, true));
                         return;
                     }
                     byte[] wave = RenderReaderPlayback(preparedPlan, chart, bank, useEnhancedGuitar,
-                        pending.Token, originalGuitar: originalGuitar);
+                        pending.Token, originalGuitar: originalGuitar, automaticNylon: automaticNylon);
                     ushort channels = BitConverter.ToUInt16(wave, 22);
                     StreamReaderPlayback(preparedPlan, pending, speedNotice, channels, WavePcmBlocks(wave, channels));
                 }, pending.Token);
             }
             catch(OperationCanceledException) { }
-            catch(Exception ex) { if(!IsDisposed && Object.ReferenceEquals(playbackPending,pending)) { StopPlaybackCore(false); statusBox.Text="Could not play: "+ex.Message; } }
+            catch(Exception ex) { if(!IsDisposed && Object.ReferenceEquals(playbackPending,pending)) { StopPlaybackCore(false,false); ShowPlaybackError("Could not play: "+ex.Message); } }
             finally { if(Object.ReferenceEquals(playbackPending,pending))playbackPending=null;pending.Dispose(); }
         }
 
@@ -3321,8 +3355,8 @@ namespace AccessibleGuitarTabReader
             }
             catch (InvalidOperationException error)
             {
-                StopPlayback();
-                statusBox.Text = error.Message;
+                StopPlaybackCore(true,false);
+                ShowPlaybackError("Could not resume playback: " + error.Message);
             }
             return statusBox.Text;
         }

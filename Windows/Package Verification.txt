@@ -1,3 +1,3 @@
-SpeakTab for Windows 1.0.93 package verification
+SpeakTab for Windows 1.0.95 package verification
 
-The executable uses internal update version 10.14.181.0 and displays public version 1.0.93. The official GitHub release provides SHA-256 digests for its downloadable assets. Help > Check for updates (Alt+H, then E) checks the official Windows ZIP and verifies its SHA-256 digest and internal version before installation.
+The executable uses internal update version 10.14.183.0 and displays version 1.0.95. The GitHub release lists SHA-256 digests for its downloadable assets. Help > Check for updates (Alt+H, then E) checks the official Windows ZIP and verifies its SHA-256 digest and internal version before installation.

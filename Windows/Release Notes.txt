@@ -1,3 +1,15 @@
+SpeakTab for Windows 1.0.95
+
+In Find song tabs and chord charts (F2), Download and open saves checked music with the song title first. Artist and source labels no longer crowd the filename; an arrangement label remains when it distinguishes the music. A repeat download receives a numbered filename, and its source note remains beside it. Open Songs folder in the F2 window opens that download folder. Website page and Open selected page still open the browser without saving a score.
+
+Playback > Stop (Ctrl+Shift+P; Alt+P, then S) now returns focus to the same beat in Notes and chords. Escape during Reader playback and the Voice control phrases "stop" and "stop music" do the same. A playback error presents an OK dialog and returns focus to the same beat after it closes.
+
+Changes developed for 1.0.94 and included in 1.0.95
+
+Automatic playback of an imported nylon guitar part now uses licensed recordings of a classical guitar. The score's note pitches and dynamics remain in the playback plan. A SoundFont file chosen through Settings > Playback > Reader SoundFont (Alt+S, then P, then R, then C) remains the chosen sound. Use automatic sounds with Alt+S, then P, then R, then U. Other instruments and steel guitar keep their instrument programs.
+
+In Notes and chords, Left Arrow or the previous-beat command selects a written note when a chord cue shares that beat. Alt+Left Arrow and Alt+Right Arrow still select previous and next chord changes. A concise dynamic now identifies its meaning, such as Dynamic: forte (f), so it is distinct from a chord name.
+
 SpeakTab for Windows 1.0.93
 
 Help > Keyboard commands (Alt+H, then K) now opens a selected keyboard topic with one mouse click. Arrow keys still browse the topic list and Enter opens the selected topic. The keyboard reference and user manual have been shortened and organized around the tasks they explain, with one key and action per reference line.

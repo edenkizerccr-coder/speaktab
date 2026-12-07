@@ -12,6 +12,8 @@ namespace AccessibleGuitarTabReader
         private string currentScoreHeading="";
         private string currentStrokeCue="";
         private bool staticScoreRowsReady,buildingStaticScoreRows,staticMultiStaffRows;
+        private enum ScoreRowNavigationIntent { Default, PreviousNote, ChordChange }
+        private ScoreRowNavigationIntent scoreRowNavigationIntent;
         private readonly Dictionary<int,int> staticFirstRow=new Dictionary<int,int>();
         private readonly Dictionary<int,int> staticEntryFirstRow=new Dictionary<int,int>();
         private readonly Dictionary<int,int> staticStaffFirstRow=new Dictionary<int,int>();
@@ -215,7 +217,34 @@ namespace AccessibleGuitarTabReader
             // their ordinary location only, so moving through strings is quiet.
             if(staticStrokeCues.ContainsKey(position) && (selected<0||visiblePositionIndexes[selected]!=position))
                 target=first;
-            if (recallStyleNavigation && visibleStringIndexes[target] < 0)
+            // Chord cues are separate from the written note rows. Ordinary
+            // backward movement reads the note; explicit chord navigation
+            // selects the cue, even after starting from a note row.
+            if (scoreRowNavigationIntent != ScoreRowNavigationIntent.Default)
+            {
+                bool chordCue=beatChart==null
+                    ?position==choice.PositionIndexes[0]&&!String.IsNullOrWhiteSpace(choice.InferredChord)
+                    :Enumerable.Range(position,TimeEnd(position)-position+1).Any(i=>
+                        beatChart.Beats[i].IsInferredChange&&
+                            !String.IsNullOrWhiteSpace(beatChart.Beats[i].InferredChordName)||
+                        beatChart.Beats[i].IsChange&&
+                            !String.IsNullOrWhiteSpace(beatChart.Beats[i].ChordName)||
+                        beatChart.TimingIsInferred&&beatChart.ChordLyricCueVersion>=1&&
+                            beatChart.Beats[i].Beat==1&&
+                            !String.IsNullOrWhiteSpace(beatChart.Beats[i].ChordName));
+                if(chordCue && scoreRowNavigationIntent==ScoreRowNavigationIntent.ChordChange)
+                    target=first;
+                else if(chordCue && scoreRowNavigationIntent==ScoreRowNavigationIntent.PreviousNote &&
+                    visibleStringIndexes[target]<0)
+                    for(int row=first;row<last;row++)
+                    {
+                        if(visibleStringIndexes[row]<0)continue;
+                        target=row;
+                        break;
+                    }
+            }
+            if (recallStyleNavigation && scoreRowNavigationIntent!=ScoreRowNavigationIntent.ChordChange &&
+                visibleStringIndexes[target] < 0)
             {
                 for (int row = first; row < last; row++)
                 {
@@ -586,7 +615,7 @@ namespace AccessibleGuitarTabReader
                     var dynamic=NavigationDynamic.Match(instruction);
                     if(dynamic.Success)
                     {
-                        markings.Add(dynamic.Groups["mark"].Value);
+                        markings.Add(NamedDynamicCue(dynamic.Groups["mark"].Value));
                         instruction=instruction.Substring(dynamic.Length).TrimStart();
                     }
                     if (recallStyleNavigation)

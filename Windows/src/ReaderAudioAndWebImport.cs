@@ -184,6 +184,8 @@ namespace AccessibleGuitarTabReader
             int bpm = practiceBpm;
             int end = TimeEnd(selected) + 1;
             bool originalGuitar = originalAcousticGuitar;
+            bool automaticNylon = readerSoundFontPreference.Length == 0 ||
+                readerSoundFontPreference == BuiltInSoundFontPreference;
             try
             {
                 var bank = await SelectedSoundFont();
@@ -191,7 +193,8 @@ namespace AccessibleGuitarTabReader
                 byte[] wave = await Task.Run(() => {
                     var plan = GuitarPlayback.Plan(chart, tab, tuning, selected, speed, bpm, false, end, true, .28);
                     if (plan.Sounds.Count == 0) return null;
-                    return RenderReaderPlayback(plan, chart, bank, false, job.Token, originalGuitar: originalGuitar);
+                    return RenderReaderPlayback(plan, chart, bank, false, job.Token,
+                        originalGuitar: originalGuitar, automaticNylon: automaticNylon);
                 }, job.Token);
                 if (wave != null && !IsDisposed && ReferenceEquals(navigationPreview, job) &&
                     playbackPending == null && playbackPlan == null)
@@ -212,12 +215,14 @@ namespace AccessibleGuitarTabReader
         }
 
         internal static byte[] RenderReaderPlayback(GuitarPlaybackPlan plan, BeatChart chart,
-            SoundFont bank, bool enhanced, CancellationToken token, bool stereo = true, bool originalGuitar = false)
+            SoundFont bank, bool enhanced, CancellationToken token, bool stereo = true,
+            bool originalGuitar = false, bool automaticNylon = false)
         {
             var instrument = chart ?? new BeatChart { SourceInstrumentName = "Acoustic guitar" };
-            bool useOriginal = bank == null && originalGuitar && (chart == null || (!chart.IsMidiImport &&
-                PlaybackSoundSettings.Instrument(chart) == "Guitar"));
-            byte[] wave = useOriginal ? GuitarPlayback.Render(plan, token) :
+            bool useNylon = MultiInstrumentPlayback.UseRecordedNylonSamples(chart, automaticNylon);
+            bool useOriginal = MultiInstrumentPlayback.UseOriginalGuitarSamples(chart, originalGuitar, bank != null);
+            byte[] wave = useNylon ? NylonGuitarPlayback.Render(plan, token) :
+                useOriginal ? GuitarPlayback.Render(plan, token) :
                 MultiInstrumentPlayback.Render(plan, instrument, token, bank, stereo && !enhanced, true);
             if (!enhanced) return wave;
             byte[] improved;

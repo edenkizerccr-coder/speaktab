@@ -60,7 +60,7 @@ class LoopFeedbackProbe {
    Check(invocations==3&&(bool)Get(r,"loopEnabled"),"Losing Reader activation cancels a pending clear");
    clear.PerformClick();
    Check(invocations==4&&!(bool)Get(r,"loopEnabled"),"The Practice menu still clears the loop");
-   Key(score,Keys.P);Check(status.AccessibleRole==AccessibleRole.Alert&&status.AccessibleName.Contains("Playback stopped"),"Explicit playback stop exposes an accessible confirmation");
+   Key(score,Keys.P);Check(score.Focused&&status.AccessibleRole!=AccessibleRole.Alert&&status.Text.Contains("Playback stopped"),"Explicit playback stop returns to the selected score row without a status alert");
    int changes=0;status.TextChanged+=delegate{changes++;};Call(r,"GoToGlobalPosition",6,true);Check(changes==0,"Ordinary score navigation emits no new operation status");r.Close();
   }return 0;
  }catch(Exception e){Console.Error.WriteLine(e.GetBaseException());return 1;}}

@@ -59,13 +59,29 @@ namespace AccessibleGuitarTabReader {
   }
   private bool SuppressContinuingTechnique(string value){PrepareContinuingTechniques();return !explicitFullBeatDetails&&continuingData&&Regex.IsMatch(value.Trim(),@"^(?:(?:slight|wide) vibrato|palm mute(?:d)?|let ring)$",RegexOptions.IgnoreCase);}
   private static readonly Regex NavigationDynamic=new Regex(@"^(?<mark>p{1,3}|f{1,3}|mp|mf)\.(?:\s+|$)");
+  private static string NamedDynamicCue(string symbol){
+   string name;
+   switch(symbol.ToLowerInvariant()){
+    case "ppp":name="pianississimo";break;
+    case "pp":name="pianissimo";break;
+    case "p":name="piano";break;
+    case "mp":name="mezzo piano";break;
+    case "mf":name="mezzo forte";break;
+    case "f":name="forte";break;
+    case "ff":name="fortissimo";break;
+    case "fff":name="fortississimo";break;
+    default:name=symbol;break;
+   }
+   string label=AppLocale.Language=="it-IT"?"Dinamica: ":"Dynamic: ";
+   return label+name+(String.Equals(name,symbol,StringComparison.OrdinalIgnoreCase)?"":" ("+symbol+")");
+  }
   private static IEnumerable<string> StructuredDynamics(BeatStep step,string extension){
    string pattern;
    if(extension==".mscz"||extension==".mscx")pattern=@"\bStaff \d+ dynamic: (?<mark>[^.;\r\n]+)";
    else if(extension==".xml"||extension==".musicxml"||extension==".mxl")pattern=@"\bDynamic marking (?<mark>[^.;\r\n]+)";
    else yield break;
    foreach(Match match in Regex.Matches(step.SpokenText??String.Empty,pattern,RegexOptions.IgnoreCase))
-    yield return match.Groups["mark"].Value;
+    yield return NamedDynamicCue(match.Groups["mark"].Value);
   }
  }
 }

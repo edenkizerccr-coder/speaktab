@@ -1,6 +1,6 @@
 SpeakTab Windows Guided Tutorials
 
-Version 1.0.93
+Version 1.0.95
 
 ## Using the tutorials
 
@@ -246,6 +246,8 @@ Ctrl+Alt+D: Find the previous marking. Compare an uncertain passage with its sou
 F2 searches tabs and chord charts.
 Use Find music (Alt+F, then F) when you also want written scores. Checked music is a file SpeakTab inspected; Website page opens a source in your browser.
 
+For a Checked music result, Enter on its row or Alt+D for Download and open saves a file with the song title first in its filename in My Music beside SpeakTab.exe. SpeakTab writes a matching .source.txt source note when possible.
+
 Step 1 of 4: Search for music
 
 What to do
@@ -298,6 +300,8 @@ Copy the visible music characters and try again. If SpeakTab cannot recognize th
 ## 6 Play and practice a passage
 
 Start with a few measures you know. Slow the music until you can play along, then compare any picking or strumming directions with the score.
+
+Ctrl+Shift+P, or Alt+P, then S, stops playback and returns focus to the current beat in Notes and chords. The stop message remains available in Status. If playback cannot start, choose OK in the error dialog to return to the same note.
 
 Step 1 of 5: Play a short section
 

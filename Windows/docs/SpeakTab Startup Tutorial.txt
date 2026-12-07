@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.93 welcome guide
+SpeakTab for Windows 1.0.95 welcome guide
 
 What SpeakTab can do
 
@@ -39,6 +39,8 @@ Ctrl+Shift+P: Stop playback. The following topics explain reading the music.
 If you need to find music, File > Find music (Alt+F, then F) searches tabs, chord charts and written scores.
 F2 searches tabs and chord charts directly.
 A website result opens in your browser; open any supported file you download with File > Open file.
+
+Ctrl+Shift+P, or Alt+P, then S, returns focus to the current beat in Notes and chords after Stop.
 
 Choose music to open
 

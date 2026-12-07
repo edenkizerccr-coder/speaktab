@@ -132,7 +132,7 @@ class ReaderPartMixProbe
         {
             var stream = typeof(ScorePartMix).GetMethod("Stream", BindingFlags.Static | BindingFlags.NonPublic);
             var pcm = (System.Collections.Generic.IEnumerable<byte[]>)stream.Invoke(null, new object[] {
-                guitar, score, new[] { 0, 1 }, 0, -1, 1d, 90, true, cancelStream.Token, null, false, null });
+                guitar, score, new[] { 0, 1 }, 0, -1, 1d, 90, true, cancelStream.Token, null, false, null, false });
             using (var first = pcm.GetEnumerator())
             {
                 Check(first.MoveNext() && first.Current.Length == GuitarPlayback.SampleRate / 5 &&

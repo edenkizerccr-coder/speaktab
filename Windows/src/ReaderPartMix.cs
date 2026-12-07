@@ -249,22 +249,32 @@ namespace AccessibleGuitarTabReader
             int startIndex, int endExclusive, double speed, int practiceBpm, bool countIn,
             CancellationToken token, out GuitarPlaybackPlan cursorPlan, bool originalAcousticGuitar, SoundFont bank)
         {
+            return Render(reading, original, checkedParts, startIndex, endExclusive, speed, practiceBpm,
+                countIn, token, out cursorPlan, originalAcousticGuitar, bank, false);
+        }
+
+        public static byte[] Render(BeatChart reading, BeatChart[] original, int[] checkedParts,
+            int startIndex, int endExclusive, double speed, int practiceBpm, bool countIn,
+            CancellationToken token, out GuitarPlaybackPlan cursorPlan, bool originalAcousticGuitar,
+            SoundFont bank, bool automaticNylon)
+        {
             var audible = Prepare(reading, original, checkedParts, startIndex, endExclusive, speed, practiceBpm,
                 countIn, token, out cursorPlan);
             if (reading.IsMidiImport)
                 return ReaderForm.RenderReaderPlayback(cursorPlan, audible[0].Chart, bank, false, token, stereo: false);
-            return RenderMix(cursorPlan, audible, token, originalAcousticGuitar, bank);
+            return RenderMix(cursorPlan, audible, token, originalAcousticGuitar, bank, automaticNylon);
         }
 
         internal static IEnumerable<byte[]> Stream(BeatChart reading, BeatChart[] original, int[] checkedParts,
             int startIndex, int endExclusive, double speed, int practiceBpm, bool countIn,
-            CancellationToken token, out GuitarPlaybackPlan cursorPlan, bool originalAcousticGuitar, SoundFont bank)
+            CancellationToken token, out GuitarPlaybackPlan cursorPlan, bool originalAcousticGuitar,
+            SoundFont bank, bool automaticNylon = false)
         {
             var audible = Prepare(reading, original, checkedParts, startIndex, endExclusive, speed, practiceBpm,
                 countIn, token, out cursorPlan);
             if (reading.IsMidiImport)
                 return MultiInstrumentPlayback.PcmBlocks(cursorPlan, audible[0].Chart, token, bank, false, true);
-            return MixBlocks(cursorPlan, audible, token, originalAcousticGuitar, bank);
+            return MixBlocks(cursorPlan, audible, token, originalAcousticGuitar, bank, automaticNylon);
         }
 
         private static PartPlan[] Prepare(BeatChart reading, BeatChart[] original, int[] checkedParts,
@@ -333,13 +343,15 @@ namespace AccessibleGuitarTabReader
         }
 
         private static IEnumerable<byte[]> MixBlocks(GuitarPlaybackPlan cursorPlan, PartPlan[] audible,
-            CancellationToken token, bool originalAcousticGuitar, SoundFont bank)
+            CancellationToken token, bool originalAcousticGuitar, SoundFont bank, bool automaticNylon)
         {
-            var sources = audible.Select(item =>
-                bank == null && originalAcousticGuitar && PlaybackSoundSettings.Instrument(item.Chart) == "Guitar"
-                    ? ReaderForm.WavePcmBlocks(GuitarPlayback.Render(item.Plan, token), 1).GetEnumerator()
-                    : MultiInstrumentPlayback.PcmBlocks(item.Plan, item.Chart, token, bank, false, true).GetEnumerator())
-                .ToArray();
+            var sources = audible.Select(item => {
+                if (MultiInstrumentPlayback.UseRecordedNylonSamples(item.Chart, automaticNylon))
+                    return ReaderForm.WavePcmBlocks(NylonGuitarPlayback.Render(item.Plan, token), 1).GetEnumerator();
+                if (MultiInstrumentPlayback.UseOriginalGuitarSamples(item.Chart, originalAcousticGuitar, bank != null))
+                    return ReaderForm.WavePcmBlocks(GuitarPlayback.Render(item.Plan, token), 1).GetEnumerator();
+                return MultiInstrumentPlayback.PcmBlocks(item.Plan, item.Chart, token, bank, false, true).GetEnumerator();
+            }).ToArray();
             try
             {
                 int frames = checked((int)Math.Ceiling(cursorPlan.Duration * GuitarPlayback.SampleRate));
@@ -375,7 +387,7 @@ namespace AccessibleGuitarTabReader
         }
 
         private static byte[] RenderMix(GuitarPlaybackPlan cursorPlan, PartPlan[] audible,
-            CancellationToken token, bool originalAcousticGuitar, SoundFont bank)
+            CancellationToken token, bool originalAcousticGuitar, SoundFont bank, bool automaticNylon)
         {
             int frames = checked((int)Math.Ceiling(cursorPlan.Duration * GuitarPlayback.SampleRate));
             int[] mixed = new int[frames];
@@ -383,7 +395,7 @@ namespace AccessibleGuitarTabReader
             {
                 token.ThrowIfCancellationRequested();
                 byte[] wave = ReaderForm.RenderReaderPlayback(item.Plan, item.Chart, bank, false, token,
-                    stereo: false, originalGuitar: originalAcousticGuitar);
+                    stereo: false, originalGuitar: originalAcousticGuitar, automaticNylon: automaticNylon);
                 if (wave.Length < 44 || BitConverter.ToInt16(wave, 22) != 1 ||
                     BitConverter.ToInt16(wave, 34) != 16 || BitConverter.ToInt32(wave, 24) != GuitarPlayback.SampleRate)
                     throw new InvalidDataException("One part returned an incompatible practice sound.");
@@ -558,13 +570,15 @@ namespace AccessibleGuitarTabReader
                     loadedMixWriteTime = writeTime;
                 }
                 bool originalGuitar = originalAcousticGuitar;
+                bool automaticNylon = readerSoundFontPreference.Length == 0 ||
+                    readerSoundFontPreference == BuiltInSoundFontPreference;
                 var bank = await SelectedSoundFont();
                 if (!MixStillCurrent(pending, reading)) return;
                 await Task.Run(() =>
                 {
                     GuitarPlaybackPlan plan;
                     var blocks = ScorePartMix.Stream(reading, parts, checkedParts, selected, end, speed, bpm,
-                        countIn, pending.Token, out plan, originalGuitar, bank);
+                        countIn, pending.Token, out plan, originalGuitar, bank, automaticNylon);
                     StreamReaderPlayback(plan, pending, "", 1, blocks);
                 }, pending.Token);
             }
@@ -572,8 +586,8 @@ namespace AccessibleGuitarTabReader
             catch (Exception error)
             {
                 if (MixStillCurrent(pending, reading)) {
-                    StopPlaybackCore(false);
-                    statusBox.Text = "Could not play the checked parts. " + error.Message;
+                    StopPlaybackCore(false,false);
+                    ShowPlaybackError("Could not play the checked parts. " + error.Message);
                 }
             }
             finally

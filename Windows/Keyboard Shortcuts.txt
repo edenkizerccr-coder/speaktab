@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.93 keyboard shortcuts.
+SpeakTab for Windows 1.0.95 keyboard shortcuts.
 
 Contents
 - Open and import music
@@ -127,14 +127,14 @@ Alt+Shift+F: Toggle compact string-fret pairs
 ## Playback and sound
 
 Ctrl+P in Reader: Play or pause
-Ctrl+Shift+P: Stop playback
+Ctrl+Shift+P: Stop playback and return to the current Reader beat
 Ctrl+Shift+M: Play checked parts
 Ctrl+Shift+Page Down: Decrease playback speed 10%
 Ctrl+Shift+Page Up: Increase playback speed 10%
 Ctrl+Alt+Shift+5: Restore normal speed (100%)
 Ctrl+Shift+F8: Report current playback speed
 F12: Toggle playback announcements
-Escape during Reader playback: Stop playback
+Escape during Reader playback: Stop playback and return to the current Reader beat
 
 ### MIDI foot pedal
 
@@ -444,7 +444,7 @@ Alt+N, then 5: Braille music panel
 ### Playback menu
 
 Alt+P, then P: Play or pause
-Alt+P, then S: Stop
+Alt+P, then S: Stop and return to the current Reader beat
 Alt+P, then D: Speed down 10%
 Alt+P, then U: Speed up 10%
 Alt+P, then N: Normal speed (100%)

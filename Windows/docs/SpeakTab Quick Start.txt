@@ -1,6 +1,6 @@
 SpeakTab for Windows Quick Start
 
-Version 1.0.93
+Version 1.0.95
 
 ## Understand the two workspaces
 
@@ -48,7 +48,7 @@ For two-staff reading, open the included Samples/01-Piano.musicxml. Samples/03-V
 - Ctrl+P: Start playback.
 - Ctrl+P during playback: Pause.
 - Ctrl+P while paused: Resume.
-- Ctrl+Shift+P: Stop playback.
+- Ctrl+Shift+P, or Alt+P, then S: Stop playback and return focus to the current beat in Notes and chords.
 - F12: Silence or resume SpeakTab's automatic note, beat and measure announcements during playback. Music continues; manual navigation and the AI teacher are unaffected.
 
 5. In a multipart score, choose and confirm the part you want to read. Reading one part does not delete the others.
@@ -168,7 +168,7 @@ If the saved .txt file is missing, check the folder you chose when saving. The f
 Find music searches tabs, chord charts and written scores. Enter an artist, composer or title, then activate Search now. Checked music is a file SpeakTab can open; Website page opens its source in your browser.
 
 - Alt+F, then F: Open File > Find music from the Reader.
-- Enter on Checked music: Open the checked file in SpeakTab.
+- Enter on Checked music, or Alt+D for Download and open: Save the file with the song title first in its filename in My Music beside SpeakTab.exe, write a matching .source.txt source note when possible, and open the music in SpeakTab.
 - Enter on Website page: Open the source page in your browser. Download music there if the site offers a permitted file.
 - Ctrl+C on the webpage: Copy selectable tab or chord text.
 - Ctrl+2 in the Reader: Focus Notes and chords before pasting.

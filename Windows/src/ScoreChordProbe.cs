@@ -21,7 +21,8 @@ internal static class ScoreChordProbe
             "speaktab-chord-overlay-" + Guid.NewGuid().ToString("N"));
         try
         {
-            MethodInfo resolver = typeof(Program).GetMethod("ResolveEmbeddedAssembly",
+            Type programType = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.Program", true);
+            MethodInfo resolver = programType.GetMethod("ResolveEmbeddedAssembly",
                 BindingFlags.Static | BindingFlags.NonPublic);
             AppDomain.CurrentDomain.AssemblyResolve +=
                 (ResolveEventHandler)Delegate.CreateDelegate(typeof(ResolveEventHandler), resolver);
@@ -91,6 +92,7 @@ internal static class ScoreChordProbe
                 CheckReaderNavigation(chart);
             else
                 Check(false, "reader navigation requires two inferred changes");
+            CheckPrintedChordNavigation(Convert(MakeScore()));
             Console.WriteLine(failures == 0 ? "PASS: synthetic score chord regression" :
                 "FAIL: " + failures + " score chord regression checks");
             return failures == 0 ? 0 : 1;
@@ -176,10 +178,13 @@ internal static class ScoreChordProbe
         using (ReaderForm form = new ReaderForm())
         {
             BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(ReaderForm).GetField("recallStyleNavigation", flags).SetValue(form, false);
             typeof(ReaderForm).GetMethod("DisplayBeatChart", flags)
                 .Invoke(form, new object[] { chart, null, false });
             StableScoreList positions = (StableScoreList)typeof(ReaderForm)
                 .GetField("eventList", flags).GetValue(form);
+            var stringIndexes = (System.Collections.Generic.List<int>)typeof(ReaderForm)
+                .GetField("visibleStringIndexes", flags).GetValue(form);
             var measures = (System.Collections.IList)typeof(ReaderForm)
                 .GetField("measureChoices", flags).GetValue(form);
             Check(measures.Count == 3, "three accessible measure choices are shown");
@@ -198,11 +203,82 @@ internal static class ScoreChordProbe
             Check(index >= 0 && chart.Beats[index].InferredChordName == "B7" &&
                   chart.Beats[index].IsInferredChange,
                 "Alt+Right Arrow reaches the next possible B7 change");
+            Check(positions.SelectedItem != null &&
+                  positions.SelectedItem.ToString().Contains("Possible change to B7"),
+                "explicit chord-change navigation still reads the suggestion cue");
+            typeof(ReaderForm).GetMethod("MoveToAdjacentPosition", flags)
+                .Invoke(form, new object[] { -1, true });
+            index = (int)typeof(ReaderForm).GetMethod("SelectedGlobalIndex", flags)
+                .Invoke(form, null);
+            Check(index == 0 && positions.SelectedIndex >= 0 &&
+                  stringIndexes[positions.SelectedIndex] >= 0 &&
+                  !positions.SelectedItem.ToString().Contains("Possible change to C"),
+                "Left Arrow returns to the previous note instead of its inferred chord cue");
+            typeof(ReaderForm).GetMethod("GoToChordChange", flags)
+                .Invoke(form, new object[] { 1 });
+            index = (int)typeof(ReaderForm).GetMethod("SelectedGlobalIndex", flags)
+                .Invoke(form, null);
+            Check(index >= 0 && chart.Beats[index].InferredChordName == "B7",
+                "explicit chord-change navigation remains available after a backward note move");
+            Check(positions.SelectedItem != null &&
+                  positions.SelectedItem.ToString().Contains("Possible change to B7"),
+                "explicit chord-change navigation reads the suggestion after a backward note move");
+            typeof(ReaderForm).GetMethod("GoToChordChange", flags)
+                .Invoke(form, new object[] { -1 });
+            Check(positions.SelectedItem != null &&
+                  positions.SelectedItem.ToString().Contains("Possible change to C"),
+                "Alt+Left Arrow reads the earlier inferred chord cue");
             string description = (string)typeof(ReaderForm)
                 .GetMethod("BuildDescriptionText", flags).Invoke(form, null);
             Check(description.Contains("Possible change to C") &&
                   description.Contains("Possible change to B7"),
                 "description export labels both suggestions");
+        }
+    }
+
+    private static void CheckPrintedChordNavigation(BeatChart chart)
+    {
+        if(chart == null) return;
+        foreach(BeatStep step in chart.Beats)
+        {
+            step.IsInferredChange = false;
+            step.InferredChordName = String.Empty;
+        }
+        chart.Beats[0].ChordName = "C";
+        chart.Beats[0].IsChange = true;
+        chart.Beats[1].ChordName = "G";
+        chart.Beats[1].IsChange = true;
+        using(ReaderForm form = new ReaderForm())
+        {
+            BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(ReaderForm).GetField("recallStyleNavigation", flags).SetValue(form, false);
+            typeof(ReaderForm).GetMethod("DisplayBeatChart", flags)
+                .Invoke(form, new object[] { chart, null, false });
+            StableScoreList positions = (StableScoreList)typeof(ReaderForm)
+                .GetField("eventList", flags).GetValue(form);
+            var stringIndexes = (System.Collections.Generic.List<int>)typeof(ReaderForm)
+                .GetField("visibleStringIndexes", flags).GetValue(form);
+            typeof(ReaderForm).GetMethod("GoToChordChange", flags)
+                .Invoke(form, new object[] { 1 });
+            Check(positions.SelectedItem != null &&
+                  positions.SelectedItem.ToString().Contains("Chord change to G"),
+                "explicit navigation reads the next printed chord cue");
+            typeof(ReaderForm).GetMethod("MoveToAdjacentPosition", flags)
+                .Invoke(form, new object[] { -1, true });
+            Check(positions.SelectedIndex >= 0 &&
+                  stringIndexes[positions.SelectedIndex] >= 0 &&
+                  !positions.SelectedItem.ToString().Contains("Chord change to C"),
+                "Left Arrow reads a note when returning to a printed chord change");
+            typeof(ReaderForm).GetMethod("GoToChordChange", flags)
+                .Invoke(form, new object[] { 1 });
+            Check(positions.SelectedItem != null &&
+                  positions.SelectedItem.ToString().Contains("Chord change to G"),
+                "explicit navigation reads a printed chord cue after a backward note move");
+            typeof(ReaderForm).GetMethod("GoToChordChange", flags)
+                .Invoke(form, new object[] { -1 });
+            Check(positions.SelectedItem != null &&
+                  positions.SelectedItem.ToString().Contains("Chord change to C"),
+                "Alt+Left Arrow reads the earlier printed chord cue");
         }
     }
 

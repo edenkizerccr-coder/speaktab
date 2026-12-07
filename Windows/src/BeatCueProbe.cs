@@ -68,8 +68,9 @@ class BeatCueProbe
                         Call(reader, "MoveStaticScoreVertical", 1);
                         Check(list.SelectedIndex == first+1 && !list.SelectedItem.ToString().Contains(cues[i]), "Next string omits the beat direction");
                     }
-                    string dynamic = i==0?"f":i==2?"p":"";
-                    Check(Regex.Matches(all, @"\. (?:f|p)\.").Count == (dynamic.Length==0?0:1), "Dynamic marking is a single beat row");
+                    string dynamic = i==0?"Dynamic: forte (f)":i==2?"Dynamic: piano (p)":"";
+                    Check(Regex.Matches(all, @"Dynamic: (?:forte \(f\)|piano \(p\))").Count == (dynamic.Length==0?0:1) &&
+                          (dynamic.Length==0 || all.Contains(dynamic)), "Dynamic marking is clearly named once on its beat");
                     string detail = (string)Call(reader, "FullBeatDescription", i);
                     Check(!detail.Contains("Written stroke") && Regex.Matches(detail, @"\b(?:Downstrum|Upstrum)\b").Count == (cues[i].Length==0?0:1), "Full beat details give one direction");
                     Check(Regex.Matches(detail, "Dynamics:").Count == (dynamic.Length==0?0:1), "Full beat details give one dynamic");

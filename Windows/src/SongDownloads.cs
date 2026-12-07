@@ -506,17 +506,82 @@ namespace AccessibleGuitarTabReader
         public static string LibraryFolder
         { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "My Music"); } }
 
+        private static readonly HashSet<string> MusicFileExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        { ".pdf", ".gp", ".gp3", ".gp4", ".gp5", ".gpx", ".musicxml", ".mxl", ".xml", ".mscz", ".mscx", ".mid", ".txt" };
+
+        private static bool SameArtist(string first, string second)
+        {
+            string[] left=Regex.Matches(first??String.Empty,@"[\p{L}\p{N}]+")
+                .Cast<Match>().Select(match=>match.Value.ToUpperInvariant()).OrderBy(word=>word,StringComparer.Ordinal).ToArray();
+            string[] right=Regex.Matches(second??String.Empty,@"[\p{L}\p{N}]+")
+                .Cast<Match>().Select(match=>match.Value.ToUpperInvariant()).OrderBy(word=>word,StringComparer.Ordinal).ToArray();
+            return left.Length>0 && left.SequenceEqual(right);
+        }
+
+        private static string ArtistFromAddress(string address)
+        {
+            Uri url;
+            if(!Uri.TryCreate(address,UriKind.Absolute,out url))return null;
+            string host=url.DnsSafeHost.ToLowerInvariant();
+            string[] parts=Uri.UnescapeDataString(url.AbsolutePath).Trim('/').Split('/');
+            if((host=="gtptabs.com"||host.EndsWith(".gtptabs.com"))&&parts.Length>=4&&
+                parts[0].Equals("tabs",StringComparison.OrdinalIgnoreCase)&&
+                !parts[1].Equals("download",StringComparison.OrdinalIgnoreCase))return parts[2].Replace('-', ' ');
+            if((host=="gotabs.com"||host.EndsWith(".gotabs.com")||
+                host=="guitartabsexplorer.com"||host.EndsWith(".guitartabsexplorer.com"))&&parts.Length>=2)
+                return parts[0].Replace('-', ' ');
+            return null;
+        }
+
+        private static string WithoutArtist(string title, string artist)
+        {
+            if(String.IsNullOrWhiteSpace(artist))return title;
+            int first=title.IndexOf(" - ",StringComparison.Ordinal);
+            if(first>0&&SameArtist(title.Substring(0,first),artist))return title.Substring(first+3).Trim();
+            int last=title.LastIndexOf(" - ",StringComparison.Ordinal);
+            if(last>0&&SameArtist(title.Substring(last+3),artist))return title.Substring(0,last).Trim();
+            int by=title.LastIndexOf(" by ",StringComparison.OrdinalIgnoreCase);
+            if(by>0&&SameArtist(title.Substring(by+4),artist))return title.Substring(0,by).Trim();
+            return title;
+        }
+
+        private static string MusicFileStem(string title, string address)
+        {
+            string name=Regex.Replace(WebUtility.HtmlDecode(title??String.Empty),@"\s+"," ").Trim();
+            string artist=ArtistFromAddress(address);
+            Uri url;
+            bool structured=Uri.TryCreate(address,UriKind.Absolute,out url)&&
+                Regex.IsMatch(url.DnsSafeHost,@"(?:^|\.)(?:gtptabs\.com|guitarprotabs\.org|tabfan\.com|raw\.githubusercontent\.com|musicnotes\.com)$",RegexOptions.IgnoreCase);
+            if(structured)
+            {
+                Match credit=Regex.Match(name,@"^(?<artist>[^—–]+?)\s+[—–]\s+(?<song>.+)$");
+                if(credit.Success&&!credit.Groups["artist"].Value.Contains(" - "))
+                {
+                    artist=credit.Groups["artist"].Value;
+                    name=credit.Groups["song"].Value.Trim();
+                }
+            }
+            name=WithoutArtist(name,artist);
+            name=Regex.Replace(name,@"\s+-\s+(?:PDF|MusicXML|MuseScore)\s+[—–]\s+full score$",String.Empty,RegexOptions.IgnoreCase).Trim();
+            string withoutFormat=Regex.Replace(name,@"(?:\s+-\s+|\s+)(?:Guitar Pro Tabs?|Guitar Tab|Tab text|Chord chart)$",String.Empty,RegexOptions.IgnoreCase).Trim();
+            if(withoutFormat.Length>0)name=withoutFormat;
+            name=Regex.Replace(name,@"[^\p{L}\p{N} _().-]"," ");
+            name=Regex.Replace(name,@"\s+"," ").Trim(' ','.');
+            if(name.Length>90)name=name.Substring(0,90).Trim(' ','.');
+            if(name.Length==0)name="Song";
+            if(Regex.IsMatch(name,@"^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)",RegexOptions.IgnoreCase))name="Song "+name;
+            return name;
+        }
+
         public static string Save(SongDownloadPage page, string title, string folder, bool pageText)
         {
             byte[] bytes = pageText ? new UTF8Encoding(false).GetBytes(page.ChartText ?? "") : page.FileBytes;
             string extension = pageText ? ".txt" : page.Extension;
             if (bytes == null || bytes.Length == 0 || extension == null) throw new IOException("No supported music was available to save.");
+            if(!MusicFileExtensions.Contains(extension))throw new IOException("Unsupported music file extension.");
             Directory.CreateDirectory(folder);
-            string name = Regex.Replace(title ?? "Song", @"[^\p{L}\p{N} _().-]", " ").Trim(' ', '.');
-            if (name.Length > 90) name = name.Substring(0, 90).Trim();
-            if (name.Length == 0) name = "Song";
-            name = "Music - " + name + " - " + page.Material;
-            name = Regex.Replace(name, @"[^\p{L}\p{N} _().-]", " ").Trim(' ', '.');
+            string name=MusicFileStem(title,page.Url);
+            extension=extension.ToLowerInvariant();
             for (int index = 1; index < 10000; index++)
             {
                 string path = Path.Combine(folder, name + (index == 1 ? "" : " (" + index + ")") + extension);

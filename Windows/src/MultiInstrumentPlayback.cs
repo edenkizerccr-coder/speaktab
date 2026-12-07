@@ -314,6 +314,40 @@ namespace AccessibleGuitarTabReader
             return TryChoose(instrument, false, -1, out choice) ? choice.Program : 0;
         }
 
+        // The optional recorded guitar bank contains steel-string attacks. Keep
+        // an imported nylon guitar on its supplied SoundFont program instead.
+        internal static bool UseOriginalGuitarSamples(BeatChart chart, bool originalGuitar, bool customBank)
+        {
+            if (!originalGuitar || customBank) return false;
+            if (chart == null) return true;
+            if (chart.IsMidiImport || PlaybackSoundSettings.Instrument(chart) != "Guitar") return false;
+            if (PlaybackSoundSettings.Override(chart) == "Guitar") return true;
+            var notes = chart.Beats.SelectMany(beat => beat.PlaybackNotes).ToList();
+            if (notes.Any(note => note.MidiProgram == 24)) return false;
+            if (notes.Any(note => note.MidiProgram == 25)) return true;
+            string name = notes.Select(note => note.SourceInstrumentName).FirstOrDefault(value => !String.IsNullOrWhiteSpace(value));
+            if (String.IsNullOrWhiteSpace(name)) name = chart.SourceInstrumentName;
+            if (String.IsNullOrWhiteSpace(name)) name = chart.SelectedPartName;
+            name = (name ?? String.Empty).ToLowerInvariant();
+            return !name.Contains("nylon") && !name.Contains("classical guitar");
+        }
+
+        internal static bool UseRecordedNylonSamples(BeatChart chart, bool automaticBank)
+        {
+            if (!automaticBank || chart == null || chart.IsMidiImport ||
+                PlaybackSoundSettings.Override(chart).Length > 0) return false;
+            var notes = chart.Beats.SelectMany(beat => beat.PlaybackNotes).ToList();
+            if (notes.Count == 0 || notes.Any(note => note.IsPercussion || note.MidiProgram == 31 ||
+                note.MidiProgram >= 0 && note.MidiProgram != 24 ||
+                note.PitchCurve != null && note.PitchCurve.Length > 0)) return false;
+            if (notes.Any(note => note.MidiProgram == 24)) return true;
+            string name = notes.Select(note => note.SourceInstrumentName).FirstOrDefault(value => !String.IsNullOrWhiteSpace(value));
+            if (String.IsNullOrWhiteSpace(name)) name = chart.SourceInstrumentName;
+            if (String.IsNullOrWhiteSpace(name)) name = chart.SelectedPartName;
+            name = (name ?? String.Empty).ToLowerInvariant();
+            return name.Contains("guitar") && (name.Contains("nylon") || name.Contains("classical"));
+        }
+
         private static bool TryChoose(string instrument, bool percussion, int sourceProgram, out SoundChoice choice)
         {
             string name = (instrument ?? String.Empty).Trim().ToLowerInvariant();
@@ -368,6 +402,7 @@ namespace AccessibleGuitarTabReader
             else if (name.Contains("tubular bell")) { patch = 14; label = "Tubular bells"; }
             else if (name.Contains("steel drum")) { patch = 114; label = "Steel drums"; }
             else if (name.Contains("piano") || name.Contains("keyboard")) { patch = 0; label = "Piano"; }
+            else if (name.Contains("guitar") && (name.Contains("nylon") || name.Contains("classical"))) { patch = 24; label = "Nylon acoustic guitar"; }
             else if (name.Contains("guitar")) { patch = 25; label = "Acoustic guitar"; }
             if (patch < 0) { choice = null; return false; }
             choice = new SoundChoice { Program = patch, Bank = bank, Drums = drums, Label = label };

@@ -1,6 +1,6 @@
 # SpeakTab for Windows User Guide
 
-For SpeakTab 1.0.93
+For SpeakTab 1.0.95
 
 ## Table of contents
 
@@ -48,7 +48,7 @@ If you write music, SpeakTab’s Composer lets you enter and edit notes, hear wh
 
 ## Download and start the Windows app
 
-Download SpeakTab 1.0.93 for Windows (ZIP) from the SpeakTab website:
+Download SpeakTab 1.0.95 for Windows (ZIP) from the SpeakTab website:
 
 <https://speaktab.pages.dev/>
 
@@ -192,6 +192,8 @@ To move a whole measure at a time:
 
 As you move through Notes and chords, SpeakTab names a supplied written length, such as quarter note, eighth note, dotted half note or quarter rest. A tuplet note or rest says only its written value, such as “eighth note” or “eighth rest.” The beat position shows where it falls, and Braille music retains its tuplet sign. Press Tab for full Beat attributes if you need the ratio. It does not add a beat count to a written value. If the file has no reliable written length, it says “measured length” followed by the numeric length in quarter-note beats.
 
+A concise Reader row may name two different things. Dynamic: forte (f) identifies the written loudness mark; f means play loudly. Possible change to E (inferred from notes) identifies a separate suggested E chord, with no printed chord symbol at that position. Press Tab for full Beat attributes to check the source details.
+
 ## Go to a measure and check your place
 
 For a measure you know by number:
@@ -210,6 +212,8 @@ When the file includes chord names, these commands move between changes:
 
 * Alt+Right Arrow: Move to the next chord change.
 * Alt+Left Arrow: Move to the previous chord change.
+
+When a chord cue and notes share a position, ordinary Left Arrow lands on the previous written note or string row. With a staff selected, it skips positions with a chord symbol but no new note on that staff. Alt+Left Arrow and Alt+Right Arrow select chord-change cues directly, including from a note row. Up Arrow and Down Arrow inspect other rows at the same position.
 
 When the file labels sections, use:
 
@@ -346,7 +350,7 @@ Music results distinguishes Checked music, a file SpeakTab has inspected, from W
 * Ctrl+L: Focus Music results.
 * Enter: Open the selected result.
 
-For Checked music, SpeakTab downloads the file into My Music and opens it in the Reader. For Website page, your browser opens; no music has been imported yet.
+For Checked music, press Enter on its row or Alt+D for Download and open. SpeakTab saves the file with the song title first in its filename in the My Music folder beside SpeakTab.exe, writes a matching .source.txt source note when possible, and opens the music in the Reader. For Website page, Enter opens the source in your browser; no music has been imported yet.
 
 If the website offers a supported file, download it there. Return to the Reader, press Ctrl+O, and open the file from wherever you saved it.
 
@@ -376,7 +380,11 @@ For a separate search of written score collections, Ctrl+Shift+F opens Find nota
 With a score open, move to the position where you want to begin.
 
 * Ctrl+P: Play from there; press it again to pause or resume.
-* Ctrl+Shift+P: Stop playback.
+* Ctrl+Shift+P, or Alt+P, then S: Stop playback and return focus to the current beat in Notes and chords.
+
+The stop message remains available in Status. If playback cannot start, choose OK in the error dialog to return to the same note.
+
+Turn on local voice commands with Ctrl+Alt+L, then say "stop", "stop playback", or "stop music"; playback stops and focus returns to the current beat.
 
 Playback repeats a passage if you set a loop. Voice playback commands are covered under Using voice commands and asking questions. The Playback menu alternatives are listed in Appendix A.
 
@@ -487,6 +495,10 @@ For speed, tempo and guitar playback defaults in future readings:
 * Alt+S, then P, then A: Apply saved playback defaults to the current reading.
 
 The default window does not choose Instrument sound for this reading. Save a Text reading to keep that sound and the other current-reading choices with it. Optional SoundFont and built-in guitar sound choices are listed in Appendix A.
+
+For automatic nylon guitar sound, press Alt+S, then P, then S; set Instrument sound for this reading to Automatic (use the score instrument), then activate Apply. With Reader SoundFont automatic or built-in, a Guitar Pro part identified as nylon or classical guitar uses local CC0 FreePats Spanish classical guitar recordings. The 44.1 kHz mono samples work offline and respond to supplied soft or strong dynamics. Steel acoustic guitar keeps its existing SoundFont or selected original acoustic sound. MIDI imports, harmonics and pitch bends keep SoundFont playback.
+
+An explicit sound choice for this reading or a custom SoundFont takes priority. Choose a custom SoundFont with Alt+S, then P, then R, then C. Restore automatic SoundFont with Alt+S, then P, then R, then U; choose built-in sounds with Alt+S, then P, then R, then S. The built-in acoustic guitar sound menu (Alt+S, then P, then B) controls generic or steel guitar playback.
 
 ## Marking a place and writing a reminder
 
@@ -2454,9 +2466,9 @@ A section jump requires its label in the score. The reply reports a missing meas
 * “play faster”: Changes playback speed by ten percentage points within the available range. The reply reports the new percentage.
 * “normal speed”: Sets the playback speed to 100 percent.
 * “current playback speed”: Reads the current speed percentage.
-* “stop”: Stops score playback and practice drums.
-* “stop playback”: Stops score playback and practice drums.
-* “stop music”: Stops score playback and practice drums.
+* “stop”: Stops score playback and practice drums, then returns focus to the current Reader beat.
+* “stop playback”: Stops score playback and practice drums, then returns focus to the current Reader beat.
+* “stop music”: Stops score playback and practice drums, then returns focus to the current Reader beat.
 
 ### Practice and bookmarks
 
@@ -2850,7 +2862,7 @@ Alternatively Alt+D activates Download and open for the selected result.
 
 **What to expect**
 
-SpeakTab saves the supported file in My Music and opens it in the Reader. A multipart score offers a part list.
+SpeakTab saves the supported file in the My Music folder beside SpeakTab.exe and opens it in the Reader. A multipart score offers a part list.
 
 **If something is wrong**
 

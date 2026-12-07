@@ -1,0 +1,8 @@
+Nylon guitar recordings
+
+NylonGuitarSamples.bin contains 48 recordings from the FreePats Spanish classical guitar sound bank, version 2019-06-18. The samples were recorded by roberto@zenvoid.org from a Spanish classical guitar and published under Creative Commons CC0 1.0.
+
+Source: https://freepats.zenvoid.org/Guitar/acoustic-guitar.html
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+SpeakTab decoded the source SFZ FLAC recordings to 44.1 kHz mono, 16-bit PCM, truncated each sample to at most six seconds, and packed them with DEFLATE. The reader varies note amplitude according to written dynamics. A copy of the CC0 legal text is in Spanish-Classical-Guitar-CC0.txt; the original source readme is available from FreePats.
