@@ -14,6 +14,10 @@ namespace AccessibleGuitarTabReader
         private string currentText = String.Empty;
         private bool materializing;
         private const string Prompt = "Press Tab from the score to read the beat attributes.";
+        private static string PromptText
+        {
+            get { return AppLocale.Text("reader.explanation.prompt", Prompt); }
+        }
         public override string Text
         {
             get { return materializing ? base.Text : currentText ?? String.Empty; }
@@ -35,27 +39,37 @@ namespace AccessibleGuitarTabReader
         protected override void OnLeave(EventArgs e)
         {
             base.OnLeave(e);
-            Materialize(Prompt);
+            Materialize(PromptText);
         }
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
-            Materialize(Focused ? Text : Prompt);
+            Materialize(Focused ? Text : PromptText);
         }
     }
     // Announce only explicit operation results, not every score-selection update.
     internal sealed class ReaderStatusBox : TextBox
     {
+        // Status messages are English literals at their call sites. Translate
+        // exact catalog entries at display time; dynamic messages with file
+        // names or counts keep their English wording until they are localized
+        // with a semantic key.
+        public override string Text
+        {
+            get { return base.Text; }
+            set { base.Text = AppLocale.UiTextLoose(value); }
+        }
         public void Announce(string message)
         {
-            Text=message;AccessibleName=message;AccessibleRole=AccessibleRole.Alert;
+            string text = AppLocale.UiTextLoose(message);
+            Text=text;AccessibleName=text;AccessibleRole=AccessibleRole.Alert;
             AccessibilityNotifyClients(AccessibleEvents.NameChange,-1);
             AccessibilityNotifyClients(AccessibleEvents.ValueChange,-1);
             AccessibilityNotifyClients(AccessibleEvents.SystemAlert,-1);
         }
         protected override void OnTextChanged(EventArgs e)
         {
-            AccessibleName="Reader status";AccessibleRole=AccessibleRole.Text;base.OnTextChanged(e);
+            AccessibleName=AppLocale.Text("reader.status.name","Reader status");AccessibleRole=AccessibleRole.Text;base.OnTextChanged(e);
         }
     }
     public partial class ReaderForm
@@ -384,6 +398,16 @@ namespace AccessibleGuitarTabReader
             double bpm=practiceBpm;bool supplied=false;
             if(timed)foreach(var tempo in tempos){if(tempo.Quarter>quarter)break;bpm=tempo.Bpm;supplied=true;}
             Func<double,string> number=n=>n.ToString("0.##",CultureInfo.InvariantCulture);
+            if (AppLocale.Language == "it-IT")
+                return (supplied
+                        ? String.Format(AppLocale.Text("music.tempo.summary.written",
+                            "Written tempo at the selected position: {0} BPM. Practice BPM does not override supplied score tempo. Use Playback speed to slow or speed this score; later written tempo changes are retained. "), number(bpm))
+                        : String.Format(AppLocale.Text("music.tempo.summary.practice",
+                            "Practice tempo at the selected position: {0} BPM. No written tempo applies here. "), practiceBpm)) +
+                    " " + String.Format(AppLocale.Text("music.tempo.summary.effective",
+                        "Effective tempo at {0} percent playback speed: {1} BPM. "), speed, number(bpm * speed / 100.0)) +
+                    " " + AppLocale.Text(timed ? "music.tempo.summary.timed" : "music.tempo.summary.estimated",
+                        timed ? "Written note spacing and rests are retained." : "Timing is a practice estimate, not verified song rhythm.");
             return (supplied?"Written tempo at the selected position: "+number(bpm)+" BPM. Practice BPM does not override supplied score tempo. Use Playback speed to slow or speed this score; later written tempo changes are retained. ":
                 "Practice tempo at the selected position: "+practiceBpm+" BPM. No written tempo applies here. ")+
                 "Effective tempo at "+speed+" percent playback speed: "+number(bpm*speed/100.0)+" BPM. "+

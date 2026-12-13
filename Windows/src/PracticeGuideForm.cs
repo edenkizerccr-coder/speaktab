@@ -12,7 +12,13 @@ using System.Linq;
 namespace AccessibleGuitarTabReader
 {
     public sealed class SpokenOnboardingResult{public bool Accepted;public string Message;}
-    internal sealed class VoiceStatusBox : TextBox { public void Announce() { AccessibilityNotifyClients(AccessibleEvents.SystemAlert, -1); } }
+    internal sealed class VoiceStatusBox : TextBox {
+        public override string Text {
+            get { return base.Text; }
+            set { base.Text = AppLocale.UiTextLoose(value); }
+        }
+        public void Announce() { AccessibilityNotifyClients(AccessibleEvents.SystemAlert, -1); }
+    }
     internal sealed class QuestionSendTextBox : TextBox
     {
         public event EventHandler SendRequested;

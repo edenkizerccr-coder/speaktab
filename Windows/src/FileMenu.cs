@@ -103,6 +103,8 @@ namespace AccessibleGuitarTabReader
             layout.KeepMnemonic(commands['D']);
             LegacyMenuDropDown.Attach(otherMusic).Keep('D', commands['D']);
             var repairGroup = FileGroup(layout, commands, "PDF and score repair", '9', "R1Z4K");
+            repairGroup.AccessibleDescription = AppLocale.Text("reader.repair.description",
+                "Menu keys Alt F, then 9. Repair means assisted recovery or correction of imported music.");
             correctMusicMenu = commands['4'];
             repairNotesMenu = commands['K'];
             var repairAliases = LegacyMenuDropDown.Attach(repairGroup);

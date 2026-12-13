@@ -1,0 +1,1386 @@
+﻿# SpeakTab Italian UI catalog.
+# Keys are the English text shown by SpeakTab, without ampersands or an
+# automatically appended single-letter access suffix. Values are UTF-8
+# Italian text. Add a row here to translate menus, dialogs and descriptions
+# without changing C# code.
+# Menu access letters are preserved from the English caption.
+
+Add reference file...	Aggiungi file di riferimento...
+AI teacher voice and key setup...	Configurazione voce e chiave dell'insegnante IA...
+Answer service status	Stato del servizio di risposta
+Apply playback defaults to this reading	Applica i valori predefiniti di riproduzione a questa lettura
+Automatic speed-increase status	Stato dell'aumento automatico della velocità
+Bends	Bend
+Bookmark this position	Aggiungi un segnalibro in questa posizione
+Braille music course (8)...	Corso di musica braille (8)...
+Braille music panel	Pannello di musica braille
+Built-in acoustic guitar sound	Suono di chitarra acustica integrato
+Check for updates	Controlla gli aggiornamenti
+Choose a saved bookmark...	Scegli un segnalibro salvato...
+Choose musical part...	Scegli la parte musicale...
+Choose saved readings folder...	Scegli la cartella delle letture salvate...
+Choose SoundFont file...	Scegli il file SoundFont...
+Choose staff...	Scegli il pentagramma...
+Clear loop	Cancella la ripetizione
+Compact string-fret pairs...	Coppie corda-tasto compatte...
+Concise explanations...	Spiegazioni concise...
+Continue saved PDF repair...	Continua la riparazione PDF salvata...
+Correct music in a copy (4)...	Correggi la musica in una copia (4)...
+Current chord or suggestions	Accordo corrente o suggerimenti
+Current measure summary	Riepilogo della battuta corrente
+Current playback speed	Velocità di riproduzione corrente
+Customize keyboard shortcuts...	Personalizza le scorciatoie da tastiera...
+Default speed, tempo and guitar options...	Velocità, tempo e opzioni di chitarra predefiniti...
+Dynamics	Dinamiche
+Edit as composition...	Modifica come composizione...
+Exit	Esci
+Explain next chord	Spiega l'accordo successivo
+Explain next measure	Spiega la battuta successiva
+Explain previous chord	Spiega l'accordo precedente
+Explain previous measure	Spiega la battuta precedente
+Export music files...	Esporta file musicali...
+Find a marking...	Trova un segno...
+Find musical markings	Trova segni musicali
+Find notation (Q)...	Trova notazione (Q)...
+Find song tabs and chord charts...	Trova tablature e prospetti di accordi...
+Find tabs or notation; import web music	Trova tablature o notazione; importa musica dal web
+First note group (Ctrl+Home in score)	Primo gruppo di note (Ctrl+Home nello spartito)
+Focus staff 1	Vai al pentagramma 1
+Focus staff 2	Vai al pentagramma 2
+Focus written question	Vai alla domanda scritta
+Follow playback...	Segui la riproduzione...
+Four-beat count-in before playback...	Conteggio di quattro movimenti prima della riproduzione...
+Go to bookmark 1	Vai al segnalibro 1
+Go to bookmark 2	Vai al segnalibro 2
+Go to bookmark 3	Vai al segnalibro 3
+Go to bookmark 4	Vai al segnalibro 4
+Go to bookmark 5	Vai al segnalibro 5
+Go to bookmark 6	Vai al segnalibro 6
+Go to bookmark 7	Vai al segnalibro 7
+Go to bookmark 8	Vai al segnalibro 8
+Go to bookmark 9	Vai al segnalibro 9
+Go to bookmark 10	Vai al segnalibro 10
+Go to bridge	Vai al ponte
+Go to chorus	Vai al ritornello
+Go to intro	Vai all'introduzione
+Go to most recent bookmark	Vai al segnalibro più recente
+Go to outro	Vai alla coda
+Go to practice note 1	Vai all'appunto di esercitazione 1
+Go to practice note 2	Vai all'appunto di esercitazione 2
+Go to practice note 3	Vai all'appunto di esercitazione 3
+Go to practice note 4	Vai all'appunto di esercitazione 4
+Go to practice note 5	Vai all'appunto di esercitazione 5
+Go to practice note 6	Vai all'appunto di esercitazione 6
+Go to practice note 7	Vai all'appunto di esercitazione 7
+Go to practice note 8	Vai all'appunto di esercitazione 8
+Go to practice note 9	Vai all'appunto di esercitazione 9
+Go to practice note 10	Vai all'appunto di esercitazione 10
+Go to verse	Vai alla strofa
+Import practice notes from Markdown...	Importa appunti di esercitazione da Markdown...
+Import tab from web address...	Importa tablatura da un indirizzo web...
+Jump to numbered bookmark	Vai al segnalibro numerato
+Jump to numbered practice note	Vai all'appunto di esercitazione numerato
+Last note group (Ctrl+End in score)	Ultimo gruppo di note (Ctrl+End nello spartito)
+Local voice command settings...	Impostazioni dei comandi vocali locali...
+Loop a measure range...	Ripeti un intervallo di battute...
+Loop current measure	Ripeti la battuta corrente
+Manage reference file...	Gestisci il file di riferimento...
+Match copied chords to score	Abbina gli accordi copiati allo spartito
+Measure chords and lyrics...	Accordi e parole della battuta...
+MIDI foot pedal control...	Controllo con pedale MIDI...
+Move through sections	Spostati tra le sezioni
+Nashville numbers...	Numeri Nashville...
+New score...	Nuovo spartito...
+New tab for pasting	Nuova scheda per incollare
+Next	Successivo
+Next chord change	Cambio di accordo successivo
+Next position (Right Arrow in score)	Posizione successiva (Freccia destra nello spartito)
+Next section	Sezione successiva
+Next written note or rest on selected staff	Nota o pausa scritta successiva sul pentagramma selezionato
+Normal speed (100%)	Velocità normale (100%)
+Open or hide written AI questions	Apri o nascondi le domande scritte all'IA
+Open practice demo	Apri la dimostrazione di esercitazione
+Original acoustic guitar...	Chitarra acustica originale...
+Paste copied webpage tab	Incolla la tablatura copiata dalla pagina web
+PDF and score repair	Riparazione di PDF e spartiti
+Piano staff	Pentagramma del pianoforte
+Pitch labels...	Etichette delle altezze...
+Pitch-only reading...	Lettura delle sole altezze...
+Play checked parts	Riproduci le parti selezionate
+Play notes as you move...	Riproduci le note mentre ti sposti...
+Playback parts...	Parti da riprodurre...
+Practice drums — no song needed...	Esercitati con la batteria, senza brano...
+Practice tempo	Tempo di esercizio
+Prepare repair on ChatGPT website...	Prepara la riparazione sul sito di ChatGPT...
+Previous	Precedente
+Previous chord change	Cambio di accordo precedente
+Previous position (Left Arrow in score)	Posizione precedente (Freccia sinistra nello spartito)
+Previous section	Sezione precedente
+Previous written note or rest on selected staff	Nota o pausa scritta precedente sul pentagramma selezionato
+Printed lyrics at this beat	Parole stampate in questo movimento
+Read AI teacher status	Leggi lo stato dell'insegnante IA
+Read full written answer	Leggi la risposta scritta completa
+Read position and musical details	Leggi posizione e dettagli musicali
+Read saved practice note	Leggi l'appunto di esercitazione salvato
+Read selected staff in this measure	Leggi il pentagramma selezionato in questa battuta
+Read tab text	Leggi il testo della tablatura
+Reader SoundFont	SoundFont del lettore
+Reader status: latest message	Stato del lettore: ultimo messaggio
+Repair another file with AI...	Ripara un altro file con l'IA...
+Repair with AI...	Ripara con l'IA...
+Replay written answer	Riproduci di nuovo la risposta scritta
+Report a bug / email the developer	Segnala un bug / scrivi allo sviluppatore
+Resume written answer speech	Riprendi la lettura delle risposte scritte
+Return to open Composer	Torna al Compositore aperto
+Review import summary and uncertainties	Rivedi il riepilogo dell'importazione e le incertezze
+Review repair notes (K)...	Rivedi le note di riparazione (K)...
+Review saved practice notes...	Rivedi gli appunti di esercitazione salvati...
+Save current practice position	Salva la posizione di esercitazione corrente
+Saved reading path	Percorso della lettura salvata
+Score information	Informazioni sullo spartito
+Set loop end and enable repeat	Imposta la fine della ripetizione e attiva la ripetizione
+Set loop start at selected beat	Imposta l'inizio della ripetizione al movimento selezionato
+Set up Braille for JAWS...	Configura il braille per JAWS...
+Show staff and voice labels...	Mostra le etichette di pentagramma e voce...
+Show welcome guide at startup...	Mostra la guida di benvenuto all'avvio...
+Silence or resume playback announcements	Silenzia o riprendi gli annunci di riproduzione
+Skip Beat attributes now...	Salta ora gli attributi del movimento...
+Skip empty measures during navigation...	Salta le battute vuote durante la navigazione...
+Slides	Slide
+SoundFont acoustic guitar...	Chitarra acustica dal SoundFont...
+Speed down 10%	Velocità giù del 10%
+Speed up 10%	Velocità su del 10%
+Speed, tempo and instrument sound...	Velocità, tempo e suono dello strumento...
+Start continuous AI teacher	Avvia l'insegnante IA continuo
+Stop AI teacher and microphone	Interrompi l'insegnante IA e il microfono
+Stop automatic playback speed increases	Interrompi l'aumento automatico della velocità di riproduzione
+Stop practice drums	Interrompi la batteria di esercitazione
+Strings used in this measure	Corde usate in questa battuta
+Teacher profile and spoken onboarding...	Profilo dell'insegnante e introduzione parlata...
+Temporarily silence written answer speech	Silenzia temporaneamente la lettura delle risposte scritte
+Test AI teacher voice	Prova la voce dell'insegnante IA
+Trills	Trilli
+Tuning	Accordatura
+Use automatic SoundFont...	Usa il SoundFont automatico...
+Use built-in sounds...	Usa i suoni integrati...
+Use tabs and chord charts from the clipboard	Usa tablature e prospetti di accordi dagli appunti
+Vibrato	Vibrato
+Voice control on/off	Controllo vocale attivo/disattivo
+Voice control phrases	Frasi di controllo vocale
+Voice control window	Finestra del controllo vocale
+Where am I	Dove sono
+Write or edit a practice reminder...	Scrivi o modifica un promemoria di esercitazione...
+Written picking and strumming	Plettrata e pennata scritte
+Open or find music, save the current reading to a file, export music, or repair a score.	Apri o trova musica, salva la lettura corrente in un file, esporta musica o ripara uno spartito.
+Move through the written score and inspect its source and current position.	Spostati nello spartito scritto e controlla la fonte e la posizione corrente.
+Start, pause and stop music, or choose how it sounds.	Avvia, metti in pausa e interrompi la musica, oppure scegli come deve suonare.
+Loop passages, keep bookmarks and reminders, and review practice aids.	Ripeti passaggi, conserva segnalibri e promemoria e rivedi gli aiuti per l'esercitazione.
+Alt+C opens this menu. Ctrl+Alt+J opens the question window and chooses the answer service. F5 focuses the question and F6 reads the answer.	Alt+C apre questo menu. Ctrl+Alt+J apre la finestra delle domande e sceglie il servizio di risposta. F5 porta alla domanda e F6 legge la risposta.
+Start or stop the separate live teacher and check its status. Setup is under Settings > AI teacher.	Avvia o interrompi l'insegnante dal vivo separato e controlla il suo stato. La configurazione è in Impostazioni > Insegnante IA.
+Start or stop local spoken app commands, or open their microphone window. Local setup is under Settings > Voice control.	Avvia o interrompi i comandi vocali locali dell'app oppure apri la finestra del microfono. La configurazione locale è in Impostazioni > Controllo vocale.
+Enter opens a highlighted Settings group; Reading then selects Pitch-only reading. Right Arrow on the first-level Settings list opens Help, the next top-level menu. Help > Find a command is Alt+H, then F, or Ctrl+Alt+P. Choose reading, playback, ChatGPT, AI teacher, local Voice control and keyboard settings in separate groups.	Invio apre un gruppo di Impostazioni evidenziato; Lettura seleziona poi Lettura delle sole altezze. Freccia destra sull'elenco di primo livello delle Impostazioni apre Aiuto, il menu di livello superiore successivo. Aiuto > Trova un comando è Alt+H, poi F, oppure Ctrl+Alt+P. Scegli lettura, riproduzione, ChatGPT, insegnante IA, controllo vocale locale e impostazioni della tastiera in gruppi separati.
+Open tutorials, keyboard references, the command finder, the Braille course, updates and bug reporting.	Apri tutorial, riferimenti della tastiera, la ricerca dei comandi, il corso braille, gli aggiornamenti e la segnalazione di bug.
+Written questions and score repair with ChatGPT, Claude or Gemini. Alt+C opens this menu. Ctrl+Alt+J opens the question window and chooses the answer service. F5 focuses the question and F6 reads the answer.	Domande scritte e riparazione degli spartiti con ChatGPT, Claude o Gemini. Alt+C apre questo menu. Ctrl+Alt+J apre la finestra delle domande e sceglie il servizio di risposta. F5 porta alla domanda e F6 legge la risposta.
+Musical part:	Parte musicale:
+Play parts together	Riproduci le parti insieme
+Choose playback parts	Scegli le parti da riprodurre
+Use computer Braille display	Usa display braille del computer
+Add or remove one separate tab, score, chord or lyric reference file for written ChatGPT and the AI teacher. Alt+F, then L opens Manage reference file. Choose Add reference file for a separate tab, score, chord sheet or lyric sheet that written ChatGPT and the live teacher can compare with the open music.	Aggiungi o rimuovi un file di riferimento separato, tablatura, spartito, accordi o testo, per ChatGPT scritto e per l'insegnante IA. Alt+F, poi L apre Gestisci il file di riferimento. Scegli Aggiungi file di riferimento per una tablatura, uno spartito, un prospetto di accordi o un testo separati che ChatGPT scritto e l'insegnante dal vivo possono confrontare con la musica aperta.
+Alt+Shift+B opens or refocuses the optional music Braille panel for a MusicXML score. Ctrl+Left and Ctrl+Right show its previous and next measures, including when a connected Braille display emulates those keys. In the Reader, the usual Ctrl+PageUp and Ctrl+PageDown measure commands still work through display keyboard emulation. Braille music reading lessons and checked exercises are available in Guided tutorials under Help.	Alt+Shift+B apre o riporta in primo piano il pannello braille musicale facoltativo per uno spartito MusicXML. Ctrl+Freccia sinistra e Ctrl+Freccia destra mostrano le battute precedenti e successive, anche quando un display braille collegato emula quei tasti. Nel Lettore, i normali comandi Ctrl+PageUp e Ctrl+PageDown per le battute funzionano ancora tramite l'emulazione della tastiera del display. Le lezioni di lettura braille musicale e gli esercizi verificati sono disponibili in Tutorial guidati sotto Aiuto.
+Alt+W brings the same open composition to the front without starting a new score. The Open Composer tab appears while a composition is open.	Alt+W porta in primo piano la stessa composizione aperta senza iniziare un nuovo spartito. La scheda Compositore aperto compare mentre una composizione è aperta.
+Change optional key assignments and save them for later sessions. Basic Windows commands keep their assigned keys.	Cambia le assegnazioni facoltative dei tasti e salvale per le sessioni successive. I comandi di base di Windows mantengono i tasti assegnati.
+Check the current SpeakTab release and review an available update before installing.	Controlla la versione corrente di SpeakTab e rivedi un aggiornamento disponibile prima di installarlo.
+Choose a MIDI input, select an action, then press Learn selected action and the pedal. Save to enable or disable pedal control. Ctrl+Alt+F7 opens this setting directly. Keyboard shortcuts stay available.	Scegli un ingresso MIDI, seleziona un'azione, poi premi Impara l'azione selezionata e il pedale. Salva per attivare o disattivare il controllo del pedale. Ctrl+Alt+F7 apre direttamente questa impostazione. Le scorciatoie da tastiera restano disponibili.
+Choose a separate file to repair with AI. The currently open reading is unchanged.	Scegli un file separato da riparare con l'IA. La lettura attualmente aperta non cambia.
+Choose Do, Re, Mi or C, D, E for note names in descriptions. This is independent of interface language.	Scegli Do, Re, Mi oppure C, D, E per i nomi delle note nelle descrizioni. È indipendente dalla lingua dell'interfaccia.
+Choose English or Italian controls and music reading. Help and tutorials remain in English. The new language takes effect next time SpeakTab opens.	Scegli i controlli e la lettura musicale in inglese o italiano. Guida e tutorial restano in inglese. La nuova lingua avrà effetto al prossimo avvio di SpeakTab.
+Choose Off, Use written major key, or an explicit major tonic for Nashville numbers in this reading. Printed chord names remain beside the numbers. Use a chosen tonic when the source has no written major key.	Scegli Disattivato, Usa la tonalità maggiore scritta o una tonica maggiore esplicita per i numeri Nashville in questa lettura. I nomi degli accordi stampati restano accanto ai numeri. Usa una tonica scelta quando la fonte non ha una tonalità maggiore scritta.
+Choose the current measure and a steady speed or automatic speed increases before enabling repeat. Ctrl+Shift+L opens these settings directly.	Scegli la battuta corrente e una velocità costante o aumenti automatici di velocità prima di attivare la ripetizione. Ctrl+Shift+L apre direttamente queste impostazioni.
+Choose the default starting folder for new Text saves. When a reading is open, File > Save file (Ctrl+S) can use another folder; reopen a saved Text reading from wherever you saved it with Ctrl+O.	Scegli la cartella iniziale predefinita per i nuovi salvataggi in Text. Quando una lettura è aperta, File > Salva file (Ctrl+S) può usare un'altra cartella; riapri una lettura Text salvata da dove l'hai salvata con Ctrl+O.
+Configure the local spoken-command microphone and wake phrase.	Configura il microfono e la frase di attivazione per i comandi vocali locali.
+Connect ChatGPT or choose Claude or Gemini in the question window, choose a written-answer model, and set written-answer speech or dictation preferences.	Collega ChatGPT o scegli Claude o Gemini nella finestra delle domande, scegli un modello per le risposte scritte e imposta le preferenze di lettura ad alta voce o dettatura delle risposte scritte.
+Ctrl+4 reads source tuning or states that it is unknown. When unknown on a fretted reading, Tab reaches a user-provided tuning field; text-tab entries can change practice playback. Ctrl+S then Text saves the entry for reopening.	Ctrl+4 legge l'accordatura della fonte o indica che è sconosciuta. Quando è sconosciuta in una lettura per strumenti a corde premute, Tab raggiunge un campo per l'accordatura fornita dall'utente; le voci di tablatura testuale possono cambiare la riproduzione dell'esercizio. Ctrl+S poi Text salva la voce per riaprirla.
+Ctrl+Alt+PageDown moves to the next supplied note or written rest on the selected piano staff, leaving other staves out. At the end of that staff, your place does not change.	Ctrl+Alt+PageDown passa alla nota fornita o alla pausa scritta successiva sul pentagramma del pianoforte selezionato, escludendo gli altri pentagrammi. Alla fine di quel pentagramma, la posizione non cambia.
+Ctrl+Alt+PageUp moves to the previous supplied note or written rest on the selected piano staff, leaving other staves out. At the beginning of that staff, your place does not change.	Ctrl+Alt+PageUp passa alla nota fornita o alla pausa scritta precedente sul pentagramma del pianoforte selezionato, escludendo gli altri pentagrammi. All'inizio di quel pentagramma, la posizione non cambia.
+Ctrl+F1 focuses the upper piano staff when the score supplies it. The selected musical position stays in place when that staff has a note or written rest there; otherwise SpeakTab finds its nearest supplied event.	Ctrl+F1 porta al pentagramma superiore del pianoforte quando lo spartito lo fornisce. La posizione musicale selezionata resta ferma quando quel pentagramma ha lì una nota o una pausa scritta; altrimenti SpeakTab trova l'evento fornito più vicino.
+Ctrl+F2 focuses the lower piano staff when the score supplies it. The selected musical position stays in place when that staff has a note or written rest there; otherwise SpeakTab finds its nearest supplied event.	Ctrl+F2 porta al pentagramma inferiore del pianoforte quando lo spartito lo fornisce. La posizione musicale selezionata resta ferma quando quel pentagramma ha lì una nota o una pausa scritta; altrimenti SpeakTab trova l'evento fornito più vicino.
+Ctrl+Shift+Down moves to the next beat across all supplied staves. This keeps the selected staff for Left and Right.	Ctrl+Shift+Giù passa al movimento successivo su tutti i pentagrammi forniti. Mantiene il pentagramma selezionato per Freccia sinistra e destra.
+Ctrl+Shift+Up moves to the previous beat across all supplied staves. This keeps the selected staff for Left and Right.	Ctrl+Shift+Su passa al movimento precedente su tutti i pentagrammi forniti. Mantiene il pentagramma selezionato per Freccia sinistra e destra.
+Customize optional keyboard shortcut assignments. Basic Windows commands keep their assigned keys.	Personalizza le assegnazioni facoltative delle scorciatoie da tastiera. I comandi di base di Windows mantengono i tasti assegnati.
+End the live AI teacher and stop its microphone. F9 does the same.	Termina l'insegnante IA dal vivo e interrompe il suo microfono. F9 fa lo stesso.
+Export MusicXML from a supported Guitar Pro score, playback MIDI or Braille music from MusicXML.	Esporta MusicXML da uno spartito Guitar Pro supportato, MIDI di riproduzione o musica braille da MusicXML.
+Focus a supplied piano staff, move through its notes and rests, or read it through the current measure.	Vai a un pentagramma del pianoforte fornito, spostati tra le sue note e pause oppure leggilo nella battuta corrente.
+Focus the AI teacher status. Ctrl+Alt+I reads the status in the selected conversation.	Porta allo stato dell'insegnante IA. Ctrl+Alt+I legge lo stato nella conversazione selezionata.
+Focus the full written answer after it arrives. F6 does the same.	Porta alla risposta scritta completa quando arriva. F6 fa lo stesso.
+Focus the original text or a read-only summary of the opened score.	Porta al testo originale o a un riepilogo in sola lettura dello spartito aperto.
+Focus the path of the current saved reading when one is available. Ctrl+5 opens it directly.	Porta al percorso della lettura salvata corrente quando disponibile. Ctrl+5 lo apre direttamente.
+Focus the typed question. Press Enter from that field to send it. F5 does the same.	Porta alla domanda digitata. Premi Invio da quel campo per inviarla. F5 fa lo stesso.
+Inspect the current saved file path or choose where new readings are stored.	Controlla il percorso del file salvato corrente o scegli dove vengono memorizzate le nuove letture.
+Jump among section labels actually supplied by the score.	Salta tra le etichette di sezione realmente fornite dallo spartito.
+Jump to supplied bends, slides, trills, vibrato and dynamic changes.	Salta a bend, slide, trilli, vibrato e cambi di dinamica forniti.
+List the supported local spoken app commands without starting listening. Ctrl+Shift+X does the same.	Elenca i comandi vocali locali supportati senza avviare l'ascolto. Ctrl+Shift+X fa lo stesso.
+Match copied chord changes to a timed six-string Guitar Pro score. This does not attach a reference file. Ctrl+Shift+A matches copied opening chord changes to a timed six-string Guitar Pro score. Confirmed matches appear as suggestions in the reading.	Abbina i cambi di accordo copiati a uno spartito Guitar Pro a sei corde con temporizzazione. Questo non allega un file di riferimento. Ctrl+Shift+A abbina i cambi di accordo iniziali copiati a uno spartito Guitar Pro a sei corde con temporizzazione. Le corrispondenze confermate compaiono come suggerimenti nella lettura.
+Move one beat across every supplied staff, even while Left and Right follow one selected staff.	Spostati di un movimento su ogni pentagramma fornito, anche mentre Freccia sinistra e destra seguono un pentagramma selezionato.
+Move to the next chord change, then report it in the current reading style in Reader status. Ordinary Next chord change keeps focus in the score.	Passa al cambio di accordo successivo, poi riportalo nello stile di lettura corrente in Stato del lettore. Il normale Cambio di accordo successivo mantiene il focus nello spartito.
+Move to the next measure, then report it in the current reading style in Reader status. Ordinary Next measure keeps focus in the score.	Passa alla battuta successiva, poi riportala nello stile di lettura corrente in Stato del lettore. La normale Battuta successiva mantiene il focus nello spartito.
+Move to the previous chord change, then report it in the current reading style in Reader status. Ordinary Previous chord change keeps focus in the score.	Passa al cambio di accordo precedente, poi riportalo nello stile di lettura corrente in Stato del lettore. Il normale Cambio di accordo precedente mantiene il focus nello spartito.
+Move to the previous measure, then report it in the current reading style in Reader status. Ordinary Previous measure keeps focus in the score.	Passa alla battuta precedente, poi riportala nello stile di lettura corrente in Stato del lettore. La normale Battuta precedente mantiene il focus nello spartito.
+Open a list of next or previous bends, slides, trills, vibrato and dynamics. Choose one and press Enter. SpeakTab searches the selected structured part, wrapping at its end. If none is found, your place stays the same.	Apri un elenco di bend, slide, trilli, vibrato e dinamiche successivi o precedenti. Scegline uno e premi Invio. SpeakTab cerca nella parte strutturata selezionata, ricominciando dalla fine. Se non ne trova, la posizione resta invariata.
+Open a score, saved reading, score project, PDF or scanned image.	Apri uno spartito, una lettura salvata, un progetto di spartito, un PDF o un'immagine scansionata.
+Open an editable copy of the current MusicXML score after an import review. Ctrl+Alt+E opens the same action. Make an editable composition from the current reading when its notation can be converted.	Apri una copia modificabile dello spartito MusicXML corrente dopo una revisione dell'importazione. Ctrl+Alt+E apre la stessa azione. Crea una composizione modificabile dalla lettura corrente quando la sua notazione può essere convertita.
+Open an editable correction copy of the imported music. The source file remains unchanged.	Apri una copia di correzione modificabile della musica importata. Il file di origine resta invariato.
+Open local spoken-command controls and microphone status without starting listening.	Apri i controlli dei comandi vocali locali e lo stato del microfono senza avviare l'ascolto.
+Open the Braille music course directly. Its 23 checked exercises include a button for the 22 reading lessons. Guided tutorials also offers separate buttons for both.	Apri direttamente il corso di musica braille. I suoi 23 esercizi verificati includono un pulsante per le 22 lezioni di lettura. Anche Tutorial guidati offre pulsanti separati per entrambi.
+Open the complete keyboard command reference by topic.	Apri il riferimento completo dei comandi da tastiera per argomento.
+Open the same reference file picker as File > Manage reference file > Add reference file. Ctrl+Alt+F opens it directly. Ctrl+Alt+F opens the same Add reference file picker as File > Manage reference file. It accepts a separate tab, score, chord or lyric file for comparison.	Apri lo stesso selettore di file di riferimento di File > Gestisci il file di riferimento > Aggiungi file di riferimento. Ctrl+Alt+F lo apre direttamente. Ctrl+Alt+F apre lo stesso selettore Aggiungi file di riferimento di File > Gestisci il file di riferimento. Accetta una tablatura, uno spartito, un file di accordi o di testo separato per il confronto.
+Open written reading and composing lessons in one list. The same window has separate buttons for Braille music reading lessons, Braille music checked exercises, and general Checked practice exercises.	Apri le lezioni scritte di lettura e composizione in un unico elenco. La stessa finestra ha pulsanti separati per le lezioni di lettura braille musicale, gli esercizi verificati di musica braille e gli esercizi pratici verificati generali.
+Pause ChatGPT answer audio temporarily. The saved Speak ChatGPT answers choice remains available.	Metti temporaneamente in pausa l'audio delle risposte di ChatGPT. La scelta salvata Risposte scritte ad alta voce resta disponibile.
+Play a short teacher-voice sample without starting its microphone. Ctrl+Alt+T tests the selected conversation voice.	Riproduci un breve esempio della voce dell'insegnante senza avviare il suo microfono. Ctrl+Alt+T prova la voce della conversazione selezionata.
+Play the checked mix immediately. Choose parts first with Settings > Playback and practice > Playback parts (Alt+S, then P, then L), then confirm OK; if no mix has been chosen, the chooser opens first and Play checked parts confirms it. Default shortcut: Ctrl+Shift+M; if customized, use the shortcut shown with this action. Ctrl+P pauses or resumes an active mix.	Riproduci subito il mix selezionato. Scegli prima le parti con Impostazioni > Riproduzione ed esercitazione > Parti da riprodurre (Alt+S, poi P, poi L), poi conferma OK; se non è stato scelto alcun mix, si apre prima il selettore e Riproduci le parti selezionate lo conferma. Scorciatoia predefinita: Ctrl+Shift+M; se personalizzata, usa la scorciatoia mostrata con questa azione. Ctrl+P mette in pausa o riprende un mix attivo.
+Play the reading part, or all channels in MIDI. While a checked-parts mix is playing, pause or resume it. Default shortcut: Ctrl+P.	Riproduci la parte di lettura o tutti i canali in MIDI. Mentre è in riproduzione un mix di parti selezionate, mettilo in pausa o riprendilo. Scorciatoia predefinita: Ctrl+P.
+Prepare a correction request for the ChatGPT website. Copy or save the prepared prompt and return the corrected music to SpeakTab.	Prepara una richiesta di correzione per il sito di ChatGPT. Copia o salva il prompt preparato e riporta la musica corretta in SpeakTab.
+Prepare a problem report for review before sending it.	Prepara una segnalazione del problema da rivedere prima dell'invio.
+Press Ctrl+F11 for the written or practice tempo at the selected position and the effective BPM after playback speed.	Premi Ctrl+F11 per il tempo scritto o di esercizio alla posizione selezionata e per i BPM effettivi dopo la velocità di riproduzione.
+Press F11 for the selected measure, beat and musical part without moving through the score. Alt+Shift+P remains available.	Premi F11 per la battuta, il movimento e la parte musicale selezionati senza spostarti nello spartito. Alt+Shift+P resta disponibile.
+Quiet or restore automatic music playback announcements without changing music, ChatGPT or the AI teacher. F12 does the same.	Silenzia o ripristina gli annunci automatici della riproduzione musicale senza cambiare la musica, ChatGPT o l'insegnante IA. F12 fa lo stesso.
+Read patterns and strokes supplied by the score, including uncertain timing notices.	Leggi schemi e pennate forniti dallo spartito, compresi gli avvisi di temporizzazione incerta.
+Read repair notes for the current file. Escape closes the notes; this action does not dismiss them.	Leggi le note di riparazione del file corrente. Escape chiude le note; questa azione non le chiude.
+Read the current location or selected music details in Reader status. The next and previous measure or chord reports move before describing the new position.	Leggi la posizione corrente o i dettagli della musica selezionata in Stato del lettore. I report della battuta o dell'accordo successivi e precedenti si spostano prima di descrivere la nuova posizione.
+Read the current selected answer service status. Ctrl+Alt+C does the same.	Leggi lo stato del servizio di risposta selezionato. Ctrl+Alt+C fa lo stesso.
+Read the in-app guide by heading, or use its Open full Word manual button.	Leggi la guida integrata per intestazione oppure usa il pulsante Apri il manuale Word completo.
+Refresh and focus the current explanation text without moving the selected beat.	Aggiorna e porta al testo della spiegazione corrente senza spostare il movimento selezionato.
+Remember the current musical place in the saved reading.	Ricorda la posizione musicale corrente nella lettura salvata.
+Repair the current score, continue a saved PDF repair, or review repair notes.	Ripara lo spartito corrente, continua una riparazione PDF salvata o rivedi le note di riparazione.
+Repair the currently open score with AI in SpeakTab. The original music is preserved.	Ripara lo spartito attualmente aperto con l'IA in SpeakTab. La musica originale viene conservata.
+Replay the last written ChatGPT answer when one is available. F7 replays the answer in the selected conversation.	Riproduci di nuovo l'ultima risposta scritta di ChatGPT quando disponibile. F7 riproduce la risposta nella conversazione selezionata.
+Report source coverage, missing music and uncertain details without changing the score. Alt+Shift+I opens it directly.	Riporta copertura della fonte, musica mancante e dettagli incerti senza cambiare lo spartito. Alt+Shift+I lo apre direttamente.
+Report the current automatic loop speed and progression without changing it.	Riporta la velocità e l'avanzamento automatici correnti della ripetizione senza cambiarli.
+Report the current music playback speed as a percentage. Default shortcut: Ctrl+Shift+F8; if customized, use the shortcut shown with this action.	Riporta la velocità di riproduzione corrente come percentuale. Scorciatoia predefinita: Ctrl+Shift+F8; se personalizzata, usa la scorciatoia mostrata con questa azione.
+Resume ChatGPT answer audio when spoken answers are enabled.	Riprendi l'audio delle risposte di ChatGPT quando le risposte parlate sono attive.
+Return focus to the score at the selected musical position.	Riporta il focus allo spartito nella posizione musicale selezionata.
+Save the current reading as a Text, Word, Markdown, HTML or textual Braille file. The original music file is unchanged. Ctrl+S saves the current reading as reopenable Text or a separate Word, Braille, Markdown or HTML copy. It does not change the original score.	Salva la lettura corrente come file Text, Word, Markdown, HTML o braille testuale. Il file musicale originale resta invariato. Ctrl+S salva la lettura corrente come Text riapribile o come copia separata Word, Braille, Markdown o HTML. Non cambia lo spartito originale.
+Search for a command by name or shortcut and run a menu action.	Cerca un comando per nome o scorciatoia ed esegui un'azione del menu.
+Search song tabs or notation separately, or import a tab from its web address. Open practice demo is a separate File action.	Cerca separatamente tablature o notazione di brani, oppure importa una tablatura dal suo indirizzo web. Apri la dimostrazione di esercitazione è un'azione separata del menu File.
+Search tabs, chord charts and notation scores together by artist or title.	Cerca insieme tablature, prospetti di accordi e spartiti di notazione per artista o titolo.
+Set the live teacher key, Remember choice, voice and microphone in one Save or Cancel dialog; manage its profile and lesson reference.	Imposta chiave dell'insegnante dal vivo, scelta Ricorda, voce e microfono in un'unica finestra Salva o Annulla; gestisci il suo profilo e il file di riferimento della lezione.
+Shift+F11 opens the latest reader status message as selectable text.	Shift+F11 apre l'ultimo messaggio di stato del lettore come testo selezionabile.
+Start a text reading, paste webpage music, or match copied chord changes to a timed Guitar Pro score.	Avvia una lettura testuale, incolla musica da una pagina web o abbina i cambi di accordo copiati a uno spartito Guitar Pro con temporizzazione.
+Start or stop the local spoken-command microphone. Ctrl+Alt+L does the same; no AI account is needed.	Avvia o interrompi il microfono dei comandi vocali locali. Ctrl+Alt+L fa lo stesso; non serve un account IA.
+Start the live AI teacher and its microphone. F8 does the same; the teacher needs its own API key.	Avvia l'insegnante IA dal vivo e il suo microfono. F8 fa lo stesso; l'insegnante richiede una propria chiave API.
+Stop future automatic speed increases while the current loop and playback keep running at the present speed. Default shortcut: Ctrl+Shift+8; if customized, use the shortcut shown with this action.	Interrompi i futuri aumenti automatici di velocità mentre la ripetizione e la riproduzione correnti continuano alla velocità attuale. Scorciatoia predefinita: Ctrl+Shift+8; se personalizzata, usa la scorciatoia mostrata con questa azione.
+Default playback settings	Impostazioni di riproduzione predefinite
+Playback settings	Impostazioni di riproduzione
+Instrument sound for this reading:	Suono dello strumento per questa lettura:
+Instrument sound for this reading	Suono dello strumento per questa lettura
+Selected playback sound	Suono di riproduzione selezionato
+Automatic (use the score instrument)	Automatico (usa lo strumento dello spartito)
+These settings apply to new readings. A reading with saved playback settings uses its own values. To use these defaults in an open reading, return to Settings and choose Apply playback defaults to this reading.	Queste impostazioni valgono per le nuove letture. Una lettura con impostazioni di riproduzione salvate usa i propri valori. Per usare questi valori predefiniti in una lettura aperta, torna in Impostazioni e scegli Applica i valori predefiniti di riproduzione a questa lettura.
+Automatic uses the score instrument. Apply confirms your settings; Ctrl+S saves them with the reading.	Automatico usa lo strumento dello spartito. Applica conferma le impostazioni; Ctrl+S le salva con la lettura.
+Playback speed, percent (100 = normal):	Velocità di riproduzione, percentuale (100 = normale):
+Playback speed percent	Percentuale della velocità di riproduzione
+Practice tempo when no score tempo is supplied, BPM:	Tempo di esercizio quando lo spartito non fornisce un tempo, BPM:
+Practice beats per minute	Battiti di esercizio al minuto
+Written practice and effective tempo	Tempo di esercizio scritto ed effettivo
+Steady down-strums for chord-only charts (practice suggestion)	Pennate discendenti regolari per prospetti di soli accordi (suggerimento per l'esercizio)
+Enhanced acoustic guitar sound	Suono di chitarra acustica potenziato
+Save defaults	Salva valori predefiniti
+Instrument sound	Suono dello strumento
+Playback speed	Velocità di riproduzione
+Steady down-strums	Pennate discendenti regolari
+SpeakTab - Welcome	SpeakTab - Benvenuto
+Welcome to SpeakTab	Benvenuto in SpeakTab
+Introduction topics	Argomenti dell'introduzione
+Introduction text	Testo dell'introduzione
+Show this introduction whenever SpeakTab starts	Mostra questa introduzione a ogni avvio di SpeakTab
+Close introduction	Chiudi introduzione
+What SpeakTab can do	Che cosa può fare SpeakTab
+Begin with a music file	Inizia con un file musicale
+Choose music to open	Scegli la musica da aprire
+Your first five minutes	I tuoi primi cinque minuti
+Read the details you need	Leggi i dettagli che ti servono
+Listen and practise	Ascolta ed esercitati
+Keep your place and get help	Conserva la posizione e ottieni aiuto
+Choose the right tool	Scegli lo strumento giusto
+Recover uncertain music	Recupera musica incerta
+Optional connected tools	Strumenti connessi facoltativi
+Set up AI and natural voice	Configura IA e voce naturale
+Step by step AI key setup	Configurazione passo passo della chiave IA
+OpenAI voice key dashboard	Dashboard della chiave vocale OpenAI
+Claude key setup	Configurazione della chiave Claude
+Return to app	Torna all'app
+This file needs help	Questo file richiede aiuto
+What could not be read and available choices	Che cosa non è stato letto e scelte disponibili
+Repair with AI (optional)	Ripara con l'IA (facoltativo)
+Find another version	Trova un'altra versione
+Read printed sheet locally	Leggi lo spartito stampato localmente
+SpeakTab keyboard shortcut settings	Impostazioni delle scorciatoie da tastiera di SpeakTab
+Basic shortcuts stay assigned. The added reader defaults can be changed or cleared. Find an action, choose it with arrows, Tab to New shortcut and press your key combination. Tab to Assign. Save and close keeps changes; Cancel discards them. SpeakTab checks its own keys, but cannot detect your JAWS, NVDA or Windows custom keys. If another program uses your key, choose a different one.	Le scorciatoie di base restano assegnate. I valori predefiniti aggiunti del lettore possono essere modificati o cancellati. Trova un'azione, sceglila con le frecce, passa con Tab a Nuova scorciatoia e premi la combinazione di tasti. Passa con Tab ad Assegna. Salva e chiudi conserva le modifiche; Annulla le scarta. SpeakTab controlla i propri tasti, ma non può rilevare i tasti personalizzati di JAWS, NVDA o Windows. Se un altro programma usa il tuo tasto, scegline un altro.
+Find an action to customize	Trova un'azione da personalizzare
+Actions and assigned keyboard shortcuts	Azioni e scorciatoie da tastiera assegnate
+New shortcut:	Nuova scorciatoia:
+New shortcut	Nuova scorciatoia
+Assign	Assegna
+Clear selected shortcut	Cancella la scorciatoia selezionata
+Assign shortcut, Alt A	Assegna scorciatoia, Alt A
+Clear selected optional shortcut, Alt C	Cancella la scorciatoia facoltativa selezionata, Alt C
+Shortcut assignment result	Risultato dell'assegnazione della scorciatoia
+Restore optional defaults	Ripristina i valori predefiniti facoltativi
+Restore optional default shortcuts, Alt R	Ripristina le scorciatoie predefinite facoltative, Alt R
+Save and close	Salva e chiudi
+Save shortcuts and close, Alt S	Salva le scorciatoie e chiudi, Alt S
+Cancel shortcut changes	Annulla le modifiche alle scorciatoie
+SpeakTab command palette	Tavolozza dei comandi di SpeakTab
+Type a command, key, or menu name. Results include every main-menu action and contextual keyboard keys. Up and Down choose a result; Enter runs a menu action. Escape closes this window.	Digita un comando, un tasto o il nome di un menu. I risultati includono ogni azione del menu principale e i tasti contestuali. Freccia su e giù scelgono un risultato; Invio esegue un'azione del menu. Escape chiude questa finestra.
+Search commands, keyboard shortcuts, and menu paths	Cerca comandi, scorciatoie da tastiera e percorsi dei menu
+Type words or a key such as Ctrl+Alt+L. Press Down Arrow for results, or Enter to run the first result.	Digita parole o un tasto come Ctrl+Alt+L. Premi Freccia giù per i risultati, oppure Invio per eseguire il primo risultato.
+Command result count	Numero di risultati dei comandi
+Command palette results	Risultati della tavolozza dei comandi
+Each row gives the command, its keyboard key when available, and its menu. Enter runs a menu command. Tab reads the details.	Ogni riga mostra il comando, il suo tasto quando disponibile e il suo menu. Invio esegue un comando del menu. Tab legge i dettagli.
+Selected command details	Dettagli del comando selezionato
+Run selected command	Esegui il comando selezionato
+Close command palette	Chiudi la tavolozza dei comandi
+Artist, optional:	Artista, facoltativo:
+Artist or composer, optional:	Artista o compositore, facoltativo:
+Song title, optional:	Titolo del brano, facoltativo:
+Piece or song title, optional:	Titolo del brano o del pezzo, facoltativo:
+Source filter:	Filtro della fonte:
+Material:	Materiale:
+Search now	Cerca ora
+Browse selected website	Apri il sito selezionato
+Ultimate Guitar in browser	Ultimate Guitar nel browser
+AI search the web	Ricerca IA sul web
+AI search selected site	Ricerca IA sul sito selezionato
+Results — Enter opens checked music in SpeakTab or a labeled website page in your browser:	Risultati — Invio apre la musica selezionata in SpeakTab o una pagina web etichettata nel browser:
+Selected page details, including access and import guidance:	Dettagli della pagina selezionata, comprese indicazioni su accesso e importazione:
+Selected page details	Dettagli della pagina selezionata
+Download and open	Scarica e apri
+Read text from page	Leggi il testo dalla pagina
+AI: find this file	IA: trova questo file
+Paste page address	Incolla l'indirizzo della pagina
+Search and import guide	Guida alla ricerca e all'importazione
+Open Songs folder	Apri la cartella Brani
+Cancel download	Annulla il download
+Open selected page	Apri la pagina selezionata
+Sign in on site	Accedi al sito
+Paste page text	Incolla il testo della pagina
+Read PDF or image with AI	Leggi PDF o immagine con l'IA
+Open downloaded file	Apri il file scaricato
+Read downloaded sheet music	Leggi lo spartito scaricato
+View access or purchase page	Vedi la pagina di accesso o acquisto
+Retry this download	Riprova questo download
+AI teacher is still active. Press F9 to stop the teacher and microphone.	L'insegnante IA è ancora attivo. Premi F9 per interrompere l'insegnante e il microfono.
+AI teacher setup saved. F8 starts the teacher; F9 stops it.	Configurazione dell'insegnante IA salvata. F8 avvia l'insegnante; F9 lo interrompe.
+Bookmark deleted.	Segnalibro eliminato.
+Bookmark deleted. No bookmarks remain.	Segnalibro eliminato. Non restano segnalibri.
+Choose a valid full saved readings folder path. The saved folder is unchanged.	Scegli un percorso completo e valido per la cartella delle letture salvate. La cartella salvata non cambia.
+Exporting the Guitar Pro score as MusicXML.	Esportazione dello spartito Guitar Pro come MusicXML.
+Guitar Pro export is already running.	L'esportazione Guitar Pro è già in corso.
+MIDI foot pedal disconnected. Reconnect it, then open MIDI foot pedal control with Ctrl+Alt+F7.	Pedale MIDI scollegato. Ricollegalo, poi apri Controllo con pedale MIDI con Ctrl+Alt+F7.
+Music pasted. Press Ctrl+Enter to read it.	Musica incollata. Premi Ctrl+Enter per leggerla.
+Nashville numbers off for this reading. Printed chord names remain unchanged.	Numeri Nashville disattivati per questa lettura. I nomi degli accordi stampati restano invariati.
+Nashville numbers unavailable here: no written major key. Choose a major tonic in Settings, Reading, Nashville numbers. Printed chord names remain unchanged.	Numeri Nashville non disponibili qui: nessuna tonalità maggiore scritta. Scegli una tonica maggiore in Impostazioni, Lettura, Numeri Nashville. I nomi degli accordi stampati restano invariati.
+No bookmark for this version of the file.	Nessun segnalibro per questa versione del file.
+Open a chord chart or score before choosing Nashville numbers for this reading.	Apri un prospetto di accordi o uno spartito prima di scegliere i numeri Nashville per questa lettura.
+Open a music file with Ctrl+O before saving a reading.	Apri un file musicale con Ctrl+O prima di salvare una lettura.
+Open a reading before jumping to a measure.	Apri una lettura prima di passare a una battuta.
+Open a saved music file before using bookmarks.	Apri un file musicale salvato prima di usare i segnalibri.
+Open a score before using this pedal action.	Apri uno spartito prima di usare questa azione del pedale.
+Open music before setting a loop.	Apri la musica prima di impostare una ripetizione.
+Open the original MIDI file to see all its channel choices.	Apri il file MIDI originale per vedere tutte le scelte dei canali.
+Opening the tab page. Press Escape to cancel.	Apertura della pagina della tablatura. Premi Escape per annullare.
+Playback defaults saved. Use Apply playback defaults to this reading to hear them now.	Valori predefiniti di riproduzione salvati. Usa Applica i valori predefiniti di riproduzione a questa lettura per ascoltarli ora.
+Playback stopped.	Riproduzione interrotta.
+Saved MIDI foot pedal is unavailable. Open Settings > Playback and practice > MIDI foot pedal control (Ctrl+Alt+F7) to select it.	Il pedale MIDI salvato non è disponibile. Apri Impostazioni > Riproduzione ed esercitazione > Controllo con pedale MIDI (Ctrl+Alt+F7) per selezionarlo.
+Set the loop start first with Ctrl+Shift+1, then choose an end at or after it.	Imposta prima l'inizio della ripetizione con Ctrl+Shift+1, poi scegli una fine uguale o successiva.
+Tab import canceled because the source text changed.	Importazione della tablatura annullata perché il testo di origine è cambiato.
+Tab import canceled.	Importazione della tablatura annullata.
+The original score could not be found. Press Ctrl+T to locate it.	Impossibile trovare lo spartito originale. Premi Ctrl+T per individuarlo.
+The pasted tab is too large. Copy a shorter passage.	La tablatura incollata è troppo grande. Copia un passaggio più breve.
+This pedal action is unavailable in the current reading.	Questa azione del pedale non è disponibile nella lettura corrente.
+This score has no supplied string and fret notation. Read its notes with Full or Concise explanations.	Questo spartito non contiene notazione di corde e tasti. Leggi le sue note con la Descrizione completa o le Spiegazioni concise.
+Voice control off.	Controllo vocale disattivato.
+Current explanation copied.	Spiegazione corrente copiata.
+Ctrl+O opens a file. Ctrl+V pastes a tab link or music.	Ctrl+O apre un file. Ctrl+V incolla un link a una tablatura o della musica.
+Enter an artist or song first.	Inserisci prima un artista o un brano.
+Enter an artist or song, or select a page first.	Inserisci un artista o un brano, oppure seleziona prima una pagina.
+Enter an artist, a song title, or both.	Inserisci un artista, un titolo di brano o entrambi.
+Enter a public HTTPS music-page or file address.	Inserisci un indirizzo HTTPS pubblico di una pagina musicale o di un file.
+Choose a named source first.	Scegli prima una fonte con nome.
+Choose a source with a sign-in page first.	Scegli prima una fonte con una pagina di accesso.
+Choose a website in Source filter, then choose Browse selected website.	Scegli un sito nel Filtro della fonte, poi scegli Apri il sito selezionato.
+Exporting MIDI.	Esportazione MIDI.
+Download cancelled or timed out. No completed music file was saved. You can select another result.	Download annullato o scaduto. Nessun file musicale completo è stato salvato. Puoi selezionare un altro risultato.
+Download cancelled. No file was saved.	Download annullato. Nessun file è stato salvato.
+Finish or cancel the current download before searching again.	Termina o annulla il download corrente prima di cercare di nuovo.
+Checking the selected page or file.	Controllo della pagina o del file selezionati.
+Checking the supplied address for usable music.	Controllo dell'indirizzo fornito alla ricerca di musica utilizzabile.
+Address added. Choose Download and open to check it.	Indirizzo aggiunto. Scegli Scarica e apri per controllarlo.
+Another result is selected. Check its details, then choose Download and open.	È selezionato un altro risultato. Controlla i dettagli, poi scegli Scarica e apri.
+Could not open the Repaired Music folder.	Impossibile aprire la cartella Musica riparata.
+Import canceled because the source text changed while the file was loading.	Importazione annullata perché il testo di origine è cambiato durante il caricamento del file.
+Answer the ChatGPT question here. Enter sends your reply; Shift+Enter starts a new line. F6 reads the question again.	Rispondi qui alla domanda di ChatGPT. Invio invia la risposta; Shift+Invio inizia una nuova riga. F6 legge di nuovo la domanda.
+ChatGPT composition replies and questions	Risposte e domande di composizione di ChatGPT
+ChatGPT conversation. F6 reads the latest reply or question; use Ctrl+Home to read from the beginning. F5 focuses your answer to a question. Enter in Your reply to ChatGPT sends it; Shift+Enter inserts a new line. Proposed music still needs Review changes and Apply.	Conversazione con ChatGPT. F6 legge l'ultima risposta o domanda; usa Ctrl+Home per leggere dall'inizio. F5 porta alla tua risposta a una domanda. Invio in La tua risposta a ChatGPT la invia; Shift+Invio inserisce una nuova riga. La musica proposta richiede comunque Rivedi modifiche e Applica.
+ChatGPT has a question. F6 reads it; F5 focuses Your reply to ChatGPT. Enter in that box sends your reply. Your score is unchanged.	ChatGPT ha una domanda. F6 la legge; F5 porta a La tua risposta a ChatGPT. Invio in quella casella invia la risposta. Il tuo spartito non cambia.
+ChatGPT model for score interpretation	Modello ChatGPT per l'interpretazione dello spartito
+ChatGPT replied without proposing a score change. F6 reads the reply. Your applied score is unchanged.	ChatGPT ha risposto senza proporre una modifica allo spartito. F6 legge la risposta. Lo spartito applicato non cambia.
+Conversation cleared. Your original description and applied score are kept. Edit the description and choose Interpret with ChatGPT.	Conversazione cancellata. La descrizione originale e lo spartito applicato restano. Modifica la descrizione e scegli Interpreta con ChatGPT.
+Interpretation cancelled. Your question and unsent reply are kept; the score is unchanged.	Interpretazione annullata. La domanda e la risposta non inviata restano; lo spartito non cambia.
+No ChatGPT conversation is open. Enter notes directly, or choose Interpret with ChatGPT to start one.	Nessuna conversazione ChatGPT aperta. Inserisci le note direttamente oppure scegli Interpreta con ChatGPT per iniziare.
+No ChatGPT question is waiting. Describe a new request and choose Interpret with ChatGPT.	Nessuna domanda ChatGPT in attesa. Descrivi una nuova richiesta e scegli Interpreta con ChatGPT.
+No composer reply yet. Describe your music on Enter music and choose Interpret with ChatGPT.	Nessuna risposta del Compositore ancora. Descrivi la musica in Inserisci musica e scegli Interpreta con ChatGPT.
+No question is waiting. Describe your music on Enter music and choose Interpret with ChatGPT.	Nessuna domanda in attesa. Descrivi la musica in Inserisci musica e scegli Interpreta con ChatGPT.
+Send reply to ChatGPT (Enter in reply box)	Invia la risposta a ChatGPT (Invio nella casella di risposta)
+Your reply to ChatGPT	La tua risposta a ChatGPT
+Interpret with ChatGPT (optional, Alt+I)	Interpreta con ChatGPT (facoltativo, Alt+I)
+Save project...	Salva progetto...
+Save as...	Salva come...
+Applied score reading is first in the Tab order. Left and Right Arrow move between written positions; Up and Down Arrow choose simultaneous notes or staves; Ctrl+Page Up and Ctrl+Page Down move by measure. Ctrl+Alt+G focuses the music. Ctrl+Shift+T opens Time and key signature.	La lettura dello spartito applicato è prima nell'ordine di Tab. Freccia sinistra e destra si spostano tra le posizioni scritte; Freccia su e giù scelgono note o pentagrammi simultanei; Ctrl+Page Up e Ctrl+Page Down si spostano tra le battute. Ctrl+Alt+G porta alla musica. Ctrl+Shift+T apre Indicazione di tempo e tonalità.
+Applied score reading. Left and Right Arrow move through written positions; Up and Down Arrow choose simultaneous notes or staves; Ctrl+Page Up and Ctrl+Page Down move by measure. Enter edits the selected event; Ctrl+P plays.	Lettura dello spartito applicato. Freccia sinistra e destra si spostano tra le posizioni scritte; Freccia su e giù scelgono note o pentagrammi simultanei; Ctrl+Page Up e Ctrl+Page Down si spostano tra le battute. Invio modifica l'evento selezionato; Ctrl+P riproduce.
+Apply or discard the current proposal before adding more notes.	Applica o scarta la proposta corrente prima di aggiungere altre note.
+Bottom number of the time signature. Choose 4 for quarter-note beats, as in 4/4; choose 8 for eighth-note beats, as in 6/8.	Numero inferiore dell'indicazione di tempo. Scegli 4 per i movimenti di semiminima, come in 4/4; scegli 8 per i movimenti di croma, come in 6/8.
+ChatGPT question and unfinished reply restored. F6 reads the question; F5 answers it. Enter sends your reply.	Domanda ChatGPT e risposta non finita ripristinate. F6 legge la domanda; F5 risponde. Invio invia la risposta.
+Choose the written sharps or flats. No sharps or flats means C major or A minor.	Scegli i diesis o i bemolli scritti. Nessun diesis o bemolle significa Do maggiore o La minore.
+Complete ChatGPT sign-in in your browser, then return here. Your composition is kept.	Completa l'accesso a ChatGPT nel browser, poi torna qui. La tua composizione resta.
+Composer status.	Stato del Compositore.
+Composing reference — note entry	Riferimento per la composizione — inserimento note
+Composition in Reader —	Composizione nel Lettore —
+Ctrl+E opens note selection. Ctrl+D focuses local music description. Starting position and options opens the entry defaults. Alt+I invokes optional ChatGPT help.	Ctrl+E apre la scelta delle note. Ctrl+D porta alla descrizione musicale locale. Posizione iniziale e opzioni apre i valori predefiniti di inserimento. Alt+I richiama l'aiuto facoltativo di ChatGPT.
+Describe music to add or change. Ctrl+Enter previews it; Ctrl+Shift+Enter applies the reviewed change.	Descrivi la musica da aggiungere o modificare. Ctrl+Enter ne mostra l'anteprima; Ctrl+Shift+Enter applica la modifica esaminata.
+Dictation stopped. Review the transcript, then preview or interpret it.	Dettatura interrotta. Rivedi la trascrizione, poi mostra l'anteprima o interpretala.
+Exported applied music to	Musica applicata esportata in
+Listening. Check pitches, octaves and durations in the transcript.	Ascolto. Controlla altezze, ottave e durate nella trascrizione.
+Listening. Pause between phrases. Choose Stop dictation, review the words, then Preview or Interpret.	Ascolto. Fai una pausa tra le frasi. Scegli Interrompi dettatura, rivedi le parole, poi Anteprima o Interpreta.
+Loading models available on the saved ChatGPT connection.	Caricamento dei modelli disponibili sulla connessione ChatGPT salvata.
+Menu keys Alt F, then S. Save the editable composition and unfinished entry. Ctrl+S opens the same command.	Tasti del menu Alt F, poi S. Salva la composizione modificabile e l'inserimento non finito. Ctrl+S apre lo stesso comando.
+Menu keys Alt F, then X. Choose editable project, MusicXML, Guitar Pro or MIDI in Save as type. Ctrl+Shift+S opens this command.	Tasti del menu Alt F, poi X. Scegli progetto modificabile, MusicXML, Guitar Pro o MIDI in Salva come. Ctrl+Shift+S apre questo comando.
+Models loaded. Choose a model with Ctrl+Alt+M, then Interpret with ChatGPT. No music has been sent.	Modelli caricati. Scegli un modello con Ctrl+Alt+M, poi Interpreta con ChatGPT. Nessuna musica è stata inviata.
+Note added to the score. Ctrl+S saves it. Tab from Describe music reaches Applied score reading; Ctrl+P plays.	Nota aggiunta allo spartito. Ctrl+S la salva. Tab da Descrivi musica raggiunge la lettura dello spartito applicato; Ctrl+P riproduce.
+Notes applied. Next note:	Note applicate. Nota successiva:
+Open settings, parts, measures and expression controls. From Applied score reading, press Tab twice, then Space; Tab reaches Score settings first.	Apri impostazioni, parti, battute ed espressione. Dalla lettura dello spartito applicato, premi Tab due volte, poi Spazio; Tab raggiunge prima Impostazioni dello spartito.
+Open to change the local description's starting measure, beat, staff, rhythm line or default duration. From Describe music, press Shift+Tab, then Space. Tab reaches Entry measure first.	Apri per cambiare battuta, movimento, pentagramma, voce ritmica o durata predefinita della descrizione locale. Da Descrivi musica, premi Shift+Tab, poi Spazio. Tab raggiunge prima Battuta di inserimento.
+Opens the applied score for normal reading and playback.	Apre lo spartito applicato per la lettura e la riproduzione normali.
+Optional ChatGPT conversation, shown only after Alt+I or another deliberate question.	Conversazione ChatGPT facoltativa, mostrata solo dopo Alt+I o un'altra domanda deliberata.
+Playback and dictation stopped; any pending interpretation is cancelling.	Riproduzione e dettatura interrotte; l'interpretazione in attesa viene annullata.
+Playback preparation stopped.	Preparazione della riproduzione interrotta.
+Read the proposed change. Ctrl+Shift+Enter applies it; Discard proposal leaves the score unchanged.	Leggi la modifica proposta. Ctrl+Shift+Enter la applica; Scarta la proposta lascia lo spartito invariato.
+Read-only applied music. Ctrl+Alt+G returns to the note list; Ctrl+Alt+Enter opens Reader.	Musica applicata in sola lettura. Ctrl+Alt+G torna all'elenco delle note; Ctrl+Alt+Enter apre il Lettore.
+Returned from the Reader. Your composing project remains open.	Tornato dal Lettore. Il progetto di composizione resta aperto.
+Save as, shortcut Ctrl+Shift+S	Salva come, scorciatoia Ctrl+Shift+S
+Save project, shortcut Ctrl+S	Salva progetto, scorciatoia Ctrl+S
+Saved editable project, description and unfinished entry:	Progetto modificabile, descrizione e inserimento non finito salvati:
+Saved project, description and unfinished entry:	Progetto, descrizione e inserimento non finito salvati:
+Stop dictation	Interrompi dettatura
+Stop the current interpretation or playback preparation first.	Interrompi prima l'interpretazione o la preparazione della riproduzione corrente.
+The Composer menu is available when this window is opened from SpeakTab.	Il menu del Compositore è disponibile quando questa finestra viene aperta da SpeakTab.
+The earlier Reader view is still open and does not include the newly added notes. Finish or save its changes, close it, then choose Read score in SpeakTab again.	La vista precedente del Lettore è ancora aperta e non include le note appena aggiunte. Termina o salva le sue modifiche, chiudila, poi scegli di nuovo Leggi lo spartito in SpeakTab.
+These changes are proposed, not applied. Review them or hear the proposal, then choose Apply or Discard.	Queste modifiche sono proposte, non applicate. Rivedile o ascolta la proposta, poi scegli Applica o Scarta.
+Top number of the time signature. For 4/4, choose 4.	Numero superiore dell'indicazione di tempo. Per 4/4, scegli 4.
+Type any words you remember. Press Down Arrow or Tab to reach the results. Use Up or Down to choose and Enter to open. Escape closes the list.	Digita le parole che ricordi. Premi Freccia giù o Tab per raggiungere i risultati. Usa Freccia su o giù per scegliere e Invio per aprire. Escape chiude l'elenco.
+Your connection returned no models. Press F4 to try again, or reconnect ChatGPT from the SpeakTab menu (F10). Your composition is kept.	La connessione non ha restituito modelli. Premi F4 per riprovare, oppure ricollega ChatGPT dal menu di SpeakTab (F10). La tua composizione resta.
+Changes applied. Undo remains available.	Modifiche applicate. L'annullamento resta disponibile.
+Preparing the proposed score; changes are still not applied.	Preparazione dello spartito proposto; le modifiche non sono ancora applicate.
+Preparing the selected score measures.	Preparazione delle battute selezionate dello spartito.
+Playing the proposal. Apply is still a separate action.	Riproduzione della proposta. Applica resta un'azione separata.
+Playing the selected measures. Stop or Escape ends playback. Vocal sound is wordless; written lyrics remain in the score.	Riproduzione delle battute selezionate. Interrompi o Escape termina la riproduzione. Il suono vocale è senza parole; le parole scritte restano nello spartito.
+Dictation ended; transcript retained.	Dettatura terminata; la trascrizione è conservata.
+Project and unfinished notes reopened. Ctrl+E continues your note entry.	Progetto e note non finite riaperti. Ctrl+E continua l'inserimento delle note.
+Project reopened with your unfinished description. Continue on Enter music.	Progetto riaperto con la descrizione non finita. Continua in Inserisci musica.
+Project reopened. Choose Enter music or Ctrl+E to continue.	Progetto riaperto. Scegli Inserisci musica o Ctrl+E per continuare.
+The score changed after preview. Create a fresh preview.	Lo spartito è cambiato dopo l'anteprima. Crea una nuova anteprima.
+Preview a valid proposal first.	Mostra prima l'anteprima di una proposta valida.
+No applied change to undo.	Nessuna modifica applicata da annullare.
+No change to redo.	Nessuna modifica da ripristinare.
+Redid the last change.	Ultima modifica ripristinata.
+Undid the last applied change.	Ultima modifica applicata annullata.
+Unfinished note entry kept. Ctrl+E resumes it. Ctrl+S saves it with the project.	Inserimento delle note non finito conservato. Ctrl+E lo riprende. Ctrl+S lo salva con il progetto.
+Your changes are waiting in Review changes. Tab to Apply reviewed changes and press Space or Enter. Ctrl+Shift+Enter also applies.	Le modifiche sono in attesa in Rivedi modifiche. Passa con Tab ad Applica le modifiche esaminate e premi Spazio o Invio. Anche Ctrl+Shift+Enter applica.
+Proposed changes discarded. Your score is unchanged.	Modifiche proposte scartate. Il tuo spartito non cambia.
+Restored changes waiting for review.	Modifiche ripristinate in attesa di revisione.
+Added music. Proposed changes appear separately until you choose Apply.	Musica aggiunta. Le modifiche proposte restano separate finché non scegli Applica.
+Apply or discard the current proposal before entering notes directly.	Applica o scarta la proposta corrente prima di inserire note direttamente.
+No notes have been added to the score yet.	Non sono ancora state aggiunte note allo spartito.
+No notes or rests have been added yet.	Non sono ancora state aggiunte note o pause.
+The description changed. Preview it again before applying.	La descrizione è cambiata. Mostra di nuovo l'anteprima prima di applicare.
+This note is no longer in the score. Read the refreshed list and choose it again.	Questa nota non è più nello spartito. Leggi l'elenco aggiornato e sceglila di nuovo.
+This selection contains only rests.	Questa selezione contiene solo pause.
+Select an event to delete.	Seleziona un evento da eliminare.
+Select an event to edit.	Seleziona un evento da modificare.
+Select an applied note to edit. Left or Right Arrow moves between written positions.	Seleziona una nota applicata da modificare. Freccia sinistra o destra si sposta tra le posizioni scritte.
+The practice score has no applied notes yet.	Lo spartito di esercitazione non ha ancora note applicate.
+The Reader could not open this composition.	Il Lettore non è riuscito ad aprire questa composizione.
+This measure has no applied note at the current position.	Questa battuta non ha note applicate nella posizione corrente.
+No new notes entered. Ctrl+E opens note entry.	Nessuna nuova nota inserita. Ctrl+E apre l'inserimento delle note.
+No earlier written note on this staff.	Nessuna nota scritta precedente su questo pentagramma.
+No later written note on this staff.	Nessuna nota scritta successiva su questo pentagramma.
+Already at the first measure.	Sei già alla prima battuta.
+Already at the last measure.	Sei già all'ultima battuta.
+Applied score reading. No notes added yet.	Lettura dello spartito applicato. Non sono ancora state aggiunte note.
+Natural: base fret 0. Artificial: fret the base note. Touch 12, 7, 19, 5 or 24 frets above that base. Frets are relative to the capo. The sounding pitch is calculated; playback uses a harmonic sample approximation. This adds one note at the current measure and beat. Review before Apply.	Armonico naturale: tasto di base 0. Armonico artificiale: premi il tasto della nota di base. Tocca 12, 7, 19, 5 o 24 tasti sopra quella base. I tasti sono relativi al capotasto. L'altezza sonora è calcolata; la riproduzione usa un'approssimazione campionata dell'armonico. Questo aggiunge una nota alla battuta e al movimento correnti. Rivedi prima di Applica.
+Bowing applies to this event. Choose each pitch in a double stop or chord to mark its finger and string. These are your written choices; SpeakTab does not calculate bowed-string positions or verify that a fingering is playable. Marks export to MusicXML; bow direction does not change the preview sound.	L'arcata si applica a questo evento. Scegli ogni altezza in un doppio suono o accordo per indicarne dito e corda. Sono le tue scelte scritte; SpeakTab non calcola le posizioni degli strumenti ad arco né verifica che una diteggiatura sia suonabile. I segni vengono esportati in MusicXML; la direzione dell'arcata non cambia il suono dell'anteprima.
+D C B are the left-foot pedals; E F G A are the right-foot pedals. This writes your seven-pedal setting at the selected position. It does not change entered pitches, check pedal feasibility or retune playback. A lever harp can use Written direction below instead. Upper and lower harp staves are selected during note entry. Piano sustain pedal is a separate feature and is not a harp pedal.	D C B sono i pedali del piede sinistro; E F G A quelli del piede destro. Questo scrive la tua impostazione dei sette pedali alla posizione selezionata. Non cambia le altezze inserite, non verifica la fattibilità dei pedali né riaccorda la riproduzione. Un'arpa a leva può usare Direzione scritta qui sotto. I pentagrammi superiore e inferiore dell'arpa si scelgono durante l'inserimento delle note. Il pedale di risonanza del pianoforte è una funzione separata e non è un pedale dell'arpa.
+Selecting a preset replaces the Written direction field; edit it to combine instructions if needed. These words print and export without synthesizing the named technique. Enter every intended pitch yourself for a glissando. Use Expression over passage for a slur, crescendo or diminuendo, and Edit selected event for dynamics, articulation and ties.	Selezionare un preset sostituisce il campo Direzione scritta; modificalo per combinare le istruzioni se necessario. Queste parole vengono stampate ed esportate senza sintetizzare la tecnica indicata. Inserisci tu stesso ogni altezza prevista per un glissando. Usa Espressione nel passaggio per un legato, un crescendo o un diminuendo, e Modifica l'evento selezionato per dinamiche, articolazioni e legature.
+Piano note entry Press Ctrl+Shift+H for Guided tutorials, where reading and composing lessons are together. F1 explains the focused Composer control.	Inserimento note per pianoforte. Premi Ctrl+Shift+H per i Tutorial guidati, dove le lezioni di lettura e composizione sono insieme. F1 spiega il controllo attivo del Compositore.
+Add chosen	Aggiungi scelto
+Add chosen guitar string and fret to notes sounding together	Aggiungi la corda e il tasto di chitarra scelti alle note che suonano insieme
+Add chosen string and fret	Aggiungi corda e tasto scelti
+Add notes or a rest	Aggiungi note o una pausa
+Add this pitch to chord	Aggiungi questa altezza all'accordo
+Choose the measure, beat, pitch and duration for each note. Piano notes use the upper staff from C4 upward and the lower staff below C4. Each staff keeps its own next position. Type C3 whole for a left-hand whole note, or choose Duration separately; Show additional note options lets you override the staff. Enter adds an ordinary note or complete chord to the score immediately. Ctrl+Alt+G focuses Applied score reading so you can check everything already added without closing entry. Ctrl+Alt+Z removes the last entered note or chord from anywhere in Enter notes. Ctrl+Z also does that from a selector; in a text box Ctrl+Z edits its text. Ctrl+S saves. Escape closes entry and keeps unfinished work. Review before adding is optional. If a tied or grouped entry needs another note, it waits here until the group is complete. Ctrl+Alt+Enter opens the applied score in Reader.	Scegli battuta, movimento, altezza e durata per ogni nota. Le note del pianoforte usano il pentagramma superiore da Do4 in su e quello inferiore sotto Do4. Ogni pentagramma mantiene la propria posizione successiva. Scrivi C3 whole per una semibreve con la mano sinistra, oppure scegli Durata separatamente; Mostra opzioni aggiuntive per le note permette di cambiare il pentagramma. Invio aggiunge subito allo spartito una nota normale o un accordo completo. Ctrl+Alt+G porta alla lettura dello spartito applicato per controllare tutto ciò che è già stato aggiunto senza chiudere l'inserimento. Ctrl+Alt+Z rimuove l'ultima nota o l'ultimo accordo inseriti da qualsiasi punto di Inserisci note. Anche Ctrl+Z lo fa da un selettore; in una casella di testo Ctrl+Z modifica il testo. Ctrl+S salva. Escape chiude l'inserimento e conserva il lavoro non finito. Rivedi prima di aggiungere è facoltativo. Se un inserimento legato o raggruppato richiede un'altra nota, resta qui finché il gruppo non è completo. Ctrl+Alt+Enter apre lo spartito applicato nel Lettore.
+Chord notes:	Note dell'accordo:
+Chord selected:	Accordo selezionato:
+Chosen	Scelto
+Chosen guitar fret	Tasto di chitarra scelto
+Chosen guitar string	Corda di chitarra scelta
+Ctrl+Alt+Enter opens the applied score for normal reading and playback.	Ctrl+Alt+Enter apre lo spartito applicato per la lettura e la riproduzione normali.
+Enter notes — SpeakTab composer	Inserisci note — Compositore SpeakTab
+Leave 1 for an ordinary melody or chord, including 1 on each piano staff. Another line is only needed when notes on the SAME staff overlap with different lengths. Optional example: hold a whole-note C on line 1 while four quarter notes move above it on line 2. It is not a different instrument or speaking voice.	Lascia 1 per una melodia o un accordo normali, compreso 1 su ogni pentagramma del pianoforte. Un'altra linea serve solo quando note sullo STESSO pentagramma si sovrappongono con durate diverse. Esempio facoltativo: tieni un Do da semibreve sulla linea 1 mentre quattro semiminime si muovono sopra sulla linea 2. Non è uno strumento diverso né una voce parlante.
+Next note position	Prossima posizione della nota
+Next note position.	Prossima posizione della nota.
+No notes are waiting for preview. Your entered notes are already on the score. Use Read and play applied score in SpeakTab, or check Review before adding to score before entering the next note.	Nessuna nota è in attesa di anteprima. Le note inserite sono già nello spartito. Usa Leggi e riproduci lo spartito applicato in SpeakTab, oppure seleziona Rivedi prima di aggiungere allo spartito prima di inserire la nota successiva.
+Notes are waiting for review. Preview and apply them, or remove the waiting notes before switching to direct entry.	Ci sono note in attesa di revisione. Mostra l'anteprima e applicale, oppure rimuovi le note in attesa prima di passare all'inserimento diretto.
+Pitch accidental	Alterazione dell'altezza
+Pitch letter	Lettera dell'altezza
+Pitch octave	Ottava dell'altezza
+The symbol writes a chord name above this position. Choose the played notes or strings separately if you want to hear the chord.	Il simbolo scrive il nome di un accordo sopra questa posizione. Scegli separatamente le note o le corde suonate se vuoi sentire l'accordo.
+Type the word sung on this note, then Enter records the note and its lyric together. Leave blank for an instrumental note or a later note carrying the same held syllable. A chord receives one lyric, not a copy on each pitch. Normally keep verse 1 and complete word. For an optional two-note example, Hel is first syllable and lo is last syllable. Lyrics are written into MusicXML; playback is wordless. After applying music, Ctrl+L edits any verse on a selected note.	Digita la parola cantata su questa nota, poi Invio registra insieme la nota e il suo testo. Lascia vuoto per una nota strumentale o per una nota successiva che porta la stessa sillaba tenuta. Un accordo riceve un solo testo, non una copia su ogni altezza. Di norma lascia verso 1 e parola completa. Per un esempio facoltativo a due note, Hel è la prima sillaba e lo è l'ultima. I testi vengono scritti in MusicXML; la riproduzione è senza parole. Dopo aver applicato la musica, Ctrl+L modifica qualsiasi verso su una nota selezionata.
+Only existing vocal notes on staff 1, normal rhythm line 1, with the same measure, beat and duration are matched. Rests, missing or different rhythms are skipped. Existing words stay unless you explicitly allow replacement. This copies words and syllable marks; it does not compose harmonies or force independent voices to sing the same text. Preview lists every destination for review before Apply.	Vengono abbinate solo le note vocali esistenti sul pentagramma 1, voce ritmica normale 1, con la stessa battuta, movimento e durata. Pause, ritmi mancanti o diversi vengono saltati. Le parole esistenti restano a meno che tu non permetta esplicitamente la sostituzione. Questo copia parole e segni di sillaba; non compone armonie né obbliga voci indipendenti a cantare lo stesso testo. L'anteprima elenca ogni destinazione per la revisione prima di Applica.
+C4 is sounding middle C. Guitar and bass staff notation is written one octave higher; ukulele is written at its sounding octave. Guitar uses six strings; bass and ukulele use four. Bass string 1 is G2, 2 D2, 3 A1 and 4 E1. Bass here means the four-string instrument; a bass singer uses Voice. Ukulele string 1 is A4, 2 E4, 3 C4, and 4 G4 for high G or G3 for low G. High G is re-entrant: string numbers do not mean low-to-high pitch. Changing Instrument resets its tuning defaults; review them before applying. Fret numbers count from the capo. Piano and harp have two staves. Harp pedal diagrams do not retune notes.	C4 è il Do centrale sonoro. La notazione per chitarra e basso è scritta un'ottava più alta; l'ukulele è scritto all'ottava sonora. La chitarra usa sei corde; basso e ukulele ne usano quattro. Corda 1 del basso è G2, 2 D2, 3 A1 e 4 E1. Basso qui indica lo strumento a quattro corde; un cantante basso usa Voce. Corda 1 dell'ukulele è A4, 2 E4, 3 C4 e 4 G4 per il Sol alto o G3 per il Sol basso. Il Sol alto è re-entrante: i numeri delle corde non indicano l'altezza dal grave all'acuto. Cambiare Strumento ripristina le sue accordature predefinite; rivedile prima di applicare. I numeri dei tasti contano dal capotasto. Pianoforte e arpa hanno due pentagrammi. I diagrammi dei pedali dell'arpa non riaccordano le note.
+Change the selected note, chord or rest. To change a pitch, replace its existing line in Notes in selected note or chord. Add this pitch to chord adds another simultaneous tone. Preview change shows the old and new music; Apply replaces the selected item.	Cambia la nota, l'accordo o la pausa selezionati. Per cambiare un'altezza, sostituisci la sua riga esistente in Note nella nota o nell'accordo selezionati. Aggiungi questa altezza all'accordo aggiunge un altro tono simultaneo. Anteprima modifica mostra la musica vecchia e nuova; Applica sostituisce l'elemento selezionato.
+Fret	Tasto
+Note	Nota
+Octave	Ottava
+One pitch per line, such as C4, E4 or G4. All lines in this event sound together. Replace a line to change a tone, or add a line for another simultaneous tone. Choose Duration and position separately. Add tie after a pitch only when it continues into the next event.	Un'altezza per riga, come C4, E4 o G4. Tutte le righe di questo evento suonano insieme. Sostituisci una riga per cambiare un tono, oppure aggiungi una riga per un altro tono simultaneo. Scegli Durata e posizione separatamente. Aggiungi legatura dopo un'altezza solo quando continua nell'evento successivo.
+Preview change	Anteprima modifica
+Slurs connect actual note onsets in one voice; they do not join notes as ties. Pedal sustains both piano staves. Crescendos change the strength of successive attacks. End beat may be one past the measure's beat count for a bar-end release.	Le legature di portamento collegano attacchi reali di note in una voce; non uniscono le note come legature di valore. Il pedale sostiene entrambi i pentagrammi del pianoforte. I crescendo cambiano la forza degli attacchi successivi. Il movimento finale può essere uno oltre il numero di movimenti della battuta per un rilascio a fine battuta.
+String	Corda
+Supply a voicing, for example string 6 fret 0 on one line and string 1 fret 0 on another. D and U are down/up strums; - is a rest. Picking uses string numbers: 6 3 2 1 6 3 2 1. Join simultaneous plucks with +. For ukulele use only strings 1 through 4; an optional eighth-note picking pattern is 4 3 2 1 4 3 2 1. The pattern must fill each selected measure exactly. It adds notes; occupied time is rejected.	Fornisci una disposizione, per esempio corda 6 tasto 0 su una riga e corda 1 tasto 0 su un'altra. D e U sono pennate in giù e in su; - è una pausa. Il picking usa i numeri delle corde: 6 3 2 1 6 3 2 1. Unisci i pizzichi simultanei con +. Per l'ukulele usa solo le corde da 1 a 4; un esempio facoltativo di schema di crome è 4 3 2 1 4 3 2 1. Lo schema deve riempire esattamente ogni battuta selezionata. Aggiunge note; il tempo occupato viene rifiutato.
+Type the word or syllable sung on this selected note. single means a complete word; begin is its first syllable; middle is an interior syllable; end is its last syllable. Example: Hel with begin on one note, lo with end on the next. The example is optional. Verse selects a separate line of lyrics: leave 1 for ordinary entry. Word continues over later notes writes an extender for one syllable held across notes; do not repeat the word on those notes. Empty text removes only this verse here. Preview change, then Apply reviewed changes saves the edit to the working score; Ctrl+S saves the project. Playback uses a wordless voice.	Digita la parola o la sillaba cantata su questa nota selezionata. single significa una parola completa; begin è la sua prima sillaba; middle è una sillaba interna; end è la sua ultima sillaba. Esempio: Hel con begin su una nota, lo con end sulla successiva. L'esempio è facoltativo. Verso seleziona una riga separata di testo: lascia 1 per l'inserimento normale. Parola continua sulle note successive scrive un'estensione per una sillaba tenuta attraverso le note; non ripetere la parola su quelle note. Il testo vuoto rimuove solo questo verso qui. Anteprima modifica, poi Applica le modifiche esaminate salva la modifica nello spartito di lavoro; Ctrl+S salva il progetto. La riproduzione usa una voce senza parole.
+Browser download instructions and import status	Istruzioni per il download dal browser e stato dell'importazione
+Choose downloaded file	Scegli il file scaricato
+Import selected download	Importa il download selezionato
+New downloaded Guitar Pro files	Nuovi file Guitar Pro scaricati
+Stop waiting and return to music	Interrompi l'attesa e torna alla musica
+Ultimate Guitar: sign in, download and import	Ultimate Guitar: accedi, scarica e importa
+Use Alt+Tab to reach your normal browser. Sign in to Ultimate Guitar there, open a Guitar Pro arrangement, and use the site's Export/download control when available. Save the Guitar Pro file into	Usa Alt+Tab per raggiungere il browser normale. Accedi a Ultimate Guitar, apri un arrangiamento Guitar Pro e usa il controllo Esporta/Scarica del sito quando disponibile. Salva il file Guitar Pro in
+Choose the letter printed on your standard 10-hole Richter diatonic harmonica. This is the instrument key, not necessarily the song key.	Scegli la lettera stampata sulla tua armonica diatonica Richter standard a 10 fori. È la tonalità dello strumento, non necessariamente quella del brano.
+Enter a line such as +4 -4 4 -4 | +5 r -5. The original text is preserved in the reading.	Inserisci una riga come +4 -4 4 -4 | +5 r -5. Il testo originale è conservato nella lettura.
+Harmonica tab instructions	Istruzioni per la tablatura di armonica
+Import and read	Importa e leggi
+Key printed on harmonica:	Tonalità stampata sull'armonica:
+Key printed on the harmonica	Tonalità stampata sull'armonica
+Paste harmonica hole-number tablature	Incolla la tablatura con i numeri dei fori dell'armonica
+Standard 10-hole Richter tuning. +4 or 4 means hole 4 blow; -4 means hole 4 draw. Use spaces between symbols, | for a barline and r for a rest. A supported bend uses apostrophe or b, such as -4'. Each symbol gets one inferred practice beat because plain tab does not specify exact rhythm. Unsupported symbols remain in the source and are announced without guessed notes.	Accordatura Richter standard a 10 fori. +4 o 4 significa foro 4 soffiato; -4 significa foro 4 aspirato. Usa spazi tra i simboli, | per una stanghetta e r per una pausa. Un bend supportato usa l'apostrofo o b, come -4'. Ogni simbolo riceve un movimento di esercizio stimato perché la tablatura semplice non specifica il ritmo esatto. I simboli non supportati restano nella fonte e vengono annunciati senza note ipotizzate.
+Paste clipboard	Incolla dagli appunti
+Copy the actual tab or chord text from the page. If the page contains only the music, Ctrl+A selects it; then press Ctrl+C. On a mixed page, select only the music text and press Ctrl+C. Return here, choose Paste clipboard (Alt+A), then Tab to Import text and press Space. Text inside a picture cannot be copied this way.	Copia il testo effettivo della tablatura o degli accordi dalla pagina. Se la pagina contiene solo la musica, Ctrl+A la seleziona; poi premi Ctrl+C. In una pagina mista, seleziona solo il testo della musica e premi Ctrl+C. Torna qui, scegli Incolla dagli appunti (Alt+A), poi passa con Tab a Importa testo e premi Spazio. Il testo dentro un'immagine non può essere copiato in questo modo.
+Import text	Importa testo
+Paste and import status	Stato di incolla e importazione
+Paste tab or chord text from a page	Incolla tablatura o testo di accordi da una pagina
+Paste the actual tab or chord chart text here	Incolla qui il testo effettivo della tablatura o del prospetto di accordi
+Paste the music text, then Tab to Import text and press Space.	Incolla il testo della musica, poi passa con Tab a Importa testo e premi Spazio.
+Tab or chord text found. Tab to Import text and press Space.	Trovato testo di tablatura o accordi. Passa con Tab a Importa testo e premi Spazio.
+This looks like an API key. Do not paste keys into a music import box.	Sembra una chiave API. Non incollare chiavi in una casella di importazione musicale.
+Cancel	Annulla
+Read this part	Leggi questa parte
+Available musical parts	Parti musicali disponibili
+Choose musical part	Scegli la parte musicale
+Choose musical part -	Scegli la parte musicale -
+Explanation of selected musical part	Spiegazione della parte musicale selezionata
+This score has no supplied note, rest or marking events in its instrument parts.	Questo spartito non contiene eventi di note, pause o segni nelle sue parti strumentali.
+Use Up and Down Arrow to choose a musical part, then press Enter.	Usa Freccia su e giù per scegliere una parte musicale, poi premi Invio.
+Clear selected action	Cancella l'azione selezionata
+Enable MIDI foot pedal control	Attiva il controllo con pedale MIDI
+Learn selected action	Impara l'azione selezionata
+Save	Salva
+Choose a MIDI input, select an action, then choose Learn selected action and press its pedal.	Scegli un ingresso MIDI, seleziona un'azione, poi scegli Impara l'azione selezionata e premi il suo pedale.
+Find a pedal action	Trova un'azione del pedale
+For private speech, set your screen reader's audio output to your earphones. This setting does not change Windows sound devices. Test your pedal and audio before playing.	Per l'ascolto privato, imposta l'uscita audio del lettore di schermo sulle cuffie. Questa impostazione non cambia i dispositivi audio di Windows. Prova il pedale e l'audio prima di suonare.
+MIDI foot pedal control	Controllo con pedale MIDI
+MIDI foot pedal unavailable.	Pedale MIDI non disponibile.
+MIDI input device	Dispositivo di ingresso MIDI
+MIDI pedal status	Stato del pedale MIDI
+Pedal actions and assigned messages	Azioni del pedale e messaggi assegnati
+Pedal actions and assigned messages. Type a name above to narrow the list.	Azioni del pedale e messaggi assegnati. Digita un nome sopra per restringere l'elenco.
+Exact phrases	Frasi esatte
+Return to music (keep microphone state)	Torna alla musica (mantieni stato microfono)
+Speak command replies with Windows voice (off: screen reader only)	Leggi le risposte ai comandi con la voce di Windows (disattivato: solo lettore di schermo)
+Start listening	Avvia ascolto
+Command replies use your screen reader.	Le risposte ai comandi usano il lettore di schermo.
+Could not perform that command.	Impossibile eseguire quel comando.
+Exact voice command phrases	Frasi esatte dei comandi vocali
+Heard:	Sentito:
+Require SpeakTab wake word before reader commands	Richiedi la parola di attivazione SpeakTab prima dei comandi del lettore
+Stop listening	Interrompi ascolto
+Voice control feedback is text only; use your screen reader controls to stop reading. Voice control remains	Il feedback del controllo vocale è solo testo; usa i controlli del lettore di schermo per interrompere la lettura. Il controllo vocale resta
+Voice control feedback uses the screen reader only	Il feedback del controllo vocale usa solo il lettore di schermo
+Voice control is listening for supported spoken commands.	Il controllo vocale è in ascolto dei comandi parlati supportati.
+Voice control lets you operate SpeakTab by speaking supported commands into your microphone. Use it when your hands are on your instrument: move to a measure, play or stop music, change speed, set a loop or request a description. Results appear as text for your screen reader or Braille display; Voice control adds no separate app voice. Press Ctrl+Alt+L or choose Start listening; read the status to confirm. Say what can I say for suggestions, then next for more. Exact phrases lists all commands. Stop listening turns Voice control off; Return to music keeps its state. AI teacher is separate: F8 starts it, F9 ends it. F12 silences or resumes automatic note, beat and measure announcements during playback; music and teacher speech continue.	Il controllo vocale ti permette di usare SpeakTab pronunciando comandi supportati nel microfono. Usalo quando hai le mani sullo strumento: passa a una battuta, riproduci o interrompi la musica, cambia velocità, imposta una ripetizione o chiedi una descrizione. I risultati compaiono come testo per il lettore di schermo o il display braille; il controllo vocale non aggiunge una voce separata dell'app. Premi Ctrl+Alt+L o scegli Avvia ascolto; leggi lo stato per confermare. Di' cosa posso dire per i suggerimenti, poi successivo per altri. Frasi esatte elenca tutti i comandi. Interrompi ascolto disattiva il controllo vocale; Torna alla musica mantiene il suo stato. L'insegnante IA è separato: F8 lo avvia, F9 lo termina. F12 silenzia o ripristina gli annunci automatici di note, movimenti e battute durante la riproduzione; musica e voce dell'insegnante continuano.
+Voice control listening ended.	Ascolto del controllo vocale terminato.
+Voice control status, exact phrases, and current reading	Stato del controllo vocale, frasi esatte e lettura corrente
+Wake word changed for this session; could not save:	Parola di attivazione cambiata per questa sessione; impossibile salvare:
+ChatGPT answer model	Modello di risposta ChatGPT
+Close chat, Escape	Chiudi chat, Escape
+Complete SpeakTab's ChatGPT account sign-in in your browser for written questions and in-app repair.	Completa l'accesso all'account ChatGPT di SpeakTab nel browser per le domande scritte e la riparazione integrata.
+Conversation	Conversazione
+Enter a Claude Console or Google AI Studio API key for the selected service. Press Enter to load models. Website subscriptions are separate. The key is cleared when this chat closes.	Inserisci una chiave API di Claude Console o Google AI Studio per il servizio selezionato. Premi Invio per caricare i modelli. Gli abbonamenti ai siti sono separati. La chiave viene cancellata alla chiusura di questa chat.
+Press F4 to connect written ChatGPT questions first.	Premi F4 per collegare prima le domande scritte a ChatGPT.
+Resume answer speech	Riprendi la lettura della risposta
+Return to score, Control 2	Torna allo spartito, Ctrl+2
+Selected provider API key for written questions, this session only	Chiave API del fornitore selezionato per le domande scritte, solo per questa sessione
+Silence answer speech	Silenzia la lettura della risposta
+Speech controls	Controlli della voce
+Written AI questions and AI teacher	Domande scritte all'IA e insegnante IA
+Written ChatGPT account connection status	Stato della connessione all'account ChatGPT per le domande scritte
+Written ChatGPT connection:	Connessione ChatGPT per le domande scritte:
+Conversation / send (F8)	Conversazione / invia (F8)
+A reference file is already being read. F9 cancels.	È già in lettura un file di riferimento. F9 annulla.
+AI teacher API access key	Chiave di accesso API dell'insegnante IA
+AI teacher API access key (Ctrl+Shift+K):	Chiave di accesso API dell'insegnante IA (Ctrl+Shift+K):
+AI teacher always uses spoken replies. Speak written answers changes only the separate written question conversation.	L'insegnante IA usa sempre risposte parlate. Risposte scritte ad alta voce cambia solo la conversazione separata delle domande scritte.
+AI teacher is already listening continuously. Speak naturally; F9 stops.	L'insegnante IA è già in ascolto continuo. Parla normalmente; F9 interrompe.
+AI teacher listening continuously (F9 stops)	Insegnante IA in ascolto continuo (F9 interrompe)
+AI teacher setup could not be saved:	Impossibile salvare la configurazione dell'insegnante IA:
+AI teacher uses spoken replies. F9 ends the teacher and microphone.	L'insegnante IA usa risposte parlate. F9 termina l'insegnante e il microfono.
+AI voice	Voce IA
+Allow labelled chord suggestions	Consenti suggerimenti di accordi etichettati
+Alternate references are available on the main lesson screen.	I riferimenti alternativi sono disponibili nella schermata principale della lezione.
+Another task is running. F9 stops it before testing.	È in corso un'altra attività. F9 la interrompe prima della prova.
+Answer and voice model routing	Instradamento di risposte e modelli vocali
+Answer ready. You can ask a follow-up.	Risposta pronta. Puoi fare una domanda successiva.
+Ask ChatGPT	Chiedi a ChatGPT
+Ask music questions here. F5 focuses the question; Enter sends; F6 reads the answer. Speak	Fai qui domande musicali. F5 porta alla domanda; Invio invia; F6 legge la risposta. Parla
+ChatGPT answer	Risposta di ChatGPT
+Control Alt S toggles this saved choice. Unchecked uses the screen reader.	Ctrl+Alt+S attiva o disattiva questa scelta salvata. Se non è selezionata, usa il lettore di schermo.
+Control Alt W changes the optional ChatGPT speech output.	Ctrl+Alt+W cambia l'uscita vocale facoltativa di ChatGPT.
+Could not answer this question.	Impossibile rispondere a questa domanda.
+Could not attach reference:	Impossibile allegare il riferimento:
+Could not finish this question.	Impossibile completare questa domanda.
+Could not recognize speech.	Impossibile riconoscere il parlato.
+Could not remember voice key:	Impossibile ricordare la chiave vocale:
+Could not start conversation:	Impossibile avviare la conversazione:
+Could not start live lesson.	Impossibile avviare la lezione dal vivo.
+Enter your OpenAI API key in AI teacher API access key to record or speak. Typed questions still work. Claude or Gemini keys and ChatGPT sign-in cannot be used as the voice key.	Inserisci la tua chiave API OpenAI in Chiave di accesso API dell'insegnante IA per registrare o parlare. Le domande digitate funzionano comunque. Le chiavi Claude o Gemini e l'accesso ChatGPT non possono essere usati come chiave vocale.
+F5 focuses this question. Enter sends.	F5 porta a questa domanda. Invio invia.
+F6 focuses the full written	F6 porta alla risposta scritta completa
+F6 focuses this answer.	F6 porta a questa risposta.
+F8 follows the selected mode: Windows voice for regular answers, or Live AI teacher with AI voice for a live lesson. The separate Voice control uses Ctrl+Alt+L for fixed commands. Ask to find a song by title and artist; the teacher can speak checked search options. Ultimate Guitar membership searches open in your browser. F9 turns off the microphone and ends the lesson. Windows voice remains available.	F8 segue la modalità selezionata: voce di Windows per le risposte normali, oppure Insegnante IA dal vivo con voce IA per una lezione dal vivo. Il Controllo vocale separato usa Ctrl+Alt+L per i comandi fissi. Chiedi di trovare un brano per titolo e artista; l'insegnante può leggere le opzioni di ricerca selezionate. Le ricerche con abbonamento Ultimate Guitar si aprono nel browser. F9 spegne il microfono e termina la lezione. La voce di Windows resta disponibile.
+Finished speaking. Ready for your next question.	Parlato terminato. Pronto per la prossima domanda.
+I heard sound but could not recognize the words. Try again, or focus the question box with F5 and type.	Ho sentito un suono ma non ho riconosciuto le parole. Riprova, oppure porta alla casella della domanda con F5 e digita.
+Lesson memory could not save:	Impossibile salvare la memoria della lezione:
+Lesson memory could not start:	Impossibile avviare la memoria della lezione:
+Lesson microphone:	Microfono della lezione:
+Live AI teacher	Insegnante IA dal vivo
+Live AI teacher (gpt-realtime-1.5, API voice)	Insegnante IA dal vivo (gpt-realtime-1.5, voce API)
+Live lesson cancelled. Microphone off.	Lezione dal vivo annullata. Microfono spento.
+Live lesson ended. Microphone off. F8 starts another lesson.	Lezione dal vivo terminata. Microfono spento. F8 avvia un'altra lezione.
+Live lesson is active or connecting. Press F9 before testing voice.	La lezione dal vivo è attiva o in connessione. Premi F9 prima di provare la voce.
+Live lesson is active. F9 stops it before changing voice settings.	La lezione dal vivo è attiva. F9 la interrompe prima di cambiare le impostazioni vocali.
+Live lesson stopped.	Lezione dal vivo interrotta.
+Live lesson stopped:	Lezione dal vivo interrotta:
+Live teacher is connecting. F9 cancels.	L'insegnante dal vivo si sta collegando. F9 annulla.
+Live teacher is connecting. Please wait, or F9 cancels.	L'insegnante dal vivo si sta collegando. Attendi, oppure F9 annulla.
+Live voice test failed:	Prova della voce dal vivo non riuscita:
+Live voice test finished. Speech began	Prova della voce dal vivo terminata. Il parlato è iniziato
+Microphone off. F8 starts conversation. AI voice uses separate API credits; Windows voice does not.	Microfono spento. F8 avvia la conversazione. La voce IA usa crediti API separati; la voce di Windows no.
+Microphone off. Recognizing your question.	Microfono spento. Riconoscimento della domanda in corso.
+Optional spoken	Parlato facoltativo
+Preparing AI voice. If delayed, Windows voice will read the answer. F9 stops.	Preparazione della voce IA. Se è lenta, la voce di Windows leggerà la risposta. F9 interrompe.
+Ready.	Pronto.
+Reference loading cancelled. Current song unchanged.	Caricamento del riferimento annullato. Il brano corrente non cambia.
+Remember AI teacher API access key securely on this Windows account	Ricorda la chiave di accesso API dell'insegnante IA in modo sicuro su questo account Windows
+Replay answer (F7)	Riproduci di nuovo la risposta (F7)
+Reply choice changed for this session, but could not save it:	Scelta della risposta cambiata per questa sessione, ma impossibile salvarla:
+Restart	Riavvia
+Restart ChatGPT question dictation after replies	Riavvia la dettatura delle domande ChatGPT dopo le risposte
+Save voice setup	Salva configurazione vocale
+Send (Enter)	Invia (Invio)
+Sending typed message to AI teacher. Please wait.	Invio del messaggio digitato all'insegnante IA. Attendi.
+Speak	Parla
+Speak ChatGPT answers	Leggi ad alta voce le risposte di ChatGPT
+Speak ChatGPT answers (off: text only)	Leggi ad alta voce le risposte di ChatGPT (disattivato: solo testo)
+Speak answers	Leggi le risposte
+Speak answers (off: screen reader only)	Leggi le risposte (disattivato: solo lettore di schermo)
+Speaking. F9 stops playback. Microphone off.	Parlato in corso. F9 interrompe la riproduzione. Microfono spento.
+Speech speed, Control Alt Up faster, Control Alt Down slower	Velocità del parlato, Ctrl+Alt+Su più veloce, Ctrl+Alt+Giù più lento
+Speed:	Velocità:
+Start AI teacher with F8 before sending it a written message.	Avvia l'insegnante IA con F8 prima di inviargli un messaggio scritto.
+Stop (F9)	Interrompi (F9)
+Stopped. Microphone off.	Interrotto. Microfono spento.
+Stopped. Microphone off. No answer arrived for this question.	Interrotto. Microfono spento. Nessuna risposta è arrivata per questa domanda.
+Teacher microphone	Microfono dell'insegnante
+Test selected voice, Control Alt T	Prova la voce selezionata, Ctrl+Alt+T
+Test voice (Ctrl+Alt+T)	Prova la voce (Ctrl+Alt+T)
+Testing live teacher voice. Microphone stays off. F9 cancels.	Prova della voce dell'insegnante dal vivo. Il microfono resta spento. F9 annulla.
+Testing live voice...	Prova della voce dal vivo...
+Testing voice...	Prova della voce...
+The selected microphone is no longer available. Choose the connected microphone in Voice settings, then F8 retries.	Il microfono selezionato non è più disponibile. Scegli il microfono collegato in Impostazioni vocali, poi F8 riprova.
+This preference belongs to ChatGPT question dictation. AI teacher listens after F8 until F9. Voice control uses Ctrl+Alt+L separately.	Questa preferenza appartiene alla dettatura delle domande ChatGPT. L'insegnante IA ascolta dopo F8 fino a F9. Il Controllo vocale usa Ctrl+Alt+L separatamente.
+This question was stopped before an answer arrived.	Questa domanda è stata interrotta prima che arrivasse una risposta.
+Voice setup saved. AI voice requires API credit separately from ChatGPT.	Configurazione vocale salvata. La voce IA richiede credito API separato da ChatGPT.
+Voice stopped.	Voce interrotta.
+Voice test cancelled. Press Test voice to try again.	Prova della voce annullata. Premi Prova la voce per riprovare.
+Voice test failed.	Prova della voce non riuscita.
+Voice test not started. Another task is running.	Prova della voce non avviata. È in corso un'altra attività.
+Waiting for the answer to this question.	In attesa della risposta a questa domanda.
+Windows voice	Voce di Windows
+Windows voice (no API charge)	Voce di Windows (nessun addebito API)
+Close	Chiudi
+Forget profile	Dimentica profilo
+AI music teacher setup	Configurazione dell'insegnante di musica IA
+AI teacher setup steps	Passaggi di configurazione dell'insegnante IA
+Automatically remember lesson conversation for each piece locally	Ricorda automaticamente la conversazione della lezione per ogni brano, localmente
+One teacher, separate guitar and piano preferences. These local preferences are sent as context when you use AI teaching. Leave any answer blank or change it later.	Un insegnante, preferenze separate per chitarra e pianoforte. Queste preferenze locali vengono inviate come contesto quando usi l'insegnamento IA. Lascia vuota qualsiasi risposta o modificala più tardi.
+Spoken onboarding	Introduzione parlata
+Spoken onboarding has not started	L'introduzione parlata non è iniziata
+Starting spoken onboarding. Checking the live teacher connection.	Avvio dell'introduzione parlata. Verifica della connessione con l'insegnante dal vivo.
+Teacher profile	Profilo dell'insegnante
+Teacher could not complete this request:	L'insegnante non ha potuto completare questa richiesta:
+Teacher profile and onboarding	Profilo e introduzione dell'insegnante
+Teacher profile saved.	Profilo dell'insegnante salvato.
+Voice connection settings	Impostazioni di connessione vocale
+AI teacher API access key:	Chiave di accesso API dell'insegnante IA:
+AI teacher microphone	Microfono dell'insegnante IA
+AI teacher setup status	Stato della configurazione dell'insegnante IA
+AI teacher speech speed	Velocità del parlato dell'insegnante IA
+AI teacher voice	Voce dell'insegnante IA
+AI teacher voice and key setup	Configurazione voce e chiave dell'insegnante IA
+AI voice:	Voce IA:
+Enter the AI teacher key, or uncheck Remember before saving.	Inserisci la chiave dell'insegnante IA oppure deseleziona Ricorda prima di salvare.
+Remember AI teacher API access key	Ricorda la chiave di accesso API dell'insegnante IA
+Remember this AI teacher key securely on this Windows account	Ricorda questa chiave dell'insegnante IA in modo sicuro su questo account Windows
+Review the choices, then Save or Cancel.	Rivedi le scelte, poi Salva o Annulla.
+Set the AI teacher API key, whether to remember it, voice, microphone and speech speed. Save applies the choices; Cancel keeps the earlier setup.	Imposta la chiave API dell'insegnante IA, se ricordarla, la voce, il microfono e la velocità del parlato. Salva applica le scelte; Annulla mantiene la configurazione precedente.
+Speech speed:	Velocità del parlato:
+Teacher microphone:	Microfono dell'insegnante:
+The ChatGPT account sign-in for written questions is separate. Saving here does not start the teacher microphone.	L'accesso all'account ChatGPT per le domande scritte è separato. Salvare qui non avvia il microfono dell'insegnante.
+SpeakTab - an accessible tab and score reader	SpeakTab - un lettore accessibile di tablature e spartiti
+Paste or type six-string plain text tablature, then press Control Enter to parse	Incolla o digita una tablatura testuale semplice per sei corde, poi premi Ctrl+Invio per analizzarla
+Paste chord bars or six-string text tab here, then press Control Enter to read it.	Incolla qui battute di accordi o tablatura testuale a sei corde, poi premi Ctrl+Invio per leggerla.
+Enter six notes such as E4 B3 G3 D3 A2 E2, then press Control Enter	Inserisci sei note come E4 B3 G3 D3 A2 E2, poi premi Ctrl+Invio
+Practice playback setting, separate from source-supplied tuning. Choose Standard, Drop D, half step down, or Custom.	Impostazione di riproduzione per l'esercizio, separata dall'accordatura fornita dalla fonte. Scegli Standard, Drop D, mezzo tono sotto o Personalizzata.
+Text extracted from the file, including PDFs. Press Control Enter to read it again.	Testo estratto dal file, compresi i PDF. Premi Ctrl+Invio per leggerlo di nuovo.
+The reading will appear here after you paste a compatible chart or tab and press Control Enter.	La lettura apparirà qui dopo aver incollato un prospetto o una tablatura compatibili e premuto Ctrl+Invio.
+This text chart has printed number chords and lyrics, but no verified musical measures or beats.	Questo prospetto testuale contiene accordi numerici e parole stampati, ma nessuna battuta o movimento musicale verificato.
+This text file has no chord, fret, or measure positions.	Questo file di testo non contiene posizioni di accordi, tasti o battute.
+Read the complete file with a screen reader or Braille display. Ctrl+1 returns to this text. No music positions were found.	Leggi il file completo con un lettore di schermo o un display braille. Ctrl+1 torna a questo testo. Non sono state trovate posizioni musicali.
+Read the complete supplied chart with a screen reader or Braille display. Ctrl+1 returns to this text. Ctrl+Alt+Y reads the current source line's Nashville numbers and lyrics. No musical bar or beat timing was verified.	Leggi il prospetto fornito completo con un lettore di schermo o un display braille. Ctrl+1 torna a questo testo. Ctrl+Alt+Y legge i numeri Nashville e le parole della riga di origine corrente. Non è stata verificata alcuna temporizzazione di battute o movimenti.
+Read with a screen reader's text navigation or read-all command, or with Braille	Leggi con la navigazione del testo o il comando leggi tutto del lettore di schermo, oppure con il braille
+Left and Right Arrow move through the tab. Up and Down Arrow inspect strings sounding together. Plain tab beat labels are estimates.	Freccia sinistra e destra si spostano nella tablatura. Freccia su e giù esaminano le corde che suonano insieme. Le etichette dei movimenti nella tablatura semplice sono stime.
+File > Save file (Ctrl+S) saves this reading in the folder you choose. Closing or switching asks before saving unsaved work. Press Control 2 to read the tab. Use Control A and Control C to copy this path.	File > Salva file (Ctrl+S) salva questa lettura nella cartella scelta. La chiusura o il cambio chiede prima di salvare il lavoro non salvato. Premi Ctrl+2 per leggere la tablatura. Usa Ctrl+A e Ctrl+C per copiare questo percorso.
+Open the same reference file picker as File > Manage reference file > Add reference file. Ctrl+Alt+F opens it directly.	Apri lo stesso selettore di file di riferimento di File > Gestisci il file di riferimento > Aggiungi file di riferimento. Ctrl+Alt+F lo apre direttamente.
+Return to the existing composition. Alt+W opens the same window.	Torna alla composizione esistente. Alt+W apre la stessa finestra.
+The Reader tab and the open Composer tab. Select Open Composer to return to the same composition. Alt+W also returns to it.	La scheda Lettore e la scheda Compositore aperto. Seleziona Compositore aperto per tornare alla stessa composizione. Anche Alt+W vi ritorna.
+F1 explains the control that has focus.	F1 spiega il controllo attivo.
+Music reader	Lettore musicale
+Plain-text tab or chord editor	Editor di tablature o accordi in testo semplice
+Imported tab or chord chart text	Testo di tablatura o prospetto di accordi importato
+Text only, read only	Solo testo, sola lettura
+Open Composer tab	Scheda Compositore aperto
+Music beats and notes	Movimenti e note musicali
+Measure number	Numero di battuta
+Go to measure	Vai alla battuta
+Marking and direction	Segno e direzione
+Find a marking	Trova un segno
+Close help	Chiudi aiuto
+Add reference file	Aggiungi file di riferimento
+Decoded Guitar Pro data, all decoded tracks (not original binary bytes):	Dati Guitar Pro decodificati, tutte le tracce decodificate (non i byte binari originali):
+Original document XML extracted from archive:	XML del documento originale estratto dall'archivio:
+Close answer	Chiudi risposta
+Copy email report	Copia il rapporto via email
+Email report to the developer	Invia il rapporto al programmatore
+Return to song	Torna al brano
+Save problem report	Salva il rapporto del problema
+AI answer failed.	Risposta IA non riuscita.
+AI model	Modello IA
+Allow AI chord guesses and alternative fingerings, clearly labelled	Consenti ipotesi di accordi e diteggiature alternative dell'IA, chiaramente etichettate
+Answer provider: offline, ChatGPT, OpenAI API, Claude API, or Gemini API	Fornitore della risposta: offline, ChatGPT, API OpenAI, API Claude o API Gemini
+Answer text	Testo della risposta
+Ask or correct this reading	Chiedi o correggi questa lettura
+Asking. Please wait.	Invio in corso. Attendi.
+ChatGPT plan connection could not be completed.	Impossibile completare la connessione al piano ChatGPT.
+Check the source or OCR text with Ctrl+1. You can edit this beat's announcement and full explanation here, then save the correction. The original score is never changed.	Controlla la fonte o il testo OCR con Ctrl+1. Puoi modificare qui l'annuncio del movimento e la spiegazione completa, poi salvare la correzione. Lo spartito originale non viene mai cambiato.
+Close answer and return to your question	Chiudi la risposta e torna alla domanda
+Connected to ChatGPT	Connesso a ChatGPT
+Correction saved. This beat will use your wording when you reopen the file. The original score was not changed.	Correzione salvata. Questo movimento userà le tue parole quando riaprirai il file. Lo spartito originale non è stato cambiato.
+Could not load ChatGPT models.	Impossibile caricare i modelli ChatGPT.
+Could not open an email draft:	Impossibile aprire una bozza email:
+Could not save the problem report.	Impossibile salvare il rapporto del problema.
+Describe the problem, then save the report or open an email draft.	Descrivi il problema, poi salva il rapporto o apri una bozza email.
+Describe what is wrong with this reading	Descrivi che cosa non va in questa lettura
+Editable full explanation for this beat	Spiegazione completa modificabile per questo movimento
+Editable short beat announcement	Annuncio breve modificabile del movimento
+Enter the OpenAI model ID for your API account.	Inserisci l'ID del modello OpenAI per il tuo account API.
+Enter your	Inserisci la tua
+How to handle this reading	Come gestire questa lettura
+Latest answer or request status. F6 opens the full answer.	Ultima risposta o stato della richiesta. F6 apre la risposta completa.
+Loading Gemini models from Google AI Studio.	Caricamento dei modelli Gemini da Google AI Studio.
+Loading models from Anthropic.	Caricamento dei modelli da Anthropic.
+Open an email bug report draft to the developer for review; Alt E	Apri una bozza di segnalazione bug via email al programmatore per la revisione; Alt+E
+OpenAI API key for this session only	Chiave API OpenAI solo per questa sessione
+Opening music automatically saves a reopenable accessible-reading TXT beside it when possible. An identical existing reading is reused. Ctrl+5 reads its path; Ctrl+O can reopen that saved TXT. Ctrl+S saves an explicit copy. Older prose-only reports may require the original music. Save correction here keeps edited wording for this file.	Aprire la musica salva automaticamente, quando possibile, un file TXT di lettura accessibile riapribile accanto ad essa. Una lettura identica esistente viene riutilizzata. Ctrl+5 ne legge il percorso; Ctrl+O può riaprire quel TXT salvato. Ctrl+S salva una copia esplicita. I vecchi rapporti solo testuali possono richiedere la musica originale. Salva correzione qui conserva il testo modificato per questo file.
+Press Continue with ChatGPT and authorize this app in your system browser first.	Premi Continua con ChatGPT e autorizza questa app nel browser di sistema.
+Press Enter to answer this question. Control Enter also works.	Premi Invio per rispondere a questa domanda. Funziona anche Ctrl+Invio.
+Problem report saved locally at	Rapporto del problema salvato localmente in
+Problem report status	Stato del rapporto del problema
+Question about this reading	Domanda su questa lettura
+Report copied. Paste it into an email to	Rapporto copiato. Incollalo in un'email a
+The AI request timed out. Your chart is still open. Try again or choose another provider.	La richiesta IA è scaduta. Il tuo prospetto è ancora aperto. Riprova o scegli un altro fornitore.
+This is wrong - find out why	Questo è sbagliato - scopri perché
+Type a question first.	Digita prima una domanda.
+Type a question, then press Answer question.	Digita una domanda, poi premi Rispondi alla domanda.
+Update request saved at	Richiesta di aggiornamento salvata in
+Waiting for an AI answer. Press F6 to check the answer.	In attesa di una risposta IA. Premi F6 per controllare la risposta.
+Waiting for answer - Ask or correct this reading	In attesa della risposta - Chiedi o correggi questa lettura
+What is wrong? Add details if you can, then save the problem report. Save keeps a local diagnostic report. Email opens a draft to edenkizer0718@gmail.com for you to review and send, without collecting song contents, source paths, API keys or login details.	Che cosa non va? Aggiungi dettagli se puoi, poi salva il rapporto del problema. Salva conserva un rapporto diagnostico locale. Email apre una bozza a edenkizer0718@gmail.com da rivedere e inviare, senza raccogliere contenuti dei brani, percorsi dei file, chiavi API o dati di accesso.
+Your system browser will ask you to authorize this app. Return here when it says to return to SpeakTab. This may take a few minutes.	Il browser di sistema ti chiederà di autorizzare questa app. Torna qui quando dice di tornare a SpeakTab. Potrebbero volerci alcuni minuti.
+gpt-6-luna	gpt-6-luna
+Open repaired score in reader	Apri lo spartito riparato nel lettore
+Use latest reading	Usa l'ultima lettura
+AI returned text only. No verified chord, note, beat, or measure positions were recovered. Choose Open returned text in reader to read it with Ctrl+1, then compare the words with the original. The original file is unchanged.	L'IA ha restituito solo testo. Non sono state recuperate posizioni verificate di accordi, note, movimenti o battute. Scegli Apri il testo restituito nel lettore per leggerlo con Ctrl+1, poi confronta le parole con l'originale. Il file originale non cambia.
+All passages received. Joining the saved passages.	Tutti i passaggi ricevuti. Unione dei passaggi salvati.
+Assistant:	Assistente:
+Cancel repair	Annulla riparazione
+Cancel the current repair before opening ChatGPT website recovery.	Annulla la riparazione corrente prima di aprire il recupero dal sito di ChatGPT.
+ChatGPT sign-in could not finish:	Impossibile completare l'accesso a ChatGPT:
+ChatGPT sign-in stopped or timed out. Your selected file and request are kept. Choose Connect or reconnect ChatGPT to try again; nothing was sent for repair.	Accesso a ChatGPT interrotto o scaduto. Il file e la richiesta selezionati restano. Scegli Collega o ricollega ChatGPT per riprovare; non è stato inviato nulla per la riparazione.
+Choose file	Scegli file
+Choose Continue unfinished repair before retrying flagged passages.	Scegli Continua riparazione non finita prima di riprovare i passaggi segnalati.
+Complete ChatGPT sign-in in your browser, then return here.	Completa l'accesso a ChatGPT nel browser, poi torna qui.
+Connect or reconnect ChatGPT	Collega o ricollega ChatGPT
+Continue unfinished repair	Continua riparazione non finita
+Copy repair report	Copia il rapporto di riparazione
+Copy saved repair path	Copia il percorso della riparazione salvata
+Could not copy the repair report:	Impossibile copiare il rapporto di riparazione:
+Could not copy the saved repair path:	Impossibile copiare il percorso della riparazione salvata:
+Could not open the latest reading.	Impossibile aprire l'ultima lettura.
+Effort:	Impegno:
+Elapsed time	Tempo trascorso
+Elapsed time:	Tempo trascorso:
+Elapsed time: 00:00:00	Tempo trascorso: 00:00:00
+File or request changed. Sending now starts a separate repair. Previous progress files are preserved; use Load saved PDF repair to continue the original request. For a correction to the received draft, use F8 and Ctrl+Shift+Enter instead of editing this initial request.	File o richiesta cambiati. Inviare ora avvia una riparazione separata. I file di avanzamento precedenti restano; usa Carica riparazione PDF salvata per continuare la richiesta originale. Per correggere la bozza ricevuta, usa F8 e Ctrl+Shift+Enter invece di modificare questa richiesta iniziale.
+In-app PDF repair offers a saved ChatGPT account connection or a Claude or Gemini API key. Choose the repair assistant and model before sending. Prepared prompts on the ChatGPT website are a separate route if needed. After a first pass, follow its next steps. In this repair window, F8 focuses your correction message. In the main reader, F8 starts the AI teacher. Editing the initial request below starts a separate repair.	Riparazione: recupero o correzione assistita di una musica importata. La riparazione PDF integrata offre una connessione salvata all'account ChatGPT oppure una chiave API Claude o Gemini. Scegli l'assistente di riparazione e il modello prima di inviare. I prompt preparati sul sito di ChatGPT sono un percorso separato se necessario. Dopo il primo passaggio, segui i suoi passi successivi. In questa finestra di riparazione, F8 porta al messaggio di correzione. Nel lettore principale, F8 avvia l'insegnante IA. Modificare la richiesta iniziale qui sotto avvia una riparazione separata.
+Investigate and correct the existing recovered score against every original page. Automatically address the detected warnings and look for other omitted or incorrect notes, rhythms, rests, voices, ties, chord symbols and lyrics. I do not have to identify errors or supply a repair list. Preserve all already-correct material and every part and staff. Report exact changes and unresolved ranges.	Esamina e correggi lo spartito recuperato esistente rispetto a ogni pagina originale. Gestisci automaticamente gli avvisi rilevati e cerca altre note, ritmi, pause, voci, legature, simboli di accordo e parole omessi o errati. Non devo indicare gli errori né fornire un elenco di riparazioni. Conserva tutto il materiale già corretto e ogni parte e pentagramma. Riporta le modifiche esatte e gli intervalli irrisolti.
+Latest reading selected. F6 opens repair details.	Ultima lettura selezionata. F6 apre i dettagli della riparazione.
+Load models	Carica modelli
+Load saved PDF repair...	Carica riparazione PDF salvata...
+Loading available models…	Caricamento dei modelli disponibili…
+Model, effort and cost guidance	Guida su modello, impegno e costo
+Models loaded. Choose a model supporting this file, then Send file to AI for repair.	Modelli caricati. Scegli un modello che supporti questo file, poi Invia il file all'IA per la riparazione.
+Music file to repair	File musicale da riparare
+No saved ChatGPT connection is available. Choose Connect or reconnect ChatGPT here, or use F4 on the main screen. You can also choose a provider API key here.	Nessuna connessione ChatGPT salvata disponibile. Scegli Collega o ricollega ChatGPT qui, oppure usa F4 nella schermata principale. Puoi anche scegliere qui una chiave API del fornitore.
+Partial repair details, F6	Dettagli della riparazione parziale, F6
+Provider API key:	Chiave API del fornitore:
+Reading the selected source for AI repair…	Lettura della fonte selezionata per la riparazione IA…
+Ready. Choose a file and model, then Send file to AI for repair. Files up to 20 MB; PDFs up to 20 pages.	Pronto. Scegli un file e un modello, poi Invia il file all'IA per la riparazione. File fino a 20 MB; PDF fino a 20 pagine.
+Rebuilding cancelled. Saved passages are kept.	Ricostruzione annullata. I passaggi salvati restano.
+Recover an accurate accessible reading. Fix missing or scrambled music and lyrics. Preserve the original written notation, separate parts, tuning and lyrics. Explain incomplete or uncertain passages.	Recupera una lettura accessibile accurata. Correggi musica e parole mancanti o confuse. Conserva la notazione scritta originale, le parti separate, l'accordatura e le parole. Spiega i passaggi incompleti o incerti.
+Repair assistant	Assistente di riparazione
+Repair flagged passages	Ripara i passaggi segnalati
+Repair model	Modello di riparazione
+Repair music with AI in SpeakTab	Ripara la musica con l'IA in SpeakTab
+Repair reasoning effort	Impegno di ragionamento della riparazione
+Repair received. Checking whether its score can open in the reader…	Riparazione ricevuta. Controllo se il suo spartito può aprirsi nel lettore…
+Repair status	Stato della riparazione
+Repair stopped.	Riparazione interrotta.
+Repaired score format:	Formato dello spartito riparato:
+Repaired score format, Alt+T	Formato dello spartito riparato, Alt+T
+Saved	Salvato
+Saved PDF progress is available. Choose Continue unfinished repair to keep completed passages and send only the unprocessed range.	L'avanzamento PDF salvato è disponibile. Scegli Continua riparazione non finita per conservare i passaggi completati e inviare solo l'intervallo non elaborato.
+Saved provisional	Provvisorio salvato
+Saved repair could not be loaded.	Impossibile caricare la riparazione salvata.
+Saved repair path copied.	Percorso della riparazione salvata copiato.
+Send file to AI for repair (F5)	Invia il file all'IA per la riparazione (F5)
+Sending	Invio
+Session-only provider API key	Chiave API del fornitore solo per la sessione
+The targeted retry is finished. Some details remain uncertain. Alt+O opens the saved reading. F6 explains what remains.	Il nuovo tentativo mirato è terminato. Alcuni dettagli restano incerti. Alt+O apre la lettura salvata. F6 spiega che cosa resta.
+The targeted retry is finished. Some details remain uncertain. Alt+U uses the latest reading. F6 opens repair details.	Il nuovo tentativo mirato è terminato. Alcuni dettagli restano incerti. Alt+U usa l'ultima lettura. F6 apre i dettagli della riparazione.
+Use ChatGPT website (Ctrl+Shift+R)	Usa il sito di ChatGPT (Ctrl+Shift+R)
+What should the AI recover or repair? Include a page, part or measure range if needed. Recover all readable music, timing, markings and written instructions.	Che cosa deve recuperare o riparare l'IA? Includi una pagina, una parte o un intervallo di battute se necessario. Recupera tutta la musica leggibile, la temporizzazione, i segni e le istruzioni scritte.
+What the AI should repair	Che cosa deve riparare l'IA
+A repair-conversation reply is still pending. Your new message remains in its field.	Una risposta della conversazione di riparazione è ancora in attesa. Il nuovo messaggio resta nel suo campo.
+Choose the original file and a repair model before sending a message.	Scegli il file originale e un modello di riparazione prima di inviare un messaggio.
+Conversation remains in this window, but its recovery copy could not be saved:	La conversazione resta in questa finestra, ma la sua copia di recupero non è stata salvata:
+Describe what seems wrong in Message to AI repair (F8), then choose this correction action.	Descrivi che cosa sembra sbagliato in Messaggio alla riparazione IA (F8), poi scegli questa azione di correzione.
+Message to AI repair, F8	Messaggio alla riparazione IA, F8
+Repair conversation, F7	Conversazione di riparazione, F7
+Repair score using conversation (Ctrl+Shift+Enter)	Ripara lo spartito usando la conversazione (Ctrl+Shift+Enter)
+Return to score, keep repair open (Ctrl+2)	Torna allo spartito, mantieni aperta la riparazione (Ctrl+2)
+Saved score progress is intact; the conversation recovery copy could not be read:	L'avanzamento dello spartito salvato è intatto; la copia di recupero della conversazione non è leggibile:
+Send repair message (Ctrl+Enter)	Invia il messaggio di riparazione (Ctrl+Invio)
+Read these notes. Escape or Close returns to the score. File, PDF and score repair, Review repair notes opens them again.	Leggi queste note. Escape o Chiudi torna allo spartito. File, PDF e riparazione dello spartito, Rivedi le note di riparazione le apre di nuovo.
+Repair notes	Note di riparazione
+Review repair notes	Rivedi le note di riparazione
+Could not save the selected format:	Impossibile salvare il formato selezionato:
+No recovered MusicXML master is ready yet. Finish the repair or rebuild the saved reading first.	Nessun master MusicXML recuperato è ancora pronto. Termina la riparazione o ricostruisci prima la lettura salvata.
+Save in selected format	Salva nel formato selezionato (Z)
+Saved format from the current recovered music. No AI request was sent.	Formato salvato dalla musica recuperata corrente. Nessuna richiesta IA è stata inviata.
+Wait for the current repair or conversation to finish before saving another format.	Attendi che la riparazione o la conversazione corrente finisca prima di salvare un altro formato.
+Choose the music you want to continue or rebuild.	Scegli la musica che vuoi continuare o ricostruire.
+Continue saved PDF repair	Continua la riparazione PDF salvata
+Open saved repair	Apri la riparazione salvata
+Saved PDF repairs by music filename	Riparazioni PDF salvate per nome del file musicale
+Saved repair progress and next passage	Avanzamento della riparazione salvata e prossimo passaggio
+AI found	L'IA ha trovato
+Normal search found no usable result and automatic AI search could not complete:	La ricerca normale non ha trovato risultati utilizzabili e la ricerca IA automatica non è riuscita a completarsi:
+Normal search found no usable result. Searching with your connected AI automatically, then checking the actual music…	La ricerca normale non ha trovato risultati utilizzabili. Ricerca automatica con l'IA collegata, poi controllo della musica reale…
+Search ended before an importable result was confirmed. No music was saved; this does not mean the song is unavailable.	La ricerca è terminata prima che fosse confermato un risultato importabile. Nessuna musica è stata salvata; questo non significa che il brano non sia disponibile.
+Search on website	Cerca sul sito
+Cancel lookup or download	Annulla ricerca o download
+Catalogue lookup could not finish:	Impossibile completare la ricerca nel catalogo:
+Could not open the website:	Impossibile aprire il sito:
+Download and open chosen score file	Scarica e apri il file dello spartito scelto
+Download cancelled. Nothing opened.	Download annullato. Nulla è stato aperto.
+Downloading	Download in corso
+File to download	File da scaricare
+File to download:	File da scaricare:
+Find notation	Trova notazione
+Find written scores by composer or title. Source chooses a collection or website; instrument keywords can narrow website results but do not verify the parts in a score. OpenScore lists downloadable MusicXML, MuseScore and PDF files here. Website searches open in your browser. Check the parts after opening a file in SpeakTab.	Trova spartiti scritti per compositore o titolo. Fonte sceglie una raccolta o un sito; le parole chiave dello strumento possono restringere i risultati del sito ma non verificano le parti nello spartito. OpenScore elenca qui file MusicXML, MuseScore e PDF scaricabili. Le ricerche sui siti si aprono nel browser. Controlla le parti dopo aver aperto un file in SpeakTab.
+Lookup cancelled. No score downloaded.	Ricerca annullata. Nessuno spartito scaricato.
+Lookup stopped. Completed results remain available.	Ricerca interrotta. I risultati completati restano disponibili.
+MuseScore page	Pagina MuseScore
+OpenScore pieces	Brani OpenScore
+OpenScore results — arrows choose a piece; Enter downloads the chosen file:	Risultati OpenScore — le frecce scelgono un brano; Invio scarica il file scelto:
+Opened a source website page in your browser. No score was opened or saved in SpeakTab. Choose a permitted MusicXML, MuseScore or PDF download there, return here, then Open downloaded file.	Aperta una pagina del sito di origine nel browser. Nessuno spartito è stato aperto o salvato in SpeakTab. Scegli lì un download MusicXML, MuseScore o PDF consentito, torna qui, poi Apri il file scaricato.
+Original PDF edition on IMSLP	Edizione PDF originale su IMSLP
+Reading the OpenScore catalogue.	Lettura del catalogo OpenScore.
+Score lookup status	Stato della ricerca dello spartito
+Score result details and download guidance	Dettagli del risultato e guida al download
+Search an OpenScore collection, choose a piece and a file first.	Cerca prima una raccolta OpenScore, scegli un brano e un file.
+Search selected score source	Cerca nella fonte di spartiti selezionata
+The Samples folder is missing. Extract the complete Windows package or get Samples.zip from the latest GitHub release. The repository also has a Samples folder.	La cartella Samples manca. Estrai il pacchetto Windows completo oppure scarica Samples.zip dall'ultima release GitHub. Anche il repository ha una cartella Samples.
+The file could not be downloaded:	Impossibile scaricare il file:
+Cancel recognition	Annulla riconoscimento
+Cancel recognition before opening ChatGPT website recovery.	Annulla il riconoscimento prima di aprire il recupero dal sito di ChatGPT.
+Cancel recognition first, then choose Fix reading with AI in SpeakTab.	Annulla prima il riconoscimento, poi scegli Correggi la lettura con l'IA in SpeakTab.
+Checking selectable chords, lyrics and tablature before staff recognition.	Controllo di accordi, parole e tablature selezionabili prima del riconoscimento del pentagramma.
+Checking the selected source before local recognition.	Controllo della fonte selezionata prima del riconoscimento locale.
+Choose PDF, image or MusicXML	Scegli PDF, immagine o MusicXML
+Choose PDF, image or MusicXML to begin.	Scegli PDF, immagine o MusicXML per iniziare.
+Choose a PDF, image or MusicXML file. Check the recovered notes before reading or playing them. For missing or incorrect music, choose Fix reading with AI in SpeakTab or Use ChatGPT website instead.	Scegli un file PDF, immagine o MusicXML. Controlla le note recuperate prima di leggerle o riprodurle. Per musica mancante o errata, scegli Correggi la lettura con l'IA in SpeakTab oppure Usa il sito di ChatGPT.
+Choose recognized score	Scegli lo spartito riconosciuto
+Could not open recognized score:	Impossibile aprire lo spartito riconosciuto:
+Could not save recognized score:	Impossibile salvare lo spartito riconosciuto:
+Export selected staff as text	Esporta il pentagramma selezionato come testo
+Fix reading with AI in SpeakTab	Correggi la lettura con l'IA in SpeakTab
+Import PDF or scanned music	Importa PDF o musica scansionata
+LOCAL RECOGNITION REVIEW REQUIRED. All recognized parts and measures are retained in this file; original-page coverage and note accuracy are not certified. If something seems wrong, try available AI help or ask someone who can help correct it.	REVISIONE DEL RICONOSCIMENTO LOCALE NECESSARIA. Tutte le parti e le battute riconosciute sono conservate in questo file; la copertura delle pagine originali e l'accuratezza delle note non sono certificate. Se qualcosa sembra sbagliato, prova l'aiuto IA disponibile o chiedi a qualcuno che possa correggerlo.
+Local recognition activity	Attività di riconoscimento locale
+Local recognition elapsed time	Tempo trascorso del riconoscimento locale
+Local recognition finished and saved	Riconoscimento locale terminato e salvato
+Local recognition is idle.	Il riconoscimento locale è inattivo.
+Local recognition progress	Avanzamento del riconoscimento locale
+No reading was opened.	Nessuna lettura è stata aperta.
+Open the original file first so it can be selected for repair.	Apri prima il file originale così può essere selezionato per la riparazione.
+Read and play recovered music	Leggi e riproduci la musica recuperata
+Read selected score	Leggi lo spartito selezionato
+Recognition stopped before a reading was opened. You do not need to save anything in this window. Your original is unchanged. Next: choose Fix reading with AI in SpeakTab to have the connected assistant inspect the original. You can also try local recognition again with a clearer scan. Partial files, if any, are not confirmed readings.	Riconoscimento interrotto prima che una lettura fosse aperta. Non devi salvare nulla in questa finestra. L'originale non cambia. Poi: scegli Correggi la lettura con l'IA in SpeakTab per far esaminare l'originale all'assistente collegato. Puoi anche riprovare il riconoscimento locale con una scansione più chiara. I file parziali, se presenti, non sono letture confermate.
+Recognize or open a score first. No score is ready to save.	Riconosci o apri prima uno spartito. Nessuno spartito è pronto per il salvataggio.
+Recognizing printed music locally. This may take several minutes. Cancel recognition is available.	Riconoscimento della musica stampata in locale. Può richiedere diversi minuti. Annulla riconoscimento è disponibile.
+Return to SpeakTab	Torna a SpeakTab
+Save music as MusicXML (Ctrl+S)	Salva la musica come MusicXML (Ctrl+S)
+Saved all recognized parts and measures to	Tutte le parti e le battute riconosciute salvate in
+Selected written note details	Dettagli della nota scritta selezionata
+Separate recognized scores	Spartiti riconosciuti separati
+Sheet music	Spartito
+Sheet music recognition status	Stato del riconoscimento dello spartito
+Text copy saved for the selected part and staff:	Copia testuale salvata per la parte e il pentagramma selezionati:
+Use ChatGPT website instead	Usa invece il sito di ChatGPT
+Written notes and rests in selected measure	Note e pause scritte nella battuta selezionata
+Title:	Titolo:
+AI returned	L'IA ha restituito
+Add a music page or file address	Aggiungi l'indirizzo di una pagina o di un file musicale
+Add a page or file address	Aggiungi un indirizzo di pagina o file
+Add to results	Aggiungi ai risultati
+All music includes tabs, chord charts and notation scores. Other choices narrow the material after the first search.	Tutta la musica include tablature, prospetti di accordi e spartiti di notazione. Le altre scelte restringono il materiale dopo la prima ricerca.
+Checking actual files and chart text. Unusable, paid and blocked results are hidden by default.	Controllo dei file e del testo dei prospetti. I risultati inutilizzabili, a pagamento o bloccati sono nascosti per impostazione predefinita.
+Could not open Songs folder:	Impossibile aprire la cartella Brani:
+Could not open browser:	Impossibile aprire il browser:
+Each row names its material and access. Enter downloads and opens checked music in SpeakTab. A row marked Website page opens only in your browser and saves no score.	Ogni riga indica materiale e accesso. Invio scarica e apre la musica selezionata in SpeakTab. Una riga contrassegnata come pagina web si apre solo nel browser e non salva spartiti.
+Guided search and import	Ricerca e importazione guidate
+Have a music file already? Close search with Escape. In the Reader press Ctrl+O and open it from wherever you saved it.	Hai già un file musicale? Chiudi la ricerca con Escape. Nel Lettore premi Ctrl+O e aprilo da dove l'hai salvato.
+If the browser shows selectable tab or chord text, copy it and use Paste page text (Ctrl+Shift+V). Complete any purchase or sign-in on the source site. Check that it provides a PDF, Guitar Pro, or MusicXML file. Back in this window, Tab to Open downloaded file and press Space to choose the file. To use File, Open (Ctrl+O) in the Reader, close search with Escape.	Se il browser mostra tablatura o testo di accordi selezionabile, copialo e usa Incolla il testo della pagina (Ctrl+Shift+V). Completa acquisti o accessi sul sito di origine. Controlla che offra un file PDF, Guitar Pro o MusicXML. Torna in questa finestra, passa con Tab a Apri il file scaricato e premi Spazio per scegliere il file. Per usare File > Apri (Ctrl+O) nel Lettore, chiudi la ricerca con Escape.
+Material to find	Materiale da trovare
+Music page or file HTTPS address	Indirizzo HTTPS della pagina o del file musicale
+Only checked importable music	Solo musica importabile selezionata
+Open source in browser	Apri la fonte nel browser (D)
+Opened	Aperto
+Paste the HTTPS address you found. It will become a selectable row; Download and open checks it for a file or chart text.	Incolla l'indirizzo HTTPS trovato. Diventerà una riga selezionabile; Scarica e apri lo controlla per un file o testo di prospetto.
+Return to search	Torna alla ricerca
+Search and import steps	Passaggi di ricerca e importazione
+Select a result or example page first.	Seleziona prima un risultato o una pagina di esempio.
+Songs folder:	Cartella Brani:
+Source filter	Filtro della fonte
+That page is marked as an excerpt or preview. Nothing was downloaded. Open its source in your browser if you want to inspect it.	Quella pagina è contrassegnata come estratto o anteprima. Nulla è stato scaricato. Apri la sua fonte nel browser se vuoi esaminarla.
+The linked file could not be read. The source page has chart text you can save instead.	Impossibile leggere il file collegato. La pagina di origine ha testo di prospetto che puoi salvare.
+This address did not provide importable music. Open its source page and use Paste page text (Ctrl+Shift+V) if it has selectable notation.	Questo indirizzo non ha fornito musica importabile. Apri la sua pagina di origine e usa Incolla il testo della pagina (Ctrl+Shift+V) se contiene notazione selezionabile.
+This source is marked as an excerpt or preview. Nothing was saved. Search for a complete score or open a local structured score instead.	Questa fonte è contrassegnata come estratto o anteprima. Nulla è stato salvato. Cerca uno spartito completo o apri invece uno spartito strutturato locale.
+Could not save pasted text:	Impossibile salvare il testo incollato:
+That page is marked as an excerpt or preview. Open a complete score before pasting it as a full reading.	Quella pagina è contrassegnata come estratto o anteprima. Apri uno spartito completo prima di incollarlo come lettura intera.
+AI connection	Connessione IA
+AI returned no usable, sourced page links. Try a song title or another model. Nothing was downloaded.	L'IA non ha restituito collegamenti a pagine utilizzabili con fonti. Prova con il titolo di un brano o un altro modello. Nulla è stato scaricato.
+AI searches the web and returns source pages to your results list. Select a result there and choose Download and open. This uses your connected AI account; web search availability depends on the selected model and account.	L'IA cerca sul web e restituisce pagine di origine all'elenco dei risultati. Seleziona lì un risultato e scegli Scarica e apri. Usa l'account IA collegato; la disponibilità della ricerca web dipende dal modello e dall'account selezionati.
+AI song or artist search	Ricerca IA di brani o artisti
+AI song search	Ricerca IA di brani
+AI song search progress and errors	Avanzamento ed errori della ricerca IA di brani
+AI web search could not complete.	Impossibile completare la ricerca web con l'IA.
+API key, if used:	Chiave API, se usata:
+Address copied	Indirizzo copiato
+Browser page requested	Pagina del browser richiesta
+Choose another way to get this song	Scegli un altro modo per ottenere questo brano
+Choose the music to save	Scegli la musica da salvare
+Complete sign-in in your browser, then return here.	Completa l'accesso nel browser, poi torna qui.
+Connect ChatGPT and select a model first.	Collega ChatGPT e seleziona prima un modello.
+Connect ChatGPT for AI song search	Collega ChatGPT per la ricerca IA di brani
+Connect ChatGPT, or choose your API key. Your existing reader connection is reused when available.	Collega ChatGPT oppure scegli la tua chiave API. La connessione esistente del lettore viene riutilizzata quando disponibile.
+Copy address	Copia l'indirizzo
+Could not connect.	Impossibile connettersi.
+Could not load models.	Impossibile caricare i modelli.
+Download problem and recovery options	Problema di download e opzioni di recupero
+Download selected file	Scarica il file selezionato
+Downloadable file links found on the source page	Collegamenti a file scaricabili trovati nella pagina di origine
+Enter a song or artist.	Inserisci un brano o un artista.
+Enter your API key first.	Inserisci prima la tua chiave API.
+Loading models for the connected ChatGPT account.	Caricamento dei modelli per l'account ChatGPT collegato.
+Model for AI song search	Modello per la ricerca IA di brani
+Model:	Modello:
+OpenAI API key for this search session only	Chiave API OpenAI solo per questa sessione di ricerca
+Requested browser address	Indirizzo del browser richiesto
+Return to results	Torna ai risultati
+Search cancelled or timed out. Nothing was downloaded.	Ricerca annullata o scaduta. Nulla è stato scaricato.
+Search live sources with AI and return a list	Cerca in fonti live con l'IA e restituisci un elenco
+Search with AI	Cerca con l'IA
+Searching music sources with AI.	Ricerca della musica nelle fonti con l'IA.
+Song or artist to find:	Brano o artista da trovare:
+Windows was asked to open this address. Use Alt+Tab to reach your browser. If no page opened, copy the address below into your browser. For results inside SpeakTab, use Search with AI.	Windows è stato invitato ad aprire questo indirizzo. Usa Alt+Tab per raggiungere il browser. Se non si è aperta alcuna pagina, copia l'indirizzo qui sotto nel browser. Per i risultati dentro SpeakTab, usa Cerca con l'IA.
+Keep reading open	Mantieni aperta la lettura
+Leave without saving	Esci senza salvare
+Remove reference	Rimuovi riferimento
+Save reading	Salva lettura
+Show in folder	Mostra nella cartella
+Copy path	Copia percorso
+Copy original path	Copia il percorso originale
+Copy the recorded path of the linked original music file, even if the file has moved.	Copia il percorso registrato del file musicale originale collegato, anche se il file è stato spostato.
+Could not copy linked original path:	Impossibile copiare il percorso dell'originale collegato:
+Could not show linked original in its folder:	Impossibile mostrare l'originale collegato nella sua cartella:
+Keep the open score as your main reading. Add reference file attaches one separate tab, score, chord sheet or lyric sheet for written ChatGPT or the live AI teacher to compare. The reference may supply notes, chord names, lyrics, sections or directions missing from the score. SpeakTab does not merge the files or line up their measures. Check key, capo, tuning, part and section order before relying on a difference. Save the reading as Text with Ctrl+S to keep the reference.	Mantieni lo spartito aperto come lettura principale. Aggiungi file di riferimento allega una tablatura, uno spartito, un prospetto di accordi o un testo separati che ChatGPT scritto o l'insegnante IA dal vivo possono confrontare. Il riferimento può fornire note, nomi di accordi, parole, sezioni o indicazioni mancanti nello spartito. SpeakTab non unisce i file né allinea le loro battute. Controlla tonalità, capotasto, accordatura, parte e ordine delle sezioni prima di fidarti di una differenza. Salva la lettura come Text con Ctrl+S per conservare il riferimento.
+Linked original is missing from its recorded path:	L'originale collegato manca dal percorso registrato:
+Main score and reference file explanation	Spiegazione dello spartito principale e del file di riferimento
+Manage reference file	Gestisci il file di riferimento
+My readings	Le mie letture
+New Text saves start in	I nuovi salvataggi Text iniziano in
+No saved readings yet. Close this window, open an original music file with Ctrl+O, and press Ctrl+S when you want to keep its fresh reading. The next saved arrangement will appear here.	Nessuna lettura salvata. Chiudi questa finestra, apri un file musicale originale con Ctrl+O e premi Ctrl+S quando vuoi conservarne la lettura. Il prossimo arrangiamento salvato apparirà qui.
+Open library folder	Apri la cartella della libreria
+Open score file	Apri il file dello spartito (1)
+Practice history was not updated:	La cronologia di esercitazione non è stata aggiornata:
+Previous lesson summary	Riepilogo della lezione precedente
+Resume saved reading	Riprendi la lettura salvata
+Reading was not saved:	La lettura non è stata salvata:
+Reference could not attach:	Impossibile allegare il riferimento:
+Reference removed from this reading. Save with Ctrl+S to remember its removal. No original files deleted.	Riferimento rimosso da questa lettura. Salva con Ctrl+S per ricordarne la rimozione. Nessun file originale è stato eliminato.
+Save current reading	Salva la lettura corrente
+Save current reading question	Domanda sul salvataggio della lettura corrente
+Saved reading path copied.	Percorso della lettura salvata copiato.
+Saved reading status	Stato della lettura salvata
+Saved readings folder was not changed:	La cartella delle letture salvate non è stata cambiata:
+Saved songs and arrangements	Brani e arrangiamenti salvati
+Show linked original in folder	Mostra l'originale collegato nella cartella
+Show the music source that was linked when this reading was saved. The source may be unavailable if it has moved.	Mostra la fonte musicale collegata quando questa lettura è stata salvata. La fonte può non essere disponibile se è stata spostata.
+Show the selected saved Text reading in File Explorer. This is the copy that reopens with its chosen part and reading state.	Mostra la lettura Text salvata selezionata in Esplora file. È la copia che si riapre con la parte e lo stato di lettura scelti.
+Start saved reading over	Ricomincia la lettura salvata
+Could not list musical parts.	Impossibile elencare le parti musicali.
+Could not open	Impossibile aprire
+Could not play:	Impossibile riprodurre:
+Could not read that musical part.	Impossibile leggere quella parte musicale.
+File loaded. Chord bars become a beat guide; six-string fret tab beat labels are estimated from spacing.	File caricato. Le battute di accordi diventano una guida ai movimenti; le etichette dei movimenti nella tablatura a sei corde sono stimate dalla spaziatura.
+Finding musical parts in	Ricerca delle parti musicali in
+Harmonica tab could not be played.	Impossibile riprodurre la tablatura di armonica.
+Loading	Caricamento
+Musical part was not changed.	La parte musicale non è stata cambiata.
+No compatible chord-bar chart or six-string tab was found.	Nessun prospetto di battute di accordi o tablatura a sei corde compatibile trovato.
+No composition is open. Choose New score to create one.	Nessuna composizione aperta. Scegli Nuovo spartito per crearne una.
+No playable reading was imported. Ctrl+Shift+B reports the problem; F2 finds another version; Ctrl+1 reviews the extracted text.	Nessuna lettura riproducibile importata. Ctrl+Shift+B segnala il problema; F2 trova un'altra versione; Ctrl+1 esamina il testo estratto.
+No readable positions. Open a compatible file or copy its chord chart. Press F2 for examples.	Nessuna posizione leggibile. Apri un file compatibile o copia il suo prospetto di accordi. Premi F2 per esempi.
+No verified music positions were imported from this PDF.	Nessuna posizione musicale verificata importata da questo PDF.
+Open a chart before playing.	Apri un prospetto prima di riprodurre.
+Open music and select a score position first.	Apri la musica e seleziona prima una posizione nello spartito.
+PDF reading selection canceled. The previous reading is unchanged.	Selezione della lettura PDF annullata. La lettura precedente non cambia.
+Paste a compatible chord-bar chart or six-string tab, then press Ctrl+Enter.	Incolla un prospetto di battute di accordi o una tablatura a sei corde compatibili, poi premi Ctrl+Invio.
+Paste chord bars or six-string tab text, then press Ctrl+Enter. Press F2 for file examples.	Incolla battute di accordi o tablatura a sei corde, poi premi Ctrl+Invio. Premi F2 per esempi di file.
+Playback sound:	Suono di riproduzione:
+Playback stopped. Ctrl+P starts from the selected position.	Riproduzione interrotta. Ctrl+P parte dalla posizione selezionata.
+Please wait for the current file to finish loading before choosing a musical part.	Attendi che il file corrente finisca di caricarsi prima di scegliere una parte musicale.
+Reading the chosen musical part. Please wait.	Lettura della parte musicale scelta. Attendi.
+Saved PDF repair could not be opened.	Impossibile aprire la riparazione PDF salvata.
+Saved reading path copied. Press Ctrl+5 to read it again.	Percorso della lettura salvata copiato. Premi Ctrl+5 per leggerlo di nuovo.
+Supplied Nashville numbers and lyrics are available by source line. No musical bar or beat timing was verified.	Numeri Nashville e parole forniti disponibili per riga di origine. Non è stata verificata alcuna temporizzazione di battute o movimenti.
+Supplied Nashville numbers and lyrics loaded as text. Ctrl+1 reads the chart; Ctrl+Alt+Y reads one source line.	Numeri Nashville e parole forniti caricati come testo. Ctrl+1 legge il prospetto; Ctrl+Alt+Y legge una riga di origine.
+Text chart loaded with	Prospetto testuale caricato con
+Text file loaded for reading. Ctrl+1 returns to the complete text.	File di testo caricato per la lettura. Ctrl+1 torna al testo completo.
+Text loaded for reading. No chord, fret, or measure positions were found.	Testo caricato per la lettura. Non sono state trovate posizioni di accordi, tasti o battute.
+Text loaded for reading. No chord, fret, or measure positions were found. Ctrl+1 reads the complete text.	Testo caricato per la lettura. Non sono state trovate posizioni di accordi, tasti o battute. Ctrl+1 legge il testo completo.
+The chord guide is loaded. Use Up and Down Arrow to move by beat.	La guida agli accordi è caricata. Usa Freccia su e giù per spostarti per movimento.
+The description text file could not be created automatically.	Impossibile creare automaticamente il file di testo della descrizione.
+The tab was read, but its description text file could not be saved.	La tablatura è stata letta, ma il suo file di testo della descrizione non è stato salvato.
+This PDF may contain real tablature or notation, but the reader could not recover reliable string/fret positions or a chord chart. Extracted text alone is not a successful music import. Use Help > Report a bug (Ctrl+Shift+B), or try a Guitar Pro/MusicXML version.	Questo PDF può contenere tablatura o notazione reale, ma il lettore non è riuscito a recuperare posizioni affidabili di corda/tasto o un prospetto di accordi. Il solo testo estratto non è un'importazione musicale riuscita. Usa Aiuto > Segnala un bug (Ctrl+Shift+B), oppure prova una versione Guitar Pro/MusicXML.
+This part contains only rests or no playable pitches. Choose a part with notes using Ctrl+T.	Questa parte contiene solo pause o nessuna altezza riproducibile. Scegli una parte con note usando Ctrl+T.
+Enable loop	Attiva ripetizione
+Increase playback speed automatically after complete loop repetitions	Aumenta automaticamente la velocità di riproduzione dopo ripetizioni complete della ripetizione
+Keep exact current loop endpoints	Mantieni esatti gli estremi correnti della ripetizione
+Choose one measure or a range, set a steady loop speed, or turn on automatic speed increases. Cancel keeps the existing loop and speed.	Scegli una battuta o un intervallo, imposta una velocità costante per la ripetizione oppure attiva gli aumenti automatici di velocità. Annulla mantiene la ripetizione e la velocità esistenti.
+Current loop state and endpoints	Stato ed estremi correnti della ripetizione
+Current playback speed:	Velocità di riproduzione corrente:
+Keep exact current loop endpoints, including partial beats	Mantieni esatti gli estremi correnti della ripetizione, compresi i movimenti parziali
+Loop measures	Ripeti battute
+Loop measures and automatic speed increases	Ripeti battute e aumenti automatici di velocità
+Close and stop	Chiudi e interrompi
+Start / apply	Avvia / applica
+Drum playback status	Stato della riproduzione della batteria
+Drum rhythm	Ritmo della batteria
+Drum tempo in BPM	Tempo della batteria in BPM
+Drum volume percent	Volume della batteria in percentuale
+Drums could not start:	Impossibile avviare la batteria:
+Practice drums	Batteria di esercitazione
+Quarter-note BPM except 6/8, which uses dotted quarters.	BPM di semiminima, tranne 6/8 che usa semiminime con punto.
+Stop	Interrompi
+Tempo, BPM	Tempo, BPM
+Volume, percent	Volume, percentuale
+Could not go to the saved position:	Impossibile passare alla posizione salvata:
+Import practice notes	Importa appunti di esercitazione
+No saved	Nessun appunto salvato
+Practice notes to import	Appunti di esercitazione da importare
+Practice-note import stopped:	Importazione degli appunti di esercitazione interrotta:
+Review Markdown practice notes	Rivedi gli appunti di esercitazione Markdown
+The matching original score and part must be open. Markdown brings practice notes to that score; it does not replace the score file. Import adds comments only. Existing notes, music and bookmarks are kept.	Lo spartito originale e la parte corrispondenti devono essere aperti. Markdown porta gli appunti di esercitazione in quello spartito; non sostituisce il file dello spartito. L'importazione aggiunge solo commenti. Gli appunti, la musica e i segnalibri esistenti restano.
+Bookmark saved at	Segnalibro salvato in
+Bookmark unavailable:	Segnalibro non disponibile:
+Bookmarks unavailable:	Segnalibri non disponibili:
+Close compact notation key, Alt+C	Chiudi la legenda della notazione compatta, Alt+C
+Compact notation key	Legenda della notazione compatta
+Compact string-fret pairs	Coppie corda-tasto compatte
+Could not save personal note:	Impossibile salvare l'appunto personale:
+Could not save practice position:	Impossibile salvare la posizione di esercitazione:
+Could not save reading preferences:	Impossibile salvare le preferenze di lettura:
+Current score notation key	Legenda della notazione dello spartito corrente
+Delete selected bookmark	Elimina il segnalibro selezionato
+Go to bookmark	Vai al segnalibro
+Loop enabled from	Ripetizione attivata da
+Loop start set at	Inizio della ripetizione impostato a
+No bookmarks for this version of the file.	Nessun segnalibro per questa versione del file.
+No bookmarks yet. Use Bookmark this position.	Nessun segnalibro. Usa Aggiungi un segnalibro in questa posizione.
+Open a music file from disk and select a position before adding notes.	Apri un file musicale dal disco e seleziona una posizione prima di aggiungere appunti.
+Open music before choosing a loop.	Apri la musica prima di scegliere una ripetizione.
+Open music to review its import summary.	Apri la musica per rivedere il riepilogo dell'importazione.
+Personal note saved at	Appunto personale salvato in
+Personal note:	Appunto personale:
+Personal practice note	Appunto personale di esercitazione
+Practice position saved for this file, if available.	Posizione di esercitazione salvata per questo file, se disponibile.
+Save note	Salva appunto
+Saved bookmarks	Segnalibri salvati
+Saved bookmarks by measure and beat	Segnalibri salvati per battuta e movimento
+Saved practice position unavailable:	Posizione di esercitazione salvata non disponibile:
+Choose an exercise. Read all steps, or open a task and check your work.	Scegli un esercizio. Leggi tutti i passaggi oppure apri un compito e controlla il tuo lavoro.
+Practice lesson	Lezione di esercitazione
+SpeakTab checked practice exercises	Esercizi di esercitazione verificati di SpeakTab
+Read notes with Windows voice (stops AI)	Leggi gli appunti con la voce di Windows (interrompe l'IA)
+Stop audio	Interrompi audio
+AI conversation and reading stopped.	Conversazione IA e lettura interrotte.
+AI conversation stopped. Reading saved notes.	Conversazione IA interrotta. Lettura degli appunti salvati.
+Finished reading saved notes. AI remains off. Start the teacher again when needed.	Lettura degli appunti salvati terminata. L'IA resta disattivata. Avvia di nuovo l'insegnante quando serve.
+Practice note audio status	Stato audio degli appunti di esercitazione
+Read notes uses Windows voice and stops the AI conversation. Stop audio ends reading aloud; F9 stops both. Escape closes this window.	Leggi gli appunti usa la voce di Windows e interrompe la conversazione IA. Interrompi audio termina la lettura ad alta voce; F9 interrompe entrambe. Escape chiude questa finestra.
+Reading stopped.	Lettura interrotta.
+Saved practice notes	Appunti di esercitazione salvati
+Saved practice notes with passage locations	Appunti di esercitazione salvati con posizioni dei passaggi
+Windows speech could not read the notes:	Impossibile leggere gli appunti con la voce di Windows:
+Close reading course	Chiudi corso di lettura
+Next lesson	Lezione successiva
+Previous lesson	Lezione precedente
+Read selected practice lesson	Leggi la lezione di pratica selezionata
+Start checked practice	Avvia pratica verificata
+Braille music feedback	Feedback della musica braille
+Braille music lesson	Lezione di musica braille
+Braille music lessons	Lezioni di musica braille
+Braille reading course position	Posizione nel corso di lettura braille
+Checked practice exercises	Esercizi di pratica verificati
+Current Braille music lesson	Lezione di musica braille corrente
+Enter the selected exercise here. Enter starts a second hand on a new line only when needed; it does not check your work. Tab to Check exercise and press Space.	Inserisci qui l'esercizio selezionato. Invio avvia una seconda mano su una nuova riga solo quando necessario; non controlla il tuo lavoro. Passa con Tab a Controlla esercizio e premi Spazio.
+Example answer in numbered dots.	Risposta di esempio in punti numerati.
+Focus the Braille music cells or numbered dots field for the selected exercise.	Porta al campo delle celle braille o dei punti numerati per l'esercizio selezionato.
+Lesson	Lezione
+Lesson and practice instructions	Istruzioni per la lezione e la pratica
+Play the last complete note as you type	Riproduci l'ultima nota completa mentre digiti
+Press F, D, S, J, K and L together for dots 1 through 6. Release them to enter the cell.	Premi F, D, S, J, K e L insieme per i punti da 1 a 6. Rilasciali per inserire la cella.
+Read 22 Braille music lessons	Leggi 22 lezioni di musica braille
+Read 22 Braille music lessons...	Leggi 22 lezioni di musica braille...
+Read course introduction	Leggi l'introduzione del corso
+Read the selected exercise, music signs, worked example and example answer without entering or checking anything.	Leggi l'esercizio selezionato, i segni musicali, l'esempio svolto e la risposta di esempio senza inserire o controllare nulla.
+Read this lesson with your screen reader or Braille display. Ctrl+L focuses the lesson list; Ctrl+Page Down or Ctrl+Page Up moves between lessons.	Leggi questa lezione con il lettore di schermo o il display braille. Ctrl+L porta all'elenco delle lezioni; Ctrl+Page Down o Ctrl+Page Up si sposta tra le lezioni.
+Signs in this lesson	Segni in questa lezione
+SpeakTab - Braille music reading course	SpeakTab - Corso di lettura di musica braille
+The first checked exercise is selected. Use Up or Down for another exercise, then Tab to Lesson and practice instructions. Enter the passage in Braille music cells or numbered dots and Tab to Check exercise.	Il primo esercizio verificato è selezionato. Usa Freccia su o giù per un altro esercizio, poi Tab a Istruzioni per la lezione e la pratica. Inserisci il passaggio in celle braille o punti numerati e Tab a Controlla esercizio.
+Turn on if the display sends computer Braille characters. Leave off for numbered dots or Unicode cells.	Attiva se il display invia caratteri braille del computer. Lascia disattivato per punti numerati o celle Unicode.
+Use Up and Down to choose a lesson. Ctrl+Page Down or Ctrl+Page Up moves between lessons from anywhere in this course.	Usa Freccia su e giù per scegliere una lezione. Ctrl+Page Down o Ctrl+Page Up si sposta tra le lezioni da qualsiasi punto del corso.
+Use computer Braille input	Usa l'input braille del computer
+Use six-key Braille input	Usa l'input braille a sei tasti
+Additional request (optional):	Richiesta aggiuntiva (facoltativa):
+Attachment paths copied. Paste them in the Windows upload dialog File name field.	Percorsi degli allegati copiati. Incollali nel campo Nome file della finestra di caricamento di Windows.
+ChatGPT task	Attività ChatGPT
+ChatGPT task:	Attività ChatGPT:
+Choose existing score...	Scegli spartito esistente...
+Choose original...	Scegli originale...
+Copy attachment paths	Copia i percorsi degli allegati
+Copy original file path	Copia il percorso del file originale
+Copy request and open website	Copia la richiesta e apri il sito
+Copy request for local ChatGPT Work	Copia la richiesta per ChatGPT Work locale
+Existing score for correction	Spartito esistente da correggere
+Existing score:	Spartito esistente:
+Files to attach	File da allegare
+If in-app ChatGPT repair takes too long, these prepared prompts on the ChatGPT website may be quicker. Choose the original, copy the request, attach it, then open the returned score.	Se la riparazione ChatGPT integrata richiede troppo tempo, questi prompt preparati sul sito di ChatGPT possono essere più rapidi. Scegli l'originale, copia la richiesta, allegala, poi apri lo spartito restituito.
+Included file details	Dettagli dei file inclusi
+Open attachment folder	Apri la cartella degli allegati
+Open returned file...	Apri il file restituito...
+Original file path copied. In ChatGPT's upload dialog, paste it into File name and choose Open.	Percorso del file originale copiato. Nella finestra di caricamento di ChatGPT, incollalo in Nome file e scegli Apri.
+Original file:	File originale:
+Original score	Spartito originale
+Prepare files	Prepara i file
+Repair a score in ChatGPT	Ripara uno spartito in ChatGPT
+Repair prompt	Prompt di riparazione
+Request copied. In the ChatGPT app choose Work and Work locally, then paste. The request names the original file and output folder.	Richiesta copiata. Nell'app ChatGPT scegli Work e Work locally, poi incolla. La richiesta indica il file originale e la cartella di output.
+Score repair request	Richiesta di riparazione dello spartito
+The returned score is preserved. Format conversion failed:	Lo spartito restituito è conservato. Conversione del formato non riuscita:
+Copy reviewed report	Copia il rapporto revisionato
+Email bug or test results to the developer...	Invia bug o risultati dei test al programmatore via email...
+Save report...	Salva rapporto...
+Alt+Tab switches to the reader while you test.	Alt+Tab passa al lettore mentre provi.
+Close test report	Chiudi rapporto di test
+Copy reviewed feature test report	Copia il rapporto di test delle funzioni revisionato
+Could not copy the report.	Impossibile copiare il rapporto.
+Could not open an email draft.	Impossibile aprire una bozza email.
+Feature test results	Risultati dei test delle funzioni
+Full report copied. Email draft opened to	Rapporto completo copiato. Bozza email aperta a
+Open email draft to the developer	Apri una bozza email al programmatore
+Record your observed results here. No music, source paths, account details or settings are collected automatically. Review your typed notes before sharing. Email copies the full report and opens a short draft to	Registra qui i risultati osservati. Nessuna musica, percorso di origine, dato dell'account o impostazione viene raccolto automaticamente. Rivedi i tuoi appunti digitati prima di condividerli. Email copia il rapporto completo e apre una breve bozza a
+Report copied.	Rapporto copiato.
+Report saved.	Rapporto salvato.
+Report was not saved.	Il rapporto non è stato salvato.
+Save reviewed feature test report to a chosen file	Salva il rapporto di test delle funzioni revisionato in un file scelto
+SpeakTab feature test report	Rapporto di test delle funzioni di SpeakTab
+Test report status	Stato del rapporto di test
+PDF reading choices	Scelte di lettura PDF
+PDF workflow guidance	Guida al flusso PDF
+Read or repair PDF with AI	Leggi o ripara il PDF con l'IA
+Check again	Controlla di nuovo
+Checking official SpeakTab releases...	Controllo delle release ufficiali di SpeakTab...
+Could not check for updates. Your installed app is unchanged.	Impossibile controllare gli aggiornamenti. L'app installata non cambia.
+Could not open the downloads page. Visit	Impossibile aprire la pagina dei download. Visita
+Download and install	Scarica e installa
+Downloading and verifying the complete update. Close this dialog to cancel before installation.	Download e verifica dell'aggiornamento completo. Chiudi questa finestra per annullare prima dell'installazione.
+Open official downloads	Apri i download ufficiali
+Open official SpeakTab downloads for a manual update	Apri i download ufficiali di SpeakTab per un aggiornamento manuale
+SpeakTab updates	Aggiornamenti di SpeakTab
+Update status	Stato dell'aggiornamento
+Update was not installed. Your current app has not been replaced.	L'aggiornamento non è stato installato. L'app corrente non è stata sostituita.
+Open a reading before exporting textual braille.	Apri una lettura prima di esportare il braille testuale.
+Textual BRF exported:	BRF testuale esportato:
+Textual braille export failed:	Esportazione del braille testuale non riuscita:
+Translating the prose reading to	Traduzione della lettura in prosa in
+Your keyboard shortcuts are saved. Basic keys are unchanged. Use Ctrl+2 to return to the score.	Le scorciatoie da tastiera sono salvate. I tasti di base non cambiano. Usa Ctrl+2 per tornare allo spartito.
+Export music files	Esporta file musicali
+Find music	Trova musica
+Import tab from web address	Importa tablatura da un indirizzo web
+Match copied chord changes to a timed six-string Guitar Pro score. This does not attach a reference file.	Abbina i cambi di accordo copiati a uno spartito Guitar Pro a sei corde con temporizzazione. Questo non allega un file di riferimento.
+Open file	Apri file
+Save file	Salva file
+MusicXML saved to	MusicXML salvato in
+Beat attributes	Attributi del movimento
+Changes practice playback only. The preceding Tuning report states whether the source supplies a tuning.	Modifica solo la riproduzione dell'esercizio. Il rapporto Accordatura precedente indica se la fonte fornisce un'accordatura.
+Edit playback tuning	Modifica l'accordatura di riproduzione
+SpeakTab - Tuning	SpeakTab - Accordatura
+Tuning and source availability	Accordatura e disponibilità nella fonte
+Tuning entry guidance and validation	Guida e verifica dell'inserimento dell'accordatura
+User-provided tuning (high to low):	Accordatura fornita dall'utente (dall'acuto al grave):
+User-provided tuning, high to low	Accordatura fornita dall'utente, dall'acuto al grave
+Interface language	Lingua dell'interfaccia
+Checking alternate online song source. Current song remains open.	Controllo di una fonte di brani alternativa online. Il brano corrente resta aperto.
+Creating a corrected copy from your conversation. You can continue talking; F9 cancels. Original preserved.	Creazione di una copia corretta dalla conversazione. Puoi continuare a parlare; F9 annulla. Originale conservato.
+Reading alternate lesson source. Your current song remains open.	Lettura della fonte alternativa della lezione. Il brano corrente resta aperto.
+Standard MIDI File.	File MIDI standard.
+Could not export MIDI.	Impossibile esportare il MIDI.
+Exporting all applied parts as MIDI.	Esportazione di tutte le parti applicate come MIDI.
+MIDI saved to	MIDI salvato in
+Open a reading and choose the musical part to export.	Apri una lettura e scegli la parte musicale da esportare.
+VOICE CONTROL WITHOUT AN AI ACCOUNT Ctrl+Alt+L toggles local Voice control. Voice control > Voice control window shows its listening status. Speak a supported reader command, such as next measure or stop music. It uses Windows English speech recognition and microphone permission. It needs no AI account.	CONTROLLO VOCALE SENZA ACCOUNT IA. Ctrl+Alt+L attiva o disattiva il Controllo vocale locale. Controllo vocale > Finestra del controllo vocale mostra il suo stato di ascolto. Pronuncia un comando supportato del lettore, come battuta successiva o interrompi musica. Usa il riconoscimento vocale inglese di Windows e il permesso del microfono. Non richiede un account IA.
+Beats (Ctrl+2):	Movimenti (Ctrl+2):
+Full details of the selected beat. F1 explains the reading styles.	Dettagli completi del movimento selezionato. F1 spiega gli stili di lettura.
+Could not import the link.	Impossibile importare il collegamento.
+Could not load SoundFont.	Impossibile caricare il SoundFont.
+Note preview unavailable.	Anteprima delle note non disponibile.
+Play notes as you move	Riproduci le note mentre ti sposti
+Reader SoundFont selected.	SoundFont del lettore selezionato.
+Nashville numbers on for this reading in	Numeri Nashville attivi per questa lettura in
+Could not play the checked parts.	Impossibile riprodurre le parti selezionate.
+Open an original MusicXML, MuseScore or Guitar Pro score with several parts to choose a mix.	Apri uno spartito originale MusicXML, MuseScore o Guitar Pro con più parti per scegliere un mix.
+Playback parts saved. Ctrl+Shift+M plays them from the selected position.	Parti di riproduzione salvate. Ctrl+Shift+M le riproduce dalla posizione selezionata.
+Preparing the checked parts. Escape cancels.	Preparazione delle parti selezionate. Escape annulla.
+Speed percent	Percentuale di velocità
+Use Up and Down to choose a part. Press Space to check or uncheck it.	Usa Freccia su e giù per scegliere una parte. Premi Spazio per selezionarla o deselezionarla.
+Enter opens a highlighted Settings group; Reading then selects Pitch-only reading. Right Arrow on the first-level Settings list opens Help, the next top-level menu. Help > Find a command is Alt+H, then F, or Ctrl+Alt+P.	Invio apre un gruppo di Impostazioni evidenziato; Lettura seleziona poi Lettura delle sole altezze. Freccia destra sull'elenco di primo livello delle Impostazioni apre Aiuto, il menu di livello superiore successivo. Aiuto > Trova un comando è Alt+H, poi F, oppure Ctrl+Alt+P.
+Open welcome guide now	Apri ora la guida di benvenuto
+Playback defaults applied to this reading. Speed	Valori predefiniti di riproduzione applicati a questa lettura. Velocità
+Matching copied chord chart agrees.	Il prospetto di accordi copiato corrisponde.
+Pitch labels.	Etichette delle altezze.
+Choose a part with Up or Down Arrow, then press Enter to read it.	Scegli una parte con Freccia su o giù, poi premi Invio per leggerla.
+Could not list the score's readable parts.	Impossibile elencare le parti leggibili dello spartito.
+Current musical part kept:	Parte musicale corrente mantenuta:
+Musical part	Parte musicale
+Opening cancelled. Choose a part when you reopen the score.	Apertura annullata. Scegli una parte quando riapri lo spartito.
+Play the checked parts from the current position. All parts are checked the first time.	Riproduci le parti selezionate dalla posizione corrente. La prima volta tutte le parti sono selezionate.
+Please wait for the current score to finish loading before choosing a musical part.	Attendi che lo spartito corrente finisca di caricarsi prima di scegliere una parte musicale.
+Audio stopped. Select Read displayed text to hear the current lesson.	Audio interrotto. Seleziona Leggi il testo visualizzato per ascoltare la lezione corrente.
+Braille music checked exercises	Esercizi verificati di musica braille
+Braille music reading lessons	Lezioni di lettura di musica braille
+Choose a lesson. Read one step or show the whole lesson. Checked practice is optional.	Scegli una lezione. Leggi un passaggio o mostra tutta la lezione. La pratica verificata è facoltativa.
+Close tutorials	Chiudi i tutorial
+Finished reading	Lettura terminata
+Lesson audio stopped.	Audio della lezione interrotto.
+Next step	Passaggio successivo
+Open the 22 Braille music reading lessons. Closing them returns to this Guided tutorials window and keeps your selected topic.	Apri le 22 lezioni di lettura di musica braille. Chiudendole torni a questa finestra Tutorial guidati e mantieni l'argomento selezionato.
+Open the 23 interactive Braille music exercises. Closing them returns to this Guided tutorials window and keeps your selected topic.	Apri i 23 esercizi interattivi di musica braille. Chiudendoli torni a questa finestra Tutorial guidati e mantieni l'argomento selezionato.
+Opens the separate exercises. Your guided topic stays selected.	Apre gli esercizi separati. L'argomento guidato resta selezionato.
+Previous step	Passaggio precedente
+Read displayed text	Leggi il testo visualizzato
+Read with a screen reader's text navigation or read-all command, or a Braille display; Read displayed text uses Windows voice	Leggi con la navigazione del testo o il comando leggi tutto del lettore di schermo, oppure con un display braille; Leggi il testo visualizzato usa la voce di Windows
+Reading and composing written lessons are together. Braille music reading lessons and checked exercises have their own buttons after the lesson text.	Le lezioni scritte di lettura e composizione sono insieme. Le lezioni di lettura di musica braille e gli esercizi verificati hanno pulsanti separati dopo il testo della lezione.
+Show whole lesson	Mostra tutta la lezione
+SpeakTab - Guided tutorials	SpeakTab - Tutorial guidati
+Stop tutorial audio	Interrompi l'audio del tutorial
+Tutorial audio status	Stato audio del tutorial
+Tutorial steps	Passaggi del tutorial
+Tutorial topics	Argomenti del tutorial
+Using tutorials	Uso dei tutorial
+Windows voice could not read this lesson.	Impossibile leggere questa lezione con la voce di Windows.
+Close keyboard reference	Chiudi il riferimento tastiera
+Close user guide	Chiudi il manuale utente
+Could not open the Word manual.	Impossibile aprire il manuale Word.
+Could not open the browser guide.	Impossibile aprire la guida nel browser.
+Guide headings	Intestazioni della guida
+Guide opened in your browser.	Guida aperta nel browser.
+Guide section	Sezione della guida
+Guide status	Stato della guida
+Keyboard topic text	Testo dell'argomento della tastiera
+Keyboard topics	Argomenti della tastiera
+Open full Word manual	Apri il manuale Word completo
+Open guide with headings in browser	Apri la guida con le intestazioni nel browser
+SpeakTab - Keyboard shortcuts	SpeakTab - Scorciatoie da tastiera
+SpeakTab - User guide	SpeakTab - Manuale utente
+The Word manual is missing. Keep its Guides folder with SpeakTab.exe.	Il manuale Word manca. Tieni la sua cartella Guides accanto a SpeakTab.exe.
+Word manual opened.	Manuale Word aperto.
+The introduction preference could not be saved. Settings > Show welcome guide at startup remains available.	Impossibile salvare la preferenza dell'introduzione. Impostazioni > Mostra la guida di benvenuto all'avvio resta disponibile.
+SpeakTab playback error	Errore di riproduzione di SpeakTab
+Could not resume playback:	Impossibile riprendere la riproduzione:
+Unsupported music file extension.	Estensione di file musicale non supportata.
+Nylon acoustic guitar	Chitarra acustica in nylon
+The nylon guitar recordings are missing.	Le registrazioni della chitarra in nylon mancano.
+Invalid nylon guitar recording bank.	Banca di registrazioni della chitarra in nylon non valida.
+Invalid nylon guitar sample.	Campione della chitarra in nylon non valido.
+Unexpected nylon guitar sample data.	Dati del campione della chitarra in nylon inattesi.

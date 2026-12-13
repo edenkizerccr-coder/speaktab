@@ -378,8 +378,8 @@ namespace AccessibleGuitarTabReader
             foreach(var failure in SearchFailureCache.Load())failedDownloads[failure.Key]=failure.Value;
             OnLinkSelected(this,System.EventArgs.Empty);
             statusBox.Text=allMusic
-                ? "Enter an artist or composer, a title, or both, then Search now. The first search checks tabs, chord charts and notation scores. Ctrl+L moves to results."
-                : "GTPtabs Guitar Pro files selected. Enter the song and artist, then Search now. Choose another source for PDF tabs, text charts, or website pages. Ctrl+Shift+V opens Paste page text.";
+                ? AppLocale.Text("tabsearch.initial.all", "Enter an artist or composer, a title, or both, then Search now. The first search checks tabs, chord charts and notation scores. Ctrl+L moves to results.")
+                : AppLocale.Text("tabsearch.initial.gtptabs", "GTPtabs Guitar Pro files selected. Enter the song and artist, then Search now. Choose another source for PDF tabs, text charts, or website pages. Ctrl+Shift+V opens Paste page text.");
             Shown += delegate {
                 artistBox.Focus();
                 if (searchOnShow)

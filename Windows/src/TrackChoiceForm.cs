@@ -45,7 +45,7 @@ namespace AccessibleGuitarTabReader
                                string currentPartName)
         {
             if (choices == null) throw new ArgumentNullException("choices");
-            Text = "Choose musical part - " + choices.Title;
+            Text = AppLocale.Text("part.choice.title", "Choose musical part -") + " " + choices.Title;
             AccessibleName = "Choose musical part";
             StartPosition = FormStartPosition.CenterParent;
             ShowInTaskbar = false;

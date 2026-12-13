@@ -120,7 +120,9 @@ namespace AccessibleGuitarTabReader
     }
     public class EscapeDialog : Form
     {
-        protected override void OnShown(EventArgs e){if(TopLevel)ShortcutAccess.Buttons(this);base.OnShown(e);ScoreWindowNavigation.Attach(this);}
+        private bool italianApplied;
+        protected override void OnShown(EventArgs e){if(TopLevel)ShortcutAccess.Buttons(this);base.OnShown(e);ScoreWindowNavigation.Attach(this);
+            if(!italianApplied){italianApplied=true;ItalianControls.Apply(this);}}
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if(keyData==(Keys.Control|Keys.D2)&&!Modal&&ScoreWindowNavigation.Return(this))return true;
@@ -305,7 +307,7 @@ namespace AccessibleGuitarTabReader
             };
             mainChat.SpeechMuteChanged += value => AnnounceReaderStatus(value ? "ChatGPT speech silenced." : "ChatGPT speech resumed.");
             chatWindow = new Form {
-                Text = "SpeakTab - Written " + mainChat.WrittenServiceName + " questions",
+                Text = String.Format(AppLocale.Text("reader.chat.window.title", "SpeakTab - Written {0} questions"), mainChat.WrittenServiceName),
                 AccessibleName = "Written " + mainChat.WrittenServiceName + " questions",
                 StartPosition = FormStartPosition.CenterParent,
                 ClientSize = new Size(800, 660),
@@ -315,8 +317,10 @@ namespace AccessibleGuitarTabReader
             };
             chatWindow.Controls.Add(mainChat);
             mainChat.ConversationTabChanged += written => {
-                string title = written ? "Written " + mainChat.WrittenServiceName + " questions" : "AI teacher";
-                chatWindow.Text = "SpeakTab - " + title;
+                string title = written
+                    ? String.Format(AppLocale.Text("reader.chat.tab.written", "Written {0} questions"), mainChat.WrittenServiceName)
+                    : AppLocale.Text("reader.chat.tab.teacher", "AI teacher");
+                chatWindow.Text = String.Format(AppLocale.Text("reader.window.title", "SpeakTab - {0}"), title);
                 chatWindow.AccessibleName = title;
                 if (written && !mainChat.FocusingWrittenQuestion)
                     AnnounceActiveTeacherAfterChatNavigation();
@@ -469,7 +473,8 @@ namespace AccessibleGuitarTabReader
             savedFileBox.AccessibleName = "Saved description text file path";
             savedFileBox.AccessibleRole = AccessibleRole.Text;
             savedFileBox.AccessibleDescription = "File > Save file (Ctrl+S) saves this reading in the folder you choose. Closing or switching asks before saving unsaved work. Press Control 2 to read the tab. Use Control A and Control C to copy this path.";
-            savedFileBox.Text = "No text file saved for this reading yet. Press Ctrl+S to save one.";
+            savedFileBox.Text = AppLocale.Text("reader.no.saved.file",
+                "No text file saved for this reading yet. Press Ctrl+S to save one.");
             savedFileBox.TabIndex = 13;
             savedFileRow.Controls.Add(savedFileBox, 1, 0);
             layout.Controls.Add(savedFileRow, 0, 12);savedFileRow.Visible=false;layout.RowStyles[12].Height=0;
@@ -1803,7 +1808,8 @@ namespace AccessibleGuitarTabReader
             }
             int generation = ++openGeneration;
             loadingFile = true;
-            statusBox.Text = "Finding musical parts in " + beatChart.Title + ". Please wait.";
+            statusBox.Text = String.Format(AppLocale.Text("reader.finding.parts",
+                "Finding musical parts in {0}. Please wait."), beatChart.Title);
             statusBox.Focus();
             Task<PartInspectionResult> inspection = Task.Factory.StartNew(delegate
             {
@@ -2161,7 +2167,7 @@ namespace AccessibleGuitarTabReader
                 : structuredScore
                   ? displayName + " loaded. Left and Right Arrow follow new notes on the selected item's staff when supplied; otherwise they move through score time. Ctrl+Right jumps to the next measure."
                   : displayName + " loaded. Left and Right Arrow move through beats across all measures; Ctrl+Right jumps to the next measure.";
-            if (!String.IsNullOrWhiteSpace(chart.SelectedPartName)) introLabel.Text += " Musical part: " + chart.SelectedPartName + ".";
+            if (!String.IsNullOrWhiteSpace(chart.SelectedPartName)) introLabel.Text += " " + AppLocale.Text("reader.musical.part", "Musical part:") + " " + chart.SelectedPartName + ".";
             if (chart.AvailablePartNames != null && chart.AvailablePartNames.Count > 1)
                 introLabel.Text += " This score has " + chart.AvailablePartNames.Count + " readable musical parts. Ctrl+T lists and chooses them.";
             else if (!String.IsNullOrWhiteSpace(chart.SelectedPartName))
@@ -2641,8 +2647,9 @@ namespace AccessibleGuitarTabReader
                 if (isPdf) message += " " + PdfNoMusicGuidance(result);
                 lastImportProblem = message;
                 currentPath = path;
-                statusBox.Text = "Could not open " + Path.GetFileName(path) + ". " + message +
-                    " Press Ctrl+R for explanations and choices.";
+                statusBox.Text = String.Format(AppLocale.Text("reader.could.not.open",
+                    "Could not open {0}. {1} Press Ctrl+R for explanations and choices."),
+                    Path.GetFileName(path), message);
                 OfferImportRecovery(path, statusBox.Text, isPdf && CanOfferLocalSheetReader(path));
                 return;
             }
@@ -2856,7 +2863,8 @@ namespace AccessibleGuitarTabReader
                             introLabel.Text = "Supplied Nashville numbers and lyrics loaded as text. Ctrl+1 reads the chart; Ctrl+Alt+Y reads one source line.";
                             eventList.AccessibleDescription = "This text chart has printed number chords and lyrics, but no verified musical measures or beats.";
                             detailBox.Text = "Supplied Nashville numbers and lyrics are available by source line. No musical bar or beat timing was verified.";
-                            statusBox.Text = "Text chart loaded with " + numberLines.Count + " number-and-lyric lines. Ctrl+1 reads the chart; Ctrl+Alt+Y reads the selected source line. No musical bar or beat timing was verified.";
+                            statusBox.Text = String.Format(AppLocale.Text("reader.text.chart.loaded",
+                "Text chart loaded with {0} number-and-lyric lines. Ctrl+1 reads the chart; Ctrl+Alt+Y reads the selected source line. No musical bar or beat timing was verified."), numberLines.Count);
                         }
                         else
                         {
@@ -3592,7 +3600,8 @@ namespace AccessibleGuitarTabReader
         {
             activeWorkspace=null;savedWorkspaceContent=null;
             lastSavedPath = null;
-            savedFileBox.Text = "No text file saved for this reading yet. Press Ctrl+S to save one.";
+            savedFileBox.Text = AppLocale.Text("reader.no.saved.file",
+                "No text file saved for this reading yet. Press Ctrl+S to save one.");
         }
 
         private string SafeReadingStem()
@@ -3766,7 +3775,7 @@ namespace AccessibleGuitarTabReader
                 ShowWorkWindow(new KeyboardReferenceForm(text));
                 return;
             }
-            ShowWorkWindow(new HelpForm(text, "SpeakTab - " + title, title + " text"));
+            ShowWorkWindow(new HelpForm(text, String.Format(AppLocale.Text("reader.window.title", "SpeakTab - {0}"), title), title + " text"));
         }
 
         private void ShowHelp()

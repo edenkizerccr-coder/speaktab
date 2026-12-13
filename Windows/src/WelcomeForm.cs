@@ -51,11 +51,11 @@ namespace AccessibleGuitarTabReader
             layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            layout.Controls.Add(new Label { Text = "Welcome to SpeakTab\r\nRead, practise and write music.", AutoSize = true, Dock = DockStyle.Fill }, 0, 0);
+            layout.Controls.Add(new Label { Text = AppLocale.Text("welcome.heading", "Welcome to SpeakTab\r\nRead, practise and write music."), AutoSize = true, Dock = DockStyle.Fill }, 0, 0);
             topics = new ListBox { Dock = DockStyle.Fill, AccessibleName = "Introduction topics", IntegralHeight = false, TabIndex = 0 };
             topics.Items.AddRange(Topics);
             page = new TextBox { Dock = DockStyle.Fill, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, AccessibleName = "Introduction text", TabIndex = 1 };
-            topics.SelectedIndexChanged += delegate { if (topics.SelectedIndex >= 0) { page.Text = Pages[topics.SelectedIndex]; page.SelectionStart = 0; } };
+            topics.SelectedIndexChanged += delegate { if (topics.SelectedIndex >= 0) { page.Text = AppLocale.WelcomePage(topics.SelectedIndex, Pages[topics.SelectedIndex]); page.SelectionStart = 0; } };
             layout.Controls.Add(topics, 0, 1); layout.Controls.Add(page, 0, 2);
             startup = new CheckBox { Text = "Show this introduction whenever SpeakTab starts", AccessibleName = "Show this introduction whenever SpeakTab starts", AutoSize = true, Checked = showAtStartup, TabIndex = 2 };
             layout.Controls.Add(startup, 0, 3);

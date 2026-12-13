@@ -351,7 +351,11 @@ namespace AccessibleGuitarTabReader
 
         internal static TextBox CreateExplanation(string title, string explanation)
         {
-            return new TextBox { AccessibleName = title + " explanation", Text = explanation, Multiline = true,
+            string localizedTitle = ItalianControls.Translate(title, false);
+            string accessible = AppLocale.Language == "it-IT"
+                ? localizedTitle + " spiegazione" : title + " explanation";
+            return new TextBox { AccessibleName = accessible,
+                Text = AppLocale.ExplanationText(explanation), Multiline = true,
                 ReadOnly = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, Height = 46 };
         }
     }

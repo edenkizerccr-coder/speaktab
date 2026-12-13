@@ -176,9 +176,9 @@ namespace AccessibleGuitarTabReader
                     selected.PlaybackRests.Count>0&&detailBox.Focused&&explicitFullBeatDetails;
                 case "firstChord":return firstC;
                 case "changedChord":return thirdG;
-                case "location":return thirdG&&statusBox.Text.StartsWith("Measure 3",StringComparison.Ordinal);
-                case "currentTempo":return thirdG&&statusBox.Text.Contains("Written tempo at the selected position: 90 BPM")&&
-                    statusBox.Text.Contains("Effective tempo");
+                case "location":return thirdG&&statusBox.Text.StartsWith(PracticeLocationLabel(at),StringComparison.Ordinal);
+                case "currentTempo":return thirdG&&statusBox.Text==PlaybackTempoDescription.Describe(
+                    beatChart,playbackSpeed,practiceBpm,CurrentPlaybackQuarter());
                 case "styledExplanation":return thirdG&&detailBox.Focused&&!explicitFullBeatDetails;
                 case "secondChordMeasure":return secondC;
                 default:return false;
