@@ -104,7 +104,7 @@ playback.sound.named	Suono: {0}.
 playback.sound.choose	Scegli un suono dello strumento per questa lettura.
 playback.sound.suffix	 I ritmi e le pause scritti vengono usati quando disponibili. Le ripetizioni di stanghetta e i finali numerati supportati vengono riprodotti come scritti. Altri salti e tecniche espressive possono essere approssimativi.
 browser.download.status	Usa Alt+Tab per raggiungere il browser normale. Accedi a Ultimate Guitar, apri un arrangiamento Guitar Pro e usa il controllo Esporta/Scarica del sito quando disponibile. Salva il file Guitar Pro in {0}.\r\n\r\nPer dieci minuti questa finestra controlla i nuovi download Guitar Pro. Un nuovo file stabile viene importato automaticamente; se ne arrivano diversi, seleziona il file desiderato. I download esistenti vengono ignorati; Scegli il file scaricato può aprire un file già salvato o salvato altrove. L'importazione controlla la struttura, non l'accuratezza musicale. Accesso ed esportazione dal sito restano azioni del browser. Chiudere questa finestra interrompe l'attesa.\r\n\r\nPagina: {1}
-voice.feedback.text	Il feedback del controllo vocale è solo testo; usa i controlli del lettore di schermo per interrompere la lettura. Il controllo vocale resta {0}.
+voice.feedback.text	Il feedback del controllo vocale è solo testo; usa i controlli del lettore di schermo per interrompere la lettura. Il controllo vocale resta {0}
 voice.feedback.on	attivo.
 voice.feedback.off	disattivato.
 palette.count	{0} di {1} comandi e tasti contestuali mostrati.

@@ -59,9 +59,11 @@ internal static class ItalianUiProbe
 
         CheckSettingsExplanations(select);
         CheckStatusMessages(select);
+        CheckAccessLetterCatalog(select);
         CheckPlaybackDialog(select);
         CheckWelcomeDialog(select);
         CheckComposerStatus(select);
+        CheckComposerMenu(select);
         CheckPracticeDialog(select);
         CheckEnglishRoundTrip(english, select);
         int describedCount = 0;
@@ -95,6 +97,20 @@ internal static class ItalianUiProbe
             return description ?? "";
         int dot = description.IndexOf(". ", StringComparison.Ordinal);
         return dot < 0 ? "" : description.Substring(dot + 2);
+    }
+
+    private static void CheckAccessLetterCatalog(MethodInfo select)
+    {
+        select.Invoke(null, new object[] { "it-IT" });
+        Type locale = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale", true);
+        var uiText = locale.GetMethod("UiText", BindingFlags.Static | BindingFlags.NonPublic);
+        var menuText = locale.GetMethod("UiMenuText", BindingFlags.Static | BindingFlags.NonPublic);
+        Require((string)uiText.Invoke(null, new object[] { "&Save project..." }) == "Salva progetto...",
+            "access-letter caption finds its Italian catalog entry");
+        Require((string)menuText.Invoke(null, new object[] { "&Save project..." }) == "&Salva progetto...",
+            "an Italian caption retains the original access letter");
+        Require((string)menuText.Invoke(null, new object[] { "&Keep reading open" }) == "Mantieni aperta la lettura (&K)",
+            "an unavailable access letter keeps its keyboard route");
     }
 
     private static void CheckSettingsExplanations(MethodInfo select)
@@ -239,6 +255,40 @@ internal static class ItalianUiProbe
             Require(status.Text == "Dettatura terminata; la trascrizione è conservata.",
                 "Composer announcement is translated: " + status.Text);
             composer.Close();
+        }
+        Application.DoEvents();
+    }
+
+    private static void CheckComposerMenu(MethodInfo select)
+    {
+        select.Invoke(null, new object[] { "it-IT" });
+        using (var reader = ReaderProbeSetup.Create())
+        {
+            reader.Show();
+            Application.DoEvents();
+            using (var composer = new ScoreComposerForm())
+            {
+                composer.Show(reader);
+                Application.DoEvents();
+                Require(composer.MainMenuStrip != null, "Composer menu is installed in Italian");
+                var file = composer.MainMenuStrip.Items.OfType<ToolStripMenuItem>()
+                    .Single(item => item.Text.Replace("&", "") == "File");
+                var save = file.DropDownItems.OfType<ToolStripMenuItem>()
+                    .Single(item => item.Tag is ToolStripMenuItem &&
+                        ((ToolStripMenuItem)item.Tag).ShortcutKeys == (Keys.Control | Keys.S));
+                Require(save.Text.Replace("&", "").StartsWith("Salva progetto", StringComparison.Ordinal),
+                    "Composer Save command is identified after Reader menu translation: " + save.Text);
+                Require(file.DropDownItems.OfType<ToolStripMenuItem>()
+                    .Any(item => item.Name == "ComposerSaveAs" && item.Text.Replace("&", "").StartsWith("Salva come", StringComparison.Ordinal)),
+                    "Composer Save as command is installed and translated");
+                var exit = file.DropDownItems.OfType<ToolStripMenuItem>()
+                    .Single(item => item.Tag is ToolStripMenuItem &&
+                        ((ToolStripMenuItem)item.Tag).ShortcutKeys == (Keys.Alt | Keys.F4));
+                exit.PerformClick();
+                Application.DoEvents();
+                Require(reader.Visible && !reader.IsDisposed, "Composer Exit keeps the Reader open");
+            }
+            reader.Close();
         }
         Application.DoEvents();
     }

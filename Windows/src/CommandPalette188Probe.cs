@@ -38,6 +38,46 @@ internal static class CommandPalette188Probe
             path + " shows " + String.Join(" and ", expected));
     }
 
+    private static void CheckItalianComposerChoice(ScoreComposerForm composer)
+    {
+        var locale = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale", true);
+        var select = locale.GetMethod("Select", BindingFlags.Static | BindingFlags.NonPublic);
+        select.Invoke(null, new object[] { "it-IT" });
+        try
+        {
+            Exception failure = null;
+            bool accepted = false;
+            using (var timer = new Timer { Interval = 25 })
+            {
+                timer.Tick += delegate {
+                    var dialog = Application.OpenForms.Cast<Form>().FirstOrDefault(form =>
+                        form.Owner == composer && All(form).OfType<ListBox>().Any());
+                    if (dialog == null) return;
+                    timer.Stop();
+                    try
+                    {
+                        var list = All(dialog).OfType<ListBox>().Single();
+                        var choice = list.Items.Cast<object>().FirstOrDefault(item =>
+                            item.ToString() == "Aggiungi armonico di chitarra");
+                        Check(choice != null, "Composer command displays its Italian label");
+                        list.SelectedItem = choice;
+                        var accept = (Func<bool>)dialog.GetType().GetField("Accept").GetValue(dialog);
+                        accepted = accept();
+                    }
+                    catch (Exception error) { failure = error; }
+                    finally { dialog.Close(); }
+                };
+                timer.Start();
+                typeof(ScoreComposerForm).GetMethod("ShowComposerCommands", Private)
+                    .Invoke(composer, null);
+                timer.Stop();
+            }
+            if (failure != null) throw failure;
+            Check(accepted, "Translated Composer command retains its action identity");
+        }
+        finally { select.Invoke(null, new object[] { "en-US" }); }
+    }
+
     private static void Run(ReaderForm reader, string path)
     {
         using (var palette = new CommandPaletteForm(reader, reader.MainMenuStrip))
@@ -282,6 +322,7 @@ internal static class CommandPalette188Probe
                     }
                     Check(commandsOpened,
                         "Composer Ctrl+K lists its own current keys without stale Reader File routes");
+                    CheckItalianComposerChoice(composer);
                     typeof(ScoreComposerForm).GetField("dirty", Private).SetValue(composer, false);
                     composerFile.DropDownItems.OfType<ToolStripMenuItem>()
                         .Single(item => item.Text.Replace("&", "") == "Exit").PerformClick();

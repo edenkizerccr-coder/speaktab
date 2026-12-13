@@ -205,7 +205,7 @@ namespace AccessibleGuitarTabReader
         {
             if (IsDisposed) return;
             CancelReply();
-            status.Text = String.Format(AppLocale.Text("voice.feedback.text", "Voice control feedback is text only; use your screen reader controls to stop reading. Voice control remains {0}."), IsListening ? AppLocale.Text("voice.feedback.on", "on.") : AppLocale.Text("voice.feedback.off", "off."));
+            status.Text = String.Format(AppLocale.Text("voice.feedback.text", "Voice control feedback is text only; use your screen reader controls to stop reading. Voice control remains {0}"), IsListening ? AppLocale.Text("voice.feedback.on", "on.") : AppLocale.Text("voice.feedback.off", "off."));
             status.Focus();
         }
         private void Start()

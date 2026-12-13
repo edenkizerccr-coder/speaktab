@@ -500,6 +500,17 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         reader.Show();
     }
 
+    private sealed class ComposerCommandChoice
+    {
+        internal readonly string Key;
+        private readonly string label;
+        internal ComposerCommandChoice(string key,string display)
+        {
+            Key=key;
+            label=display;
+        }
+        public override string ToString(){return label;}
+    }
     void ShowComposerCommands()
     {
         var commands=new Dictionary<string,Action>
@@ -537,15 +548,25 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
                 var words=search.Text.Split((char[])null,StringSplitOptions.RemoveEmptyEntries);
                 results.BeginUpdate();
                 results.Items.Clear();
-                foreach(string name in commands.Keys.Where(name=>words.All(word=>name.IndexOf(word,StringComparison.OrdinalIgnoreCase)>=0)))
-                    results.Items.Add(name);
-                if(results.Items.Count==0)results.Items.Add("No matching commands");
+                foreach(string name in commands.Keys)
+                {
+                    string display=ItalianControls.Translate(name,false);
+                    if(words.All(word=>name.IndexOf(word,StringComparison.OrdinalIgnoreCase)>=0 ||
+                        display.IndexOf(word,StringComparison.OrdinalIgnoreCase)>=0))
+                        results.Items.Add(new ComposerCommandChoice(name,display));
+                }
+                if(results.Items.Count==0)
+                    results.Items.Add(ItalianControls.Translate("No matching commands",false));
                 results.SelectedIndex=0;
                 results.EndUpdate();
             };
             search.TextChanged+=delegate{refresh();};
             search.KeyDown+=(sender,args)=>{if(args.KeyCode==Keys.Down){results.Focus();args.SuppressKeyPress=true;}};
-            palette.Accept=delegate{return commands.TryGetValue((string)results.SelectedItem,out selected);};
+            palette.Accept=delegate
+            {
+                var choice=results.SelectedItem as ComposerCommandChoice;
+                return choice!=null && commands.TryGetValue(choice.Key,out selected);
+            };
             palette.Shown+=delegate{search.Focus();};
             refresh();
             if(palette.ShowDialog(this)!=DialogResult.OK)return;
@@ -556,10 +577,13 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
     {
         var main=Owner as ReaderForm;if(main==null||main.MainMenuStrip==null||MainMenuStrip!=null)return;
         var menu=new MenuStrip();foreach(ToolStripItem source in main.MainMenuStrip.Items){var item=source as ToolStripMenuItem;if(item!=null)menu.Items.Add(CopyMenu(item));}
-        var file=menu.Items.OfType<ToolStripMenuItem>().FirstOrDefault(item=>item.Text.Replace("&","")=="File");
+        var file=menu.Items.OfType<ToolStripMenuItem>().FirstOrDefault(item=>
+            item.Tag is ToolStripMenuItem && IsReaderHeading((ToolStripMenuItem)item.Tag,0));
         if(file!=null)
         {
-            var save=file.DropDownItems.OfType<ToolStripMenuItem>().FirstOrDefault(item=>item.Text.Replace("&","").StartsWith("Save file",StringComparison.Ordinal));
+            var save=file.DropDownItems.OfType<ToolStripMenuItem>().FirstOrDefault(item=>
+                item.Tag is ToolStripMenuItem &&
+                ((ToolStripMenuItem)item.Tag).ShortcutKeys==(Keys.Control|Keys.S));
             if(save!=null)
             {
                 save.Text="&Save project...";
@@ -576,7 +600,20 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         }
         MainMenuStrip=menu;Controls.Add(menu);menu.Dock=DockStyle.Top;Controls.SetChildIndex(menu,Controls.Count-1);
     }
-    ToolStripMenuItem CopyMenu(ToolStripMenuItem source)
+    bool IsReaderHeading(ToolStripMenuItem item,int index)
+    {
+        var reader=Owner as ReaderForm;
+        return reader!=null && reader.MainMenuStrip!=null &&
+            reader.MainMenuStrip.Items.Count>index &&
+            Object.ReferenceEquals(item,reader.MainMenuStrip.Items[index]);
+    }
+    static bool HasMenuKey(ToolStripMenuItem item,char key)
+    {
+        int marker=item.Text.IndexOf('&');
+        return marker>=0 && marker+1<item.Text.Length &&
+            Char.ToUpperInvariant(item.Text[marker+1])==key;
+    }
+    ToolStripMenuItem CopyMenu(ToolStripMenuItem source,ToolStripMenuItem readerParent=null)
     {
         var item=new ToolStripMenuItem(source.Text){AccessibleName=source.AccessibleName,AccessibleDescription=source.AccessibleDescription,Name=source.Name,Tag=source,Enabled=source.Enabled,Checked=source.Checked};
         string direct=source.ShortcutKeys==Keys.None?source.ShortcutKeyDisplayString:new KeysConverter().ConvertToString(source.ShortcutKeys);
@@ -591,27 +628,26 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         var fileCommands=source.DropDown as FileCommandDropDown;if(fileCommands!=null)item.DropDown=fileCommands.ForComposer(ExportCompositionMidi);
         var legacy=source.DropDown as LegacyMenuDropDown;if(legacy!=null)item.DropDown=legacy.CopyAliases();
         if(source.DropDown is SettingsGroupDropDown)item.DropDown=new SettingsGroupDropDown(item);
-        bool fileMenu=source.Text.Replace("&","")=="File";
-        bool navigateMenu=source.Text.Replace("&","")=="Navigate";
+        bool fileMenu=IsReaderHeading(source,0);
+        bool navigateMenu=IsReaderHeading(source,1);
         foreach(ToolStripItem child in source.DropDownItems)
         {
             var nested=child as ToolStripMenuItem;
             if(nested!=null)
             {
-                string name=nested.Text.Replace("&","");
                 // These Reader actions have no useful Composer action. In particular,
                 // Ctrl+Alt+E edits the selected Composer event in this window.
-                if(fileMenu && name.StartsWith("Edit as composition",StringComparison.Ordinal))continue;
-                if(navigateMenu && name.StartsWith("Return to open Composer",StringComparison.Ordinal))continue;
-                item.DropDownItems.Add(CopyMenu(nested));
+                if(fileMenu && nested.Name=="FileEditComposition")continue;
+                if(navigateMenu && nested.ShortcutKeys==(Keys.Alt|Keys.W))continue;
+                item.DropDownItems.Add(CopyMenu(nested,source));
             }
             else if(child is ToolStripSeparator)item.DropDownItems.Add(new ToolStripSeparator());
         }
         if(item.DropDownItems.Count==0)item.Click+=delegate
         {
             var key=source.ShortcutKeys;
-            if(source.Text.Replace("&","")=="Guided tutorials...")ShowComposerTutorials();
-            else if(source.Text.Replace("&","").StartsWith("Braille music course",StringComparison.Ordinal))BrailleMusicForm.ShowExercises(this);
+            if(IsReaderHeading(readerParent,7) && HasMenuKey(source,'G'))ShowComposerTutorials();
+            else if(IsReaderHeading(readerParent,7) && HasMenuKey(source,'8'))BrailleMusicForm.ShowExercises(this);
             else if(key==(Keys.Control|Keys.O))OpenFile();
             else if(source.Name=="FileExport")ChooseCompositionExport();
             else if(key==(Keys.Control|Keys.P)){var play=PlayAsync(false);}
@@ -620,9 +656,9 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
             else if(key==Keys.F6)ReadComposerReply();
             else if(key==Keys.F4){FocusComposerChatOptions();var load=ConnectModelsAsync();}
             else if(key==(Keys.Control|Keys.Alt|Keys.M))FocusComposerChatOptions();
-            else if(source.Text.Replace("&","").StartsWith("New score"))Try(NewScore);
-            else if(source.Text.Replace("&","").StartsWith(NativeMidiExport.Command,StringComparison.Ordinal))ExportCompositionMidi();
-            else if(source.Text.Replace("&","")=="Exit")Close();
+            else if(IsReaderHeading(readerParent,0) && HasMenuKey(source,'J'))Try(NewScore);
+            else if(IsReaderHeading(readerParent,0) && HasMenuKey(source,'3'))ExportCompositionMidi();
+            else if(IsReaderHeading(readerParent,0) && key==(Keys.Alt|Keys.F4))Close();
             else source.PerformClick();
         };
         item.DropDownOpening+=delegate{foreach(var target in item.DropDownItems.OfType<ToolStripMenuItem>()){var original=target.Tag as ToolStripMenuItem;if(original!=null){target.Enabled=original.Enabled;target.Checked=original.Checked;}}};
@@ -630,18 +666,17 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
     }
     static bool SameComposerShortcut(ToolStripMenuItem source)
     {
-        string name=source.Text.Replace("&","");
         Keys key=source.ShortcutKeys;
-        return key==(Keys.Control|Keys.O)&&name.StartsWith("Open file",StringComparison.Ordinal)
-            || key==(Keys.Control|Keys.S)&&(name.StartsWith("Save reading",StringComparison.Ordinal)||name.StartsWith("Save file",StringComparison.Ordinal))
-            || key==(Keys.Control|Keys.Shift|Keys.N)&&name.StartsWith("New score",StringComparison.Ordinal)
-            || key==(Keys.Control|Keys.P)&&name.StartsWith("Play or pause",StringComparison.Ordinal)
-            || key==(Keys.Control|Keys.Shift|Keys.H)&&name.StartsWith("Guided tutorials",StringComparison.Ordinal)
-            || key==(Keys.Control|Keys.D2)&&name.StartsWith("Beats and chords",StringComparison.Ordinal)
-            || key==Keys.F1&&name.StartsWith("Help for focused control",StringComparison.Ordinal)
+        return key==(Keys.Control|Keys.O)
+            || key==(Keys.Control|Keys.S)
+            || key==(Keys.Control|Keys.Shift|Keys.N)
+            || key==(Keys.Control|Keys.P)
+            || key==(Keys.Control|Keys.Shift|Keys.H)
+            || key==(Keys.Control|Keys.D2)
+            || key==Keys.F1
             || key==Keys.F4||key==Keys.F5||key==Keys.F6
             || key==(Keys.Control|Keys.Alt|Keys.M)
-            || key==(Keys.Alt|Keys.F4)&&name=="Exit";
+            || key==(Keys.Alt|Keys.F4);
     }
     void MainMenu(){if(MainMenuStrip!=null){MainMenuStrip.Focus();if(MainMenuStrip.Items.Count>0)MainMenuStrip.Items[0].Select();return;}var main=Owner as ReaderForm;if(main==null){status.Text="The Composer menu is available when this window is opened from SpeakTab.";return;}main.Activate();if(main.MainMenuStrip!=null){main.MainMenuStrip.Focus();if(main.MainMenuStrip.Items.Count>0)main.MainMenuStrip.Items[0].Select();}}
     async Task ConnectModelsAsync(){if(pending!=null)return;if(!connection.IsConnected){pending=new CancellationTokenSource(TimeSpan.FromMinutes(5));status.Text="Complete ChatGPT sign-in in your browser, then return here. Your composition is kept.";try{await connection.SignInAsync(pending.Token);}catch(Exception e){if(!closing)status.Text=e.GetBaseException().Message;return;}finally{pending.Dispose();pending=null;}}if(!closing){await ModelsAsync();if(model.Items.Count>0)model.Focus();else status.Focus();}}

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
@@ -10,6 +11,31 @@ namespace AccessibleGuitarTabReader
     // Translate the visible controls without changing existing keyboard commands.
     internal static class ItalianControls
     {
+        private sealed class EnglishLabels
+        {
+            internal string AccessibleName;
+            internal string Text;
+        }
+
+        // F1 guidance still uses the original English control identifiers.
+        // Keep them off the control itself so screen readers receive Italian.
+        private static readonly ConditionalWeakTable<Control, EnglishLabels> OriginalLabels =
+            new ConditionalWeakTable<Control, EnglishLabels>();
+
+        internal static string EnglishAccessibleName(Control control)
+        {
+            EnglishLabels labels;
+            return control != null && OriginalLabels.TryGetValue(control, out labels)
+                ? labels.AccessibleName : control == null ? null : control.AccessibleName;
+        }
+
+        internal static string EnglishText(Control control)
+        {
+            EnglishLabels labels;
+            return control != null && OriginalLabels.TryGetValue(control, out labels)
+                ? labels.Text : control == null ? null : control.Text;
+        }
+
         private static readonly Dictionary<string, string> TextKeys = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             { "File", "reader.menu.file" },
@@ -238,6 +264,11 @@ namespace AccessibleGuitarTabReader
 
         private static void ApplyControl(Control control)
         {
+            OriginalLabels.GetValue(control, c => new EnglishLabels
+            {
+                AccessibleName = c.AccessibleName,
+                Text = c is Form || c is ButtonBase ? c.Text : null
+            });
             if (control is Form || control is Label || control is ButtonBase || control is TabPage || control is GroupBox)
                 control.Text = Translate(control.Text, true);
             control.AccessibleName = TranslateAccessible(control.AccessibleName);

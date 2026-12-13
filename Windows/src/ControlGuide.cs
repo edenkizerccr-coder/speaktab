@@ -170,6 +170,21 @@ public static partial class ControlGuide {
  }
  public static string Normalize(string name){return Regex.Replace(Regex.Replace((name??"").Replace("&",""),@", Alt [A-Z0-9]$",""),@"\s*\((?:Ctrl\+[^)]*|F1|[A-Z0-9])\)$","").Trim();}
  public static ControlGuideEntry Find(string screen,string name){string normalized=Normalize(name);return entries.FirstOrDefault(e=>e.Screen==screen&&e.Names.Split('|').Any(n=>String.Equals(Normalize(n),normalized,StringComparison.OrdinalIgnoreCase)))??(screen=="Fields"?entries.FirstOrDefault(e=>e.Screen=="Fields"&&e.Names.Split('|').Any(n=>String.Equals(Normalize(n),normalized,StringComparison.OrdinalIgnoreCase))):null);}
- public static string TextFor(Control root,Control focused){string scene=root is ScoreComposerForm?"Composer":root is ComposerFields?"Fields":root is TutorialsForm?"Tutorials":root is PlaybackSettingsForm?"Playback":root is VoiceNavigationForm?"Microphone":root is ReaderShortcutSettingsForm?"Shortcuts":root is RemediationForm?"Repair":root is PracticeGuideForm?"Voice":root is TeacherVoiceSetupDialog?"Voice":root is ReaderForm?"Reader":root.Text.StartsWith("Practice drums")?"Drums":"";if(root is EscapeDialog && root.AccessibleName=="PDF reading choices")scene="Fields";for(Control nested=focused;nested!=null;nested=nested.Parent)if(nested is PracticeGuideForm){scene="Voice";break;}if(scene.Length==0)return null;for(Control c=focused;c!=null;c=c.Parent){var entry=Find(scene,c.AccessibleName);if(entry==null&&c is ButtonBase)entry=Find(scene,c.Text);if(entry!=null)return entry.Text();if(c==root)break;}return null;}
+ public static string TextFor(Control root,Control focused){
+  string englishRootText=ItalianControls.EnglishText(root)??"";
+  string scene=root is ScoreComposerForm?"Composer":root is ComposerFields?"Fields":root is TutorialsForm?"Tutorials":root is PlaybackSettingsForm?"Playback":root is VoiceNavigationForm?"Microphone":root is ReaderShortcutSettingsForm?"Shortcuts":root is RemediationForm?"Repair":root is PracticeGuideForm?"Voice":root is TeacherVoiceSetupDialog?"Voice":root is ReaderForm?"Reader":englishRootText.StartsWith("Practice drums")?"Drums":"";
+  if(root is EscapeDialog && ItalianControls.EnglishAccessibleName(root)=="PDF reading choices")scene="Fields";
+  for(Control nested=focused;nested!=null;nested=nested.Parent)if(nested is PracticeGuideForm){scene="Voice";break;}
+  if(scene.Length==0)return null;
+  for(Control c=focused;c!=null;c=c.Parent){
+   var entry=Find(scene,c.AccessibleName);
+   if(entry==null)entry=Find(scene,ItalianControls.EnglishAccessibleName(c));
+   if(entry==null&&c is ButtonBase)entry=Find(scene,c.Text);
+   if(entry==null&&c is ButtonBase)entry=Find(scene,ItalianControls.EnglishText(c));
+   if(entry!=null)return entry.Text();
+   if(c==root)break;
+  }
+  return null;
+ }
 }
 }
