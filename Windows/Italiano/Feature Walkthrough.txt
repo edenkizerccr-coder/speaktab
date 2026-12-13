@@ -1,0 +1,2687 @@
+﻿Tutorial guidati di SpeakTab per Windows
+
+Versione 1.0.96
+
+## Come usare i tutorial
+
+Ctrl+Shift+H apre i Tutorial guidati nel Lettore o nel Compositore. Scegli un argomento per leggere un passo alla volta. I passi spiegano cosa fare, cosa aspettarsi e come riprendersi da un problema; non verificano il lavoro svolto. Torna a SpeakTab per provare l'azione, poi ritorna al passo successivo. Mostra tutta la lezione visualizza tutti i passi.
+
+Per un'attività che verifica il risultato, scegli Esercizi con verifica nei Tutorial guidati. Apri il compito di questo passo presenta l'azione; Controlla questo passo e continua verifica la risposta.
+
+Nella stessa finestra, scegli Lezioni di lettura Braille musicale per 22 lezioni guidate oppure Esercizi di musica Braille con verifica per 23 esercizi di inserimento. Chiudendo l'una o l'altra finestra torni all'argomento selezionato. La Guida per l'utente di SpeakTab per Windows contiene il corso completo nell'appendice D.
+
+## 1 Iniziare con un brano
+
+Inizia con un file musicale che hai già. Leggerai una posizione, passerai a un'altra battuta e sceglierai un'altra parte se lo spartito ne contiene più di una. Nel Lettore, Ctrl+D apre un esempio incluso. Per esercitarti con due pentagrammi, premi Ctrl+O e apri Samples/01-Piano.musicxml. Samples/03-Voice-and-piano.musicxml include anche una parte vocale.
+
+Passo 1 di 5: Apri la musica da leggere
+
+Cosa fare
+Premi Ctrl+O nel Lettore o nel Compositore e apri la partitura o la lettura salvata da qualunque posizione l'abbia salvata. Si apre nel Lettore; una composizione aperta rimane aperta.
+
+Cosa aspettarsi
+Un file MusicXML, Guitar Pro o MuseScore con diverse parti supportate offre un elenco delle parti. Scegli lo strumento o il cantante che desideri. Una partitura a una parte si apre direttamente. Per un file MIDI con diversi canali, premere Ctrl+T dopo l'apertura per sceglierne uno.
+
+Se qualcosa non va
+Escape nella finestra di dialogo Apri o nell'elenco delle parti mantiene la lettura precedente. Se un PDF apre le opzioni di conversione, vedere Leggere spartiti stampati e PDF prima di inviarlo per la riparazione.
+
+Passo 2 di 5: Mettere a fuoco Note e accordi
+
+Cosa fare
+Premi Ctrl+2 per mettere a fuoco note e accordi.
+Freccia destra e Freccia sinistra si spostano tra le posizioni scritte; Ctrl+Page Down e Ctrl+Page Up si spostano per battuta.
+
+Cosa aspettarsi
+La posizione selezionata nomina la sua battuta e movimento. Può contenere una nota, più note che suonano insieme o una pausa.
+
+Se qualcosa non va
+Se le frecce leggono i caratteri, premi Ctrl+2 per riportare il focus su Note e accordi.
+
+Passo 3 di 5: Leggi la posizione selezionata
+
+Cosa fare
+Premere Tab da Note e accordi per Attributi del movimento completo. Premere Ctrl+3 per la spiegazione dell'attuale movimento. Leggi con il tuo screen reader o con il display Braille.
+
+Cosa aspettarsi
+Entrambi i comandi mantengono il tuo posto. Attributi del movimento raccoglie le note, le durate, i testi e i segni disponibili, oltre alle note continue e alle pause quando se ne conosce il tempo.
+
+Se qualcosa non va
+Ctrl+2 o Escape ritorna alla stessa posizione musicale.
+
+Passo 4 di 5: Scegli un'altra parte quando fornita
+
+Cosa fare
+Con la partitura originale aperta, premere Ctrl+T e scegliere lo strumento o il cantante.
+
+Cosa aspettarsi
+Il Lettore descrive la parte scelta. Ctrl+1 fornisce il riepilogo della fonte, comprese le parti disponibili.
+
+Se qualcosa non va
+Escape mantiene la parte corrente. Da una lettura salvata, individuare la partitura originale collegata quando richiesto.
+
+Passo 5 di 5: Trova aiuto per un controllo
+
+Cosa fare
+Premere F1 per assistenza sul controllo con focus.
+Per una spiegazione più lunga, premere Ctrl+Shift+U per Guida, Guida per l'utente e scegliere un argomento nelle intestazioni della Guida.
+
+Cosa aspettarsi
+La guida locale si apre senza modificare la musica.
+
+Se qualcosa non va
+Escape chiude la guida; Ctrl+2 ritorna a Note e accordi.
+
+## 2 Trovare i comandi nei menu
+
+Un menu può aiutarti a trovare un comando di cui hai dimenticato la scorciatoia. Prova prima Impostazioni, quindi confronta il funzionamento delle frecce nel menu e nella partitura.
+
+Passo 1 di 4: Apri un menu
+
+Cosa fare
+Nel Lettore premere Alt+S per aprire Impostazioni. Premere Enter su Lettura per aprire il relativo sottomenu, quindi Enter su Lettura solo tono per controllarne l'impostazione. Premere Escape per uscire dal menu. Premere Alt+H per aprire direttamente la Guida.
+
+Cosa aspettarsi
+Freccia destra a livello della barra dei menu si sposta tra i menu; Freccia destra in Lettura apre il relativo sottomenu. Enter apre il sottomenu o la finestra di dialogo selezionata. Alt+Shift+N è la scorciatoia diretta per la lettura della sola intonazione.
+
+Se qualcosa non va
+Escape lascia l'impostazione invariata. Premere nuovamente Escape se un menu rimane aperto, quindi Ctrl+2 per tornare a Note e accordi.
+
+Passo 2 di 4: Scegli un comando
+
+Cosa fare
+Alt+F: Apri file per aprire e salvare.
+Alt+N: Apri Naviga per spostarti nella musica.
+Alt+P: apre la riproduzione.
+Alt+R: pratica aperta per loop e promemoria.
+Alt+C: apri ChatGPT, Claude e Gemini.
+Alt+A: insegnante di intelligenza artificiale aperto.
+Alt+V: apre il controllo vocale.
+Alt+S: Apri Impostazioni.
+Alt+H: apre la Guida. Scegli un comando con le frecce e premi Enter.
+
+Cosa aspettarsi
+Un comando che termina con tre punti solitamente richiede più scelte in una finestra di dialogo.
+
+Se qualcosa non va
+Tab e Shift+Tab si spostano tra i controlli della finestra di dialogo. Escape o Annulla lascia invariate le scelte non confermate.
+
+Passo 3 di 4: Comprendere la messa a fuoco e i controlli
+
+Cosa fare
+Premi Ctrl+2 per mettere a fuoco note e accordi. Usa Sinistra o Freccia destra per muoverti nel tempo. Utilizzare Freccia su o Freccia giù per ispezionare le note allo stesso tempo. Premere Tab per leggere la posizione selezionata come testo.
+
+Cosa aspettarsi
+In Attributi del movimento le frecce leggono il testo. Muoversi tra le sue parole preserva la posizione musicale selezionata.
+
+Se qualcosa non va
+Premere Ctrl+2 prima di provare a passare a una nuova nota.
+Utilizzare Alt+Tab se è attiva un'altra finestra di lavoro.
+
+Passo 4 di 4: Trova un'azione per nome
+
+Cosa fare
+Premere Ctrl+Alt+P per la tavolozza dei comandi. Digita parte di un nome o di una scorciatoia, premi Freccia giù per ascoltare le corrispondenze, quindi premi Enter su un comando di menu.
+
+Cosa aspettarsi
+La sua voce fornisce la scorciatoia corrente e il percorso del menu. Una voce per una chiave utilizzata solo all'interno di un controllo ti dice dove funziona.
+
+Se qualcosa non va
+Escape chiude la tavolozza. Alt+H, quindi K apre i comandi da tastiera.
+
+## 3 Navigare con la tastiera, un lettore di schermo e il Braille
+
+Leggi dove ti trovi nel tempo musicale, quindi esamina tutto ciò che accade in quel momento. L'esercizio verificato “Leggere una partitura MusicXML” fornisce un esempio di tre battute di pause, nomi di accordi ripetuti e un cambio di accordo.
+
+Passo 1 di 4: Muoviti nel tempo musicale
+
+Cosa fare
+Premere Ctrl+2. Freccia destra e Freccia sinistra si muovono attraverso le posizioni scritte.
+Ctrl+Shift+Down e Ctrl+Shift+Up passano al movimento successivo o precedente in tutti gli pentagrammi.
+Ctrl+Page Down e Ctrl+Page Up si spostano per battuta.
+Ctrl+Home: Seleziona il primo gruppo di note.
+Ctrl+End: seleziona l'ultimo gruppo di note.
+
+Cosa aspettarsi
+Una posizione può contenere un accordo o una pausa, inclusa una pausa tra i numeri movimenti. Una legatura di valore da sola non può aggiungere alcuna nuova posizione.
+
+Se qualcosa non va
+Se le frecce leggono testo, premere Ctrl+2. Alla fine della partitura, muoviti nella direzione opposta.
+
+Passo 2 di 4: Ispeziona questa posizione e trova il tuo posto
+
+Cosa fare
+In una posizione, utilizzare Freccia su o Freccia giù per ispezionare righe simultanee. F11: Riporta la tua battuta e movimento.
+Ctrl+F11: riporta il tempo qui. Dalla partitura, premere Tab per Attributi del movimento completo.
+
+Cosa aspettarsi
+F11 riporta la battuta e movimento.
+Ctrl+F11 riporta il tempo scritto o di pratica e il tempo di riproduzione effettivo. Nessuno dei due comandi sposta la musica.
+
+Se qualcosa non va
+Se il focus si è spostato dalla partitura, premere Ctrl+2 per tornare alla stessa posizione musicale.
+
+Passo 3 di 4: Salta a una battuta o a un cambio di accordo
+
+Cosa fare
+Premere Ctrl+G o Ctrl+M, digitare un numero di battuta e premere Enter.
+Alt+Right Arrow: Passa al cambio di accordo successivo.
+Alt+Left Arrow: Passa al cambio di accordo precedente.
+
+Cosa aspettarsi
+Se due battute dicono C e la successiva dice G, il cambio di accordo successivo dopo il primo C è G. Ctrl+Page Down raggiunge comunque la seconda C quando desideri quella battuta.
+
+Se qualcosa non va
+Se un numero all'interno della partitura non ha una posizione leggibile, SpeakTab si sposta alla successiva battuta disponibile. Per un numero oltre l'ultima battuta, immettere un numero compreso nell'intervallo visualizzato oppure premere Escape per annullare. Una partitura senza cambi di accordo non ha cambi di accordo a cui saltare.
+
+Passo 4 di 4: Leggi con la voce o in Braille
+
+Cosa fare
+Premere Ctrl+3 per la spiegazione dello movimento selezionato. Leggi il testo con la sintesi vocale o in Braille.
+Quindi premere Ctrl+1 per esaminare il testo sorgente o il riepilogo dello spartito.
+
+Cosa aspettarsi
+Per l'intavolatura semplice, Ctrl+1 mostra i caratteri importati. Per una partitura strutturata, descrive la fonte.
+Ctrl+3 descrive solo la posizione musicale selezionata.
+
+Se qualcosa non va
+Ctrl+2 ritorna alla stessa posizione musicale. Premere Tab per i dettagli completi di movimento anche se è attiva la lettura concisa.
+
+## 4 Leggere corde, accordi, parole e movimenti
+
+Nella normale lettura della chitarra, SpeakTab riporta l'altezza di una nota insieme a qualsiasi corda e tasto forniti. Una nota soil pentagramma ha un'altezza senza posizione sulla tastiera; una tabella degli accordi può fornire solo nomi di accordi. Controlla cosa fornisce la fonte.
+
+Passo 1 di 4: Identificare le informazioni sulla fonte
+
+Cosa fare
+Con la musica aperta, premere Ctrl+1 per il testo sorgente o il riepilogo della partitura.
+Premere Ctrl+2 per ispezionare una posizione.
+
+Cosa aspettarsi
+La notazione Pentagramma può fornire altezze e durate scritte. Una tabella degli accordi potrebbe fornire solo nomi e parole degli accordi. Lo strumento selezionato determina se le etichette delle corde sono significative.
+
+Se qualcosa non va
+Se hai bisogno di una melodia esatta, apri una partitura strutturata con quella parte usando Ctrl+O. Una tabella degli accordi da sola non può fornirlo.
+
+Passo 2 di 4: Leggi un accordo
+
+Cosa fare
+Durante un accordo simultaneo, utilizzare Freccia su o Freccia giù per ispezionare ciascuna nota che suona in quella posizione. Ctrl+4 mostra l'accordatura e la disponibilità della sorgente.
+
+Cosa aspettarsi
+Per una nota con corda e tasto forniti, la lettura ordinaria include la sua altezza; il tasto 0 indica una corda a vuoto. Le parti solo Pentagramma danno altezze senza posizioni della tastiera. Nell'accordatura standard della chitarra, la corda 1 è la corda più alta.
+
+Se qualcosa non va
+Se una parte sui tasti non ha un'accordatura conosciuta, premere Ctrl+4 e Tab per l'accordatura fornita dall'utente, da alta a bassa. Per una tablatura di testo, inserisci un nome di accordatura riconosciuto o le altezze delle sei corde a vuoto, prima la più alta, e premi Enter. Per una partitura con tasti strutturata, l'accordatura fornita viene conservata come annotazione.
+Per salvarlo insieme alla lettura premere Ctrl+S, scegliere Testo e premere Enter.
+
+Passo 3 di 4: Muoviti tra gli accordi e leggi i loro testi
+
+Cosa fare
+Alt+Right Arrow: salta al cambio di accordo successivo.
+Alt+Left Arrow: salta al cambio di accordo precedente.
+Alt+Shift+L legge i testi forniti in quella posizione.
+
+Cosa aspettarsi
+Lo stato del lettore mostra i testi forniti per quello movimento o accordo. Cambiando accordo si saltano posizioni consecutive con lo stesso nome di accordo.
+
+Se qualcosa non va
+Se la posizione non ha parole, prova con una nota cantata adiacente.
+
+Passo 4 di 4: Verificare i limiti del tempo stimato
+
+Cosa fare
+Premere Alt+Shift+I o Alt+R, quindi Y per aprire Rivedi il riepilogo dell'importazione e le incertezze.
+Leggere il rapporto, chiuderlo con Escape, quindi verificare la battuta rilevante con Ctrl+G.
+
+Cosa aspettarsi
+Nella relazione viene individuata la parte, le battute recuperate e le limitazioni temporali. Una tablatura con posizioni stimate come 1,25 o 1,75 potrebbe non avere durate scritte.
+
+Se qualcosa non va
+Per le dinamiche stampate:
+Ctrl+Shift+D: trova la marcatura successiva.
+Ctrl+Alt+D: trova la marcatura precedente. Confronta un passaggio incerto con la sua fonte.
+
+## 5 Cercare musica online
+
+F2 cerca tablature e schemi di accordi. Usa Trova musica (Alt+F, poi F) per cercare anche spartiti scritti. Musica verificata indica un file controllato da SpeakTab; Pagina del sito apre la fonte nel browser.
+
+Passo 1 di 4: Cerca musica
+
+Cosa fare
+Premere F2 per Trova musica, oppure Alt+F, quindi F. inserisci un artista e premi Enter o compositore, un titolo o entrambi. Il filtro Sorgente e il Materiale possono restringere la ricerca; le loro scelte iniziali includono tutte le fonti e i tipi di musica. Premere Enter da un campo di ricerca per eseguire Cerca ora.
+
+Cosa aspettarsi
+I risultati musicali elencano i file selezionati e le pagine dei siti Web corrispondenti. La sola ricerca non scarica né apre la musica.
+
+Se qualcosa non va
+Ctrl+F ritorna ad Artista o compositore in modo da poter provare meno parole o un'altra fonte. Per il rilevamento AI opzionale, Tab per effettuare una ricerca AI sul Web e premere Space; nella ricerca dei brani AI, Tab per cercare con AI e premere Space.
+
+Passo 2 di 4: Apri la musica selezionata
+
+Cosa fare
+Premere Ctrl+L per i risultati musicali. Selezionare Musica selezionata e premere Enter.
+In alternativa Alt+D attiva Scarica e apri per il risultato selezionato.
+
+Cosa aspettarsi
+SpeakTab salva il file supportato in La mia musica e lo apre nel Lettore. Una partitura multiparte offre un elenco delle parti.
+
+Se qualcosa non va
+Se l'arrangiamento è sbagliato, torna a Trova musica e rivedi la query.
+
+Passo 3 di 4: Apri la musica da una pagina del sito web
+
+Cosa fare
+Seleziona la pagina del sito Web e premi Enter per aprire la relativa fonte nel tuo browser. Se quell'edizione offre un file supportato, scaricalo. Alt+Tab: Ritorna a SpeakTab.
+Ctrl+O: apri il file scaricato nel Lettore da qualsiasi posizione lo hai salvato.
+
+Cosa aspettarsi
+L'apertura della pagina Web non importa la musica. Il file scaricato diventa una lettura solo dopo l'apertura di SpeakTab.
+
+Se qualcosa non va
+Se il sito offre solo un visualizzatore di immagini, video o protetto, cerca un'edizione con un download di file consentito.
+
+Passo 4 di 4: Incolla il testo della tablatura o dell'accordo selezionabile
+
+Cosa fare
+Copia il testo della tablatura o dell'accordo selezionabile con Ctrl+C.
+Nel Lettore:
+Ctrl+2: Focus Note e accordi.
+Ctrl+V: importa la musica copiata.
+
+Cosa aspettarsi
+SpeakTab apre una lettura quando il testo copiato contiene musica supportata.
+
+Se qualcosa non va
+Copia i caratteri musicali visibili e riprova. Se SpeakTab non riesce a riconoscerli, provare con un file scaricabile supportato.
+
+## 6 Riprodurre ed esercitarsi su un passaggio
+
+Inizia con alcune battute che conosci. Rallenta la riproduzione finché riesci a suonare insieme alla musica; poi confronta le eventuali indicazioni di pizzicato o pennata con lo spartito.
+
+Passo 1 di 5: Riproduci un breve passaggio
+
+Cosa fare
+Seleziona una posizione con Ctrl+2 e le frecce.
+Ctrl+P: avvia la riproduzione da lì; premilo di nuovo per mettere in pausa o riprendere.
+Ctrl+Shift+P: interrompe la riproduzione.
+F12: disattiva o riprende gli annunci automatici di nota, movimento e battuta durante la riproduzione. La musica continua; la navigazione manuale e l'insegnante IA non cambiano.
+
+Cosa aspettarsi
+Ascolti la lettura selezionata. Se è attiva una ripetizione per esercitarsi, la riproduzione ripete il suo intervallo.
+
+Se qualcosa non va
+Se il passaggio si ripete senza che tu lo voglia, interrompi la riproduzione e cancella la ripetizione con Ctrl+Shift+0.
+
+Passo 2 di 5: Rallenta la musica
+
+Cosa fare
+Premere Ctrl+Shift+Page Down per ridurre la velocità di riproduzione di dieci punti percentuali, ad esempio dall'80 al 70%.
+Ctrl+Shift+Page Up lo solleva.
+Ctrl+Shift+F8 riporta la percentuale corrente.
+
+Cosa aspettarsi
+Le stesse note richiedono più o meno tempo per essere suonate. I loro valori scritti rimangono gli stessi.
+
+Se qualcosa non va
+Premere Ctrl+Alt+Shift+5 per la velocità normale.
+Alt+P, poi C riporta la velocità corrente nello stato Lettore.
+
+Passo 3 di 5: Preparati a suonare insieme
+
+Cosa fare
+Premi Alt+S, poi P, poi O per il conteggio iniziale di quattro movimenti. Seleziona l'opzione con Space, premi Tab fino ad Applica e poi Space. Per le parti di accompagnamento in uno spartito originale con più parti, premi Alt+S, poi P, poi L. Scegli le parti con Freccia su o Freccia giù e Space. Premi Tab fino a OK e poi Enter per salvare la combinazione senza riprodurla. Con Tab raggiungi anche Tutte le parti, Altre parti, Solo la parte evidenziata, Silenzia la parte evidenziata e Cancella tutte; premi Space su un controllo per cambiare le selezioni. Almeno una parte deve essere selezionata prima di OK. Escape annulla la scelta in un solo passaggio.
+
+Cosa aspettarsi
+Il conteggio iniziale offre quattro movimenti di preparazione.
+Ctrl+Shift+M: avvia direttamente la combinazione delle parti selezionate, aprendo prima la finestra di scelta se serve.
+Ctrl+P: riproduce la parte letta oppure mette in pausa e riprende la combinazione mentre suona.
+
+Se qualcosa non va
+Ctrl+Shift+P: interrompe la combinazione.
+Ctrl+Shift+M: riavvia la combinazione delle parti selezionate.
+Alt+S, poi P, poi S: apre le impostazioni di tempo e suono per questa lettura.
+
+Passo 4 di 5: Controlla la tecnica scritta
+
+Cosa fare
+All'inizio del passaggio, premi Tab da Note e accordi per leggere tutti gli Attributi del movimento e un eventuale pattern scritto riconosciuto dalla fonte. Su un movimento successivo, Tab mostra la pennata e i segni forniti. Ctrl+Shift+W apre l'elenco separato dei pattern scritti da qualsiasi punto del Lettore.
+
+Cosa aspettarsi
+Un pattern valido per tutta la fonte è indicato come guida generale e non è assegnato a quel movimento. Una pennata specifica appare soltanto dove lo spartito la fornisce. Un'etichetta di accordo, da sola, non stabilisce la direzione della pennata.
+
+Se qualcosa non va
+Se non compare un pattern scritto, la fonte potrebbe non fornirlo come testo leggibile. Non si può ricavare un pattern presente solo in immagini o video dal nome dell'accordo.
+
+Passo 5 di 5: Configura un pedale MIDI opzionale
+
+Cosa fare
+Ctrl+Alt+F7, o Alt+S, poi P, poi I: apre il comando a pedale MIDI. Scegli il dispositivo di input MIDI. Cerca o seleziona movimento successivo, movimento precedente, Battuta successiva, Battuta precedente, Riproduci o metti in pausa, Interrompi riproduzione, Dove mi trovo o un'altra azione Lettore supportata. Alt+L attiva Apprendi l'azione selezionata. Premere il pedale una volta. Alt+E abilita il controllo; Alt+S salva.
+
+Cosa aspettarsi
+Il pedale appreso attiva l'azione del Lettore selezionata. Sono supportate note, modifiche al controllo e modifiche al programma. Lo screen reader utilizza il proprio output vocale configurato.
+
+Se qualcosa non va
+Se non viene visualizzato alcun dispositivo di input, ricollegarlo e riaprire Ctrl+Alt+F7. Alt+C cancella un'assegnazione selezionata; imparalo di nuovo e salva. Prova il pedale prima di suonare.
+
+## 7 Ripetere battute e movimenti
+
+Un loop di pratica riproduce ripetutamente il passaggio scelto. Provare prima una battuta, quindi utilizzare i numeri delle battute o due posizioni esatte movimento per un passaggio più lungo o più breve.
+
+Passo 1 di 4: Ripeti solo la battuta selezionata
+
+Cosa fare
+Seleziona una posizione nella battuta con Ctrl+2 e le frecce.
+Ctrl+Shift+L: apre Ripeti battute con la battuta selezionata come inizio e fine.
+Imposta la percentuale di velocità costante oppure seleziona Aumenta automaticamente la velocità di riproduzione e imposta velocità iniziale, obiettivo, incremento e numero di ripetizioni. Premi Tab fino ad Attiva ripetizione e poi Space.
+Ctrl+P: avvia la riproduzione.
+
+Cosa aspettarsi
+L'intera battuta viene ripetuta. Ctrl+Shift+P interrompe la musica e conserva l'intervallo per un altro tentativo.
+
+Se qualcosa non va
+Se senti la battuta sbagliata, interrompi, seleziona quella desiderata e premi Ctrl+Shift+L per cambiare le impostazioni della ripetizione.
+Ctrl+Shift+0 cancella la ripetizione.
+
+Passo 2 di 4: Ripeti una serie di battute intere
+
+Cosa fare
+Premere Ctrl+Shift+9. Tab su Prima battuta inclusa nel loop e Ultima battuta inclusa nel loop e inserite entrambi i numeri. Per le battute intere deselezionare Mantieni i punti finali esatti del loop corrente, se disponibili. Per una velocità costante, lasciare deselezionati gli aumenti automatici e impostare la percentuale della velocità di riproduzione in loop costante.
+Tab per abilitare il loop, premere Space, quindi Ctrl+P.
+
+Cosa aspettarsi
+Entrambe le battute numerate sono incluse. Lo stato del lettore conferma l'intervallo.
+
+Se qualcosa non va
+Se l'intervallo viene rifiutato, verificare che esistano entrambe le battute e che l'ultima segua o sia uguale alla prima. Ctrl+Shift+8 interrompe ulteriori aumenti automatici di velocità alla velocità corrente.
+
+Passo 3 di 4: Scegli un passaggio più breve
+
+Cosa fare
+Ctrl+Shift+P: Interrompe la riproduzione.
+Ctrl+2: Focus Note e accordi.
+Utilizzare le frecce per raggiungere il primo movimento incluso e premere Ctrl+Shift+1 per impostare l'inizio del ciclo sullo movimento selezionato.
+Passare all'ultimo movimento incluso e premere Ctrl+Shift+2 per impostare la fine del loop e abilitare la ripetizione.
+Premere Ctrl+P.
+
+Cosa aspettarsi
+La riproduzione ripete esattamente l'intervallo selezionato, inclusa la sua posizione finale. Entrambi i punti finali possono trovarsi all'interno di una battuta.
+
+Se qualcosa non va
+Se un punto finale è sbagliato, interrompere e impostare nuovamente entrambi. F11 segnala la posizione selezionata prima di contrassegnarla.
+
+Passo 4 di 4: Ritorna alla riproduzione normale
+
+Cosa fare
+Ctrl+Shift+P: Interrompe la riproduzione.
+Ctrl+Shift+0: cancella il loop utilizzando la riga numerica. L'alternativa del menu è Alt+R, quindi C.
+Ctrl+2: focalizza note e accordi e scegli una posizione iniziale.
+Ctrl+P: suona da quella posizione.
+
+Cosa aspettarsi
+La riproduzione normale continua oltre la fine del loop precedente.
+
+Se qualcosa non va
+Se una sezione si ripete ancora, controlla lo stato di Lettore per un ciclo di pratica e controlla l'originale per una ripetizione scritta.
+
+## 8 Usare il controllo vocale
+
+Il controllo vocale riconosce un elenco fisso di comandi dell'app mentre hai le mani sullo strumento. I comandi vocali vanno pronunciati in inglese come mostrato negli esempi. Le risposte restano testo per il lettore di schermo o il display Braille. La funzione usa il microfono locale e non richiede un account IA.
+
+Passo 1 di 3: Leggi le frasi pronunciate
+
+Cosa fare
+Premere Ctrl+Shift+X per le frasi esatte del controllo vocale. Scegli una frase breve come “next measure”.
+
+Cosa aspettarsi
+L'elenco delle frasi si apre senza avviare il microfono. Include le parole e gli esempi supportati.
+
+Se qualcosa non va
+Se la parola di attivazione Richiedi SpeakTab è attiva, pronuncia "SpeakTab" prima di ciascun comando.
+
+Passo 2 di 3: Ascolta e prova un comando
+
+Cosa fare
+Premere Ctrl+Alt+L per avviare l'ascolto locale. Con una partitura aperta, dire “next measure”. Durante un accordo simultaneo, dire "read all notes here", quindi "next note in chord" o "previous note in chord". Puoi anche dire "play" e "stop music".
+
+Cosa aspettarsi
+Le frasi degli accordi riportano le altezze fornite insieme o una alla volta senza spostarsi nel tempo. La “Next note” si sposta in un'altra posizione scritta, che potrebbe essere una pausa; La “next played note” passa al successivo attacco intonato fornito. Il controllo vocale segnala ogni risultato come testo.
+
+Se qualcosa non va
+Se non si sente una frase, controllare il microfono predefinito, l'autorizzazione del microfono Windows e il riconoscimento vocale inglese installato. Se qui non vengono fornite altezze delle note, lo indica SpeakTab.
+
+Passo 3 di 3: Smetti di ascoltare
+
+Cosa fare
+Pronuncia "stop listening" o premi Ctrl+Alt+L mentre l'ascolto è attivo.
+
+Cosa aspettarsi
+SpeakTab segnala che il controllo vocale locale è disattivato.
+
+Se qualcosa non va
+La chiusura della finestra Controllo vocale non interrompe l'ascolto. Apri Impostazioni comandi vocali locali con Alt+S, quindi V, quindi L per verificarne lo stato.
+
+## 9 Scegliere una lettura concisa o compatta
+
+Confronta lo stesso movimento in diversi stili di lettura. Spiegazioni concise accorciano la descrizione. Le coppie compatte accorciano il modo in cui vengono scritte le diteggiature della chitarra fornite.
+
+Passo 1 di 3: Confronta completo e conciso
+
+Cosa fare
+Premere Ctrl+2 e scegliere movimento.
+Premere Ctrl+3 e leggere la spiegazione.
+Alt+Shift+Q: modifica la lettura concisa.
+Ctrl+3: Leggi di nuovo la spiegazione in quello stile.
+La finestra di dialogo Impostazioni si trova in Lettura, Spiegazioni concise (Alt+S, quindi R, quindi C).
+
+Cosa aspettarsi
+Una lunga descrizione movimento diventa più breve. Le sue prime parole possono rimanere le stesse in entrambi gli stili.
+
+Se qualcosa non va
+Scegli uno movimento con diverse note o segni se la differenza è difficile da sentire. Ctrl+2 seguito da Tab legge sempre Attributi del movimento completo.
+
+Passo 2 di 3: Prova le coppie compatte
+
+Cosa fare
+Su una parte con tasti, scegliere una posizione con la diteggiatura fornita. Premere Alt+Shift+F per cambiare le coppie compatte.
+Il percorso Impostazioni è Lettura, Coppie corde-tasti compatti (Alt+S, quindi R, quindi O).
+
+Cosa aspettarsi
+Il primo numero è la corda e il secondo è il tasto. Ad esempio, 1-0 è la prima corda aperta e 2-3 è la seconda corda al tasto 3.
+
+Se qualcosa non va
+Utilizzare una parte con i dati effettivi di corde e tasti. Premere nuovamente Alt+Shift+F per ripristinare il testo completo.
+
+Passo 3 di 3: Leggere la spiegazione delle impostazioni e tornare
+
+Cosa fare
+Premi Alt+S, poi R, poi O. Tab dalla casella di controllo delle coppie compatte alla sua spiegazione.
+Shift+Tab ritorna alla casella di controllo.
+
+Cosa aspettarsi
+Puoi leggere cosa cambia la preferenza prima di applicarla. Cambiare lo stile mantiene la tua posizione musicale.
+
+Se qualcosa non va
+Escape lascia l'impostazione invariata. Premere Ctrl+2 per tornare a Note e accordi.
+
+## 10 Salvare, riaprire ed esportare una lettura
+
+Salva file (Ctrl+S oppure Alt+F, poi S) compare nel menu File del Lettore quando una lettura è aperta. La finestra di salvataggio di Windows permette di salvare una lettura testuale da riprendere oppure una copia da leggere. Scegli ogni volta la cartella e il nome del file. Esporta file musicali è un comando separato per i file di notazione e riproduzione.
+
+Passo 1 di 4: Salva una lettura per riprendere
+
+Cosa fare
+Ctrl+S: Apri il file di salvataggio.
+Alt+F, quindi S: apre la stessa finestra di dialogo Salva da file.
+In Salva come, scegli Testo, scegli una cartella e un nome file, quindi salva.
+
+Cosa aspettarsi
+La lettura .txt conserva la parte selezionata, la posizione corrente, l'accordatura immessa e lo stato di pratica. Aprilo con Ctrl+O da ovunque lo hai salvato. Le altre parti rimangono nella partitura originale.
+
+Se qualcosa non va
+Se non è possibile utilizzare una cartella, sceglierne un'altra. Annulla lascia la lettura aperta. Conserva la partitura originale se ti servono le altre parti.
+
+Passo 2 di 4: Riapri e riprendi
+
+Cosa fare
+Ctrl+O: apri il file, quindi scegli la lettura del testo (.txt) salvata da qualsiasi posizione l'hai salvata.
+Alt+Shift+O: apre la lettura del testo salvata collegata alla partitura e alla parte corrente, quando ne esiste una.
+
+Cosa aspettarsi
+La lettura del testo salvata si apre con la sua parte, luogo e stato pratico. Può aprirsi anche se la partitura originale è stata spostata.
+
+Se qualcosa non va
+Se manca il file .txt salvato, controlla la cartella selezionata al momento del salvataggio. Apri la partitura originale con Ctrl+O se hai bisogno di un'altra parte o della notazione completa.
+
+Passo 3 di 4: Salva una copia leggibile o esporta la musica
+
+Cosa fare
+Ctrl+S: aprire nuovamente la finestra di dialogo Salva.
+In Salva come tipo, scegli Word, Markdown, HTML, Braille testuale contratto o Braille testuale non contratto. Scegli una cartella e un nome file, quindi salva.
+Alt+F, quindi 7: apre Esporta file musicali per MusicXML da Guitar Pro, MIDI o musica Braille sperimentale da MusicXML.
+
+Cosa aspettarsi
+Word, Markdown, HTML e testuale BRF sono copie leggibili. L'esportazione di file musicali produce la notazione, la riproduzione o il file musicale Braille scelto. Nessuno dei due sostituisce la partitura originale.
+
+Se qualcosa non va
+Seleziona Salva come tipo prima di salvare e utilizza un altro nome file quando desideri conservare una copia precedente. Una copia leggibile è separata da una lettura del testo ripristinabile.
+
+Passo 4 di 4: Trova la lettura salvata e l'originale
+
+Cosa fare
+Ctrl+5: Focus Percorso di lettura salvato per il file di testo attualmente salvato. Impostazioni > Letture salvate > Percorso di lettura salvato (Alt+S, poi S, poi P) raggiunge lo stesso controllo.
+Ctrl+O: apri la partitura originale da qualunque posizione l'abbia salvata quando hai bisogno di un'altra parte o della sua notazione completa.
+Per gli utenti esistenti, Alt+F, quindi G apre ancora Le mie letture, sebbene il menu File non lo elenchi più.
+
+Cosa aspettarsi
+La lettura del testo salvata rimane nella cartella che hai scelto. Le copie Word, Markdown, HTML e BRF rimangono nelle cartelle scelte.
+
+Se qualcosa non va
+Se il percorso di lettura salvato è vuoto, salvare prima una lettura di testo (.txt) con Ctrl+S. Il file salvato non modifica la partitura originale.
+
+## 11 Rivedere e correggere musica incerta
+
+Confronta un passaggio dubbio con l'originale prima di correggerlo. Una modifica formulativa cambia la descrizione di questa lettura; la riparazione connessa crea uno spartito separato.
+
+Passo 1 di 5: Individua il problema
+
+Cosa fare
+Ctrl+1: leggi il riepilogo della fonte.
+Alt+Shift+I: apri Rivedi il riepilogo dell'importazione e le incertezze.
+Annota la parte, la battuta e il movimento interessati, poi confrontali con l'originale.
+
+Cosa aspettarsi
+Puoi distinguere i dettagli forniti dalla fonte da quelli che richiedono una verifica.
+
+Se qualcosa non va
+Un prospetto di accordi può fornire l'accompagnamento senza la melodia. Controlla la fonte prima di considerare le note assenti un errore di importazione.
+
+Passo 2 di 5: Correggi la descrizione localmente
+
+Cosa fare
+Ctrl+R: apri Chiedi o correggi questa lettura.
+Scegli Offline in Fornitore della risposta. Digita una domanda sul movimento selezionato.
+Ctrl+Enter: invia quella domanda offline.
+Per correggere la formulazione, premi Tab fino a Annuncio breve modificabile del movimento oppure Spiegazione completa modificabile per questo movimento, modifica il testo e scegli Salva.
+
+Cosa aspettarsi
+Le parole corrette appartengono a questa lettura. Le note e le durate dello spartito originale non cambiano.
+
+Se qualcosa non va
+Se le altezze o il ritmo sono errati, correggi lo spartito invece della sola descrizione.
+
+Passo 3 di 5: Richiedi una riparazione separata dello spartito
+
+Cosa fare
+Alt+F, poi 9, poi R: apri Ripara con l'IA per il file corrente.
+Nella finestra di riparazione, controlla il file selezionato e Che cosa deve riparare l'IA. Scegli Connessione ChatGPT salvata, Chiave API Claude o Chiave API Gemini in Assistente di riparazione. Per ChatGPT, Alt+E collega l'account se serve. Per Claude, inserisci una chiave della Console Claude in Chiave API del fornitore solo per la sessione, poi scegli Carica modelli. Per Gemini, inserisci una chiave API di Google AI Studio; puoi usare il modello suggerito oppure scegliere Carica modelli. Controlla il file e la richiesta.
+F5: invia il file e la richiesta verificati dalla finestra di riparazione.
+
+Cosa aspettarsi
+SpeakTab mostra l'avanzamento e conserva il file originale. Una richiesta collegata può usare la disponibilità dell'account o i crediti del fornitore.
+
+Se qualcosa non va
+Premi Tab fino ad Annulla riparazione e poi Space per interrompere una richiesta attiva. I passaggi completati restano disponibili.
+
+Passo 4 di 5: Ispeziona il risultato e le sue lacune
+
+Cosa fare
+F6: Legge lo stato della riparazione, la copertura e i passaggi mancanti.
+Alt+O: aprire la lettura riparata o provvisoria disponibile dalla finestra di riparazione.
+Confronta l'apertura, un passaggio successivo e il finale con l'originale.
+
+Cosa aspettarsi
+Una lettura provvisoria mantiene le lacune segnalate. L'apertura di un risultato non certifica che ogni nota è stata recuperata.
+
+Se qualcosa non va
+Conserva l'originale e il rapporto di copertura in modo da poter identificare il passaggio che necessita di un altro tentativo.
+
+Passo 5 di 5: Discuti o correggi un problema rimasto
+
+Cosa fare
+F8: porta il focus su Messaggio alla riparazione IA nella finestra di riparazione.
+Descrivi la pagina, la parte e la battuta che differiscono dall'originale.
+Ctrl+Enter: invia un messaggio di discussione senza cambiare lo spartito.
+Ctrl+Shift+Enter: richiede uno spartito corretto usando l'originale e la bozza disponibile.
+F7: legge la conversazione sulla riparazione.
+
+Cosa aspettarsi
+Una risposta alla discussione è testo. Una richiesta di correzione può produrre un altro spartito da confrontare con la fonte.
+
+Se qualcosa non va
+Ctrl+Shift+B: prepara una segnalazione di problema se un controllo SpeakTab non funziona. Rivedi il rapporto prima di condividerlo.
+
+## 12 Leggere spartiti stampati e PDF
+
+Un PDF può contenere pentagrammi stampati, tablature, accordi con lettere o numeri Nashville, parole del canto oppure una combinazione di questi elementi. Confronta ogni pagina recuperata con l'originale. Il riconoscimento locale dei pentagrammi stampati non è disponibile in questa versione perché può omettere o leggere male le parti. Restano disponibili la lettura del testo PDF e la riparazione online facoltativa; verifica ogni risultato sull'originale.
+
+Passo 1 di 3: Scegli un metodo per il PDF
+
+Cosa fare
+Premi Ctrl+O per aprire il PDF da dove lo hai salvato. Nella finestra Scelte di lettura PDF:
+Alt+T: scegli Leggi il testo PDF disponibile (limitato).
+Alt+A: apri Riparazione IA in SpeakTab, poi scegli ChatGPT, Claude o Gemini in Assistente di riparazione.
+Alt+W: prepara una richiesta per il sito di ChatGPT o Work.
+Anche un'immagine PNG, JPEG o TIFF aperta con Ctrl+O passa alla riparazione nell'app. Il riconoscimento locale degli spartiti stampati non è disponibile in questa versione.
+
+Cosa aspettarsi
+Alt+T può recuperare testo PDF, nomi degli accordi o tablatura selezionabile; non recupera le note dei pentagrammi stampati. Aprire una scelta di riparazione non invia il file. Confronta ogni risultato collegato con tutte le parti e le battute dell'originale.
+
+Se compare Scegli la lettura del PDF, premi Tab fino a Sì e poi Enter per leggere il prospetto numerico Nashville con le parole fornite; il conteggio di quattro movimenti è dedotto. Premi Tab fino a No e poi Enter per leggere le posizioni di corda e tasto indicate separatamente. Premi Tab fino ad Annulla e poi Enter per conservare la lettura precedente. Confronta i conteggi delle posizioni e delle pagine con il PDF.
+
+Se qualcosa non va
+Se mancano pagine o i numeri del prospetto sono scambiati per tasti, torna all'originale. Se la scansione non contiene testo estraibile, scegli la riparazione nell'app o i prompt per il sito e confronta il risultato pagina per pagina. Se manca una parte strumentale, considera il risultato incompleto e conserva l'originale per un altro tentativo.
+
+Passo 2 di 3: Riparazione all'interno di SpeakTab
+
+Cosa fare
+Dopo aver scelto la riparazione in-app, seleziona File musicale da riparare e Cosa dovrebbe riparare l'intelligenza artificiale. Scegli la connessione salvata ChatGPT, la chiave API Claude o la chiave API Gemini nell'Assistente riparazione. Per ChatGPT, Alt+E collega l'account se necessario. Per Claude, immettere una chiave Console in Chiave API del provider solo sessione, quindi Carica modelli. Per Gemini, inserisci una chiave API di Google AI Studio; il modello suggerito è pronto oppure scegli Carica modelli.
+F5: invia PDF da quella finestra.
+F6: leggi i progressi e il rapporto sulla copertura.
+Alt+O: apre la lettura riparata o provvisoria disponibile quando un risultato è pronto.
+
+Cosa aspettarsi
+Il file riparato si apre come lettura separata con parti navigabili, battute e movimenti quando la fonte le supporta.
+
+Se qualcosa non va
+Scegli Apri lettura provvisoria solo se desideri esaminare un risultato parziale con i passaggi mancanti. La lezione 11 tratta una richiesta di correzione.
+
+Passo 3 di 3: Utilizza le istruzioni del sito web
+
+Cosa fare
+Dopo aver scelto le istruzioni del sito Web, seleziona Converti file originale. Tab per copiare la richiesta e aprire il sito Web, quindi premere Enter.
+Nel browser, accedi, allega lo PDF originale, incolla la richiesta preparata e inviala.
+Salva il file musicale restituito. Tornando alla finestra di richiesta di SpeakTab, Tab per aprire il file restituito e premere Space.
+
+Cosa aspettarsi
+Il file restituito si apre per il confronto con lo PDF. La preparazione della richiesta non allega né invia lo PDF.
+
+Se qualcosa non va
+Scegli Correggi risultato ChatGPT precedente nella finestra di richiesta per un follow-up, quindi confronta lo spartito rivisto con l'originale.
+
+## 13 Fare domande scritte con ChatGPT, Claude o Gemini
+
+Le domande scritte possono chiarire un'indicazione, un accordo o un passaggio nella lettura aperta. SpeakTab mantiene la risposta come testo vocale o Braille; chiedere non cambia lo spartito.
+
+Passo 1 di 4: Scegli un servizio di risposta
+
+Cosa fare
+Ctrl+Shift+C: Domande scritte aperte.
+Ctrl+Alt+J in quella finestra: servizio Focus Answer. Scegli l'account ChatGPT, la chiave API Claude o la chiave API Gemini.
+Per ChatGPT, premere F4, completare l'accesso e tornare a SpeakTab. Ctrl+Alt+C legge il suo stato di connessione.
+Per Claude, inserire una chiave API della console Claude nel campo mascherato e premere Enter per caricare i modelli. Per Gemini, inserisci una chiave API di Google AI Studio; il modello suggerito è pronto oppure premere Enter per caricarne altri.
+Ctrl+Alt+M: focalizza l'elenco dei modelli e scegli un modello.
+
+Cosa aspettarsi
+ChatGPT utilizza la connessione dell'account salvato per domande e riparazioni in-app predefinite. Claude e Gemini utilizzano API separate; le loro chiavi rimangono solo in questa chat. Durante la riparazione, seleziona lo stesso provider e inserisci nuovamente la sua chiave. Gli abbonamenti ai siti Web non collegano tali modalità API.
+
+Se qualcosa non va
+Se i modelli non vengono caricati, controlla il servizio selezionato e il relativo account o chiave. Puoi continuare a leggere senza un servizio AI.
+
+Passo 2 di 4: Chiedi informazioni sulla lettura aperta
+
+Cosa fare
+Ctrl+Shift+C: Domande scritte aperte.
+F5: mettere a fuoco il campo delle domande.
+Scrivi la tua domanda e premi Enter per inviarla.
+F6: focalizza la risposta scritta completa.
+
+Cosa aspettarsi
+La risposta rimane leggibile come testo. Includi la parte e battuta quando sono importanti per la tua domanda.
+
+Se qualcosa non va
+Controllare lo stato della connessione dal passaggio 1. È possibile tornare alla partitura senza cambiare la musica.
+
+Passo 3 di 4: Leggi o ascolta la risposta
+
+Cosa fare
+Leggi la risposta con il tuo screen reader o il display Braille connesso.
+F7: Riproduci la risposta scritta.
+Ctrl+Alt+S: attiva o disattiva le risposte vocali automatiche.
+
+Cosa aspettarsi
+La risposta scritta rimane disponibile anche quando la sintesi vocale automatica è disattivata.
+
+Se qualcosa non va
+Chiedi un follow-up più specifico e confronta le affermazioni musicali con la partitura aperta.
+
+Passo 4 di 4: Controlla una risposta su SpeakTab
+
+Cosa fare
+Ctrl+Alt+P: Trova il comando denominato e la sua attuale assegnazione di tasti.
+F1: leggi la guida per il controllo con focus.
+Ctrl+Shift+U: aprire la guida per l'utente per istruzioni più lunghe.
+
+Cosa aspettarsi
+Questi riferimenti locali ti dicono cosa può fare l'app installata. Una domanda da sola non opera un controllo.
+
+Se qualcosa non va
+Utilizza il nome esatto dell'azione dalla risposta in Trova un comando, quindi controlla la guida del controllo prima di utilizzarlo.
+
+## 14 Assegnare scorciatoie da tastiera personalizzate
+
+Crea una scorciatoia per un comando che usi spesso. SpeakTab controlla le collisioni all'interno dell'app. Il tuo screen reader e Windows potrebbero già utilizzare gli stessi tasti.
+
+Passo 1 di 4: Apri l'editor dei collegamenti
+
+Cosa fare
+Premi Alt+S, poi K, poi M. Tab per Trovare un'azione da personalizzare, inserisci parte del suo nome e Tab in Azioni e scorciatoie da tastiera assegnate. Selezionare l'azione con le frecce.
+
+Cosa aspettarsi
+Leggerne il nome, il percorso del menu e la scorciatoia corrente prima di apportare una modifica. Le chiavi protette di base sono identificate nell'editor.
+
+Se qualcosa non va
+Escape chiude l'editor senza salvare le modifiche graduali.
+
+Passo 2 di 4: Assegnare una scorciatoia facoltativa
+
+Cosa fare
+Tab su Nuova scorciatoia e premere la combinazione. Tab per assegnare e premere Space. Leggi il risultato dell'assegnazione della scorciatoia.
+
+Cosa aspettarsi
+Viene messa in scena una combinazione accettata. Se è riservato o già assegnato all'interno di SpeakTab, il risultato spiega il conflitto.
+
+Se qualcosa non va
+SpeakTab non è in grado di rilevare tutti i collegamenti intercettati da Windows, da un'altra app o dallo screen reader. Scegli un'altra chiave se è già in uso. Salva e chiudi conferma l'assegnazione.
+
+Passo 3 di 4: Cancella o salva
+
+Cosa fare
+Per rimuovere un tasto opzionale, selezionare la sua azione, Tab per cancellare la scorciatoia opzionale selezionata e premere Space. Per mantenere le assegnazioni organizzate, Tab per salvare e chiudere e premere Space.
+
+Cosa aspettarsi
+I menu e la tavolozza dei comandi mostrano le assegnazioni salvate. Il riferimento stampato fornisce i valori predefiniti.
+
+Se qualcosa non va
+Escape o Annulla elimina le modifiche non confermate. Prova il collegamento salvato con la finestra desiderata e il controllo focalizzato.
+
+Passo 4 di 4: Conoscere l'impostazione predefinita del nuovo spartito
+
+Cosa fare
+Nel Lettore premere Ctrl+Shift+N per Nuovo spartito. Ispezionare i modelli degli strumenti.
+
+Cosa aspettarsi
+Un modello crea un nuovo progetto Compositore quando scegli Crea partitura.
+
+Se qualcosa non va
+Escape lascia il selettore. Se questa scorciatoia fa qualcos'altro, controlla la finestra attiva e il compito salvato.
+
+## 15 Inserire note con i controlli di scelta
+
+Utilizza i controlli di immissione delle note per aggiungere un passaggio direttamente alla partitura. Inizia con un singolo strumento in modo da poter ascoltare ogni tono e verificare dove andrà il successivo.
+
+Passo 1 di 7: Apri la selezione delle note
+
+Cosa fare
+Nel Lettore o Compositore, premere Ctrl+Shift+N. Scegli uno strumento in Parti. Da Tab all'indicazione del tempo: movimenti per battuta, indicazione del tempo: unità movimento e indicazione della tonalità; lascia 4/4 e niente diesis o bemolle se si adattano alla tua musica. Tab per creare partitura e premere Space.
+Nel Compositore, premere Ctrl+E per aprire Inserisci note. Puoi anche utilizzare Scegli note e ritmo nella scheda Inserisci musica o Aggiungi note o pausa nella scheda Spartito.
+
+Cosa aspettarsi
+La finestra è Inserisci note - Compositore SpeakTab. Il pianoforte inizia con la Lettera dell'altezza. Tab una volta raggiunge l'Ottava dell'altezza e Ctrl+Alt+U raggiunge la durata. F11 annuncia la posizione della nota successiva senza spostare il focus. Riporta la battuta, movimento, altezza selezionata, valore scritto, cosa farà Enter e se Advance è attivo. Altri strumenti mostrano il relativo selettore di tono, corda o suono. Sceglierai la prima nota prima di aggiungerla al passaggio 4.
+
+Se qualcosa non va
+Per continuare un progetto, utilizzare questi comandi:
+Ctrl+O: apre il progetto .speaktabscore salvato.
+Ctrl+E: Riprendi l'immissione delle note. Leggi le note immesse in questa finestra prima di aggiungere al lavoro non finito.
+Ctrl+Shift+T: apertura dell'indicazione del tempo e della tonalità da qualsiasi pagina del compositore se è necessario modificare le indicazioni iniziali in un secondo momento. Visualizza l'anteprima della modifica e applicala con Ctrl+Shift+Enter.
+
+Passo 2 di 7: Scegli dove appartiene la prima nota
+
+Cosa fare
+Scegli lo strumento durante la creazione della partitura. Nella finestra Inserisci note, Ctrl+M si concentra su Battuta e Ctrl+Alt+B si concentra su Movimento quando è necessario un punto di partenza diverso. Enter su entrambi i campi ritorna al selettore di note. Il pianoforte inserisce C4 o superiore sul pentagramma superiore e toni inferiori su quello inferiore pentagramma. L'avanzamento dopo aver inserito ciascuna nota o accordo è selezionato per impostazione predefinita; lasciarlo selezionato per le note successive. F11 controlla la posizione corrente prima di Enter.
+
+Cosa aspettarsi
+La battuta 2, movimento 3 colloca l'esordio sul terzo movimento della seconda battuta. La durata determina dove cadrà il prossimo esordio.
+
+Se qualcosa non va
+Premi F11 per controllare il tuo posto. Ctrl+M cambia Battuta e Ctrl+Alt+B cambia Movimento. Se ogni Enter rimane allo stesso movimento, seleziona Avanza dopo aver inserito ciascuna nota o accordo in Mostra opzioni nota aggiuntive.
+
+Passo 3 di 7: Scegli un'altezza e la sua durata
+
+Cosa fare
+Per il pianoforte, scegli Lettera dell'altezza e Ottava dell'altezza. Premi Ctrl+Alt+U per raggiungere Durata, scegli il valore scritto, poi premi Tab per tornare a Lettera dell'altezza. Per un diesis o un bemolle, apri Mostra altre opzioni per la nota e raggiungi Alterazione dell'altezza. Gli altri strumenti intonati mostrano Lettera dell'altezza, Alterazione dell'altezza e Ottava dell'altezza. Ctrl+E nella finestra Inserisci note porta alla casella facoltativa Nota o accordo di pianoforte, dove puoi digitare C4 quarter o F#4 half. I valori digitati devono restare in inglese; in alternativa scegli Durata separatamente.
+
+Cosa aspettarsi
+In 4/4 una minima dura due movimenti. Una semiminima dura un movimento e una semibreve dura quattro movimenti.
+
+Se qualcosa non va
+Cambiare un campo prepara la nota. Premi Enter da un controllo dell'altezza o dalla casella facoltativa Nota o accordo di pianoforte per aggiungerla. Un altro percorso è premere Space su Aggiungi nota allo spartito (Enter). La nota va direttamente nello Spartito, salvo quando è selezionato Rivedi prima di aggiungere allo spartito.
+
+Passo 4 di 7: Inserisci la nota e continua
+
+Cosa fare
+Sul pianoforte, scegli Lettera dell'altezza, Ottava dell'altezza e Durata scritta, poi premi Enter. Il focus resta su Lettera dell'altezza. SpeakTab annuncia la nota aggiunta e la battuta e il movimento successivi. Scegli l'altezza e la Durata della nota seguente, poi premi di nuovo Enter. Per gli altri strumenti, usa Enter da un controllo dell'altezza oppure Space su Aggiungi nota allo spartito (Enter). Nella casella facoltativa Nota o accordo di pianoforte, Enter aggiunge la nota o l'accordo digitato per intero.
+
+Cosa aspettarsi
+Note inserite in questa finestra indica che una nota diretta è Nello spartito. Se Avanza dopo aver inserito ciascuna nota o accordo è attivo, in 4/4 una semiminima al movimento 1 porta la nota successiva al movimento 2; una semibreve al movimento 1 la porta alla battuta seguente, movimento 1. F11 ripete la posizione successiva.
+
+Se qualcosa non va
+Se una lista è aperta, Enter seleziona prima il valore evidenziato: premi di nuovo Enter per aggiungere la nota. Altrimenti basta una pressione. Se Note inserite in questa finestra indica In attesa, premi F11 per controllare se Rivedi prima di aggiungere allo spartito è attivo. Se lo è, usa Anteprima modifica e Ctrl+Shift+Enter; altrimenti completa il gruppo di note legate o raggruppate. Ctrl+Alt+Z rimuove l'ultima nota aggiunta.
+
+Passo 5 di 7: Conserva o cambia la posizione di inserimento
+
+Cosa fare
+Avanza dopo aver inserito ciascuna nota o accordo è selezionato per impostazione predefinita. Lascialo attivo per avanzare secondo la Durata scritta. Per restare nella stessa posizione, premi Tab fino a Mostra altre opzioni per la nota, poi Space; premi Tab fino ad Avanza dopo aver inserito ciascuna nota o accordo e poi Space per deselezionarlo. Ctrl+M porta a Battuta e Ctrl+Alt+B porta a Movimento per spostarti intenzionalmente. La scelta manuale del Pentagramma per pianoforte è sotto Mostra altre opzioni per la nota.
+
+Cosa aspettarsi
+La posizione successiva segue l'intera durata inserita, anche se la nota attraversa una stanghetta di battuta.
+
+Se qualcosa non va
+Per far suonare insieme più altezze della stessa durata, raccoglile in un accordo. Per linee sovrapposte con durate diverse, scegli numeri distinti di linea ritmica.
+
+Passo 6 di 7: Leggi e suona le note aggiunte
+
+Cosa fare
+Mentre la finestra Inserisci note è ancora aperta, premere Ctrl+Alt+G per focalizzare la lettura della partitura applicata. Freccia destra e Freccia sinistra si spostano tra le posizioni scritte; Freccia su e Freccia giù si spostano tra le note simultanee o pentagrammi. Ctrl+Page Down o Ctrl+Page Up si sposta di una battuta, anche attraverso una battuta vuota. Ctrl+P riproduce la partitura applicata. Premere Ctrl+E per tornare al selettore delle note. Per il Lettore completo, premere Ctrl+Alt+Enter; Ctrl+2 concentra qui note e accordi. Per rivedere un gruppo futuro prima di aggiungerlo, selezionare Rivedi prima di aggiungere allo spartito, quindi utilizzare Anteprima modifica e Ctrl+Shift+Enter per applicare il gruppo rivisto.
+
+Cosa aspettarsi
+La lettura della partitura applicata mostra tutte le note già presenti nella partitura e si aggiorna dopo un'aggiunta. Annuncia battute vuote. La lettura non sposta la posizione di immissione della nota successiva; Enter nell'elenco di lettura ripete l'elemento selezionato senza aggiungerlo. Ctrl+Alt+R legge la musica applicata come testo. Un gruppo completo legato o irregolare si somma quando è valido; un gruppo collegato incompleto rimane in attesa.
+
+Se qualcosa non va
+F11 segnala la posizione di ingresso successiva mantenendo focalizzata la lista di lettura. Ctrl+E ritorna al selettore di note; F11 controlla prima di aggiungere. Ctrl+Alt+Z nella finestra Inserisci note rimuove l'ultima nota o accordo immesso, inclusa una voce in attesa. Nella modalità di revisione opzionale, Scarta proposta lascia lo spartito così com'era.
+
+Passo 7 di 7: Salva e torna più tardi
+
+Cosa fare
+Premi Ctrl+S nella finestra Inserisci note o Compositore e salva il progetto .speaktabscore.
+Successivamente, utilizza questi comandi per continuare l'inserimento incompleto:
+Ctrl+O: apre il progetto .speaktabscore.
+Ctrl+E: Riprendi l'immissione delle note.
+
+Cosa aspettarsi
+Il progetto conserva la musica applicata, eventuali note di attesa, ambientazioni e diciture non finite. Ctrl+2 ritorna al Lettore mentre Compositore rimane aperto.
+Alt+W nel Lettore ritorna alla stessa composizione senza aprire la Nuova partitura.
+
+Se qualcosa non va
+Per una partitura condivisibile, completa tutte le note di attesa previste e scegli File > Salva con nome (Alt+F, quindi X), quindi partitura MusicXML in Salva come tipo.
+
+## 16 Scegliere posizioni, durate e accordi
+
+Un inizio ti dice quando inizia una nota. La sua durata ti dice quanto tempo suona. Un accordo dà a diverse altezze lo stesso inizio e la stessa durata. Utilizza un passaggio vuoto per provare le scelte che ti interessano. Le frasi musicali degli esempi vanno digitate in inglese esattamente come sono scritte, anche con l'interfaccia in italiano.
+
+Passo 1 di 9: Scegliere la battuta e il movimento
+
+Cosa fare
+Premere Ctrl+E per aprire la finestra Inserisci note. Ctrl+M focalizza Battuta; immettere 2 e premere Enter per tornare al selettore di note. Ctrl+Alt+B mette a fuoco Movimento; immettere 1 e premere Enter. Premere F11 per confermare la battuta 2, movimento 1 prima di aggiungere.
+
+Cosa aspettarsi
+La nota successiva inizierà all'apertura della battuta 2. Se selezionato, Advance si sposta in avanti dopo l'immissione.
+
+Se qualcosa non va
+Il controllo Scegli note e ritmo nella scheda Inserisci musica e il controllo Aggiungi note o pausa nella scheda Spartito aprono entrambi Inserisci note. Per cambiare un evento già presente nello spartito, selezionalo nella scheda Spartito e attiva Modifica evento selezionato: si apre Modifica evento musicale.
+
+Passo 2 di 9: Scegli la durata
+
+Cosa fare
+Nella finestra Inserisci note, premi Ctrl+Alt+B, immetti il movimento 2 e premi Enter. Scegli C in Lettera dell'altezza e 4 in Ottava dell'altezza. Premi Ctrl+Alt+U, scegli minima in Durata e premi Tab per tornare a Lettera dell'altezza. Premi F11 per verificare il movimento iniziale 2 e la durata di minima; poi premi Enter una volta per aggiungere C4. Scegli di nuovo Durata quando la nota successiva ha un valore scritto diverso.
+
+Cosa aspettarsi
+La minima C4 occupa i movimenti 2 e 3. Se Avanza dopo aver inserito ciascuna nota o accordo è attivo, la nota seguente inizia al movimento 4. In 6/8 le posizioni numerate corrispondono a crome.
+
+Se qualcosa non va
+Per le durate ordinarie lascia deselezionato Usa un gruppo irregolare. Scegli Durata separatamente dal Movimento iniziale.
+
+Passo 3 di 9: Crea note che suonano insieme
+
+Cosa fare
+Sul pianoforte, premi Ctrl+Alt+U e scegli semiminima in Durata. Premi Tab per tornare a Lettera dell'altezza. Scegli C in Lettera dell'altezza e 4 in Ottava dell'altezza, poi premi Ctrl+Alt+A per raccogliere C4 senza avanzare. Scegli E e premi Ctrl+Alt+A; scegli G e premi Ctrl+Alt+A. Premi Enter una volta per aggiungere l'accordo completo. Per altri strumenti intonati, usa Aggiungi questa altezza all'accordo per ciascuna nota, poi premi Enter una volta. Come percorso digitato facoltativo, premi Ctrl+E nella finestra Inserisci note, digita C4 E4 G4 quarter esattamente in inglese e premi Enter una volta.
+
+Cosa aspettarsi
+C4, E4 e G4 formano un accordo. Ogni Ctrl+Alt+A raccoglie una nota senza avanzare. Enter aggiunge l'accordo di semiminime e avanza una volta; F11 indica la posizione successiva.
+
+Se qualcosa non va
+Ctrl+Alt+Z rimuove un accordo aggiunto per errore. Aggiungi le note successive di una melodia con pressioni separate di Enter. Se usi il percorso digitato, correggi Nota o accordo di pianoforte prima di premere Enter.
+
+Passo 4 di 9: Scrivi il nome di un accordo
+
+Cosa fare
+Nella finestra Inserisci note, Tab per mostrare opzioni note aggiuntive e premere Space, quindi Tab per il simbolo dell'accordo e digitare un'etichetta come Am. Fornire la nota, l'accordo o la pausa suonata in quella posizione e premere Enter.
+
+Cosa aspettarsi
+Il simbolo appare sopra quell'evento. Scegli le altezze e la voce che dovrebbero suonare.
+
+Se qualcosa non va
+Se si desidera che vengano riprodotte tre altezze di pianoforte, raccoglierle con Ctrl+Alt+A e premere Enter una volta oppure utilizzare la nota di pianoforte digitata o la casella degli accordi opzionale. Lascia vuoto il simbolo dell'accordo quando non è necessaria alcuna etichetta stampata.
+
+Passo 5 di 9: Usa il pentagramma automatico del pianoforte o scegline uno
+
+Cosa fare
+Nella finestra Inserisci note scegli Piano. Le nuove note da C4 in su usano il pentagramma superiore; le note sotto C4 usano quello inferiore. Per un'eccezione, premi Tab fino a Mostra altre opzioni per la nota e poi Space. Premi Tab fino a Pentagramma e scegli Pentagramma superiore (pentagramma 1) oppure Pentagramma inferiore (pentagramma 2). Per l'inserimento ordinario torna ad Automatico in base all'altezza.
+
+Cosa aspettarsi
+Il pentagramma 1 è quello superiore e il pentagramma 2 quello inferiore. La scelta manuale cambia la notazione, non l'altezza del suono. Le note MusicXML importate conservano il pentagramma scritto quando le modifichi.
+
+Se qualcosa non va
+Con Automatico in base all'altezza, un accordo di pianoforte con C4 e G3 suona insieme e viene scritto sui due pentagrammi. Scegli manualmente un pentagramma soltanto quando vuoi scrivere tutte le note su uno solo. Per cambiare la chiave musicale, usa Impostazioni della parte nella scheda Spartito.
+
+Passo 6 di 9: Lasciare la linea del ritmo all'ingresso normale
+
+Cosa fare
+Lascia la linea del ritmo al valore predefinito 1 per una singola melodia. Per un secondo ritmo sullo stesso pentagramma, Tab per mostrare opzioni note aggiuntive e premere Space per verificarlo. Tab sulla linea Ritmo e scegliere 2. Imposta Battuta e Movimento all'inizio della seconda linea.
+
+Cosa aspettarsi
+Un Do intero può sostenere nella linea 1 mentre quattro quarti si muovono nella linea 2. Il pianoforte superiore e quello inferiore pentagrammi hanno ciascuno la propria linea 1.
+
+Se qualcosa non va
+Se le note si sovrappongono inaspettatamente, controllarne la parte, pentagramma, inizio e linea prima di applicarle.
+
+Passo 7 di 9: Usa i gruppi irregolari soltanto quando servono
+
+Cosa fare
+Premi Ctrl+E, apri Mostra altre opzioni per la nota, poi seleziona Usa un gruppo irregolare con Space. Per una terzina di crome scegli croma in Durata, 3 in Note effettive e 2 in Note normali. Inserisci ciascuna delle tre note premendo Enter.
+
+Cosa aspettarsi
+Tre crome occupano il tempo di due crome ordinarie. Avanza dopo aver inserito ciascuna nota o accordo segue le durate modificate.
+
+Se qualcosa non va
+Deseleziona Usa un gruppo irregolare prima di tornare alle note ordinarie. Selezionarlo da solo non crea note.
+
+Passo 8 di 9: Usa durate decimali e nomi di durata alternativi
+
+Cosa fare
+Descrivi la musica da aggiungere o modificare è la casella del Compositore per le istruzioni musicali digitate. Premi Escape per chiudere Inserisci note conservando il lavoro non completato. Ctrl+D porta a Descrivi la musica da aggiungere o modificare nel Compositore; non aggiunge una nota e non ne cambia la durata. In una battuta 4/4 vuota digita “C4 for 1.5 beats” e premi Ctrl+Enter per l'anteprima. In un'anteprima separata puoi provare “C4 dotted quarter note”. Premi Ctrl+Shift+Enter per applicare soltanto dopo avere controllato Rivedi modifiche.
+
+Cosa aspettarsi
+Entrambe le frasi indicano una durata di un movimento e mezzo. “beat 2.5” indica un inizio a metà del movimento 2; “for 2.5 beats” indica invece una durata. L'Appendice E elenca durate, abbreviazioni, termini britannici e inserimento rapido.
+
+Se qualcosa non va
+Scarta la prima anteprima prima di provare un'altra formulazione nella stessa posizione. Se la griglia ritmica non può rappresentare un valore, usa una forma supportata o una durata più semplice.
+
+Passo 9 di 9: Usa un accordo con nome documentato
+
+Cosa fare
+Premi Ctrl+D nel Compositore per raggiungere Descrivi la musica. Per il pianoforte prova la frase letterale “C4 major chord quarter”. Per una particolare inversione usa “E4 plus G4 plus C5 quarter”. In una parte separata di chitarra con accordatura standard prova “Am(add9) chord quarter”. Premi Ctrl+Enter e leggi le altezze o le corde risultanti.
+
+Cosa aspettarsi
+Un accordo con nome genera le note suonate. Un basso dopo la barra specifica l'altezza del basso. L'Appendice E elenca 45 forme di accordo per chitarra e le qualità di accordo per pianoforte.
+
+Se qualcosa non va
+Con un capotasto, richiedi esplicitamente la forma fisica, come in “G chord shape quarter”. Per un'accordatura o una disposizione diversa delle note, inserisci le coppie esatte di corda e tasto.
+
+## 17 Scrivere musica per pianoforte su due pentagrammi
+
+Una parte di pianoforte ha un pentagramma superiore e uno inferiore. Entrambi iniziano alla battuta 1, movimento 1, e ciascuno ricorda la propria posizione libera successiva. Se vuoi lavorare una battuta alla volta, completa entrambe le mani prima di proseguire. Dopo quattro semiminime nella mano destra, quella mano è pronta per la battuta 2, mentre la sinistra è ancora alla battuta 1. Quando cambi mano, SpeakTab torna automaticamente alla posizione corretta della mano sinistra. Usa Ctrl+M solo per scegliere un'altra battuta e F11 per controllare la posizione.
+
+Passo 1 di 17: Inizia una partitura per pianoforte
+
+Cosa fare
+Premere Ctrl+Shift+N. Scegli Piano in parti. Da Tab all'indicazione del tempo: movimenti per battuta, indicazione del tempo: unità movimento e indicazione della tonalità. Lascia 4/4 e niente diesis o bemolle per questo esempio. Tab per creare partitura e premere Space.
+
+Cosa aspettarsi
+La nuova partitura per pianoforte ha pentagrammi superiore e inferiore, quattro battute in 4/4 e nessun diesis o bemolle. Queste indicazioni iniziano nella battuta 1.
+
+Se qualcosa non va
+Per continuare un progetto salvato, premi Ctrl+O e apri il suo file .speaktabscore da qualunque posizione lo hai salvato. Ctrl+Shift+T apre l'indicazione del tempo e l'indicazione della tonalità da qualsiasi pagina del compositore per modificare successivamente le indicazioni iniziali; visualizzare l'anteprima e applicare la modifica.
+
+Passo 2 di 17: Apri il selettore delle note
+
+Cosa fare
+Premere Ctrl+E. La lettera di presentazione ha un focus. Premi F11 per ascoltare la tua battuta, movimento, l'altezza selezionata, la durata scritta e cosa farà Enter. Il focus resta su Lettera dell'altezza. Attendi fino al passaggio 4 per aggiungere la prima nota.
+
+Cosa aspettarsi
+Sei alla battuta 1, movimento 1. Tab una volta dalla Lettera dell'altezza raggiunge l'Ottava dell'altezza. Ctrl+Alt+U raggiunge la Durata. L'avanzamento è attivo, quindi ogni nota sposta il suo pentagramma del valore scritto.
+
+Se qualcosa non va
+F11 è il tuo controllo del posto. Ctrl+M si concentra sulla battuta e Ctrl+Alt+B si concentra su Movimento per un cambiamento deliberato. Enter da entrambi i campi ritorna al selettore senza aggiungere.
+
+Passo 3 di 17: Scegli una nota da semiminima
+
+Cosa fare
+Lasciare l'Ottava dell'altezza su 4. Premere Ctrl+Alt+U, scegliere semiminima in Durata, quindi Tab tornare alla Lettera dell'altezza.
+
+Cosa aspettarsi
+La successiva nota selezionata sarà una nota da semiminima. Nessuna nota viene aggiunta finché non si preme Enter dalla Lettera dell'altezza.
+
+Se qualcosa non va
+Se l'Ottava dell'altezza non è 4, Tab una volta dalla Lettera dell'altezza per modificarla, quindi premere Ctrl+Alt+U e scegliere semiminima. Tab ritorna alla Lettera dell'altezza. F11 controlla il tono e il valore scelti.
+
+Passo 4 di 17: Inserire C4
+
+Cosa fare
+Scegli C nella Lettera dell'altezza e premi Enter una volta.
+
+Cosa aspettarsi
+Il quarto C4 viene aggiunto al pentagramma superiore. L'avviso dice che il posto successivo è la battuta 1, movimento 2. Il focus resta su Lettera dell'altezza.
+
+Se qualcosa non va
+Se le scelte della Lettera dell'altezza sono aperte, Enter sceglie prima C; premere nuovamente Enter per aggiungerlo. Altrimenti lo aggiunge uno Enter. Ctrl+Alt+Z rimuove l'ultima nota; F11 ripete la posizione successiva.
+
+Passo 5 di 17: Inserire D4
+
+Cosa fare
+Scegli D nella Lettera dell'altezza e premi Enter una volta.
+
+Cosa aspettarsi
+Viene aggiunto la semiminima D4. L'avviso dice che il posto successivo è la battuta 1, movimento 3.
+
+Se qualcosa non va
+Ctrl+Alt+Z rimuove l'ultima nota; F11 ripete la posizione successiva.
+
+Passo 6 di 17: Inserire E4
+
+Cosa fare
+Scegli E nella Lettera dell'altezza e premi Enter una volta.
+
+Cosa aspettarsi
+Viene aggiunto la semiminima E4. L'avviso dice che il posto successivo è la battuta 1, movimento 4.
+
+Se qualcosa non va
+Ctrl+Alt+Z rimuove l'ultima nota; F11 ripete la posizione successiva.
+
+Passo 7 di 17: Inserire G4
+
+Cosa fare
+Scegli G nella Lettera dell'altezza e premi Enter una volta.
+
+Cosa aspettarsi
+La semiminima G4 termina la mano superiore nella battuta 1. L'avviso nomina la battuta 2, movimento 1 come posizione per la successiva nota superiore. Non hai ancora inserito alcuna musica nella battuta 2. La mano sinistra della battuta 1 è ancora vuota.
+
+Se qualcosa non va
+Ctrl+Alt+Z rimuove G4. F11 controlla la posizione del pentagramma superiore prima di cambiare mano.
+
+Passo 8 di 17: Inserire C3 nella prima battuta
+
+Cosa fare
+Senza modificare la battuta, Tab una volta sull'Ottava dell'altezza e scegliere 3. Premere Ctrl+Alt+U, scegliere semibreve, quindi Tab di nuovo sulla Lettera dell'altezza. Scegli C e premi Enter una volta.
+
+Cosa aspettarsi
+Quando scegli l'ottava 3, SpeakTab annuncia: "Mano inferiore pronta: battuta 1, movimento 1". Enter aggiunge la semibreve C3 alla stessa battuta delle quattro note della mano superiore. Entrambe le mani sono ora pronte per la battuta 2. Non è stato necessario alcun cambio di battuta.
+
+Se qualcosa non va
+F11 annuncia la battuta del pentagramma inferiore e movimento senza spostare il focus dalla Lettera dell'altezza. Ctrl+Alt+Z rimuove un C3 errato.
+
+Passo 9 di 17: Inserire D4 nella battuta 2
+
+Cosa fare
+Tab una volta sull'Ottava dell'altezza e scegliere 4. Premere Ctrl+Alt+U, scegliere semiminima, quindi Tab di nuovo sulla Lettera dell'altezza. Scegli D e premi Enter una volta.
+
+Cosa aspettarsi
+Scegliendo l'ottava 4 si dice: "Mano superiore pronto: battuta 2, movimento 1". Questa è la prima nota nella battuta 2. Enter aggiunge una semiminima D4 lì, quindi annuncia la battuta superiore 2, movimento 2.
+
+Se qualcosa non va
+F11 controlla la posizione del pentagramma superiore. Ctrl+Alt+Z rimuove l'ultima nota.
+
+Passo 10 di 17: Inserire E4
+
+Cosa fare
+Scegli E nella Lettera dell'altezza e premi Enter una volta.
+
+Cosa aspettarsi
+Il quarto E4 viene aggiunto nella battuta 2. L'avviso dice che il posto successivo è la battuta 2, movimento 3.
+
+Se qualcosa non va
+Ctrl+Alt+Z rimuove l'ultima nota; F11 ripete la posizione successiva.
+
+Passo 11 di 17: Inserire F4
+
+Cosa fare
+Scegli F nella Lettera dell'altezza e premi Enter una volta.
+
+Cosa aspettarsi
+Viene aggiunto la semiminima F4. L'avviso dice che il posto successivo è la battuta 2, movimento 4.
+
+Se qualcosa non va
+Ctrl+Alt+Z rimuove l'ultima nota; F11 ripete la posizione successiva.
+
+Passo 12 di 17: Inserire G4
+
+Cosa fare
+Scegli G nella Lettera dell'altezza e premi Enter una volta.
+
+Cosa aspettarsi
+Il quarto G4 termina la mano superiore nella battuta 2. Il suo prossimo spazio libero è la battuta 3, movimento 1. La mano inferiore della battuta 2 è ancora vuota; passando ad esso ti mantieni nella battuta 2.
+
+Se qualcosa non va
+Ctrl+Alt+Z rimuove l'ultima nota; F11 ripete la posizione pentagramma superiore.
+
+Passo 13 di 17: Inserire G3 nella seconda battuta
+
+Cosa fare
+Senza modificare la battuta, Tab una volta sull'Ottava dell'altezza e scegliere 3. Premere Ctrl+Alt+U, scegliere semibreve, quindi Tab di nuovo sulla Lettera dell'altezza. G è già selezionato; premere Enter una volta.
+
+Cosa aspettarsi
+La mano sinistra è pronta automaticamente alla battuta 2, movimento 1. La semibreve G3 va sotto le quattro note superiori della battuta 2. Entrambe le mani sono quindi pronte per la battuta 3. C3 e G3 sono semibrevi separate in battute separate.
+
+Se qualcosa non va
+Se F11 non dice pentagramma inferiore, battuta 2, movimento 1 e semibreve prima di aggiungere G3, controlla l'ottava, la durata e la battuta. Ctrl+Alt+Z rimuove un G3 errato.
+
+Passo 14 di 17: Saltare una mano o tornare a una battuta più tardi
+
+Cosa fare
+Provatelo su una partitura per pianoforte separata. Alla Lettera dell'altezza, premere Ctrl+M, digitare 3 e premere Enter. Premere F11: pentagramma superiore, battuta 3, movimento 1. Impostare l'ottava 4 e il quarto, quindi aggiungere Do e Re con uno Enter ciascuno. F11 ora dice battuta superiore 3, movimento 3. Cambia l'Ottava dell'altezza in 3. SpeakTab dice: "Mano inferiore pronta: battuta 3, movimento 1". Imposta tutto, premi F11, quindi aggiungi C con Enter.
+
+Successivamente, mentre è selezionato il pentagramma inferiore, premere Ctrl+M, digitare 1 e premere Enter. F11 controlla la battuta inferiore 1, movimento 1. Per un movimento successivo, utilizzare Ctrl+Alt+B per impostarlo prima di Enter. Scegli l'altezza e la durata mancanti, quindi premi Enter. Per riprendere la battuta superiore 3, movimento 3, cambiare l'ottava in 4, premere Ctrl+M, digitare 3 e premere Enter, quindi Ctrl+Alt+B, digitare 3 e premere Enter. Premere F11 prima di aggiungere.
+
+Cosa aspettarsi
+Le battute 1 e 2 sono rimaste vuote mentre lavoravi nella battuta 3. Cambiando le mani hai mantenuto la nota più bassa nella battuta 3, movimento 1. Ritornando più tardi scrive solo la nota più bassa che hai scelto nella battuta 1. Gli altri posti vuoti rimangono vuoti.
+
+Se qualcosa non va
+F11 annuncia pentagramma, battuta, movimento e valore scritto senza spostare il focus dalla Lettera dell'altezza. Premere una volta Enter per aggiungere la nota selezionata. Ctrl+Alt+Z rimuove solo l'ultima nota aggiunta.
+
+Passo 15 di 17: Digita le singole note
+
+Cosa fare
+Crea un nuovo spartito per pianoforte con Ctrl+Shift+N. Premi Ctrl+E per aprire Inserisci note, poi premi di nuovo Ctrl+E nella finestra per raggiungere Nota o accordo di pianoforte. Digita un valore e premi Enter dopo ciascuno, mantenendo esattamente questi valori inglesi: C4 quarter; D4 quarter; E4 quarter; G4 quarter; C3 whole; D4 quarter; E4 quarter; F4 quarter; G4 quarter; G3 whole.
+
+Cosa aspettarsi
+Questo è un altro modo per inserire le stesse due battute. Ogni valore digitato specifica la durata scritta. Dopo ogni Enter, l'avviso indica la posizione successiva; F11 la ripete se serve.
+
+Se qualcosa non va
+C3 whole e G3 whole richiedono pressioni separate di Enter. Unirli con + crea un accordo. C3 digitato va al pentagramma inferiore quando Pentagramma è impostato su Automatico in base all'altezza. Se F11 indica il pentagramma superiore per C3, apri Mostra altre opzioni per la nota e reimposta Pentagramma su Automatico in base all'altezza prima di premere Enter. Ctrl+Alt+Z rimuove l'ultima nota inserita.
+
+Passo 16 di 17: Descrivi il passaggio localmente
+
+Cosa fare
+Crea un altro nuovo spartito per pianoforte con Ctrl+Shift+N. Resta nel Compositore principale: Ctrl+D raggiunge Descrivi la musica da aggiungere o modificare e non apre Inserisci note. Digita queste quattro righe esattamente in inglese:
+measure 1 beat 1 right hand C4 D4 E4 G4 quarter notes
+measure 1 beat 1 left hand C3 whole note
+measure 2 beat 1 right hand D4 E4 F4 G4 quarter notes
+measure 2 beat 1 left hand G3 whole note
+Premi Ctrl+Enter per l'anteprima, leggi Rivedi modifiche, poi premi Ctrl+Shift+Enter per applicare.
+
+Cosa aspettarsi
+La revisione mostra quattro semiminime della mano destra e una semibreve della mano sinistra in ogni battuta. La descrizione viene elaborata localmente. Anche C4 qn indica una semiminima C4 alla Battuta e al Movimento iniziali selezionati; righe separate senza posizione esplicita non avanzano automaticamente.
+
+Se qualcosa non va
+Indica una battuta e un movimento per ogni riga indipendente oppure usa una sola frase come C4 D4 quarter notes per note successive. Scarta un'anteprima errata e correggi il testo. ChatGPT facoltativo (Alt+I) viene usato soltanto quando lo scegli.
+
+Passo 17 di 17: Salva, leggi e suona
+
+Cosa fare
+Premere Ctrl+S nelle note Compositore o Enter per salvare il progetto. Mentre si stanno ancora inserendo le note, premere Ctrl+Alt+G per la lettura della partitura applicata. Freccia destra legge la posizione scritta successiva; Freccia su o Freccia giù si sposta tra la nota superiore e quella inferiore nello stesso punto; Ctrl+Page Down passa alla battuta successiva, inclusa quella vuota; Ctrl+P viene riprodotto. Ctrl+E ritorna al selettore di note. Per il Lettore completo, premere Ctrl+Alt+Enter e poi Ctrl+2 per note e accordi.
+
+Cosa aspettarsi
+Puoi leggere e suonare tutte le note già aggiunte alla partitura senza un'anteprima dopo ciascuna nota. La lettura non cambia il punto in cui verrà inserita la nota successiva. Enter nella lista di lettura ripete l'evento selezionato senza aggiungere una nota.
+
+Se qualcosa non va
+Le note di attesa non sono finite e non vengono ancora visualizzate nella lettura della partitura applicata. Premere F11 per verificare la posizione di immissione successiva, quindi Ctrl+E per tornare al selettore. Se hai aperto Lettore, chiudilo con Alt+F4 per tornare a Compositore.
+
+## 18 Scrivere note e accordi per chitarra
+
+Spesso l'altezza di una chitarra può essere suonata in più di un posto. Per preservare la diteggiatura, inserisci corde e tasti. Imposta l'accordatura e il capotasto prima di provare un accordo o una tecnica esecutiva.
+
+Passo 1 di 8: Scegli le impostazioni della chitarra
+
+Cosa fare
+Premi Ctrl+Shift+N, scegli Chitarra e attiva Crea partitura. Nella scheda Inserisci musica seleziona Chitarra nella parte di ingresso.
+Premere Ctrl+Tab finché non viene selezionato Spartito, premere Ctrl+K, digitare Impostazioni parte, premere Freccia giù, quindi Enter. Controlla l'accordatura e il capotasto. Se sono corretti, premere Escape.
+Se li modifichi, Tab cambia in Anteprima e premi Space; in Rivedi modifiche premere Ctrl+Shift+Enter per applicarle.
+
+Cosa aspettarsi
+Nell'accordatura standard le corde da 1 a 6 sono E4, B3, G3, D3, A2 e E2. Capo 0 significa nessun capotasto.
+
+Se qualcosa non va
+Per lavorare su un progetto salvato premere Ctrl+O e selezionare il suo file .speaktabscore. Controlla le sei altezze libere prima di fare affidamento sul numero di un tasto.
+
+Passo 2 di 8: Inserire una nota su una corda
+
+Cosa fare
+Premere Ctrl+E. Scegli la parte di chitarra, la battuta, Movimento e la durata. La chitarra utilizza automaticamente un pentagramma. In Scegli note seleziona Corda e tasto della chitarra. Scegli la corda e il tasto, quindi premi Enter da quel selettore per aggiungere direttamente la nota.
+
+Cosa aspettarsi
+La nota aggiunta mantiene la diteggiatura. Il tasto 0 significa aperto. Con Advance attivo, la posizione successiva segue la durata.
+
+Se qualcosa non va
+Se Enter utilizza invece una lettera di altezza, cambia Scegli note tornando a Corda e tasto della chitarra.
+
+Passo 3 di 8: Costruisci un accordo per chitarra
+
+Cosa fare
+Nella finestra Inserisci note, scegli una corda e un tasto. Tab per aggiungere la corda e il tasto scelti e premere Space per ogni corda che suona in questa posizione. Rivedi le diteggiature nel campo di testo Note dell'accordo e seleziona una Durata. Tab per aggiungere una nota allo spartito (Enter) e premere Space una volta.
+
+Cosa aspettarsi
+Le corde formano un accordo in una posizione. Solo il suo Enter finale avanza nella posizione.
+
+Se qualcosa non va
+Se una corda appare due volte, rimuovere la diteggiatura indesiderata prima di inserire l'accordo.
+
+Passo 4 di 8: Leggi e riproduci il passaggio per chitarra
+
+Cosa fare
+Premi Ctrl+S nella finestra Inserisci note per salvare il progetto, poi Ctrl+Alt+Enter per aprire lo spartito inserito nel Lettore. Lì, Ctrl+2 porta a Note e accordi, Tab legge gli Attributi del movimento selezionato e Ctrl+P avvia la riproduzione. Per una revisione facoltativa in futuro, seleziona Rivedi prima di aggiungere allo spartito, poi usa Anteprima modifica e Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+Puoi leggere e riprodurre il passaggio per chitarra nel Lettore. Chiudilo con Alt+F4 quando vuoi tornare a modificare il progetto.
+
+Se qualcosa non va
+Ctrl+Alt+Z nella finestra Inserisci note rimuove l'ultima aggiunta diretta. Se era selezionato Rivedi prima di aggiungere allo spartito, Scarta proposta lascia invariato lo spartito inserito. Ctrl+E riprende l'inserimento delle note non completate.
+
+Passo 5 di 8: Usa un modello quando appropriato
+
+Cosa fare
+Chiudi Lettore con Alt+F4 per tornare a Compositore. Su Spartito, premi Ctrl+K, digita il pattern Guitar o ukulele, premi Freccia giù, quindi Enter. Scegli la parte di chitarra e le battute vuote. Imposta la lunghezza di ogni passaggio del pattern, le corde e i tasti suonati e il pattern per una battuta completa. Anteprima, quindi premi Ctrl+Shift+Enter se va bene.
+
+Cosa aspettarsi
+La proposta elenca gli attacchi, le pause e le diteggiature che lo schema aggiungerà all'intervallo selezionato.
+
+Se qualcosa non va
+Per spazio aggiuntivo utilizzare gli strumenti Battuta nella partitura per inserire prima battute vuote. L'applicazione di un pattern sulla musica occupata viene rifiutata.
+
+Passo 6 di 8: Digita coppie di corde e strimpellate ripetute
+
+Cosa fare
+Nella scheda Inserisci musica scegli Chitarra. In una battuta vuota di 4/4 digitare "measure 1 beat 1 downstroke 6-3, 5-2, 4-0, 3-0, 2-3, 1-3 for two and a half beats then upstroke repeat chord for one and a half beats". Premere Ctrl+Enter.
+
+Cosa aspettarsi
+Lo stesso accordo di sol a sei corde ha una corsa verso il basso in movimento 1 e una corsa verso l'alto in movimento 3.5. L'Appendice E contiene un esempio di due battute con cinque attacchi.
+
+Se qualcosa non va
+Indica le altezze o le diteggiature del primo accordo nella stessa descrizione. Un accordo ripetuto riattacca. Una legatura di valore prolunga un unico attacco.
+
+Passo 7 di 8: Inserisci armonici naturali e artificiali
+
+Cosa fare
+Su una chitarra standard prova la frase letterale “string 1 fret 0 natural harmonic touch fret 12 for 1.5 beats”. In un'altra battuta vuota prova “string 1 fret 3 artificial harmonic touch fret 15 for 1.5 beats”. Premi Ctrl+Enter per confrontare le anteprime. Per i controlli con nome, premi Ctrl+K, digita Aggiungi armonico di chitarra, premi Freccia giù e poi Enter.
+
+Cosa aspettarsi
+L'armonico naturale suona E5; quello artificiale suona G5. Entrambi gli esempi toccano un tasto dodici posizioni sopra la nota di base.
+
+Se qualcosa non va
+Indica il tipo di armonico, il tasto di base e il tasto di contatto. Controlla l'altezza calcolata in Anteprima armonico prima di applicare. Una sola indicazione tra virgolette fornisce parole, senza note.
+
+Passo 8 di 8: Collega un hammer-on, un pull-off o uno slide
+
+Cosa fare
+Prova “string 1 fret 3 for 0.5 beats then hammer on to fret 5 for 0.5 beats”. Per invertire il movimento, parti dal tasto 5 e usa “pull off to fret 3”. Per uno slide o glissato dal tasto 3 usa “slide up to fret 5”. Premi Ctrl+Enter.
+
+Cosa aspettarsi
+Ogni esempio produce due note con durata definita sulla stessa corda. Il collegamento appartiene alla seconda nota. Nella riproduzione di esercitazione, uno slide cambia gradualmente l'altezza.
+
+Se qualcosa non va
+Per usare i campi, premi Ctrl+E, apri Mostra altre opzioni per la nota e premi Tab fino a Connessione dalla nota di chitarra precedente. Controlla che le note ordinarie siano adiacenti e sulla stessa corda, pentagramma e linea ritmica.
+
+## 19 Scrivere note vocali e parole
+
+Una parte vocale contiene altezze sonore e testi allineati a quelle altezze. Inizia con una breve melodia, quindi assegna a ciascuna nota la sua parola o sillaba.
+
+Passo 1 di 5: Scegli una parte vocale
+
+Cosa fare
+Premere Ctrl+Shift+N, scegliere Voce solista o un modello di voce e accompagnamento in Parti e attivare Crea partitura.
+Premere Ctrl+E e scegliere il cantante nella Part. La voce utilizza automaticamente un pentagramma.
+
+Cosa aspettarsi
+Il cantante appare come una parte strumentale separata. La linea ritmica 1 è adatta per una melodia ordinaria.
+
+Se qualcosa non va
+Usa Parte per scegliere il cantante. Cambiando il numero della linea del ritmo si seleziona un altro ritmo sullo stesso pentagramma.
+
+Passo 2 di 5: Inserire la melodia
+
+Cosa fare
+Imposta battuta, Movimento, altezza e durata nella finestra Inserisci note. Controlla Advance per una successione di note. Enter da un controllo dell'intonazione aggiunge ogni nota allo spartito. Premere Ctrl+Alt+Enter per aprire la partitura applicata in Lettore; lì, Ctrl+2 focalizza note e accordi e Ctrl+P suona. La revisione facoltativa prima dell'aggiunta alla partitura utilizza Modifica anteprima e Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+Lettore elenca la posizione, l'altezza e la durata di ciascuna nota applicata. Chiudi Lettore con Alt+F4 per tornare a Compositore per la modifica.
+
+Se qualcosa non va
+Per ascoltare la melodia applicata, premere Ctrl+Alt+Enter nella finestra Inserisci note per aprire Lettore. Ctrl+Alt+Z nella finestra Inserisci note rimuove l'altezza diretta più recente. Nella modalità di revisione opzionale, Ascolta lo spartito proposto fa un'audizione al gruppo in attesa prima di applicare.
+
+Passo 3 di 5: Collega le parole a una nota
+
+Cosa fare
+Chiudi il Lettore con Alt+F4 per tornare al Compositore. Nella scheda Spartito, premi Tab fino a Lettura dello spartito inserito e seleziona la nota. Premi Ctrl+L. Scegli Verso, inserisci Parola o sillaba e imposta Sillaba nella parola.
+Premi Tab fino ad Anteprima modifica e poi Space; premi Ctrl+Shift+Enter per applicare.
+
+Cosa aspettarsi
+La parola appartiene alla nota e al verso selezionati. Inizio, parte centrale e fine possono dividere una parola fra più note.
+
+Se qualcosa non va
+Una parola vuota rimuove il testo di quel verso soltanto da questa nota. Controlla l'altezza e il verso nella revisione prima di applicare.
+
+Passo 4 di 5: Conserva ed esporta il lavoro
+
+Cosa fare
+Premere Ctrl+S per salvare il progetto. Per condividere la musica applicata, scegliere File > Salva con nome (Alt+F, quindi X), selezionare la partitura MusicXML in Salva con nome e scegliere un nome file.
+
+Cosa aspettarsi
+MusicXML contiene le note e i testi applicati. La riproduzione vocale locale utilizza un suono senza parole.
+
+Se qualcosa non va
+Conserva il file .speaktabscore per riprendere l'inserimento non completato. Completa o applica eventuali note in attesa prima dell'esportazione se appartengono alla partitura condivisa.
+
+Passo 5 di 5: Aggiungi parole e dinamiche espressive per la voce
+
+Cosa fare
+In Descrivi la musica da aggiungere o modificare, nella scheda Inserisci musica, prova una frase vocale di quattro movimenti. Assegna a C4, D4, E4 e G4 una semiminima ciascuno, con “Sing”, “a”, “new” e “song” come parole del testo. Usa rispettivamente p, mp, mf e sfz. L'Appendice E riporta le righe esatte. Premi Ctrl+Enter.
+
+Cosa aspettarsi
+Le note conservano quattro parole distinte e le rispettive dinamiche.
+
+Se qualcosa non va
+Nel testo digitato, racchiudi la parola tra virgolette dritte, come nell'esempio letterale C4 quarter dynamic piano lyric "Sing". Per un cambiamento graduale fra le note, usa Espressione sul passaggio nella scheda Spartito.
+
+## 20 Scrivere più parti strumentali
+
+Usa parti separate quando gli strumenti suonano insieme. Un pianoforte può utilizzare due pentagrammi all'interno di una parte. Avvia ogni strumento aggiuntivo nel momento in cui entra la sua musica.
+
+Passo 1 di 4: Scegli o aggiungi parti
+
+Cosa fare
+Premi Ctrl+Shift+N e scegli un modello combinato, quindi attiva Crea partitura.
+Per aggiungere una parte a una partitura esistente, premere Ctrl+K, digitare Aggiungi parte, premere Freccia giù, quindi Enter. Scegli lo strumento e un nome distinto, visualizza l'anteprima e premi Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+Il nuovo strumento appare negli elenchi delle parti. Tutti gli strumenti condividono i numeri di battuta della partitura.
+
+Se qualcosa non va
+Se hai bisogno di un altro strumento, aggiungi una parte. Un'altra linea ritmica appartiene ancora al suo strumento esistente.
+
+Passo 2 di 4: Inserisci la parte di uno strumento
+
+Cosa fare
+Premi Ctrl+E. Scegli il primo strumento in Parte e imposta Battuta, Movimento e Durata di ogni evento. Se la parte ha più pentagrammi, scegli Pentagramma quando serve. Inserisci ogni altezza premendo Enter.
+
+Cosa aspettarsi
+Posizione della nota successiva identifica la parte, il pentagramma e il punto da cui continuerà l'inserimento.
+
+Se qualcosa non va
+Controlla Avanza dopo aver inserito ciascuna nota o accordo se una sequenza continua a tornare allo stesso movimento. La posizione successiva descrive soltanto questa parte.
+
+Passo 3 di 4: Ritorna all'inizio per un'altra parte
+
+Cosa fare
+Nella finestra Inserisci note, Tab seleziona la parte e scegli lo strumento successivo. Imposta Battuta e Movimento esplicitamente nel punto in cui si uniscono, quindi inserisci la sua linea.
+
+Cosa aspettarsi
+Gli strumenti possono entrare contemporaneamente, oppure il secondo può entrare più tardi.
+
+Se qualcosa non va
+Controllare Parte e Pentagramma prima della prima nota. La modifica delle parti non copia la musica precedente.
+
+Passo 4 di 4: Leggere e suonare l'insieme
+
+Cosa fare
+Le note dirette sono già sullo spartito. Nella finestra Inserisci note, premere Ctrl+Alt+Enter per aprire la partitura applicata in Lettore. Lì, Ctrl+2 concentra note e accordi e Ctrl+P suona. Chiudi Lettore con Alt+F4 per tornare a Compositore. Nella partitura scegliere Tutte le parti o una parte con nome Riproduzione e impostare Prima battuta di riproduzione e Ultima battuta di riproduzione; Ctrl+P riproduce e Escape interrompe la riproduzione del compositore. Per una futura revisione di gruppo, seleziona Rivedi prima di aggiungere allo spartito prima dell'inserimento, quindi utilizza Anteprima modifica e Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+La scelta di ascolto influisce su ciò che senti. L'esportazione MusicXML include ancora tutte le parti applicate.
+
+Se qualcosa non va
+Utilizzare Ctrl+S per mantenere il progetto. Seleziona un evento errato nel spartito e attiva Modifica evento selezionato per correggerlo.
+Ctrl+Shift+P è Stop nel lettore.
+
+## 21 Correggere la musica, salvare il lavoro ed esportare MusicXML
+
+Controlla prima se la nota è indicata come In attesa nella finestra Inserisci note oppure come Nello spartito. Il procedimento per correggerla dipende da dove si trova.
+
+Passo 1 di 6: Correggere l'ultima nota inserita
+
+Cosa fare
+Premere Ctrl+E per la finestra Inserisci note. Premere Ctrl+Alt+Z da qualsiasi controllo per rimuovere l'ultima nota o accordo immesso. Nella posizione ripristinata, scegli l'intonazione o la lunghezza corretta e premi Enter da un controllo dell'intonazione.
+
+Cosa aspettarsi
+Nella modalità diretta predefinita, la nota corretta appare immediatamente sullo Spartito. Se è selezionata l'opzione Rivedi prima di aggiungere allo spartito, attende la modifica dell'anteprima e Ctrl+Shift+Enter.
+
+Se qualcosa non va
+Chiudi voce mantiene tutte le note di attesa e Ctrl+E le riprende.
+Ctrl+S salva la voce incompiuta se è necessario interromperla.
+
+Passo 2 di 6: Correggere musica già inserita nello spartito
+
+Cosa fare
+In Spartito, scegli l'evento applicato in Lettura spartito applicato. Per cambiarlo, da Tab a Modifica evento selezionato, premere Space, modificare i suoi campi in Modifica evento musicale e attivare Modifica anteprima. Per rimuovere l'intero evento, utilizzare l'evento selezionato Delete. In Rivedi modifiche, controlla la posizione e premi Ctrl+Shift+Enter per applicarla.
+
+Cosa aspettarsi
+La revisione identifica l'evento da sostituire o eliminare. La modifica di un'altezza indesiderata all'interno di un accordo ne preserva le altre.
+
+Se qualcosa non va
+Scarta proposta annulla l'anteprima. Al di fuori di un campo di testo:
+Ctrl+Z: annulla una modifica applicata.
+Ctrl+Y: Ripetilo.
+
+Passo 3 di 6: Salva il lavoro in qualsiasi fase
+
+Cosa fare
+Premere Ctrl+S nelle note Compositore o Enter e selezionare il nome del file di un progetto, se richiesto.
+
+Cosa aspettarsi
+Il file .speaktabscore memorizza la musica applicata, eventuali note di attesa, la posizione di immissione corrente, la digitazione non completata e qualsiasi revisione in sospeso.
+
+Se qualcosa non va
+Per creare una copia MusicXML per un altro programma, termina le note di attesa previste e scegli File > Salva con nome (Alt+F, quindi X), quindi Spartito MusicXML.
+
+Passo 4 di 6: Torna al progetto
+
+Cosa fare
+Premi Ctrl+O nel Compositore e scegli il file .speaktabscore salvato.
+Ctrl+E riprende la scelta delle note. La scheda Inserisci musica conserva le descrizioni non completate; Rivedi modifiche conserva una proposta in sospeso già salvata.
+
+Cosa aspettarsi
+Puoi tornare alla fase in cui avevi lasciato il brano.
+
+Se qualcosa non va
+Per un file MusicXML esterno in formato partwise, usa prima il Lettore:
+Ctrl+O: apri il file MusicXML partwise.
+Ctrl+Alt+E (oppure File > Modifica come composizione, Alt+F, poi E): esamina l'importazione e scegli Apri copia modificabile.
+
+Passo 5 di 6: Esporta uno spartito XML
+
+Cosa fare
+Le note inserite direttamente sono già applicate. Completa le note In attesa che vuoi includere, poi scegli File > Salva come (Alt+F, poi X), seleziona Spartito MusicXML in Tipo Salva come e salva il file.
+Per i dati di riproduzione, scegli File > Salva come (Alt+F, poi X) e Riproduzione MIDI in Tipo Salva come, oppure usa File > Esporta file musicali (Alt+F, poi 7).
+Ctrl+Alt+R legge la musica applicata come testo per confrontarla.
+
+Cosa aspettarsi
+MusicXML conserva le note scritte, le parole e i segni supportati. MIDI conserva le altezze e i tempi della riproduzione.
+
+Se qualcosa non va
+Se l'esportazione avverte che del lavoro è ancora incompleto, scegli No, completa la revisione ed esporta di nuovo. Conserva il progetto modificabile.
+
+Passo 6 di 6: Esaminare una copia della partitura
+
+Cosa fare
+In Compositore, premere Ctrl+Alt+Enter per aprire la partitura applicata in Lettore. Lì, premere Ctrl+T per selezionare una parte, Ctrl+2 per mettere a fuoco la musica, quindi Tab per leggere la posizione selezionata. Chiudi Lettore con Alt+F4 per tornare a Compositore. Per una copia Guitar Pro, scegli File > Salva con nome (Alt+F, quindi X), seleziona la partitura Guitar Pro in Salva come e salva.
+
+Cosa aspettarsi
+Lo spartito applicato si apre in una finestra Lettore separata. L'esportazione Guitar Pro scrive anche un master MusicXML e segnala le differenze.
+
+Se qualcosa non va
+Dopo un'altra modifica del compositore, premere nuovamente Ctrl+Alt+Enter per una copia aggiornata del Lettore.
+
+## 22 Usare ritmo ed espressione
+
+Seleziona la tecnica necessaria per il tuo passaggio. Ritmi indipendenti, gruppi irregolari, legature, espressione e cambi di battuta risolvono ciascuno un problema musicale diverso.
+
+Passo 1 di 7: Scrivere due ritmi su un pentagramma
+
+Cosa fare
+Premi Ctrl+E per aprire Inserisci note. Attiva Mostra opzioni note aggiuntive e scegli Linea ritmica 1 per il primo ritmo. Per un secondo ritmo, scegli la linea ritmica 2 e riporta Battuta e Movimento alla sua posizione iniziale.
+
+Cosa aspettarsi
+Una semibreve C4 sulla linea ritmica 1 può suonare insieme a quattro semiminime sulla linea ritmica 2 dello stesso pentagramma.
+
+Se qualcosa non va
+Per la normale musica per pianoforte a due mani, le note alte e basse vengono assegnate al rispettivo pentagramma in base all'altezza. Ogni pentagramma può utilizzare la linea ritmica 1.
+
+Passo 2 di 7: Utilizzare o disattivare i gruppi irregolari
+
+Cosa fare
+Nella finestra Inserisci note, mostra le opzioni aggiuntive e seleziona Usa un gruppo irregolare. Per una terzina impostare le note effettive su 3, le note normali su 2 e scegliere la durata scritta. Premi Enter per inserire ciascuna nota del gruppo.
+
+Cosa aspettarsi
+Tre note inserite occupano il tempo di due dello stesso valore scritto.
+
+Se qualcosa non va
+Disattiva Usa un gruppo irregolare prima di inserire le note ordinarie. Con Avanzamento selezionato la posizione segue la durata modificata.
+
+Passo 3 di 7: Prolungare una nota con una legatura di valore
+
+Cosa fare
+Per il pianoforte, digitare la prima altezza seguita dalla legatura nella nota o dall'accordo del pianoforte, ad esempio "C4 tie", quindi premere Enter. Inserisci la continuazione sullo stesso pentagramma e linea ritmica con la stessa altezza scritta. Per altri strumenti intonati, le note dell'accordo possono contenere altezze simultanee su linee separate.
+
+Cosa aspettarsi
+Le due note scritte suonano come un unico attacco tenuto, anche attraverso una stanghetta.
+
+Se qualcosa non va
+Se la legatura è incompleta, controlla l'altezza successiva e, per la musica con tasti, la sua corda. Per collegare una frase di altezze diverse, usa una legatura di frase.
+
+Passo 4 di 7: Cambiare espressione attraverso un passaggio
+
+Cosa fare
+Nella scheda Spartito premi Ctrl+K e digita Espressione sul passaggio, premere Freccia giù, quindi Enter. Scegli l'effetto e la parte, poi il pentagramma, la battuta e il movimento iniziali e finali. Visualizza l'anteprima e premi Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+Un crescendo aumenta gradualmente il volume nell'intervallo scelto, un pedale del pianoforte sostiene le note e una legatura collega la frase selezionata.
+
+Se qualcosa non va
+Applicare le note prima di impostare il passaggio. Controlla i punti finali dinamici per un crescendo e la linea ritmica per una legatura.
+
+Passo 5 di 7: Disporre le battute
+
+Cosa fare
+Nella scheda Spartito premi Ctrl+K e digita Strumenti di battuta, premere Freccia giù, quindi Enter. Scegli un'operazione, inserisci il suo intervallo e la destinazione o l'intervallo, quindi visualizza l'anteprima e premi Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+Inserisci ed Elimina modificano le battute comuni a tutte le parti. Copia e Trasponi possono riguardare una sola parte. Puoi anche impostare segni di battuta oppure cambiare armatura di chiave, indicazioni scritte o metro.
+
+Se qualcosa non va
+In Rivedi modifiche, controlla le battute e le parti interessate. Ctrl+Z all'esterno di un campo di testo annulla l'operazione applicata.
+
+Passo 6 di 7: Scegliere dinamiche, articolazioni e indicazioni scritte
+
+Cosa fare
+Nella scheda Inserisci musica prova "C4 quarter staccato mf" o "C4 half wide vibrato", quindi Ctrl+Enter.
+In Ctrl+E, mostra opzioni note aggiuntive e Tab su Dinamico, Articolazione o Vibrato. Per un'indicazione scritta, digita la frase inglese C4 half direction "dolce e cantabile".
+
+Cosa aspettarsi
+La nota applicata può portare una dinamica, un'articolazione e parole scritte. Il vibrato leggero e ampio produce un movimento di intonazione approssimativo. L'Appendice E elenca le dinamiche disponibili e i controlli per le espressioni estese.
+
+Se qualcosa non va
+Per un crescendo, un diminuendo, un pedale o una legatura tra le note, utilizzare Espressione sul passaggio nella partitura. Un'indicazione tra virgolette, per esempio "breathe", rimane testo scritto.
+
+Passo 7 di 7: Leggi e rispondi a una domanda ChatGPT opzionale
+
+Cosa fare
+Quando Interpreta con ChatGPT chiede chiarimenti, F6: Leggi la conversazione.
+F5: focalizza la tua risposta a ChatGPT. Digita la risposta e premi Enter.
+Shift+Enter inserisce una nuova riga.
+F4: collega ChatGPT o carica i suoi modelli.
+Ctrl+Alt+M: Seleziona un modello.
+
+Cosa aspettarsi
+La risposta resta nella richiesta. La musica proposta richiede comunque di leggere Rivedi modifiche e premere Ctrl+Shift+Enter per applicarla.
+
+Se qualcosa non va
+Se non ci sono domande in sospeso, F5 va alla descrizione.
+Ctrl+S mantiene la conversazione con il progetto. Tab per Avviare una nuova richiesta di composizione per una richiesta separata.
+
+## 23 Scegliere parti, pentagrammi, parole e informazioni sullo spartito
+
+Scegli una parte da una partitura, quindi leggi il pentagramma fornito, i testi e le informazioni sulla partitura. Una parte di pianoforte può contenere due pentagrammi senza diventare due parti separate.
+
+Passo 1 di 4: Scegli la parte musicale
+
+Cosa fare
+Aprire una partitura che contenga più strumenti o voci. Scegli la parte che desideri dall'elenco di apertura.
+Ctrl+T: cambia la parte musicale in un secondo momento mentre la partitura originale è aperta.
+
+Cosa aspettarsi
+Il Lettore apre la parte scelta. Una lettura di testo salvata riprende la parte salvata con essa; la partitura originale rimane disponibile per un'altra parte.
+
+Se qualcosa non va
+Escape mantiene la lettura o la parte precedente. Una partitura a una parte si apre direttamente.
+
+Passo 2 di 4: Scegliere e seguire un pentagramma del pianoforte
+
+Cosa fare
+Scegli la parte del pianoforte. Se il menu Pentagramma del pianoforte è nascosto:
+Alt+S, poi R, poi S: attiva Mostra pentagramma e le etichette vocali in Impostazioni > Lettura, quindi applica.
+Ctrl+F1: Seleziona il pentagramma superiore del pianoforte.
+Ctrl+F2: Seleziona il pentagramma inferiore del pianoforte.
+Ctrl+Alt+Page Down: Passa alla nota scritta successiva o pausa sul pentagramma selezionato.
+Ctrl+Alt+Page Up: Passa alla nota scritta precedente o pausa sul pentagramma selezionato.
+Alt+N, poi D, poi A: Leggi il pentagramma selezionato in questa battuta.
+
+Cosa aspettarsi
+Questi comandi trovano la nota o pausa scritta successiva sul pentagramma selezionato, saltando gli eventi trovati solo sull'altro pentagramma. All'inizio o alla fine, il tuo posto resta fermo.
+
+Se qualcosa non va
+Alt+N, poi D, poi C: Scegli tra le altre etichette pentagramma fornite dalla partitura.
+Ctrl+2: riporta il focus su note e accordi.
+
+Passo 3 di 4: Esamina i testi e il contesto completo
+
+Cosa fare
+Alt+Shift+L: Legge i testi stampati sul movimento selezionato.
+Tab da Note e accordi: leggere Attributi del movimento completo per la posizione selezionata.
+Ctrl+1: leggere il testo originale conservato o il riepilogo dello spartito.
+
+Cosa aspettarsi
+Una voce breve nell'elenco musicale può avere un testo più esteso in Attributi del movimento. Lo spartito determina quali parole e strofe sono disponibili.
+
+Se qualcosa non va
+Se il movimento selezionato non ha testo, prova una nota cantata nella parte vocale.
+Ctrl+2: Ritorno alla musica.
+
+Passo 4 di 4: Leggere le informazioni sullo spartito
+
+Cosa fare
+Ctrl+Shift+I: informazioni sullo spartito aperto.
+Ctrl+4: aprire l'accordatura per una parte con tasti se si desidera inserire un'accordatura mancante.
+
+Cosa aspettarsi
+La chiave scritta, l'indicazione del tempo, l'accordatura e il capotasto appaiono quando forniti. L'accordatura inserita influisce sulla riproduzione pratica della tablatura del testo; per una partitura strutturata, rimane una nota etichettata.
+
+Se qualcosa non va
+Escape: annulla una voce di accordatura non confermata.
+Ctrl+S: Salva come testo per conservare l'accordatura immessa.
+Ctrl+Shift+D: Trova la dinamica scritta successiva.
+Ctrl+Alt+D: Trova la dinamica scritta precedente.
+
+## 24 Segnalibri, appunti per esercitarsi e scambio Markdown
+
+Un segnalibro riporta a una posizione. Un promemoria di esercizio registra quello che vuoi fare lì. Entrambi possono riferirsi allo stesso movimento; eliminandone uno, l'altro resta disponibile.
+
+Passo 1 di 4: Segna un luogo
+
+Cosa fare
+Selezionare una posizione e premere Ctrl+B.
+Allontanarsi e premere Ctrl+Shift+J per il segnalibro più recente.
+Alt+Shift+K apre l'elenco dei segnalibri salvati.
+
+Cosa aspettarsi
+Il Lettore ritorna alla parte e alla posizione contrassegnata dai segnalibri.
+
+Se qualcosa non va
+Per rimuovere solo un segnalibro, selezionarlo nell'elenco, raggiungi Elimina il segnalibro selezionato con Tab, premi Space e conferma Sì.
+
+Passo 2 di 4: Scrivere un promemoria per esercitarsi
+
+Cosa fare
+Sul movimento premere Ctrl+Shift+Y. Digitare un promemoria, Tab per salvare la nota e premere Space.
+
+Cosa aspettarsi
+Il promemoria sarà disponibile la prossima volta che si aprirà questa partitura e questa parte su questo computer. Il file musicale originale mantiene il suo contenuto originale.
+
+Se qualcosa non va
+Escape annulla una modifica. Per rimuovere il promemoria, svuota il campo e scegli Salva nota. Una lettura di testo salvata contiene un'istantanea se desideri portarla altrove.
+
+Passo 3 di 4: Esamina e naviga nei commenti
+
+Cosa fare
+Premi Alt+R, quindi R per leggere il promemoria selezionato.
+Alt+R, poi I elenca i promemoria salvati e le relative posizioni.
+In quella finestra di testo Ctrl+A poi Ctrl+C copia l'elenco.
+Ctrl+Alt+1 fino a Ctrl+Alt+9 passano ai promemoria da 1 a 9.
+Ctrl+Alt+0 salta al numero 10.
+
+Cosa aspettarsi
+Al primo utilizzo, il comando di lettura sceglie un promemoria in corrispondenza o prima della posizione selezionata, oppure il primo promemoria, se necessario. Leggerlo di nuovo lascia invariata la posizione dello spartito.
+
+Se qualcosa non va
+Se un salto numerato non ha alcuna voce, aprire l'elenco e verificare quali promemoria esistono per questa parte.
+
+Passo 4 di 4: Aggiungere appunti per esercitarsi da Markdown
+
+Cosa fare
+Markdown è opzionale quando si desidera scrivere diversi promemoria per esercitarsi in un editor di testo e riportarli nella partitura. Per una lettura che desideri semplicemente riprendere, salva invece Testo.
+Ctrl+S: Apri il file di salvataggio; scegli Markdown in Salva come, quindi salva la copia .md dove vuoi.
+Nel file .md esportato, lascia invariate le righe della battuta, del movimento e della posizione. Ecco un blocco di note; i puntini di sospensione indicano la descrizione già esportata:
+## M1
+### B1: ...
+<!-- speaktab-position: 0 -->
+<!-- speaktab-note:start -->
+Esercitati lentamente con questo movimento.
+<!-- speaktab-note:end -->
+Sostituisci solo la frase di promemoria tra i marcatori di inizio e fine, quindi salva il file .md.
+Mantieni lo stesso spartito invariato e la parte aperta in SpeakTab.
+Alt+R, quindi 0: scegli il file .md modificato.
+Leggi le note pratiche da importare, quindi attiva Importa note pratiche.
+
+Cosa aspettarsi
+I nuovi appunti si collegano alle posizioni corrispondenti. I commenti, i segnalibri e la musica esistenti rimangono al loro posto. La partitura originale è invariata.
+
+Se qualcosa non va
+Una partitura modificata o una parte diversa viene rifiutata. Apri la versione esatta dello spartito e la parte utilizzata per l'esportazione Markdown, quindi riprova.
+
+## 25 Brani salvati, file di riferimento e Braille testuale
+
+Ctrl+O riapre le letture di testo salvate da qualunque posizione le hai salvate. Un file di riferimento può essere una partitura, una tablatura, un foglio di accordi o un foglio di testi. Scritto ChatGPT e l'insegnante dal vivo potrà confrontarlo con la tua lettura aperta. Il Braille testuale esporta le parole della lettura.
+
+Passo 1 di 3: Riprendi un brano salvato
+
+Cosa fare
+Ctrl+O: apri la lettura del testo (.txt) salvata da qualsiasi posizione l'hai salvata.
+Alt+Shift+O: Riapre la lettura del testo salvata collegata alla partitura e alla parte corrente, quando ne esiste una.
+
+Cosa aspettarsi
+La parte salvata e lo stato dell'esercitazione si riaprono insieme. La partitura originale rimane separata.
+
+Se qualcosa non va
+La lettura del testo può iniziare senza la partitura originale. Usa Ctrl+O per aprire l'originale quando hai bisogno di un'altra parte o della notazione completa.
+
+Passo 2 di 3: Aggiungi un file di riferimento
+
+Cosa fare
+Una partitura, una tablatura, un foglio di accordi o un foglio di testo possono fornire informazioni mancanti nella tua lettura principale.
+Alt+F, quindi L: apri Gestisci file di riferimento e scegli Aggiungi file di riferimento.
+Ctrl+Alt+F: apre direttamente Aggiungi file di riferimento.
+Apri il file che desideri confrontare.
+
+Cosa aspettarsi
+SpeakTab mantiene il riferimento accanto alla lettura aperta per ChatGPT scritto o per l'insegnante dal vivo. Non sostituisce la partitura principale, non ne allinea le battute né ne modifica le note. Controlla l'ordine di tonalità, capotasto, accordatura, parte e sezione prima di fare affidamento su una differenza.
+
+Se qualcosa non va
+In Gestisci file di riferimento, scegli Rimuovi riferimento per staccarlo; nessuno dei due file viene eliminato.
+Ctrl+S: Salva la lettura come Testo per ricordare il riferimento o la sua rimozione.
+
+Passo 3 di 3: Esporta le parole della lettura come testo Braille
+
+Cosa fare
+Ctrl+S: Apri il file di salvataggio.
+In Salva come tipo, scegli Braille testuale contratto o non contratto. Scegli una cartella e un nome file .brf, quindi salva.
+
+Cosa aspettarsi
+Lo BRF contiene le parole della lettura nel grado Braille scelto. Per la notazione musicale sperimentale da MusicXML, utilizzare un comando separato:
+Alt+F, quindi 7: aprire Esporta file musicali e scegliere musica Braille da MusicXML.
+
+Se qualcosa non va
+Apri il file .brf come Braille già tradotto sul tuo dispositivo. Per cambiare il grado Braille, salva un'altra copia utilizzando l'altro tipo Braille testuale.
+
+## 26 Suoni degli strumenti, impostazioni di riproduzione e batteria per esercitarsi
+
+Prova un suono diverso per le note esistenti, quindi prova a esercitarti con la batteria autonoma. Il primo cambia il suono della partitura. Il secondo avvia un ritmo di accompagnamento separato.
+
+Passo 1 di 4: Scegli come suonano le note scritte
+
+Cosa fare
+Premi Alt+S, poi P, poi S. Scegli Suono strumento per questa lettura e attiva Applica. Automatico segue lo strumento della partitura. Per il sound bank, premi Alt+S, quindi P, quindi R. Automatico utilizza l'Airfont incluso quando disponibile. Suoni incorporati offre le opzioni per chitarra acustica sotto Alt+S, quindi P, quindi B.
+
+Cosa aspettarsi
+Ctrl+P riproduce le note esistenti con il suono selezionato. La chitarra acustica migliorata aggiunge un effetto ambientale alla riproduzione della chitarra compatibile.
+
+Se qualcosa non va
+Ctrl+Shift+P interrompe la riproduzione.
+Se sembra che manchi uno strumento, scegli la parte appropriata con Ctrl+T e controlla la musica prima di cambiare i suoni.
+
+Passo 2 di 4: Regola le impostazioni di riproduzione
+
+Cosa fare
+Per la velocità, il tempo o il suono della chitarra di questa lettura, utilizzare Alt+S, quindi P, quindi S. Per le impostazioni predefinite per letture future utilizzare Alt+S, quindi P, quindi D. Usa Tab per passare tra i controlli, immettere valori o selezionare con le frecce, quindi attivare Applica o Salva impostazioni predefinite.
+
+Cosa aspettarsi
+Le impostazioni influiscono sulla riproduzione pratica. Ctrl+Shift+F8 segnala la velocità attuale della musica senza modificarla.
+
+Se qualcosa non va
+Escape annulla le modifiche non confermate. Se solo le risposte vocali sono troppo veloci, regola l'impostazione del parlato per la voce che stai utilizzando.
+
+Passo 3 di 4: Inizia a esercitarti con la batteria
+
+Cosa fare
+Premi Alt+R, quindi D per la batteria di pratica. Scegli il ritmo e il tempo, Raggiungi Avvia / applica con Tab e premi Space.
+
+Cosa aspettarsi
+Viene riprodotto un ritmo di accompagnamento, anche quando non è aperta alcuna canzone.
+
+Se qualcosa non va
+Raggiungi Interrompi con Tab e premi Space, oppure usare Alt+R, quindi J nel Lettore per fermare la batteria.
+
+Passo 4 di 4: Leggi le percussioni o scrivi una parte di percussioni
+
+Cosa fare
+Apri una partitura di percussioni e scegli una parte, se necessario:
+Ctrl+O: apre la partitura.
+Ctrl+T: Seleziona la sua parte di batteria.
+Ctrl+2 e Tab consentono di ispezionare un colpo fornito.
+Per scrivere nuove percussioni, premi Ctrl+Shift+N e scegli Drum kit o percussioni non intonate o Timpani.
+
+Cosa aspettarsi
+Le note del kit importate utilizzano i nomi dei suoni forniti. Un kit creato utilizza risultati con nome. Timpani utilizza le altezze. Il modello di supporto autonomo non crea eventi di spartito.
+
+Se qualcosa non va
+Se un nome importato o un'indicazione di bacchetta non è chiaro, consultare le informazioni sulla partitura con Ctrl+Shift+I e confrontare l'originale.
+
+## 27 Configurare l'insegnante IA, le risposte vocali e la memoria delle lezioni
+
+L'insegnante AI dal vivo ha bisogno della propria chiave provider e del proprio microfono. Scegli una voce e decidi quale contesto condividere prima di iniziare una lezione parlata.
+
+Passo 1 di 4: Configurare la chiave, la voce e il microfono
+
+Cosa fare
+Premere Ctrl+Shift+K per configurare la voce e la chiave API dell'insegnante AI. Digita la tua chiave API nel campo mascherato. Scegli se ricordarlo, quindi scegli la voce, il microfono e la velocità del parlato.
+Raggiungi Salva con Tab e premi Space oppure premere Ctrl+Alt+K nella configurazione.
+
+Cosa aspettarsi
+Una chiave ricordata appartiene a questo account Windows. Con Ricorda disattivato la chiave dura per la sessione. Il salvataggio della configurazione lascia il microfono inattivo. Il fornitore può addebitare un costo per l'utilizzo.
+
+Se qualcosa non va
+Escape annulla. Ctrl+Alt+O: Apri la configurazione con la chiave.
+Ctrl+Alt+V: Apri la configurazione alla voce. La connessione all'account ChatGPT scritta utilizza impostazioni separate.
+
+Passo 2 di 4: Scegli il contesto della lezione
+
+Cosa fare
+Apri il pezzo. Ctrl+Alt+F aggiunge un riferimento alla lezione opzionale.
+Per impostare le preferenze di apprendimento, premi Alt+S, poi A, poi T. Scegli se ricordare localmente la conversazione della lezione per ogni brano e attiva Salva.
+
+Cosa aspettarsi
+Il profilo e il riferimento possono fornire il contesto della lezione. Con la memoria attiva, la conversazione riconosciuta può essere conservata localmente con il brano.
+
+Se qualcosa non va
+Se il file di riferimento appartiene a un altro brano, sostituiscilo. Salva mantiene il profilo. L'introduzione parlata è una scelta separata della sessione dal vivo.
+
+Passo 3 di 4: Inizia e fermati deliberatamente
+
+Cosa fare
+F8: inizia una lezione dell'insegnante AI configurata.
+Ctrl+Alt+I: Leggi lo stato dell'insegnante.
+F9: Termina la lezione e ferma il microfono.
+
+Cosa aspettarsi
+Lo stato segnala se l'insegnante è attivo. La sua conversazione può continuare mentre la partitura è aperta.
+
+Se qualcosa non va
+F12 disattiva o riattiva gli annunci automatici di nota, movimento e battuta durante la riproduzione; la musica e l'insegnante continuano.
+Ctrl+Alt+L controlla l'ascolto separato dei comandi vocali locali.
+
+Passo 4 di 4: Controllare la voce dell'insegnante
+
+Cosa fare
+Premere Ctrl+Alt+V per selezionare la voce dell'insegnante.
+Ctrl+Alt+Up: aumenta la velocità della voce, se supportata.
+Ctrl+Alt+Down: diminuisce la velocità della voce, se supportata.
+Ctrl+Alt+T testa l'uscita senza avviare il microfono.
+
+Cosa aspettarsi
+Queste scelte influiscono sulle risposte vocali. La velocità di riproduzione della musica rimane quella impostata in Riproduzione. Un test vocale può utilizzare crediti del fornitore.
+
+Se qualcosa non va
+Se senti una seconda voce che legge le risposte scritte, controlla Impostazioni > ChatGPT, Claude e Gemini (Alt+S, quindi C).
+Ctrl+Alt+O riapre la configurazione dell'insegnante per controllare i dispositivi selezionati.
+
+## 28 Convertire PDF completi con ChatGPT e controllare il risultato
+
+Utilizza questa lezione per verificare la completezza di una partitura recuperata da un PDF. Un file può essere aperto correttamente anche quando la sua origine stampata contiene passaggi mancati nella conversione.
+
+Passo 1 di 4: Preparare la fonte completa
+
+Cosa fare
+Scegli File > Apri (Ctrl+O o Alt+F, quindi O) e apri il PDF originale.
+In Leggi o ripara PDF con AI, scegli un percorso di riparazione:
+Alt+A: riparazione all'interno di SpeakTab.
+Alt+W: prepara le richieste per il sito web. La richiesta predefinita copre l'intera partitura. Per una richiesta più ristretta, nominare le pagine, la parte o le battute in Cosa dovrebbe riparare l'IA all'interno di SpeakTab o Richiesta di riparazione dello spartito nella finestra del sito web.
+
+Cosa aspettarsi
+La richiesta richiede parti leggibili, pentagrammi, note, pause, testo, segni e indicazioni in tutta l'estensione selezionata.
+
+Se qualcosa non va
+Se hai l'edizione in MusicXML o Guitar Pro, aprila direttamente con Ctrl+O e confrontala con la fonte stampata.
+
+Passo 2 di 4: Scegli la riparazione nell'app o tramite il sito web
+
+Cosa fare
+Esaminare la sorgente e l'intervallo selezionati prima di iniziare. Nell'app, premi F5 per inviare il file per la riparazione. Per le richieste del sito Web, seleziona Copia richiesta e apri sito Web, allega il PDF e invia la richiesta sul sito.
+Dal Lettore, Ctrl+Shift+R apre anche i prompt del sito Web preparati.
+
+Cosa aspettarsi
+La richiesta mira al recupero della musica scritta come partitura MusicXML. Se idonea, potrebbe essere disponibile anche una copia Guitar Pro controllata.
+
+Se qualcosa non va
+Se il lavoro in-app è lento, attiva Annulla riparazione per conservare i passaggi ricevuti. Per utilizzare il sito web, copiare la richiesta predisposta, allegare il PDF e inviarla lì.
+
+Passo 3 di 4: Rivedere la lettura restituita
+
+Cosa fare
+Aprire lo spartito restituito con Ctrl+O.
+Utilizzare Ctrl+T per selezionare ciascuna parte.
+Ctrl+2 focalizza le note.
+Freccia sinistra e Freccia destra si muovono per posizione scritta, Ctrl+Page Up e Ctrl+Page Down per battuta e Tab legge Attributi del movimento.
+
+Cosa aspettarsi
+Puoi controllare le battute di apertura e fine, le pause, le parole scritte e le linee indipendenti. Ctrl+3 legge movimento nel tuo stile preferito.
+
+Se qualcosa non va
+Confronta le battute mancanti o incerte con il PDF originale. Per un vero schema di accordi o testi, l'opzione Testo potrebbe essere più adatta del recupero delle note.
+
+Passo 4 di 4: Mantieni i progressi e torna allo spartito
+
+Cosa fare
+Durante la riparazione, scegli Continua la riparazione non completata per più passaggi, Ricostruisci la lettura salvata per ricostruire localmente o Ripara i passaggi contrassegnati per i gruppi non risolti. Dal lettore, Alt+F, quindi 9, quindi 1 apre la riparazione PDF salvata.
+
+Cosa aspettarsi
+F8: Porta il focus su un punto da verificare.
+Ctrl+Enter: Invia discussione.
+F7: leggi le risposte.
+Ctrl+Shift+Enter: Richiedi uno spartito corretto. Apri lo spartito riparato nel Lettore: questa azione consente di controllare il risultato salvato.
+
+Se qualcosa non va
+Ctrl+2 ritorna al Lettore mentre il lavoro continua.
+Alt+Tab ritorna. Annulla conserva il lavoro ricevuto. Utilizzare il rapporto di copertura per identificare l'intervallo che richiede un altro tentativo.
+
+## 29 Aiuto, aggiornamenti, rapporti e uscita sicura
+
+Scegli l'aiuto locale quando un controllo non ti è familiare. Una segnalazione di problema ti consente di descrivere un problema riproducibile con parole tue.
+
+Passo 1 di 4: Scegli il riferimento giusto
+
+Cosa fare
+Premere F1 per il controllo focalizzato.
+Ctrl+Shift+U apre la Guida per l'utente e il pulsante Apri manuale di Word completo.
+Ctrl+Shift+H apre i tutorial guidati e gli esercizi pratici controllati.
+Ctrl+Alt+P: Trova un comando.
+Alt+H, quindi K: apre i comandi della tastiera.
+
+Cosa aspettarsi
+Ciascuno apre la relativa finestra di aiuto. Nelle esercitazioni guidate puoi leggere un'attività o l'intera lezione. Leggi il testo visualizzato avvia la sintesi vocale locale quando selezionato.
+
+Se qualcosa non va
+Raggiungi Interrompi audio con Tab e premi Space per fermare la voce del tutorial. Escape chiude il riferimento e Ctrl+2 focalizza la musica.
+
+Passo 2 di 4: Preparare un rapporto utile
+
+Cosa fare
+Premere Ctrl+Shift+B. Descrivi cosa hai fatto, cosa ti aspettavi e cosa è successo. Tab per salvare il rapporto sul problema e premere Space.
+
+Cosa aspettarsi
+Lo stato della segnalazione del problema conferma dove è stata salvata la segnalazione locale. Il salvataggio lo lascia disponibile per l'ispezione.
+
+Se qualcosa non va
+Prima di scegliere di condividerlo, esamina eventuali percorsi o informazioni sugli spartiti e includi solo ciò che è necessario per spiegare il problema.
+
+Passo 3 di 4: Controlla un aggiornamento
+
+Cosa fare
+Nella versione 1.0.68 o successiva premere Alt+H, quindi E per Controlla aggiornamenti. Esamina le versioni installate e offerte. Il programma di aggiornamento richiede informazioni sui lavori aperti prima dell'installazione.
+
+Cosa aspettarsi
+Il programma di aggiornamento segnala se è disponibile una versione pubblica Windows più recente. Se scegli di installarla, scarica il pacchetto Windows completo e lo verifica prima dell'installazione.
+
+Se qualcosa non va
+Per la versione 1.0.67 o precedente, scarica lo ZIP Windows completo dal sito web SpeakTab, estrailo in una nuova cartella ed esegui lì SpeakTab.exe. Lascia le cartelle di musica e lettura esistenti al loro posto. Alt+S, poi S, poi F seleziona nuovamente la cartella delle letture salvate.
+
+Passo 4 di 4: Conservare il file di lavoro appropriato
+
+Cosa fare
+Premi Ctrl+S nel Lettore per una lettura salvata o nel Compositore per il suo progetto modificabile.
+Una volta salvato, premere Alt+F4 per chiudere la finestra attiva.
+
+Cosa aspettarsi
+Una lettura testuale del Lettore mantiene la parte e lo stato pratico. Un progetto Compositore conserva la musica applicata e una descrizione ancora da applicare.
+
+Se qualcosa non va
+Riaprire il file pertinente per riprendere. Conserva il progetto modificabile quando invii una copia MusicXML esportata separatamente a un altro musicista.
+
+## 30 Cercare raccolte di spartiti scritti
+
+Trova notazione (Ctrl+Shift+F) cerca raccolte di spartiti scritti per le edizioni MusicXML, MuseScore o PDF. I risultati potrebbero non includere la parte necessaria.
+Apri il file, quindi utilizza Ctrl+T per ispezionare le parti disponibili.
+Per un file che hai già, usa Ctrl+O.
+
+Passo 1 di 4: Apri la ricerca dello spartito
+
+Cosa fare
+Nel Lettore premere Ctrl+Shift+F oppure scegliere File > Trova tabulazioni o notazione; importa musica web > Trova notazione (Alt+F, poi 8, poi Q). Inserisci il nome del compositore o artista, il titolo e, se lo conosci, lo strumento. Scegli una fonte come MuseScore o una raccolta OpenScore.
+
+Cosa aspettarsi
+La fonte scelta determina se si apre una ricerca nel browser o un elenco di file della raccolta. Le parole chiave dello strumento restringono gli elenchi dei siti Web ma non verificano le parti di una partitura.
+
+Se qualcosa non va
+Escape chiude la ricerca. Apri una partitura che già possiedi con Ctrl+O.
+
+Passo 2 di 4: Scegliere uno spartito da un sito web
+
+Cosa fare
+Per MuseScore o un'altra fonte web, scegli Cerca sul sito web. Controlla l'edizione della partitura e se offre un file che puoi scaricare. Salvare un file MusicXML, MuseScore o PDF offerto, quindi scegliere Apri file scaricato o tornare al Lettore e premere Ctrl+O.
+
+Cosa aspettarsi
+Una ricerca sul sito Web non importa la musica da sola. Il file scaricato si apre tramite il Lettore; un PDF apre le sue scelte di conversione.
+
+Se qualcosa non va
+Se il sito offre solo la riproduzione o la visualizzazione protetta, cerca un'edizione con il download di file consentito.
+
+Passo 3 di 4: Scegli un file di raccolta
+
+Cosa fare
+Per OpenScore, scegli una raccolta e Cerca raccolta. Seleziona un pezzo, scegli il file vero e proprio in File da scaricare, quindi attiva Scarica e apri.
+
+Cosa aspettarsi
+SpeakTab salva il file selezionato e lo apre nel Lettore. Una partitura completa e un PDF di una parte stampata possono contenere musica diversa.
+
+Se qualcosa non va
+Prova meno parole di ricerca o utilizza Sfoglia la fonte selezionata per controllare i file disponibili.
+
+Passo 4 di 4: Leggi la parte che ti serve
+
+Cosa fare
+Premere Ctrl+T per scegliere uno strumento o un cantante disponibile in una partitura multiparte originale.
+Leggi lo spartito con questi comandi:
+Ctrl+2: Porta il focus sulle posizioni musicali.
+Ctrl+Page Down: Passa alla battuta successiva.
+Ctrl+Page Up: Passa alla battuta precedente.
+
+Cosa aspettarsi
+Il Lettore descrive la parte selezionata. Ctrl+1 identifica la fonte e le parti.
+
+Se qualcosa non va
+Se la parte è assente o un PDF convertito sembra incompleto, confronta il file con la sua fonte e scegli un'altra edizione.
+
+## 31 Inserire e modificare le parole nel Compositore
+
+Inserisci una parola o sillaba sulla nota in cui inizia. In seguito puoi aggiungere un'altra strofa o modificare una parola senza cambiare il ritmo.
+
+Passo 1 di 5: Inserire una parola insieme alla nota
+
+Cosa fare
+Nella parte vocale premere Ctrl+E. Scegli la nota, la posizione iniziale e la durata. Tab su Parola lirica o sillaba, digitare la parola, lasciare la strofa 1 e selezionare single per una parola completa. Premere Enter da un controllo di immissione di note.
+
+Cosa aspettarsi
+Nella modalità diretta, la nota e la parola entrano insieme nello spartito; nella modalità di revisione opzionale, aspettano insieme. Il campo del testo viene cancellato per la nota successiva. Un accordo prende la parola una volta.
+
+Se qualcosa non va
+Lascia vuoto il campo del testo per le note strumentali e le pause. Se una pausa viene rifiutata, cancellane la parola o scegli la nota intonata desiderata.
+
+Passo 2 di 5: Dividere una parola tra le note
+
+Cosa fare
+Nella finestra Inserisci note, metti una sillaba su ciascuna nota. Con Tab raggiungi Tipo di parola o sillaba e scegliere l'inizio per la prima sillaba, la parte centrale per quella interna e la fine per l'ultima. Per "Hello", prova "Hel" e poi "lo".
+
+Cosa aspettarsi
+MusicXML preserva la sequenza delle sillabe in modo che un lettore di notazioni possa mostrare che le note condividono una parola.
+
+Se qualcosa non va
+Termina l'altezza, la posizione e la durata della nota prima di premere Enter. Cambiare solo il tipo di sillaba mantiene la nota in preparazione.
+
+Passo 3 di 5: Mantieni una sillaba sulle note successive
+
+Cosa fare
+Sulla prima nota di una sillaba tenuta, Raggiungi Questo testo continua sulle note successive con Tab e premi Space per selezionarlo. Inserisci le note successive lasciando vuoti i campi del testo.
+
+Cosa aspettarsi
+Il testo riceve un extender. Ogni nota mantiene il proprio attacco e la propria durata. La casella di controllo viene cancellata dopo aver inserito la nota.
+
+Se qualcosa non va
+Una legatura di valore mantiene la stessa altezza. Per tenere una sillaba su note diverse, usa l'estensione e inserire ciascuna nota desiderata separatamente.
+
+Passo 4 di 5: Aggiungi un altro verso o correggi le parole applicate
+
+Cosa fare
+Completa le note collegate in attesa o applica quelle trattenute dalla revisione facoltativa. Nella scheda Spartito seleziona la nota nella lettura dello spartito applicato e premere Ctrl+L. Scegli il verso, la parola o la sillaba, il tipo di sillaba e l'eventuale estensione.
+Visualizza l'anteprima e premi Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+Il verso scelto cambia in quella nota. Altri versi e altezze rimangono disponibili.
+
+Se qualcosa non va
+Il testo vuoto rimuove la parola del versetto selezionato lì. Scarta la proposta annulla l'anteprima e Ctrl+Z all'esterno di un campo di testo annulla una modifica applicata.
+
+Passo 5 di 5: Salva i testi non finiti ed esporta
+
+Cosa fare
+Premere Ctrl+S per salvare il progetto.
+Premi Ctrl+O e seleziona il suo file .speaktabscore per riprenderlo.
+Ctrl+E ripristina la voce di selezione non completata. Per condividere la musica applicata, scegliere File > Salva con nome (Alt+F, quindi X) e scegli MusicXML score nel campo Salva come tipo.
+
+Cosa aspettarsi
+Il progetto conserva le bozze. MusicXML contiene versi applicati e informazioni sulle sillabe. La riproduzione utilizza un suono senza parole, quindi leggi le note per controllare il testo.
+
+Se qualcosa non va
+Se l'esportazione segnala note non completate, completare un gruppo collegato o applicare un gruppo mantenuto da Revisione prima di aggiungerlo allo spartito.
+
+## 32 Comporre per violino e arpa
+
+Un violino ne ha uno pentagramma. Un'arpa può utilizzare pentagrammi superiore e inferiore e un'arpa a pedali può portare diagrammi. Applicare le note prima di associarvi le impostazioni di archetto, diteggiatura o pedale.
+
+Passo 1 di 6: Crea le parti
+
+Cosa fare
+Premere Ctrl+Shift+N. Scegli Violino, Arpa o un modello che combina i due strumenti in Parti. Raggiungi Crea spartito con Tab e premi Space. Per estendere una partitura esistente, utilizzare Aggiungi parte alla partitura.
+
+Cosa aspettarsi
+Le parti denominate vengono visualizzate separatamente. Una parte per arpa offre pentagrammi superiore e inferiore.
+
+Se qualcosa non va
+Utilizza nomi distinti per più parti di violino o arpa. Salva il progetto corrente prima di iniziarne un altro.
+
+Passo 2 di 6: Scrivere note per violino o sui due pentagrammi dell'arpa
+
+Cosa fare
+Premere Ctrl+E. Scegli Parte, Battuta, Movimento e la Durata di ciascuna nota; per l'Arpa, scegli anche Pentagramma. Premere Enter da un controllo dell'altezza aggiunge ogni altezza sonora ordinaria direttamente alla partitura. Per una linea di arpa inferiore, scegli pentagramma inferiore dell'arpa e ripristina la posizione iniziale. Premere Ctrl+Alt+Enter per controllare entrambi i pentagrammi nel Lettore; Ctrl+2 concentra note e accordi e Ctrl+P suona. La revisione facoltativa prima dell'aggiunta alla partitura utilizza Anteprima modifica e Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+Le due linee d'arpa possono iniziare insieme. Superiore e inferiore identificano pentagrammi. Ciascuno può utilizzare la linea ritmica 1 per la scrittura ordinaria.
+
+Se qualcosa non va
+Controlla esplicitamente l'ottava. C4 significa Do centrale. Aggiungi questa altezza alla raccolta di altezze che condividono un inizio e una durata.
+
+Passo 3 di 6: Aggiungi l'archetto e la diteggiatura del violino
+
+Cosa fare
+Chiudi Lettore con Alt+F4 per tornare a Compositore. Seleziona un evento di violino applicato sullo spartito. Premi Ctrl+K, digita Segni di corda o arpa, premi Freccia giù, quindi Enter. Scegli la direzione dell'arco. Per un accordo, scegli Altezza da contrassegnare in questa nota o accordo prima di assegnare un dito e una corda. Raggiungi Anteprima modifica con Tab e premi Space, quindi premere Ctrl+Shift+Enter per applicare.
+
+Cosa aspettarsi
+Il segno dell'arco si applica una volta all'evento. Ogni tono contrassegnato mantiene il suo dito e la sua corda individuali. Le corde del violino dalla 1 alla 4 sono E5, A4, D4 e G3.
+
+Se qualcosa non va
+Il dito 0 indica una corda aperta. Per omettere la diteggiatura scegliere Non specificato. Controllare la suonabilità fisica dello strumento.
+
+Passo 4 di 6: Scrivere le impostazioni del pedale dell'arpa
+
+Cosa fare
+Seleziona una nota dell'arpa applicata, attiva i segni di corda o arpa e seleziona Scrivi un'impostazione a sette pedali in questa posizione. Imposta D, C, B, E, F, G e A in quest'ordine. Inserisci −1 per bemolle, 0 per naturale o 1 per diesis. Raggiungi Anteprima modifica con Tab e premi Space, quindi premere Ctrl+Shift+Enter per applicare.
+
+Cosa aspettarsi
+Lo spartito registra un diagramma a sette pedali in quell'evento. D, C e B sono i pedali del piede sinistro. E, F, G e A sono i pedali del piede destro.
+
+Se qualcosa non va
+Il diagramma lascia note scritte alle altezze immesse. Per l'arpa a leva utilizzare una direzione scritta. Il pedale di risonanza del pianoforte è un'espressione separata.
+
+Passo 5 di 6: Aggiungere indicazioni esecutive ed espressione
+
+Cosa fare
+Su una nota applicata, riapri i segni di corda o arpa. Seleziona la indicazione esecutiva scritta facoltativa o modifica la direzione scritta. Raggiungi Anteprima modifica con Tab e premi Space, quindi premere Ctrl+Shift+Enter per applicare. Per una legatura o un crescendo utilizzare Espressione sul passaggio nella partitura.
+
+Cosa aspettarsi
+I segni dell'arco, la diteggiatura e i diagrammi dei pedali dell'arpa vengono esportati come segni strutturati. Un'indicazione esecutiva scritta viene esportata come parole.
+
+Se qualcosa non va
+Una preimpostazione sostituisce la direzione esistente in quel campo, quindi leggila prima di applicarla. Per un glissando che vuoi ascoltare, inserisci le altezze desiderate.
+
+Passo 6 di 6: Salvare e controllare la partitura dello strumento
+
+Cosa fare
+Salva con Ctrl+S mentre sei in Compositore. Utilizzare File > Salva con nome (Alt+F, quindi X) e scegli MusicXML score nel campo Salva come tipo per esportare la partitura scritta. Premere Ctrl+Alt+Enter in Compositore per aprire Lettore.
+Utilizzare Ctrl+T lì per scegliere lo strumento.
+
+Cosa aspettarsi
+Lo spartito esportato contiene i pentagrammi applicato e i contrassegni. Il suono di pratica segue lo strumento scelto e le altezze immesse.
+
+Se qualcosa non va
+Conservare il progetto per la revisione. Riapri la finestra di Lettore dopo una modifica e confronta la nota o il diagramma interessato.
+
+## 33 Scrivere parti vocali SATB o barbershop
+
+Un modello di quartetto assegna a ciascun cantante una parte separata. Scrivi prima le note, poi assegna a ogni verso le proprie parole o copia una strofa in cui i ritmi dei cantanti coincidono.
+
+Passo 1 di 5: Scegli il modello vocale
+
+Cosa fare
+Premere Ctrl+Shift+N. Scegli Coro SATB o Quartetto Barbershop in Parti, quindi attiva Crea partitura. Scegli una variante accompagnata se desideri anche una parte di pianoforte.
+
+Cosa aspettarsi
+SATB crea Soprano, Alto, Tenore e Basso. Barbershop crea tenore, solista, baritono e basso. Ciascuno inizia su un proprio pentagramma.
+
+Se qualcosa non va
+Se hai bisogno di un cantante, seleziona la parte con nome. I numeri delle linee di ritmo sono per ritmi indipendenti all'interno di un pentagramma.
+
+Passo 2 di 5: Inserire ogni cantante nell'ottava voluta
+
+Cosa fare
+Premere Ctrl+E e selezionare la parte del primo cantante. Imposta la battuta iniziale e movimento, quindi inserisci le altezze e le durate del suono. Scegli il cantante successivo e riporta Battuta e Movimento al punto in cui inizia quella parte.
+
+Cosa aspettarsi
+Le parti possono cantare ritmi diversi contemporaneamente. L'altezza C4 significa Do centrale in ogni parte.
+
+Se qualcosa non va
+Un cambio di chiave preserva l'ottava inserita. Controlla le Impostazioni della parte se una riga è scritta in una chiave inaspettata.
+
+Passo 3 di 5: Inserire parole comuni o indipendenti
+
+Cosa fare
+Digita una parola del testo o una sillaba per il cantante selezionato prima di inserirne la nota. Lascia Verso 1 per la prima strofa. Premere Enter da un controllo dell'altezza aggiunge ogni nota e il relativo testo direttamente alla partitura. Nello spartito premere Ctrl+L su una nota applicata per modificarne le parole; la modifica del testo apre Rivedi modifiche, dove Ctrl+Shift+Enter lo applica.
+
+Cosa aspettarsi
+I cantanti possono condividere il testo o posizionare le sillabe in modo diverso. Una seconda strofa è un'altra linea di testo per la stessa parte.
+
+Se qualcosa non va
+Se le parole sono arrivate al cantante sbagliato, seleziona quella nota e parte nella partitura e usa Ctrl+L per correggerla.
+
+Passo 4 di 5: Facoltativamente, copia le parole nelle note allineate
+
+Cosa fare
+Applica il testo sorgente e le note di destinazione. Su Spartito Tab per copiare il testo sulle voci allineate e premere Space. Scegli il cantante di origine, la destinazione e la strofa. Lasciare Sostituisci le parole esistenti deselezionata a meno che non sia prevista la sostituzione. Raggiungi Anteprima modifica con Tab e premi Space, quindi premere Ctrl+Shift+Enter per applicare.
+
+Cosa aspettarsi
+Una nota di destinazione sulla linea ritmica 1 riceve una sillaba quando battuta, movimento e durata corrispondono. La revisione identifica le corrispondenze e le note saltate.
+
+Se qualcosa non va
+Inserisci le parole una per una dove i ritmi differiscono. Se le parole esistenti sono state sostituite per errore, utilizzare Ctrl+Z all'esterno di un campo di testo.
+
+Passo 5 di 5: Salva l'arrangiamento vocale
+
+Cosa fare
+Premere Ctrl+S. Per una copia MusicXML, scegli File > Salva con nome (Alt+F, quindi X), quindi MusicXML score nel campo Salva come tipo.
+Per controllare il risultato, premere Ctrl+Alt+Enter in Compositore per aprire Lettore, quindi scegliere ciascun cantante con Ctrl+T.
+
+Cosa aspettarsi
+MusicXML riporta le quattro parti nominate e le relative parole. L'anteprima pratica utilizza suoni vocali senza parole.
+
+Se qualcosa non va
+Per una partitura condensata o incisa, conserva il progetto modificabile e controlla le parti esportate nel software di notazione che intendi utilizzare.
+
+## 34 Comporre per ukulele a quattro corde
+
+Gli ukulele in sol alto e sol basso hanno gli stessi nomi di corda ma un'ottava diversa sulla corda 4. Imposta l'accordatura prima di inserire una diteggiatura o scegliere uno schema di pennata.
+
+Passo 1 di 5: Scegli il modello di ukulele
+
+Cosa fare
+Premere Ctrl+Shift+N e selezionare Ukulele, Voce e ukulele o Ukulele e pianoforte in Parti. Raggiungi Crea spartito con Tab e premi Space.
+
+Cosa aspettarsi
+Una parte di Ukulele inizia con quattro corde. L'accordatura predefinita del Sol acuto, prima la corda 1, è A4, E4, C4 e G4.
+
+Se qualcosa non va
+Per aggiungere l'ukulele senza iniziare un nuovo pezzo, utilizzare Aggiungi parte alla partitura nel progetto corrente.
+
+Passo 2 di 5: Scegli esplicitamente Sol alto o Sol basso
+
+Cosa fare
+Utilizzare Ctrl+Tab per raggiungere la scheda Inserisci musica e selezionare l'ukulele nella parte di ingresso. Su Partitura, premere Ctrl+K, digitare Impostazioni parte, premere Freccia giù, quindi Enter. Scegli Sol alto o Sol basso nella preimpostazione dell'accordatura dell'Ukulele oppure inserisci quattro altezze personalizzate. Raggiungi Anteprima modifica con Tab e premi Space, quindi premere Ctrl+Shift+Enter per applicare.
+
+Cosa aspettarsi
+La corda 4 suona G4 per il sol alto e G3 per il sol basso. Con il sol alto, la corda 4 suona più alta della corda 3.
+
+Se qualcosa non va
+Leggi tutte e quattro le altezze e l'impostazione del capotasto prima di applicarle. Se si modifica l'intonazione dopo aver inserito le note, controlla che le diteggiature esistenti siano ancora corrette.
+
+Passo 3 di 5: Inserire altezze reali oppure corde e tasti
+
+Cosa fare
+Premi Ctrl+E, scegli Ukulele e imposta la posizione iniziale. In Scegli note seleziona la lettera dell'altezza e l'ottava o la corda e il tasto dell'Ukulele. Imposta la durata. Premere Enter da un selettore dell'altezza o della corda aggiunge una nota ordinaria direttamente alla partitura; F11 annuncia la tua posizione senza spostare il focus dal selettore. Per un accordo, raccogli ogni corda e tasto scelti, quindi usa Enter da un selettore o Space su Aggiungi nota alla partitura (Enter) per aggiungere l'accordo. Premere Ctrl+Alt+Enter per aprire la partitura applicata in Lettore; lì, Ctrl+2 focalizza note e accordi e Ctrl+P suona. La revisione facoltativa prima dell'aggiunta alla partitura utilizza Anteprima modifica e Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+La voce mantiene i suoni e le diteggiature effettivi. Due corde che suonano la stessa altezza rimangono distinte quando vengono specificate entrambe le diteggiature.
+
+Se qualcosa non va
+Per l'intavolatura, fornisci una corda e un tasto per ciascuna altezza. Per aggiungere una parola, digitala nel campo Parola o sillaba prima di inserire la sua nota.
+
+Passo 4 di 5: Facoltativamente, riempi le battute vuote con un motivo
+
+Cosa fare
+Chiudi Lettore con Alt+F4 per tornare a Compositore. Nella scheda Spartito, raggiungi il controllo per lo schema di chitarra o ukulele con Tab e premi Space. Scegli l'ukulele e un intervallo vuoto. Per otto crome in 4/4, prova "4 3 2 1 4 3 2 1" con un'appropriata intonazione a quattro corde. Raggiungi Anteprima modifica con Tab e premi Space, quindi premere Ctrl+Shift+Enter per applicare.
+
+Cosa aspettarsi
+Ciascun numero seleziona la corda suonata in quello slot. La revisione mostra le note effettive prima che lo schema venga scritto.
+
+Se qualcosa non va
+Se la destinazione è occupata, seleziona battute vuote o inserisci prima battute con gli strumenti Battuta. Aggiungi i testi sulle note separatamente.
+
+Passo 5 di 5: Salva ed esporta la partitura dell'ukulele
+
+Cosa fare
+Premere Ctrl+S per il progetto. Per una copia MusicXML applicata, scegliere File > Salva con nome (Alt+F, quindi X) e MusicXML score nel campo Salva come tipo.
+Per confrontare un esempio di ukulele MusicXML fornito, premere Ctrl+Alt+Enter per aprire Lettore, quindi Ctrl+O per aprire l'esempio. Chiudi Lettore con Alt+F4 per tornare a Compositore prima di modificare il progetto corrispondente. In Compositore, premi Ctrl+O e seleziona il file .speaktabscore. Scegli File > Salva con nome (Alt+F, quindi X) con Editable SpeakTab project nel campo Salva come tipo per creare una copia di lavoro.
+
+Cosa aspettarsi
+L'esportazione dell'ukulele utilizza ottave sonore. Confrontando i campioni di Sol alto e Sol basso è possibile ascoltare la quarta corda diversa.
+
+Se qualcosa non va
+Mantieni il progetto insieme all'esportazione e controlla l'accordatura e le altezze scritte prima di condividerlo.
+
+## 35 Provare gli spartiti originali gratuiti
+
+La cartella Samples fornisce brevi brani in diverse combinazioni di strumenti. Apri MusicXML per leggere un pezzo. Apri il progetto SpeakTab corrispondente quando desideri modificarlo.
+
+Passo 1 di 5: Scegli uno strumento per leggere o comporre
+
+Cosa fare
+Premere Ctrl+Shift+F. Nella ricerca della notazione, Raggiungi Guida alle fonti con Tab e premi Space. Leggere la guida dello strumento per Lettore e Compositore, quindi premere Escape per tornare alla ricerca.
+
+Cosa aspettarsi
+Puoi confrontare strumenti e modelli supportati prima di scegliere un campione. I quartetti vocali hanno parti di cantanti separate.
+
+Se qualcosa non va
+Dopo aver aperto una partitura, premere Ctrl+1 per leggerne il riepilogo della fonte.
+Premere Ctrl+T per controllare lo strumento e le parti vocali disponibili.
+
+Passo 2 di 5: Leggere un campione così come fornito
+
+Cosa fare
+Nella ricerca della notazione attiva Prova gli esempi di esercitazione inclusi con Tab e Space. Apri un file .musicxml da Esempi. Puoi anche utilizzare Ctrl+O nel Lettore e aprirlo direttamente da Samples.
+
+Cosa aspettarsi
+La partitura si apre con note e ritmi forniti. Gli esempi riguardano strumenti solisti, voce accompagnata, quartetti, batteria e timpani.
+
+Se qualcosa non va
+Se mancano gli esempi, estrarre lo ZIP SpeakTab Windows completo o scaricare il pacchetto di campioni pubblicato.
+
+Passo 3 di 5: Ispezionare ciascuna parte fornita
+
+Cosa fare
+Premere Ctrl+T e selezionare una parte fornita.
+Premere Ctrl+2 per la musica, utilizzare le frecce per scegliere una posizione e Tab per Attributi del movimento.
+Su una nota cantata Alt+Shift+L legge il testo.
+
+Cosa aspettarsi
+Gli esempi di quartetto offrono quattro cantanti nominati. Gli esempi di pianoforte e arpa includono due pentagrammi.
+
+Se qualcosa non va
+Ctrl+2 ritorna da una spiegazione. Un passaggio silenzioso o strumentale potrebbe non avere testi da leggere.
+
+Passo 4 di 5: Modifica il campione nel compositore
+
+Cosa fare
+In Compositore premi Ctrl+O, oppure scegli File > Apri con Alt+F, quindi O. Da Samples scegli il file .speaktabscore corrispondente. Scegli File > Salva con nome (Alt+F, quindi X) con Editable SpeakTab project nel campo Salva come tipo per creare una copia di lavoro prima della modifica.
+
+Cosa aspettarsi
+Il progetto contiene note, contrassegni e parti modificabili. Le note dirette si applicano a Enter. Per una modifica proposta, Raggiungi Anteprima modifica con Tab e premi Space, quindi premere Ctrl+Shift+Enter per applicarla. Utilizzare File > Salva con nome (Alt+F, quindi X) con MusicXML score nel campo Salva come tipo per uno spartito condivisibile.
+
+Se qualcosa non va
+Per altri file MusicXML parzialmente supportati, utilizzare questi comandi nel Lettore:
+Ctrl+O: apre il file MusicXML nel Lettore.
+Ctrl+Alt+E (o File > Modifica come composizione, Alt+F, quindi E): controlla la revisione dell'importazione e scegli Apri copia modificabile.
+
+Passo 5 di 5: Comprendere i PDF corrispondenti
+
+Cosa fare
+Salva e ritorna con comandi separati:
+Ctrl+S: salva il tuo progetto.
+Alt+Tab: Ritorna al lettore.
+Utilizza Ctrl+O per aprire PDF o MusicXML del campione.
+
+Cosa aspettarsi
+Il PDF è una versione stampata della stessa musica. Il MusicXML fornisce una lettura diretta delle note e fornisce un riferimento per una conversione.
+
+Se qualcosa non va
+Il riconoscimento locale degli spartiti stampati è sospeso in questa versione. Se una riparazione facoltativa con IA omette parte di una battuta, confrontala con il MusicXML in dotazione. La licenza campione spiega come gli esempi possono essere utilizzati o modificati.
+
+## 36 Comporre per viola, violoncello o quartetto d'archi
+
+Scegli una singola parte di viola o violoncello oppure lavora con tutti e quattro gli strumenti in un quartetto d'archi. Usa le ottave sonore e applica le note prima di attaccare l'archetto o i segni delle dita.
+
+Passo 1 di 5: Scegli una parte o un quartetto
+
+Cosa fare
+Premere Ctrl+Shift+N, scegliere Viola, Violoncello o Quartetto d'archi, quindi Tab per creare partitura e premere Space. In un progetto esistente utilizzare Aggiungi parte alla partitura e applicare l'anteprima.
+
+Cosa aspettarsi
+La viola inizia in chiave di contralto e il violoncello in basso. Il quartetto d'archi crea Violino 1, Violino 2, Viola e Violoncello.
+
+Se qualcosa non va
+Se necessario, salva il progetto corrente prima di iniziarne un altro. Un nuovo quartetto contiene parti vuote pronte per la tua musica.
+
+Passo 2 di 5: Inserire note all'altezza reale e scegliere le chiavi
+
+Cosa fare
+Scegli la parte di ingresso nella scheda Inserisci musica. Se la parte necessita di un'altra chiave, utilizzare le impostazioni della parte su Partitura, scegliere la chiave e applicare la sua anteprima. Premi Ctrl+E e scegli le note con la loro altezza sonora. Enter da un controllo dell'altezza, o Space su Aggiungi nota allo spartito (Enter), aggiunge ogni nota ordinaria direttamente allo spartito. Premere Ctrl+Alt+Enter per controllare lo spartito applicato in Lettore; Ctrl+2 concentra note e accordi e Ctrl+P suona. La revisione facoltativa prima dell'aggiunta alla partitura utilizza Anteprima modifica e Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+Cambiare la chiave cambia la posizione scritta. C4 significa ancora Do centrale. Se lo si desidera, un violoncello può utilizzare una chiave di tenore per parte dell'intervallo.
+
+Se qualcosa non va
+Controlla la parte, il pentagramma, l'ottava e il messaggio della posizione successiva prima di aggiungere una nota diretta. Un'impostazione di chiave a larghezza parziale utilizza Anteprima modifica e Applica e influisce su più battute rispetto alla battuta selezionata.
+
+Passo 3 di 5: Scrivi i segni delle dita dell'arco o delle corde
+
+Cosa fare
+Chiudi Lettore con Alt+F4 per tornare a Compositore. Sullo spartito seleziona l'evento applicato in Lettura spartito applicato. Premi Ctrl+K, digita Segni di corda o arpa, premi Freccia giù, quindi Enter e scegli Direzione arco. Per ogni altezza in un accordo, scegli Altezza da contrassegnare in questa nota o accordo prima di impostarne il dito e la corda. Raggiungi Anteprima modifica con Tab e premi Space, quindi premere Ctrl+Shift+Enter per applicare.
+
+Cosa aspettarsi
+Il segno dell'arco appartiene all'evento. Ogni tono contrassegnato porta il proprio dito e la propria corda. Le corde della viola 1–4 sono A4, D4, G3, C3. Il violoncello utilizza A3, D3, G2, C2.
+
+Se qualcosa non va
+Per una corda aperta usare il dito 0. Usare Non specificato per omettere una diteggiatura. Una direzione scritta come il “pizzicato” lascia la tecnica fisica all'esecutore.
+
+Passo 4 di 5: Usa l'espressione e salva un progetto funzionante
+
+Cosa fare
+Nella partitura attivare Espressione sul passaggio per una legatura, un crescendo o un diminuendo. Scegli la parte e l'intervallo. Raggiungi Anteprima modifica con Tab e premi Space; in Rivedi modifiche premere Ctrl+Shift+Enter per applicarle.
+Per il vibrato di una nota, usa Ctrl+E, Mostra opzioni note aggiuntive, Vibrato, quindi scegli leggero o ampio.
+Ctrl+S salva il progetto.
+
+Cosa aspettarsi
+L'espressione applicata è disponibile per l'esportazione. Una nota con vibrato esplicito ha un movimento di intonazione approssimativo durante la riproduzione.
+
+Se qualcosa non va
+Solo un'indicazione scritta esplicita aggiunge parole alla partitura. Scartare un'anteprima errata o premere Ctrl+Z fuori da un campo di testo dopo Applica. File > Salva con nome (Alt+F, quindi X) con MusicXML score nel campo Salva come tipo scrive la musica applicata.
+
+Passo 5 di 5: Leggere o modificare gli esempi forniti
+
+Cosa fare
+Salva il progetto. Premere Ctrl+Alt+Enter per aprire Lettore, quindi Ctrl+O per aprire la viola, il violoncello o il quartetto MusicXML in dotazione.
+Scegli una parte con Ctrl+T.
+Per modificare il progetto SpeakTab corrispondente, chiudere Lettore con Alt+F4 per tornare a Compositore. Premi Ctrl+O e seleziona il suo file .speaktabscore.
+
+Cosa aspettarsi
+Lo spartito fornito può essere letto così com'è. File > Salva con nome (Alt+F, quindi X) con progetto SpeakTab modificabile fornisce una copia di lavoro separata di un progetto fornito.
+
+Se qualcosa non va
+Per modificare parzialmente MusicXML scaricato supportato, aprilo nel Lettore, premi Ctrl+Alt+E, leggi la revisione dell'importazione e scegli Apri copia modificabile. Un PDF necessita prima della conversione.
+
+## 37 Comporre per batteria, percussioni senza altezza definita o timpani
+
+Gli strumenti del kit hanno colpi con nomi specifici in posizioni ritmiche scritte. I timpani hanno altezze sonore. Scegli il tipo di parte adatto prima di inserire la linea di percussioni.
+
+Passo 1 di 6: Scegli la batteria o i timpani
+
+Cosa fare
+Premere Ctrl+Shift+N e scegliere Kit batteria o percussioni non intonate, Kit pianoforte e batteria o Timpani. Attiva Crea spartito. Aggiungi parte alla partitura offre anche percussioni e timpani.
+
+Cosa aspettarsi
+Una parte del kit utilizza nomi di suoni non intonati e chiavi di percussioni. I timpani utilizzano note di altezza definita e la chiave di basso.
+
+Se qualcosa non va
+Utilizzare parti separate per percussioni intonate e non intonate. La modifica di uno strumento esistente ne verifica gli eventi prima di accettare la modifica.
+
+Passo 2 di 6: Scegli la parte e inserisci il suono o l'intonazione
+
+Cosa fare
+Premere Ctrl+E. Scegli la parte di percussioni, iniziando con Battuta e Movimento e Durata. Per un kit, scegli un suono di percussione come Rullante acustico e premi Enter da quel selettore per aggiungerlo direttamente. Per i timpani inserisci un'altezza come D2 con la sua ottava, quindi premi Enter dal selettore dell'altezza per aggiungerla direttamente.
+
+Cosa aspettarsi
+La nota colpita o intonata con nome appare nella partitura nella modalità diretta predefinita. Con Avanza dopo aver inserito ciascuna nota o accordo attivo, la posizione successiva segue la sua durata.
+
+Se qualcosa non va
+Il modello combinato di pianoforte e kit può iniziare con Piano selezionato. Controlla la parte se il suono delle percussioni è assente. Scegli Questa è una pausa per il silenzio.
+
+Passo 3 di 6: Raccogli colpi di kit simultanei
+
+Cosa fare
+Scegli Bass Drum 1 (grancassa), Tab per aggiungere questo suono di percussione ai colpi simultanei e premi Space. Aggiungi il charleston chiuso allo stesso modo. Scegli una Durata e premi Enter una volta.
+
+Cosa aspettarsi
+La grancassa e l'hi-hat iniziano insieme. Enter avanza una volta per il gruppo completo.
+
+Se qualcosa non va
+Rimuovi un suono duplicato prima di aggiungere l'accordo. Linee ritmiche separate sono necessarie solo per durate sovrapposte in modo indipendente. Salta questa attività per i timpani intonati.
+
+Passo 4 di 6: Leggi e riproduci il brano inserito
+
+Cosa fare
+Nella finestra Inserisci note, premere Ctrl+Alt+Enter per aprire la partitura applicata in Lettore. Lì, Ctrl+2 concentra note e accordi e Ctrl+P suona. Per la revisione facoltativa prima di aggiungere allo spartito, utilizzare Anteprima modifica e Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+Lettore mostra gli eventi di percussioni nominati o le note dei timpani come immessi.
+
+Se qualcosa non va
+Premi Ctrl+Alt+Z nella finestra Inserisci note per rimuovere un colpo diretto errato; scartare una proposta rivista facoltativa, se necessario. Per i colpi udibili separatamente in un tiro o in un rudimento, inserisci i singoli attacchi.
+
+Passo 5 di 6: Salva il progetto ed esporta
+
+Cosa fare
+Chiudi Lettore con Alt+F4 per tornare a Compositore. Premere Ctrl+S per salvare il progetto modificabile. Scegli File > Salva con nome (Alt+F, quindi X) e lo spartito MusicXML in Salva come.
+
+Cosa aspettarsi
+I colpi del kit inseriti mantengono le assegnazioni dei suoni individuali. Timpani conserva le sue altezze e le durate scritte.
+
+Se qualcosa non va
+Se mancano dei suoni, controlla gli inserimenti ancora in attesa, applica le modifiche previste ed esporta di nuovo. Conserva il progetto modificabile.
+
+Passo 6 di 6: Leggi un esempio o una partitura di batteria importata
+
+Cosa fare
+Aprire un tamburo MusicXML in dotazione o di altro tipo nel lettore con Ctrl+O.
+Utilizza questi comandi per ispezionare un risultato:
+Ctrl+T: Scegli la sua parte.
+Ctrl+2: porta il focus sulla musica e passa a un colpo.
+Tab: Leggi gli attributi di quel colpo.
+Ctrl+Shift+I: informazioni sullo spartito aperto.
+Ctrl+1: leggi il riepilogo della fonte.
+
+Cosa aspettarsi
+Il movimento selezionato può riportare il suono, la durata, il rapporto dei gruppi irregolari e l'articolazione. Il rapporto dello spartito fornisce il tempo indicato e le informazioni disponibili sulle articolazioni. Ctrl+F11 distingue il tempo scritto da quello di pratica.
+
+Se qualcosa non va
+Se non vengono forniti i segni della mano destra o sinistra, la lettura non può dedurre la mano usata. Un gruppo irregolare come 5:4 non modifica un metro scritto in 4/4. Confronta i risultati dubbi con l'originale.
+
+## 38 Comporre una parte di basso a quattro corde
+
+Scrivi una linea di basso di una battuta usando le quattro corde a vuoto. I controlli di inserimento usano l'altezza reale, anche quando l'esportazione dello spartito scrive il basso un'ottava più in alto.
+
+Passo 1 di 5: Crea la partitura del basso
+
+Cosa fare
+Premi Ctrl+Shift+N, scegli Basso (strumento a quattro corde) in Parti e attiva Crea partitura. Basso e pianoforte e Voce e basso creano parti separate aggiuntive.
+
+Cosa aspettarsi
+Il nuovo strumento basso utilizza la chiave di basso e quattro corde. Un bassista sarebbe una parte vocale.
+
+Se qualcosa non va
+Salva il progetto corrente prima di iniziarne un altro. Escape annulla la scelta del modello.
+
+Passo 2 di 5: Comprendere l'altezza e le corde
+
+Cosa fare
+Su Partitura, premere Ctrl+K, digitare Impostazioni parte, premere Freccia giù, quindi Enter. Controlla le corde aperte, prima la corda 1, e il capotasto. Per questo esercizio utilizzare G2, D2, A1, E1 e capotasto 0. Premere Escape se tali impostazioni sono già presenti. Se li hai modificati, Raggiungi Anteprima modifica con Tab e premi Space; in Rivedi modifiche premere Ctrl+Shift+Enter per applicarle.
+
+Cosa aspettarsi
+La corda dal suono più basso è la corda 4, E1. L'esportazione su pentagramma lo scrive un'ottava più alta con trasposizione all'ottava inferiore. L'intavolatura registra la corda e il tasto.
+
+Se qualcosa non va
+Utilizza quattro altezze di accordatura per il modello Basso. Impostare l'accordatura prima di inserire le diteggiature.
+
+Passo 3 di 5: Inserire le quattro corde a vuoto
+
+Cosa fare
+Premi Ctrl+E, scegli Basso in Parte e Corda e tasto del basso in Scegli note per. Impostare la battuta 1, movimento 1, Durata di semiminima e seleziona Avanza dopo aver inserito ciascuna nota o accordo. Enter dal selettore di corde o tasti per aggiungere la corda 4, tasto 0, quindi le corde 3, 2 e 1 al tasto 0, premendo una volta per nota. F11 annuncia la tua posizione senza spostare il focus dal selettore.
+
+Cosa aspettarsi
+I quattro movimenti contengono E1, A1, D2 e G2 in quest'ordine.
+
+Se qualcosa non va
+Leggi le note immesse in questa finestra. Aggiungi corda e tasto selezionati raccoglie le note per un accordo. Per inserire una linea di basso, premere Enter dal controllo delle corde o dei tasti per ciascuna nota successiva.
+
+Passo 4 di 5: Leggi e suona il basso
+
+Cosa fare
+Le note dirette sono già sullo spartito. Premere Ctrl+Alt+Enter per aprire lo spartito applicato in Lettore. Lì, Ctrl+2 concentra note e accordi, Tab legge le corde e i tasti movimento selezionati e Ctrl+P suona. Per una futura revisione di gruppo facoltativa, seleziona Rivedi prima di aggiungere allo spartito prima dell'inserimento, quindi utilizza Anteprima modifica e Ctrl+Shift+Enter.
+
+Cosa aspettarsi
+La linea applicata suona alla sua ottava sonora con il suono di pratica del basso.
+
+Se qualcosa non va
+Ctrl+Alt+Z nella finestra Inserisci note rimuove una nota diretta errata. Scartare una proposta si applica solo alla revisione facoltativa.
+
+Passo 5 di 5: Salva ed esporta
+
+Cosa fare
+Chiudi Lettore con Alt+F4 per tornare a Compositore. Premere Ctrl+S.
+Per scrivere una tablatura, attivare Impostazioni parte su Partitura, selezionare Scrivi strumento a tasti come tablatura, visualizzare l'anteprima e premere Ctrl+Shift+Enter. Quindi scegliere File > Salva con nome (Alt+F, quindi X) e MusicXML score nel campo Salva come tipo.
+
+Cosa aspettarsi
+La parte di basso esportata mantiene l'accordatura a quattro corde e la diteggiatura fornita. Il progetto preserva il lavoro incompiuto.
+
+Se qualcosa non va
+Se l'esportazione TAB riporta una corda o un tasto mancante, controlla ogni nota suonata. Usa note ordinarie esplicite per una linea di basso che vuoi ascoltare.
+
+## 39 Leggere e seguire uno spartito in Braille musicale
+
+Il testo normale del Lettore raggiunge un display Braille collegato tramite il lettore di schermo, senza configurare SpeakTab o JAWS. L'emulazione della tastiera del display può inviare i normali comandi del Lettore. Il pannello facoltativo di musica Braille traduce i file MusicXML supportati in Braille musicale sperimentale.
+
+Passo 1 di 4: Apri il pannello della musica Braille
+
+Cosa fare
+Apri una partitura MusicXML supportata e scegli la sua parte di pianoforte.
+Alt+Shift+B: apre il pannello della musica Braille alla battuta selezionata.
+
+Cosa aspettarsi
+Il pannello presenta le linee tradotte per la battuta selezionata.
+
+Se qualcosa non va
+Il pannello necessita di MusicXML. Una battuta con notazione non supportata può fornire un avviso di traduzione.
+
+Passo 2 di 4: Leggi un'altra battuta
+
+Cosa fare
+Leggi la riga tradotta con il tuo normale lettore di schermo o con i comandi di panoramica del display Braille.
+Ctrl+Freccia sinistra: mostra la battuta precedente in questo pannello.
+Ctrl+Freccia destra: mostra la battuta successiva in questo pannello.
+Questi comandi di battuta si applicano al pannello opzionale. Un display collegato può inviare i normali tasti di battuta del Lettore tramite l'emulazione della tastiera:
+Ctrl+Page Up: Passa alla battuta precedente nel Lettore.
+Ctrl+Page Down: Passa alla battuta successiva nel Lettore.
+
+Cosa aspettarsi
+Il pannello mostra le linee tradotte della battuta selezionata.
+
+Se qualcosa non va
+Se le celle musicali sperimentali sembrano errate, seleziona Usa display Braille del computer. Con JAWS 2026 o 2027, l'impostazione Braille per JAWS (Alt+S, quindi B) è opzionale per questo pannello; riaprire SpeakTab dopo averlo eseguito. Non è necessario per il normale testo Lettore visualizzato su un display. Gli utenti NVDA possono controllare la tabella di output Braille.
+
+Passo 3 di 4: Segui la riproduzione e cambia visualizzazione
+
+Cosa fare
+Alt+S, poi P, poi F: Apri Segui la riproduzione. Abilitalo e applica.
+Ctrl+P: avvia la riproduzione dalla posizione corrente.
+Ctrl+Shift+P: Interrompe la riproduzione.
+
+Cosa aspettarsi
+Il pannello avanza di battuta quando il Lettore segue la riproduzione.
+
+Se qualcosa non va
+Cancella Segui la riproduzione per mantenere la battuta visualizzata.
+Ctrl+2: torna alla partitura; il pannello rimane aperto.
+Alt+Shift+B: riporta lo stato attivo al pannello aperto.
+Escape: chiude il pannello mentre è attivo.
+
+Passo 4 di 4: Salva la musica Braille per leggerla più tardi
+
+Cosa fare
+Con una partitura MusicXML supportata aperta:
+Alt+F, quindi 7: apri Esporta file musicali.
+Scegli la musica Braille da MusicXML. Leggi il rapporto di traduzione, quindi seleziona Salva musica tradotta come BRF e assegna un nome al file.
+
+Cosa aspettarsi
+Il file BRF contiene celle musicali tradotte. Il Braille testuale dal file di salvataggio contiene invece le parole della lettura.
+
+Se qualcosa non va
+Se un passaggio viene segnalato come non supportato, confrontare la battuta citata con l'originale e preservare tale qualifica quando la si condivide.
+
+## 40 Inserire e controllare un passaggio in Braille musicale
+
+Inserisci due brevi linee di pianoforte come celle Braille numerate. Ascolta il passaggio prima di aggiungerlo a una composizione. Gli esercizi con verifica dei Tutorial guidati permettono di praticare la lettura e l'inserimento dei segni Braille musicali.
+
+Passo 1 di 4: Crea una partitura per pianoforte
+
+Cosa fare
+Premere Ctrl+Shift+N, selezionare Piano in Parti e attivare Crea partitura. Utilizza il tempo 4/4 predefinito e inizia dalla battuta 1, movimento 1.
+Premere Ctrl+K, digitare “Braille”, premere Freccia giù e scegliere la musica Braille con Enter.
+
+Cosa aspettarsi
+La finestra della musica Braille si apre in modalità Componi con Braille, focalizzata sulle celle musicali Braille o sui punti numerati. Se selezioni un esercizio, scegli Componi con Braille nell'elenco delle lezioni per tornare al tuo passaggio.
+
+Se qualcosa non va
+Se un progetto è già aperto, salvalo prima. Il pulsante della musica Braille è raggiungibile anche con Tab nella scheda Inserisci musica.
+
+Passo 2 di 4: Inserire le due mani con celle numerate
+
+Cosa fare
+Lasciare Usa input Braille a sei tasti e Usa input Braille del computer deselezionati per i punti numerati. Tab alle celle musicali Braille o ai punti numerati. Nella prima riga digitare "46 345 5 1456 156 1246 12456 / 5 1256 1246 156 1456". Premere Enter. Nella seconda riga digita “456 345 456 13456 35 / 456 13456 346”.
+
+Cosa aspettarsi
+Il pentagramma superiore riproduce quattro note da un quarto in ciascuna battuta. Sotto di loro, C3 con G3 regge per tutta la prima battuta, poi C3 con E3 per tutta la seconda.
+
+Se qualcosa non va
+Gli spazi separano le celle numerate e una barra separa le battute. Per l'immissione con sei tasti, abilita la relativa casella di controllo e utilizza F, D, S, J, K, L per i punti 1–6. Per un display che invia il Braille del computer, seleziona la sua opzione di input.
+
+Passo 3 di 4: Ascolta, rivedi e salva il passaggio
+
+Cosa fare
+Raggiungi Ascolta il passaggio con Tab e premere Space. Se desideri le celle esatte che hai digitato, attiva Mostra celle Braille inserite per esaminarle o Salva la musica inserita come BRF per conservarle. Quindi attiva Anteprima passaggio Braille. L'editor si chiude e si apre Rivedi modifiche. Confronta entrambe le mani.
+Ctrl+Shift+Enter: applicare il passaggio rivisto.
+Ctrl+S: salva il progetto. File > Salva con nome (Alt+F, quindi X) e scegli MusicXML score nel campo Salva come tipo scrive uno spartito separato.
+
+Cosa aspettarsi
+Le due mani suonano insieme. Apri MusicXML nel Lettore e premi Alt+Shift+B per seguire la traduzione della partitura sperimentale.
+
+Se qualcosa non va
+Se l'anteprima fallisce, controlla i segni della mano, i segni dell'ottava e i separatori delle battute. Se in un secondo momento è necessario tradurre una partitura MusicXML esportata, aprirla nel Lettore e scegliere File > Esporta file musicali (Alt+F, quindi 7), quindi Musica Braille da MusicXML.
+
+Passo 4 di 4: Segui il corso di musica Braille
+
+Cosa fare
+Premere Ctrl+Shift+H per tutorial guidati. Tab per lezioni di lettura di musica Braille e premere Space. La lezione 1 si apre nella lezione di musica Braille corrente; Ctrl+Page Down passa alla lezione successiva. Alt+E apre gli esercizi pratici controllati. Scegli un esercizio, quindi Alt+R legge l'intera lezione pratica senza controllo. Se desideri un feedback sull'inserimento, premi Alt+S, inserisci le celle, quindi Tab per controllare l'esercizio e premi Space.
+
+Cosa aspettarsi
+Le lezioni di lettura e le lezioni pratiche possono essere lette senza controllo. L'esercizio di verifica fornisce un feedback su un passaggio inserito e ne identifica la prima differenza. Mostra la risposta di esempio fornisce punti lavorati per il confronto.
+
+Se qualcosa non va
+Correggi la prima differenza segnalata e verificare nuovamente. Per la musica indipendente, premi Ctrl+K in Compositore, digita Braille, quindi scegli Musica Braille; la sua modalità Scrivi con Braille è selezionata per impostazione predefinita.
+
+## 41 Leggere una tablatura per armonica a dieci fori
+
+Una tablatura per armonica diatonica a dieci fori indica il foro e se soffiare o aspirare. La tonalità stampata sullo strumento determina le note prodotte. Un riferimento all'armonica in uno schema di accordi può essere solo un'indicazione. Nel Lettore, premi Ctrl+N, inserisci la tablatura e premi Ctrl+Enter per importarla.
+
+Passo 1 di 4: Leggere una breve tablatura per fori
+
+Cosa fare
+
+Leggi l'esempio “+4 -4 4 -4 | +5 r -5”. Il segno più, oppure nessun segno, indica di soffiare. Il segno meno indica di aspirare. La barra verticale inizia una nuova battuta e r indica una pausa.
+
+Cosa aspettarsi
+
+La prima battuta contiene quattro attacchi sul foro 4, alternando la direzione del respiro. Nella seconda battuta si soffia nel foro 5, segue una pausa e poi si aspira dallo stesso foro.
+
+Se qualcosa non va
+
+La tablatura non indica durate esatte. Una barra obliqua da sola può essere ambigua. Un apostrofo o la lettera b indicano un bend solo sui fori supportati.
+
+Passo 2 di 4: Importare la tablatura nel Lettore
+
+Cosa fare
+
+Nel Lettore premi Ctrl+N, digita “+4 -4 4 -4 | +5 r -5” e premi Ctrl+Enter. In Tonalità stampata sull'armonica scegli con Freccia su o Freccia giù la lettera indicata sul tuo strumento. Premi Tab fino a Importa e leggi, poi premi Space. Per una tablatura copiata da una pagina, Ctrl+Shift+V la incolla e la riconosce.
+
+Cosa aspettarsi
+
+La lettura per armonica conserva il testo originale e la tonalità dello strumento. A ogni simbolo supportato viene assegnato un movimento di esercizio stimato.
+
+Se qualcosa non va
+
+Se SpeakTab chiede una tonalità, chiudi il messaggio, scegli una lettera in Tonalità stampata sull'armonica, quindi premi Tab fino a Importa e leggi e premi di nuovo Space. Se non trova note sui fori, controlla i simboli. Il sottomenu degli Appunti del menu File offre anche Nuova tablatura, Incolla e Leggi: Alt+F, poi 0, poi rispettivamente N, P o B.
+
+Passo 3 di 4: Leggere e ascoltare la musica importata
+
+Cosa fare
+
+Premi Ctrl+2. Freccia sinistra e Freccia destra scorrono attacchi e pause; Ctrl+Page Down e Ctrl+Page Up si spostano per battuta. Tab apre Attributi del movimento. Ctrl+1 mostra la tablatura originale e la tonalità. Ctrl+P avvia la riproduzione e Ctrl+Shift+P la interrompe.
+
+Cosa aspettarsi
+
+Ogni simbolo supportato indica foro, direzione del respiro e nota prodotta. Il tempo viene indicato come stimato.
+
+Se qualcosa non va
+
+Controlla il testo originale per individuare simboli non supportati. I bend in aspirazione sono supportati sui fori 1, 2, 3, 4 e 6; quelli in soffio sui fori 8, 9 e 10. Usa una notazione scritta se il ritmo esatto è importante.
+
+Passo 4 di 4: Distinguere un'indicazione da una parte scritta per armonica
+
+Cosa fare
+
+Leggi un'indicazione come “Intro (w/harmonica)” come testo. Per una parte scritta per armonica, premi Ctrl+O e sceglila con Ctrl+T. Per iniziare una composizione, premi Ctrl+Shift+N e scegli Armonica oppure Chitarra e armonica.
+
+Cosa aspettarsi
+
+Una vera parte per armonica contiene note. Scegliere Armonica in Suono dello strumento (Alt+S, poi P, poi S) cambia il timbro delle note già presenti in una lettura.
+
+Se qualcosa non va
+
+Per importare numeri di foro, usa Ctrl+N e Ctrl+Enter oppure incolla la tablatura con Ctrl+Shift+V. In un file .txt, le righe esatte “Harmonica tab” e “Harmonica key: C” possono identificare il formato e la tonalità prima dei simboli.

@@ -23,7 +23,7 @@ namespace AccessibleGuitarTabReader
         public static List<GuideSection> Sections(string text)
         {
             var result = new List<GuideSection>();
-            var section = new GuideSection { Heading = "About SpeakTab", Text = "" };
+            var section = new GuideSection { Heading = AppLocale.Language == "it-IT" ? "Informazioni su SpeakTab" : "About SpeakTab", Text = "" };
             var body = new StringBuilder();
             foreach (string raw in (text ?? "").Replace("\r", "").Split('\n'))
             {
@@ -97,9 +97,12 @@ namespace AccessibleGuitarTabReader
         public static string ToHtml(string text)
         {
             var sections = Sections(text);
-            var html = new StringBuilder("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>SpeakTab user guide</title>\n");
+            bool italian = AppLocale.Language == "it-IT";
+            var html = new StringBuilder("<!doctype html>\n<html lang=\"" + (italian ? "it" : "en") + "\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" + (italian ? "Manuale utente di SpeakTab" : "SpeakTab user guide") + "</title>\n");
             html.AppendLine("<style>:root{color-scheme:light dark}body{font:1.1rem/1.6 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1.2rem}h1,h2{line-height:1.25}h2{margin-top:2.4rem}li{margin:.4rem 0}a:focus{outline:3px solid currentColor;outline-offset:3px}a{overflow-wrap:anywhere}@media print{nav,.skip{display:none}h2{break-after:avoid}}</style></head><body>");
-            html.AppendLine("<a class=\"skip\" href=\"#guide\">Skip to guide</a><header><h1>SpeakTab user guide</h1></header><nav aria-label=\"Guide contents\"><ul>");
+            html.AppendLine(italian
+                ? "<a class=\"skip\" href=\"#guide\">Vai alla guida</a><header><h1>Manuale utente di SpeakTab</h1></header><nav aria-label=\"Indice della guida\"><ul>"
+                : "<a class=\"skip\" href=\"#guide\">Skip to guide</a><header><h1>SpeakTab user guide</h1></header><nav aria-label=\"Guide contents\"><ul>");
             for (int i = 0; i < sections.Count; i++)
                 html.Append("<li><a href=\"#section-").Append(i).Append("\">").Append(WebUtility.HtmlEncode(sections[i].Heading)).AppendLine("</a></li>");
             html.AppendLine("</ul></nav><main id=\"guide\">");
@@ -148,10 +151,10 @@ namespace AccessibleGuitarTabReader
                     string path = Path.Combine(folder, "UserGuide-" + Guid.NewGuid().ToString("N") + ".html");
                     File.WriteAllText(path, UserGuideDocument.ToHtml(guide), new UTF8Encoding(false));
                     Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
-                    status.Text = "Guide opened in your browser.";
+                    status.Text = AppLocale.Language == "it-IT" ? "Guida aperta nel browser." : "Guide opened in your browser.";
                     status.Visible = true;
                 }
-                catch (Exception ex) { status.Text = "Could not open the browser guide. " + ex.Message; status.Visible = true; status.Focus(); }
+                catch (Exception ex) { status.Text = (AppLocale.Language == "it-IT" ? "Impossibile aprire la guida nel browser. " : "Could not open the browser guide. ") + ex.Message; status.Visible = true; status.Focus(); }
             };
             var word = new Button { Text = "Open full &Word manual", AutoSize = true,
                 AccessibleName = "Open full Word manual", TabIndex = 1 };
@@ -160,27 +163,32 @@ namespace AccessibleGuitarTabReader
                 try
                 {
                     string folder = AppDomain.CurrentDomain.BaseDirectory;
+                    string relative = AppLocale.Language == "it-IT"
+                        ? Path.Combine("Italiano", "SpeakTab User Manual.docx")
+                        : "SpeakTab User Manual.docx";
                     string[] paths = {
-                        Path.Combine(folder, @"MusicRecognition\SpeakTab\Guides\SpeakTab User Manual.docx"),
-                        Path.Combine(folder, @"Guides\SpeakTab User Manual.docx"),
-                        Path.Combine(folder, @"docs\SpeakTab User Manual.docx"),
-                        Path.Combine(folder, @"..\docs\SpeakTab User Manual.docx")
+                        Path.Combine(folder, "MusicRecognition", "SpeakTab", "Guides", relative),
+                        Path.Combine(folder, "Guides", relative),
+                        Path.Combine(folder, "docs", relative),
+                        Path.Combine(folder, "..", "docs", relative)
                     };
                     string path = paths.FirstOrDefault(File.Exists);
                     if (path == null)
                     {
-                        status.Text = "The Word manual is missing. Keep its Guides folder with SpeakTab.exe.";
+                        status.Text = AppLocale.Language == "it-IT"
+                            ? "Manca il manuale Word in italiano. Tieni la cartella Guides\\Italiano con SpeakTab.exe."
+                            : "The Word manual is missing. Keep its Guides folder with SpeakTab.exe.";
                         status.Visible = true;
                         status.Focus();
                         return;
                     }
                     Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
-                    status.Text = "Word manual opened.";
+                    status.Text = AppLocale.Language == "it-IT" ? "Manuale Word aperto." : "Word manual opened.";
                     status.Visible = true;
                 }
                 catch (Exception ex)
                 {
-                    status.Text = "Could not open the Word manual. " + ex.Message;
+                    status.Text = (AppLocale.Language == "it-IT" ? "Impossibile aprire il manuale Word. " : "Could not open the Word manual. ") + ex.Message;
                     status.Visible = true;
                     status.Focus();
                 }
@@ -200,10 +208,10 @@ namespace AccessibleGuitarTabReader
             var sections = UserGuideDocument.Sections(text);
             // The keyboard file starts with a version and a printed contents list.
             // Its real topics begin at the first ## heading.
-            if (sections.Count > 1 && sections[0].Heading == "About SpeakTab")
+            if (sections.Count > 1 && (sections[0].Heading == "About SpeakTab" || sections[0].Heading == "Informazioni su SpeakTab"))
                 sections.RemoveAt(0);
-            if (sections.Count == 1 && sections[0].Heading == "About SpeakTab")
-                sections[0].Heading = "Keyboard reference";
+            if (sections.Count == 1 && (sections[0].Heading == "About SpeakTab" || sections[0].Heading == "Informazioni su SpeakTab"))
+                sections[0].Heading = AppLocale.Language == "it-IT" ? "Riferimento dei comandi da tastiera" : "Keyboard reference";
             return sections;
         }
     }

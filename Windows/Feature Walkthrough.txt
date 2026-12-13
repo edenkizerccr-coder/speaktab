@@ -1,6 +1,6 @@
-SpeakTab Windows Guided Tutorials
+﻿SpeakTab Windows Guided Tutorials
 
-Version 1.0.95
+Version 1.0.96
 
 ## Using the tutorials
 
@@ -637,24 +637,24 @@ Ctrl+Shift+B: Prepare a bug report if a SpeakTab control fails. Review the repor
 
 ## 12 Read printed sheet music and PDFs
 
-A PDF can contain printed staves, TAB, letter-name or Nashville-number chords, lyrics, or a mixture. Compare every recovered page with the original. From the Reader, F2, then Tab to Read downloaded sheet music and Enter, opens local recognition of a saved PDF or image; connected repair is another choice when the result needs correction.
+A PDF can contain printed staves, TAB, letter-name or Nashville-number chords, lyrics, or a mixture. Compare every recovered page with the original. Local printed-staff recognition is unavailable in this release because it can omit or misread parts. PDF text reading and optional connected repair remain available; compare every result with the original.
 
 Step 1 of 3: Choose a PDF method
 
 What to do
-Open the PDF with Open file. In PDF reading choices:
+Press Ctrl+O to open the PDF. In PDF reading choices:
 Alt+T: Read available PDF text (limited).
 Alt+A: Open in-app AI repair, then choose ChatGPT, Claude or Gemini in Repair assistant.
 Alt+W: Prepare ChatGPT website or Work prompts.
-A PNG, JPEG or TIFF image opened with Ctrl+O goes to in-app repair. For local staff reading, press F2 in the Reader, Tab to Read downloaded sheet music, press Enter, then Tab to Choose PDF, image or MusicXML and press Space. Open the file from wherever you saved it.
+A PNG, JPEG or TIFF image opened with Ctrl+O goes to in-app repair. Local printed-staff recognition is unavailable in this release. Open the file from wherever you saved it.
 
 What to expect
-Alt+T may recover PDF text, chord names or selectable tab; it does not recover printed staff notes. The separate local reader lets you review recognized staff notes and uncertain passages before saving MusicXML. Opening a repair choice does not send the file.
+Alt+T may recover PDF text, chord names or selectable tab; it does not recover printed staff notes. Opening a repair choice does not send the file. Printed staff notes are not recovered locally in this release; check any connected result against every part and measure of the original.
 
 If Choose PDF reading appears, Tab to Yes and press Enter for the named Nashville-number chart and supplied lyrics; its four-beat practice count is inferred. Tab to No and press Enter for the separately reported string/fret positions, or Tab to Cancel and press Enter to keep the previous reading. Check the position and page counts against the PDF.
 
 If something is wrong
-If the PDF reading misses pages or mistakes chart numbers for frets, return to the original. If This file needs help opens, Tab to Read printed sheet locally and press Enter to review the original PDF in the local reader. You can also choose connected repair and compare its result page by page.
+If the PDF reading misses pages or mistakes chart numbers for frets, return to the original. If the scan has no extractable text, choose in-app repair or website prompts and compare the result page by page. If an instrument part is absent, treat the result as incomplete and keep the original for another attempt.
 
 Step 2 of 3: Repair inside SpeakTab
 

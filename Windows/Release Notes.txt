@@ -1,3 +1,9 @@
+SpeakTab for Windows 1.0.96
+
+Settings > Interface language (Alt+S, then L) now offers the Italian Windows interface. Choose Italiano, save, then close and reopen SpeakTab. Reader and Composer menus, controls, settings explanations, status messages, practice and search windows, repair and review windows, Welcome pages, F1 help, tutorials, user guide, keyboard reference and Word manual are in Italian. Existing keyboard commands and menu access letters retain their routes. Literal typed Composer phrases and fixed Voice control phrases still use English syntax; the Italian references show those phrases exactly. Titles, lyrics, chord symbols and other text supplied by a music file remain as written.
+
+Local printed-staff recognition is paused while its results are reviewed, and its recognition engine is excluded from the download. A saved MusicXML or other supported score still opens with Ctrl+O. PDF text reading and optional AI repair remain available from the PDF choices. In Find song tabs and chord charts (F2), Read downloaded sheet music reports that local printed-staff recognition is unavailable and points to those alternatives. Original practice samples, guides and soundfonts remain in the package.
+
 SpeakTab for Windows 1.0.95
 
 In Find song tabs and chord charts (F2), Download and open saves checked music with the song title first. Artist and source labels no longer crowd the filename; an arrangement label remains when it distinguishes the music. A repeat download receives a numbered filename, and its source note remains beside it. Open Songs folder in the F2 window opens that download folder. Website page and Open selected page still open the browser without saving a score.

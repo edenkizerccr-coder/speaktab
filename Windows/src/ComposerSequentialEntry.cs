@@ -59,6 +59,41 @@ internal sealed class ComposerEntryWindow : ComposerFields {
     public ComposerProposal Proposal;
     public bool OpenReaderRequested;
 
+    private static string[] StaffChoices(ComposerPart part)
+    {
+        if (AppLocale.Language != "it-IT") return ComposerInstruments.StaffNames(part);
+        return ComposerInstruments.GrandStaff(part)
+            ? new[] { "Pentagramma superiore (pentagramma 1)", "Pentagramma inferiore (pentagramma 2)" }
+            : new[] { "Pentagramma unico (pentagramma 1)" };
+    }
+
+    internal static string DurationLabel(string value)
+    {
+        if (AppLocale.Language != "it-IT") return value;
+        string prefix = value.StartsWith("double dotted ", StringComparison.Ordinal) ? " con due punti" :
+            value.StartsWith("dotted ", StringComparison.Ordinal) ? " con punto" : "";
+        string baseName = value.StartsWith("double dotted ", StringComparison.Ordinal) ? value.Substring(14) :
+            value.StartsWith("dotted ", StringComparison.Ordinal) ? value.Substring(7) : value;
+        string[] english = ScoreComposer.Durations;
+        string[] italian = { "semibreve", "minima", "semiminima", "croma", "semicroma", "biscroma", "semibiscroma", "fusa" };
+        int index = Array.IndexOf(english, baseName);
+        return index < 0 ? value : italian[index] + prefix;
+    }
+
+    private string DurationValue()
+    {
+        string[] values = ComposerDialogs.DurationNames();
+        return duration.SelectedIndex >= 0 && duration.SelectedIndex < values.Length
+            ? values[duration.SelectedIndex] : duration.Text;
+    }
+
+    private void SelectDuration(string value)
+    {
+        string[] values = ComposerDialogs.DurationNames();
+        int index = Array.IndexOf(values, value);
+        if (index >= 0) duration.SelectedIndex = index;
+    }
+
     public ComposerEntryWindow(ComposerDocument score, ComposerContext context, ComposerEntryDraft draft, Func<ComposerEntryDraft,bool> saveDraft)
         : this(score,context,draft,saveDraft,null,null) {}
     public ComposerEntryWindow(ComposerDocument score, ComposerContext context, ComposerEntryDraft draft, Func<ComposerEntryDraft,bool> saveDraft,
@@ -92,11 +127,13 @@ internal sealed class ComposerEntryWindow : ComposerFields {
         part=Choice("Part",score.Parts.Select(p=>p.Name).ToArray(),score.Parts.First(p=>p.Id==currentPart).Name);
         measure=Number("Measure where the next note begins",current.Measure,1,500);
         beat=Add("Beat where the next note begins",new ComboBox{DropDownStyle=ComboBoxStyle.DropDown,Text=draft!=null&&!String.IsNullOrEmpty(draft.BeatText)?draft.BeatText:current.Beat.ToString(CultureInfo.InvariantCulture)});
-        string[] pianoStaffChoices={"Automatic from pitch","Upper piano staff (staff 1)","Lower piano staff (staff 2)"};
+        string[] pianoStaffChoices=AppLocale.Language=="it-IT"
+            ? new[]{"Automatico in base all'altezza","Pentagramma superiore (pentagramma 1)","Pentagramma inferiore (pentagramma 2)"}
+            : new[]{"Automatic from pitch","Upper piano staff (staff 1)","Lower piano staff (staff 2)"};
         var firstPart=score.Parts.First(p=>p.Id==currentPart);
-        var initialStaffChoices=firstPart.Kind=="Piano"?pianoStaffChoices:ComposerInstruments.StaffNames(firstPart);
+        var initialStaffChoices=firstPart.Kind=="Piano"?pianoStaffChoices:StaffChoices(firstPart);
         staff=Choice("Staff",initialStaffChoices,firstPart.Kind=="Piano"?pianoStaffChoices[pianoStaffMode]:initialStaffChoices[Math.Max(0,Math.Min(initialStaffChoices.Length-1,current.Staff-1))]);
-        duration=Choice("Duration",ComposerDialogs.DurationNames(),current.Duration);
+        duration=Choice("Duration",ComposerDialogs.DurationNames().Select(DurationLabel).ToArray(),DurationLabel(current.Duration));
         advance=Flag("Advance after entering each note or chord",draft==null||draft.Advance);
         reviewBeforeAdding=Flag("Review before adding to score",applyDirect==null||draft!=null&&draft.Notes.Count>0);
         mode=Choice("Choose notes by",new[]{"Pitch letter and octave","Guitar string and fret"},draft!=null&&draft.GuitarFingering?"Guitar string and fret":"Pitch letter and octave");
@@ -165,13 +202,13 @@ internal sealed class ComposerEntryWindow : ComposerFields {
         advanced.CheckedChanged+=delegate{advancedChanged();};pitches.TextChanged+=delegate{if(SelectedPart.Kind=="Piano"&&!String.IsNullOrWhiteSpace(pitches.Text)){rest.Checked=false;if(!pianoSelectorPreferred)SwitchPianoCursorForPitch();}advancedChanged();RefreshPosition("");};advancedChanged();
         Action partChanged=()=>{
             int previous=staff.SelectedIndex;bool piano=SelectedPart.Kind=="Piano";
-            loading=true;staff.Items.Clear();staff.Items.AddRange(piano?pianoStaffChoices:ComposerInstruments.StaffNames(SelectedPart));staff.SelectedIndex=piano?pianoStaffMode:ComposerInstruments.GrandStaff(SelectedPart)?Math.Max(0,Math.Min(1,previous)):0;loading=false;
+            loading=true;staff.Items.Clear();staff.Items.AddRange(piano?pianoStaffChoices:StaffChoices(SelectedPart));staff.SelectedIndex=piano?pianoStaffMode:ComposerInstruments.GrandStaff(SelectedPart)?Math.Max(0,Math.Min(1,previous)):0;loading=false;
             bool guitar=ComposerInstruments.Fretted(SelectedPart);guitarString.Maximum=ComposerInstruments.StringCount(SelectedPart);string label=SelectedPart.Kind.ToLowerInvariant();guitarString.AccessibleName="Chosen "+label+" string";fret.AccessibleName="Chosen "+label+" fret";addFret.AccessibleName="Add chosen "+label+" string and fret to notes sounding together";RenameField(guitarPanel,"Choose a "+label+" string and fret");if(mode.Items.Count>1)mode.Items[1]=SelectedPart.Kind+" string and fret";guitarPanel.Enabled=guitar;ShowField(guitarPanel,guitar);bool drums=SelectedPart.Kind=="Percussion";mode.Items[0]=drums?"Percussion sound":"Pitch letter and octave";ShowField(mode,guitar);ShowField(pitchPanel,!drums);ShowField(percussion,drums);addDrum.Visible=drums;addPitch.Text=addPitch.AccessibleName=piano?"Add selected pitch to chord":"Add this pitch to chord";pitches.AcceptsReturn=!piano;pitches.Height=piano?30:95;RenameField(pitches,piano?"Piano note or chord":"Chord notes — optional; all play together");noteHelp.Text=drums?"Choose a named Percussion sound and a Duration, then Enter records one hit. To play several sounds together, use Add this percussion sound to simultaneous hits for each sound, then Enter once. The Chord notes box lists their sound names. These are unpitched sounds, so no pitch letter or octave is required.":piano?pianoNoteHelp:guitar?frettedNoteHelp:pitchedNoteHelp;
             advancedChanged();if(piano&&!pianoManualPosition)SetPianoPosition(WorkingPianoCursor(pianoInputStaff));RefreshPosition("");
         };
         part.SelectedIndexChanged+=delegate{partChanged();};partChanged();
         Action beatsChanged=()=>{RefreshBeatChoices();RefreshPosition("");};
-        measure.ValueChanged+=delegate{if(!loading){if(SelectedPart.Kind=="Piano"){pianoManualPosition=true;pianoWorkingMeasure=(int)measure.Value;pianoMeasurePinned=true;}beatsChanged();}};beat.TextChanged+=delegate{if(!loading){if(SelectedPart.Kind=="Piano")pianoManualPosition=true;RefreshPosition("");}};staff.SelectedIndexChanged+=delegate{if(!loading){if(SelectedPart.Kind=="Piano"){pianoStaffMode=staff.SelectedIndex;if(pianoSelectorPreferred)SwitchPianoCursorForSelector();else SwitchPianoCursorForPitch();}RefreshPosition("");}};duration.SelectedIndexChanged+=delegate{if(!loading){if(SelectedPart.Kind=="Piano")PianoCursor(pianoInputStaff).Duration=duration.Text;RefreshPosition("");}};rhythm.SelectedIndexChanged+=delegate{if(!loading){if(SelectedPart.Kind=="Piano"&&!pianoManualPosition)SetPianoPosition(WorkingPianoCursor(pianoInputStaff));RefreshPosition("");}};loading=true;beatsChanged();loading=false;
+        measure.ValueChanged+=delegate{if(!loading){if(SelectedPart.Kind=="Piano"){pianoManualPosition=true;pianoWorkingMeasure=(int)measure.Value;pianoMeasurePinned=true;}beatsChanged();}};beat.TextChanged+=delegate{if(!loading){if(SelectedPart.Kind=="Piano")pianoManualPosition=true;RefreshPosition("");}};staff.SelectedIndexChanged+=delegate{if(!loading){if(SelectedPart.Kind=="Piano"){pianoStaffMode=staff.SelectedIndex;if(pianoSelectorPreferred)SwitchPianoCursorForSelector();else SwitchPianoCursorForPitch();}RefreshPosition("");}};duration.SelectedIndexChanged+=delegate{if(!loading){if(SelectedPart.Kind=="Piano")PianoCursor(pianoInputStaff).Duration=DurationValue();RefreshPosition("");}};rhythm.SelectedIndexChanged+=delegate{if(!loading){if(SelectedPart.Kind=="Piano"&&!pianoManualPosition)SetPianoPosition(WorkingPianoCursor(pianoInputStaff));RefreshPosition("");}};loading=true;beatsChanged();loading=false;
         Accept=delegate{
             if(!reviewBeforeAdding.Checked&&session.Notes.Count==0){position.Text="No notes are waiting for preview. Your entered notes are already on the score. Use Read and play applied score in SpeakTab, or check Review before adding to score before entering the next note.";position.Focus();return false;}
             if(session.Notes.Count==0||!String.IsNullOrWhiteSpace(pitches.Text))AddCurrent(false,true);
@@ -219,7 +256,7 @@ internal sealed class ComposerEntryWindow : ComposerFields {
         bool wasLoading=loading;loading=true;
         measure.Value=Math.Max(measure.Minimum,Math.Min(measure.Maximum,next.Measure));
         beat.Text=next.Beat.ToString("0.########",CultureInfo.InvariantCulture);
-        if(duration.Items.Contains(next.Duration))duration.SelectedItem=next.Duration;
+        SelectDuration(next.Duration);
         RefreshBeatChoices();
         loading=wasLoading;
     }
@@ -285,7 +322,7 @@ internal sealed class ComposerEntryWindow : ComposerFields {
         string pitchInput=SelectedPart.Kind=="Piano"?PianoPitchLines(pianoNotes):String.IsNullOrWhiteSpace(pitches.Text)?(SelectedPart.Kind=="Percussion"?percussion.Text:mode.SelectedIndex==1?Fingering():Pitch()):pitches.Text;
         var notePitches=rest.Checked||!validate?new List<ComposerPitch>():ComposerDialogs.ParsePitches(pitchInput,SelectedPart);
         return new ComposerEvent{PartId=SelectedPart.Id,Measure=(int)measure.Value,Beat=at,Staff=StaffFor(notePitches,rest.Checked,validate),Voice=rhythm.SelectedIndex+1,
-            Duration=pianoLength.Length>0?pianoLength:duration.Text,TupletActual=tuplet.Checked?(int)actual.Value:1,TupletNormal=tuplet.Checked?(int)normal.Value:1,Rest=rest.Checked,
+            Duration=pianoLength.Length>0?pianoLength:DurationValue(),TupletActual=tuplet.Checked?(int)actual.Value:1,TupletNormal=tuplet.Checked?(int)normal.Value:1,Rest=rest.Checked,
             Pitches=notePitches,
             Lyrics=String.IsNullOrWhiteSpace(lyric.Text)?new List<ComposerLyric>():new List<ComposerLyric>{new ComposerLyric{Verse=(int)lyricVerse.Value,Text=lyric.Text,Syllabic=new[]{"single","begin","middle","end"}[Math.Max(0,lyricSyllabic.SelectedIndex)],Extend=lyricExtend.Checked}},ChordSymbol=chord.Text.Trim(),Gesture=vibrato.Text,Dynamic=dynamic.Text,Articulation=articulation.Text,Legato=rest.Checked?"":link.Text,Stroke=rest.Checked?"":stroke.Text,Muted=!rest.Checked&&muted.Checked,Words=words.Text};
     }
@@ -299,7 +336,7 @@ internal sealed class ComposerEntryWindow : ComposerFields {
         low.ChordSymbol="";low.Lyrics.Clear();low.Words="";low.Dynamic="";
         return new List<ComposerEvent>{high,low};
     }
-    ComposerContext Context(){decimal at;Decimal.TryParse(beat.Text,NumberStyles.Number,CultureInfo.InvariantCulture,out at);return new ComposerContext{PartId=SelectedPart.Id,Measure=(int)measure.Value,Beat=at,Staff=SelectedPart.Kind=="Piano"?pianoInputStaff:StaffFor(new List<ComposerPitch>(),true,false),Voice=rhythm.SelectedIndex+1,Duration=duration.Text};}
+    ComposerContext Context(){decimal at;Decimal.TryParse(beat.Text,NumberStyles.Number,CultureInfo.InvariantCulture,out at);return new ComposerContext{PartId=SelectedPart.Id,Measure=(int)measure.Value,Beat=at,Staff=SelectedPart.Kind=="Piano"?pianoInputStaff:StaffFor(new List<ComposerPitch>(),true,false),Voice=rhythm.SelectedIndex+1,Duration=DurationValue()};}
     static bool NeedsOtherNotes(IEnumerable<ComposerEvent> notes){return notes.Any(n=>n.TupletActual!=n.TupletNormal||n.Pitches.Any(p=>p.TieNext)||n.Lyrics.Any(l=>l.Syllabic=="begin"||l.Syllabic=="middle"));}
     void AddCurrent(bool alert,bool forceReview=false){
         if(SelectedPart.Kind=="Piano"){
@@ -327,7 +364,7 @@ internal sealed class ComposerEntryWindow : ComposerFields {
         }
         int previousStaff=lastPianoStaff;lastPianoStaff=note.Staff;
         if(!advance.Checked)foreach(var current in events)nextByStaff[current.Staff]=new ComposerContext{PartId=current.PartId,Measure=current.Measure,Beat=current.Beat,Staff=current.Staff,Voice=current.Voice,Duration=current.Duration};
-        if(oneEventDuration)foreach(var cursor in nextByStaff.Values)cursor.Duration=duration.Text;
+        if(oneEventDuration)foreach(var cursor in nextByStaff.Values)cursor.Duration=DurationValue();
         next=nextByStaff.ContainsKey(pianoInputStaff)?nextByStaff[pianoInputStaff]:nextByStaff[events[0].Staff];loading=true;
         if(SelectedPart.Kind=="Piano"){
             foreach(var current in events)pianoCursors[PianoKey(current.PartId,current.Staff,current.Voice)]=nextByStaff[current.Staff];
@@ -355,7 +392,7 @@ internal sealed class ComposerEntryWindow : ComposerFields {
     void RefreshPosition(string prefix){
         if(position==null||part.SelectedIndex<0||rhythm==null)return;
         string notes="",typedLength="";bool hasTypedLength=SelectedPart.Kind=="Piano"&&!pianoSelectorPreferred&&PianoDurationSuffix(pitches.Text,out notes,out typedLength);
-        string selectedLength=hasTypedLength?typedLength:duration.Text;
+        string selectedLength=hasTypedLength?typedLength:DurationValue();
         string picked;
         if(rest.Checked)picked="a rest";
         else if(SelectedPart.Kind=="Piano"&&!pianoSelectorPreferred)picked=String.IsNullOrWhiteSpace(notes)?"no typed note yet":notes.Replace("+"," plus ").Trim();
@@ -395,7 +432,7 @@ internal sealed class ComposerEntryWindow : ComposerFields {
             if(source.Parts.Any(selected=>selected.Id==first.PartId&&selected.Kind=="Piano"))
                 pianoCursors[lane.Key]=new ComposerContext{PartId=first.PartId,Staff=first.Staff,Voice=first.Voice,Measure=first.Measure,Beat=first.Beat,Duration=first.Duration};
         }
-        lastPianoStaff=last.Staff;loading=true;part.SelectedIndex=source.Parts.FindIndex(p=>p.Id==last.PartId);measure.Value=last.Measure;beat.Text=last.Beat.ToString(CultureInfo.InvariantCulture);RefreshBeatChoices();staff.SelectedIndex=SelectedPart.Kind=="Piano"?pianoStaffMode:last.Staff-1;rhythm.SelectedIndex=last.Voice-1;duration.SelectedItem=last.Duration;loading=false;if(SelectedPart.Kind=="Piano"){pianoInputStaff=last.Staff;pianoWorkingMeasure=last.Measure;pianoManualPosition=false;}RefreshList();RefreshPosition("Last entered note or group removed. ");if(SelectedPart.Kind=="Piano"){if(pianoSelectorPreferred)letter.Focus();else pitches.Focus();}else position.Focus();
+        lastPianoStaff=last.Staff;loading=true;part.SelectedIndex=source.Parts.FindIndex(p=>p.Id==last.PartId);measure.Value=last.Measure;beat.Text=last.Beat.ToString(CultureInfo.InvariantCulture);RefreshBeatChoices();staff.SelectedIndex=SelectedPart.Kind=="Piano"?pianoStaffMode:last.Staff-1;rhythm.SelectedIndex=last.Voice-1;SelectDuration(last.Duration);loading=false;if(SelectedPart.Kind=="Piano"){pianoInputStaff=last.Staff;pianoWorkingMeasure=last.Measure;pianoManualPosition=false;}RefreshList();RefreshPosition("Last entered note or group removed. ");if(SelectedPart.Kind=="Piano"){if(pianoSelectorPreferred)letter.Focus();else pitches.Focus();}else position.Focus();
     }
     public ComposerEntryDraft Capture(){
         ComposerEvent current=Current(false);

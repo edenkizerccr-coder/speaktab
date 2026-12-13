@@ -1,6 +1,6 @@
-# SpeakTab for Windows User Guide
+﻿# SpeakTab for Windows User Guide
 
-For SpeakTab 1.0.95
+For SpeakTab 1.0.96
 
 ## Table of contents
 
@@ -48,7 +48,7 @@ If you write music, SpeakTab’s Composer lets you enter and edit notes, hear wh
 
 ## Download and start the Windows app
 
-Download SpeakTab 1.0.95 for Windows (ZIP) from the SpeakTab website:
+Download SpeakTab 1.0.96 for Windows (ZIP) from the SpeakTab website:
 
 <https://speaktab.pages.dev/>
 
@@ -68,7 +68,7 @@ On first use, the Welcome introduction opens with focus in Introduction topics. 
 
 * Alt+S, then L: Open Settings > Interface language.
 
-Choose English or Italiano (anteprima), then activate Save. Close and reopen SpeakTab to apply the choice. This Italian preview translates core Reader and Composer controls and generated descriptions of measures, pitches, rhythms and Beat attributes. It also covers score information, chord and lyric dialogs, piano navigation, text tab and percussion summaries, saved description text, written guitar patterns and Composer review descriptions. Titles, chord symbols, lyrics and directions supplied by the music file stay as written. Natural-language input, most entry dialogs, general and playback status messages, some file and repair notices, AI status messages, help, tutorials and this manual remain in English. General MIDI percussion sound names also remain English. The same Windows app contains both interface choices.
+Choose English or Italiano, then activate Save. Close and reopen SpeakTab to apply the choice. The selected language controls the Reader, Composer, status messages, Welcome guide, built-in help and the matching User Guide and Keyboard Shortcuts files. The fixed Voice control phrases and Composer phrase syntax remain English; speak or type their examples exactly as shown. Titles, chord symbols, lyrics and directions supplied by a music file stay as written. General MIDI instrument and percussion sound names remain in English because they are stored sound choices. The same Windows app contains both language choices. This is the English edition of the guide; an Italian Word and RTF edition is available with the same release.
 
 ## Helpful keystrokes to get started
 
@@ -837,9 +837,9 @@ During a lesson, change its speaking speed with:
 
 Printed music may contain staff notation, tab, letter-name or Nashville-number chords, lyrics, or a mixture. For paper music, make a scan or photo. Open a saved PDF or image with Ctrl+O from wherever you saved it, and keep the original for comparison. A source with only lyrics supplies words, not the source song's chords, key, melody or timing.
 
-A PDF opened with Ctrl+O offers three reading choices. An image opened that way goes to the in-app repair window. To read a PDF or image of printed staves locally, press F2 in the Reader, Tab to Read downloaded sheet music and press Enter. In Import PDF or scanned music, Tab to Choose PDF, image or MusicXML, press Space and open the saved file. Review the recognized notes and any uncertainty before using or saving them.
+A PDF opened with Ctrl+O offers three reading choices. An image opened that way goes to the in-app repair window. In this release, the F2 search window's Read downloaded sheet music control is marked unavailable: local recognition of printed staff notes is disabled. Open an existing MusicXML or Guitar Pro file with Ctrl+O. For printed staves in a PDF or image, use optional in-app AI repair (Alt+F, then 9, then R) described below and compare every recovered note, part and measure with the original before using or saving it.
 
-When local recognition presents a score, use the named Part, Staff and Measure controls to inspect Written notes and rests in selected measure and Sheet music recognition status. Tab to Read and play recovered music and press Space to open it in the Reader. Ctrl+S in the local reader saves all recognized parts as a separate MusicXML file. If the result is uncertain, Tab to Fix reading with AI in SpeakTab and press Space; inspect the original before sending a repair request.
+SpeakTab does not identify printed staff notes locally in this release. Optional AI repair can return a separate score for inspection, but its parts, stems, pitches and rhythms are not verified by the app. Keep the original file and compare the beginning, later passages and end before relying on a recovered score.
 
 ## Choose a PDF reading method
 
@@ -1826,7 +1826,7 @@ If nearby conversation triggers commands, turn on Require SpeakTab wake word bef
 
 ### Other Settings commands
 
-* Alt+S, then L: Interface language... Choose English or Italiano (anteprima), save, and restart SpeakTab.
+* Alt+S, then L: Interface language... Choose English or Italiano, save, and restart SpeakTab.
 * Alt+S, then B: Set up Braille for JAWS...
 * Alt+S, then W: Show welcome guide at startup...
 
@@ -2554,7 +2554,7 @@ A MusicXML, Guitar Pro or MuseScore file with several supported parts offers a p
 
 ##### If something is wrong
 
-Escape in the Open dialog or part list keeps your previous reading. If a PDF opens conversion choices, see Read printed sheet music and PDFs before sending it for repair.
+Escape in the Open dialog or part list keeps your previous reading. If a PDF opens conversion choices, see Read PDF text and repair printed music before sending it for repair.
 
 #### Step 2 of 5: Focus Notes and chords
 
@@ -3333,9 +3333,9 @@ A discussion reply is text. A correction request can produce another score for y
 
 * Ctrl+Shift+B: Prepare a bug report if a SpeakTab control fails. Review the report before sharing it.
 
-### Read printed sheet music and PDFs
+### Read PDF text and repair printed music
 
-A PDF can contain printed staves, TAB, letter-name or Nashville-number chords, lyrics, or a mixture. Compare every recovered page with the original. From the Reader, F2, then Tab to Read downloaded sheet music and Enter, opens local recognition of a saved PDF or image; connected repair is another choice when the result needs correction.
+A PDF can contain printed staves, TAB, letter-name or Nashville-number chords, lyrics, or a mixture. Compare every recovered page with the original. In this release, F2's Read downloaded sheet music control is unavailable and local printed-staff recognition is disabled. Use Ctrl+O for an existing structured score, or the PDF text and optional AI repair choices below for a PDF or image.
 
 #### Step 1 of 3: Choose a PDF method
 
@@ -3347,17 +3347,17 @@ Open the PDF with Open file. In PDF reading choices:
 * Alt+A: Open in-app AI repair, then choose ChatGPT, Claude or Gemini in Repair assistant.
 * Alt+W: Prepare ChatGPT website or Work prompts.
 
-A PNG, JPEG or TIFF image opened with Ctrl+O goes to in-app repair. For local staff reading, press F2 in the Reader, Tab to Read downloaded sheet music, press Enter, then Tab to Choose PDF, image or MusicXML and press Space. Open the file from wherever you saved it.
+A PNG, JPEG or TIFF image opened with Ctrl+O goes to in-app repair. The separate local staff-reading control in F2 is unavailable in this release. Keep the original image for comparison with any optional AI repair result.
 
 ##### What to expect
 
-Alt+T may recover PDF text, chord names or selectable tab; it does not recover printed staff notes. The separate local reader lets you review recognized staff notes and uncertain passages before saving MusicXML. Opening a repair choice does not send the file.
+Alt+T may recover PDF text, chord names or selectable tab; it does not recover printed staff notes. Local printed-staff recognition is unavailable in this release. Opening a repair choice does not send the file.
 
 If Choose PDF reading appears, Tab to Yes and press Enter for the named Nashville-number chart and supplied lyrics; its four-beat practice count is inferred. Tab to No and press Enter for the separately reported string/fret positions, or Tab to Cancel and press Enter to keep the previous reading. Check the position and page counts against the PDF.
 
 ##### If something is wrong
 
-If the PDF reading misses pages or mistakes chart numbers for frets, return to the original. If This file needs help opens, Tab to Read printed sheet locally and press Enter to review the original PDF in the local reader. You can also choose connected repair and compare its result page by page.
+If the PDF reading misses pages or mistakes chart numbers for frets, return to the original. If This file needs help opens, choose optional connected repair (Alt+F, then 9, then R) and compare its result page by page; the local printed-sheet option is unavailable in this release.
 
 #### Step 2 of 3: Repair inside SpeakTab
 

@@ -1,0 +1,3 @@
+SpeakTab per Windows 1.0.96 — Verifica del pacchetto
+
+L'eseguibile mostra la versione 1.0.96 e usa internamente la versione di aggiornamento 10.14.184.0. La pubblicazione GitHub elenca le impronte SHA-256 degli elementi scaricabili. Aiuto > Controlla aggiornamenti (Alt+H, poi E) verifica l'impronta SHA-256 e la versione interna del pacchetto ZIP ufficiale per Windows prima dell'installazione. Il pacchetto comprende esempi originali di pratica, guide, manuali Word, riferimenti da tastiera e suoni; il motore locale per il riconoscimento degli spartiti stampati è escluso.

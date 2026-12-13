@@ -56,6 +56,26 @@ class UserGuideProbe
                 var list = form.Controls.OfType<TableLayoutPanel>().Single().Controls.OfType<ListBox>().Single();
                 Check(list.Items.Count == 1, "Missing/legacy plain text remains readable"); form.Close();
             }
+            var locale = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale", true);
+            var select = locale.GetMethod("Select", BindingFlags.Static | BindingFlags.NonPublic);
+            select.Invoke(null, new object[] { "it-IT" });
+            try
+            {
+                string italian = File.ReadAllText(Path.Combine("Italiano", "SpeakTab User Guide.txt"));
+                var italianSections = UserGuideDocument.Sections(italian);
+                string italianHtml = UserGuideDocument.ToHtml(italian);
+                Check(italianSections.Count >= 20 && italianSections[0].Heading == "Introduzione",
+                    "Italian guide headings remain navigable and start with the introduction");
+                Check(italianHtml.Contains("<html lang=\"it\">") && italianHtml.Contains("Vai alla guida") &&
+                    italianHtml.Contains("Indice della guida") && !italianHtml.Contains("Guide contents"),
+                    "Browser guide uses Italian language metadata, skip link and contents landmark");
+                Check(italianHtml.Contains("href=\"#section-0\"") && italianHtml.Contains("id=\"section-0\""),
+                    "Italian browser contents links reach the matching sections");
+                var italianKeyboard = KeyboardReferenceDocument.Topics(File.ReadAllText(Path.Combine("Italiano", "Keyboard Shortcuts.txt")));
+                Check(italianKeyboard.Count >= 10 && italianKeyboard[0].Heading != "About SpeakTab",
+                    "Italian keyboard reference does not show an English fallback heading");
+            }
+            finally { select.Invoke(null, new object[] { "en-US" }); }
             Console.WriteLine("User guide: current task coverage, direct download, native heading selection, semantic HTML/contents/steps, text escaping, fallback and Escape passed.");
             return 0;
         }

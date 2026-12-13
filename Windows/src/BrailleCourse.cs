@@ -12,7 +12,7 @@ namespace AccessibleGuitarTabReader
             Dots = dots;
             Meaning = meaning;
         }
-        public override string ToString() { return Name; }
+        public override string ToString() { return AppLocale.BrailleCourseText(Name); }
     }
 
     internal sealed class BrailleCourseLesson

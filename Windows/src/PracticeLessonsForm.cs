@@ -73,8 +73,8 @@ namespace AccessibleGuitarTabReader
                 int expected=lesson==NavigationPracticeLesson?13:8;
                 if (result.Chart == null || result.Chart.Beats.Count != expected)
                     throw new InvalidDataException(lesson==NavigationPracticeLesson
-                        ? "The navigation lesson needs its original three-measure score. Delete this lesson's practice copy and open the task again."
-                        : "The lesson needs its original two-measure score. Delete this practice copy and open the task again.");
+                        ? AppLocale.PracticeText("practice.error.navigation", "The navigation lesson needs its original three-measure score. Delete this lesson's practice copy and open the task again.")
+                        : AppLocale.PracticeText("practice.error.score", "The lesson needs its original two-measure score. Delete this practice copy and open the task again."));
                 SavePracticePosition();
                 CancelPendingOpen();
                 loopEnabled = false;
@@ -141,16 +141,16 @@ namespace AccessibleGuitarTabReader
             if(lesson==NavigationPracticeLesson)
             {
                 string current=PositionCount()>0&&IsLessonFile
-                    ?"Current selection: "+PracticeLocationLabel(Math.Max(0,SelectedGlobalIndex()))+". ":"";
+                    ?AppLocale.PracticeText("practice.feedback.current", "Current selection: ").TrimEnd()+" "+PracticeLocationLabel(Math.Max(0,SelectedGlobalIndex()))+". ":"";
                 switch(check)
                 {
-                    case "fractionalRest":return current+"Press Ctrl+2, then Right Arrow once from the first C. Press Tab for full Beat attributes at the written rest on beat 1.75.";
-                    case "changedChord":return current+"Select the first C at measure 1 beat 1, then press Alt+Right Arrow. The repeated C in measure 2 is skipped.";
-                    case "location":return current+"Select G at measure 3 beat 1, then press F11. Read Where am I in the status text.";
-                    case "currentTempo":return current+"Select G at measure 3 beat 1, then press Ctrl+F11. Read both written and effective tempo in the status text.";
-                    case "styledExplanation":return current+"Select G at measure 3 beat 1, then press Ctrl+3. Tab on the music opens full Beat attributes instead.";
-                    case "secondChordMeasure":return current+"Select the first C in measure 1, then press Ctrl+PageDown to reach measure 2 beat 1.";
-                    case "firstChord":return current+"Press Ctrl+2 to focus music, then return to measure 1 beat 1 with Left Arrow or Alt+Left Arrow as this step directs.";
+                    case "fractionalRest":return current+AppLocale.PracticeText("practice.feedback.fractionalRest", "Press Ctrl+2, then Right Arrow once from the first C. Press Tab for full Beat attributes at the written rest on beat 1.75.");
+                    case "changedChord":return current+AppLocale.PracticeText("practice.feedback.changedChord", "Select the first C at measure 1 beat 1, then press Alt+Right Arrow. The repeated C in measure 2 is skipped.");
+                    case "location":return current+AppLocale.PracticeText("practice.feedback.location", "Select G at measure 3 beat 1, then press F11. Read Where am I in the status text.");
+                    case "currentTempo":return current+AppLocale.PracticeText("practice.feedback.currentTempo", "Select G at measure 3 beat 1, then press Ctrl+F11. Read both written and effective tempo in the status text.");
+                    case "styledExplanation":return current+AppLocale.PracticeText("practice.feedback.styledExplanation", "Select G at measure 3 beat 1, then press Ctrl+3. Tab on the music opens full Beat attributes instead.");
+                    case "secondChordMeasure":return current+AppLocale.PracticeText("practice.feedback.secondChordMeasure", "Select the first C in measure 1, then press Ctrl+PageDown to reach measure 2 beat 1.");
+                    case "firstChord":return current+AppLocale.PracticeText("practice.feedback.firstChord", "Press Ctrl+2 to focus music, then return to measure 1 beat 1 with Left Arrow or Alt+Left Arrow as this step directs.");
                 }
             }
             ScoreComposerForm composer;
@@ -266,6 +266,18 @@ namespace AccessibleGuitarTabReader
         private static readonly int[] DisplayOrder = {
             0, 1, 2, 3, 5, 6, 7, 8, 4, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
         };
+        private static string LocalName(int lesson)
+        {
+            return AppLocale.PracticeText("practice.name." + lesson, Names[lesson]);
+        }
+        private static string LocalText(int lesson, int step)
+        {
+            return AppLocale.PracticeText("practice.step." + lesson + "." + step + ".text", Lessons[lesson][step].Text);
+        }
+        private static string LocalResult(int lesson, int step)
+        {
+            return AppLocale.PracticeText("practice.step." + lesson + "." + step + ".result", Lessons[lesson][step].Result);
+        }
 
         internal static int ComposerTemplate(string lesson)
         {
@@ -405,7 +417,7 @@ namespace AccessibleGuitarTabReader
             panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             panel.Controls.Add(new Label { Text = "Choose an exercise. Read all steps, or open a task and check your work.", AutoSize = true }, 0, 0);
             lessons = new ComboBox { Dock = DockStyle.Top, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = "Practice lesson" };
-            lessons.Items.AddRange(DisplayOrder.Select(index => Names[index]).ToArray());
+            lessons.Items.AddRange(DisplayOrder.Select(index => LocalName(index)).ToArray());
             panel.Controls.Add(lessons, 0, 1);
             instructions = ReadBox("Current lesson step");
             result = ReadBox("Step check result");
@@ -444,8 +456,12 @@ namespace AccessibleGuitarTabReader
             int lesson = SelectedLesson;
             int at = steps[lesson];
             var items = Lessons[lesson];
-            instructions.Text = at == items.Length ? "Lesson complete. Choose another practice lesson or delete this practice copy." :
-                "Step " + (at + 1) + " of " + items.Length + ". " + items[at].Text + "\r\n\r\nExpected result. " + items[at].Result;
+            instructions.Text = at == items.Length
+                ? AppLocale.PracticeText("practice.complete", "Lesson complete. Choose another practice lesson or delete this practice copy.")
+                : (AppLocale.Language == "it-IT" ? "Passo " : "Step ") + (at + 1) +
+                  (AppLocale.Language == "it-IT" ? " di " : " of ") + items.Length + ". " +
+                  LocalText(lesson, at) + "\r\n\r\n" +
+                  AppLocale.PracticeText("practice.expected", "Expected result. ").TrimEnd() + " " + LocalResult(lesson, at);
             instructions.SelectionStart = 0;
             result.Text = "";
         }
@@ -462,25 +478,26 @@ namespace AccessibleGuitarTabReader
             int lesson = SelectedLesson;
             if (lesson < 0) return;
             using (var view = new HelpForm(WholeLessonText(lesson),
-                "SpeakTab - " + Names[lesson] + " practice lesson", "Whole practice lesson"))
+                "SpeakTab - " + LocalName(lesson) + (AppLocale.Language == "it-IT" ? " lezione pratica" : " practice lesson"),
+                AppLocale.PracticeText("practice.whole.title", "Whole practice lesson")))
                 view.ShowDialog(this);
         }
 
         private static string WholeLessonText(int lesson)
         {
             var text = new StringBuilder();
-            text.AppendLine(Names[lesson]);
+            text.AppendLine(LocalName(lesson));
             text.AppendLine();
-            text.AppendLine("Read at your own pace. Closing this view returns to your current checked step without changing your practice work.");
+            text.AppendLine(AppLocale.PracticeText("practice.whole.intro", "Read at your own pace. Closing this view returns to your current checked step without changing your practice work."));
             text.AppendLine();
             var items = Lessons[lesson];
             for (int index = 0; index < items.Length; index++)
             {
-                text.AppendLine("Step " + (index + 1) + " of " + items.Length);
-                text.AppendLine(items[index].Text);
+                text.AppendLine((AppLocale.Language == "it-IT" ? "Passo " : "Step ") + (index + 1) + (AppLocale.Language == "it-IT" ? " di " : " of ") + items.Length);
+                text.AppendLine(LocalText(lesson, index));
                 text.AppendLine();
-                text.AppendLine("Expected result");
-                text.AppendLine(items[index].Result);
+                text.AppendLine(AppLocale.PracticeText("practice.expected.heading", "Expected result"));
+                text.AppendLine(LocalResult(lesson, index));
                 text.AppendLine();
             }
             return text.ToString();
@@ -495,7 +512,7 @@ namespace AccessibleGuitarTabReader
                 string task = at < Lessons[lesson].Length ? Lessons[lesson][at].Task : "";
                 if (reader.OpenLessonTask(Names[lesson], task, !started[lesson])) started[lesson] = true;
             }
-            catch (Exception ex) { Report("Could not open this practice task. " + ex.Message); }
+            catch (Exception ex) { Report(AppLocale.PracticeText("practice.error.open", "Could not open this practice task. ") + (AppLocale.Language == "it-IT" ? "" : ex.Message)); }
         }
 
         private void Check()
@@ -503,38 +520,41 @@ namespace AccessibleGuitarTabReader
             int lesson = SelectedLesson;
             int at = steps[lesson];
             var items = Lessons[lesson];
-            if (at == items.Length) { Report("This lesson is complete. Choose another practice lesson."); return; }
+            if (at == items.Length) { Report(AppLocale.PracticeText("practice.check.complete", "This lesson is complete. Choose another practice lesson.")); return; }
             try
             {
                 if (!started[lesson] || !reader.LessonCheck(Names[lesson], items[at].Check))
                 {
                     string feedback = reader.LessonCheckFeedback(Names[lesson],items[at].Check);
-                    Report("This step needs " + items[at].Result +
+                    Report(AppLocale.PracticeText("practice.check.needs", "This step needs ").TrimEnd() + " " + LocalResult(lesson, at) +
                         (String.IsNullOrEmpty(feedback) ? "" : "\r\n\r\n" + feedback) +
-                        "\r\n\r\nTab to Open this step's task and press Space to return to the practice copy.");
+                        "\r\n\r\n" + AppLocale.PracticeText("practice.check.return", "Tab to Open this step's task and press Space to return to the practice copy."));
                     return;
                 }
                 steps[lesson]++;
                 DisplayStep();
                 instructions.Focus();
             }
-            catch (Exception ex) { Report("Could not check the step. " + ex.Message); }
+            catch (Exception ex) { Report(AppLocale.PracticeText("practice.error.check", "Could not check the step. ") + (AppLocale.Language == "it-IT" ? "" : ex.Message)); }
         }
 
         private void DeleteCopy()
         {
             int lesson = SelectedLesson;
-            if (MessageBox.Show(this, "Delete the practice work for " + Names[lesson] + " and reset this lesson? Files you saved or exported separately remain in their folders.", "Delete lesson practice copy", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            if (MessageBox.Show(this,
+                AppLocale.PracticeText("practice.delete.question.prefix", "Delete the practice work for ") + LocalName(lesson) +
+                AppLocale.PracticeText("practice.delete.question.suffix", " and reset this lesson? Files you saved or exported separately remain in their folders."),
+                AppLocale.PracticeText("practice.delete.title", "Delete lesson practice copy"),
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
             try
             {
                 if (!reader.DeleteLessonCopy(Names[lesson])) return;
                 started[lesson] = false;
                 steps[lesson] = 0;
                 DisplayStep();
-                Report("Practice copy deleted and lesson reset.");
+                Report(AppLocale.PracticeText("practice.delete.done", "Practice copy deleted and lesson reset."));
             }
-            catch (Exception ex) { Report("Could not delete the practice copy. " + ex.Message); }
+            catch (Exception ex) { Report(AppLocale.PracticeText("practice.error.delete", "Could not delete the practice copy. ") + (AppLocale.Language == "it-IT" ? "" : ex.Message)); }
         }
     }
 }
-

@@ -78,6 +78,8 @@ namespace AccessibleGuitarTabReader
                 ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill };
         }
 
+        private static string CourseText(string english) { return AppLocale.BrailleCourseText(english); }
+
         internal static void ShowExercises(IWin32Window owner)
         {
             using (var dialog = new BrailleMusicForm(null, null, "", false, null, exercisesOnly: true))
@@ -86,6 +88,16 @@ namespace AccessibleGuitarTabReader
 
         internal static string ReadReadingLessons(string appFolder)
         {
+            if (AppLocale.Language == "it-IT")
+            {
+                string[] italianPaths = {
+                    Path.Combine(appFolder, @"Italiano\SpeakTab Braille Music Lessons.txt"),
+                    Path.Combine(appFolder, @"..\Italiano\SpeakTab Braille Music Lessons.txt")
+                };
+                foreach (string path in italianPaths)
+                    if (File.Exists(path)) return File.ReadAllText(path, Encoding.UTF8);
+                throw new FileNotFoundException("Le lezioni italiane di musica Braille mancano. Estrai il pacchetto SpeakTab completo e tieni la cartella Italiano accanto a SpeakTab.exe.");
+            }
             const string resource = "SpeakTabHelp.braille_music_course";
             using (var embedded = typeof(BrailleMusicForm).Assembly.GetManifestResourceStream(resource))
                 if (embedded != null)
@@ -111,17 +123,19 @@ namespace AccessibleGuitarTabReader
             }
             catch (IOException ex)
             {
-                MessageBox.Show(owner, ex.Message, "Braille music reading lessons",
+                MessageBox.Show(owner, ex.Message, AppLocale.Language == "it-IT" ? "Lezioni di lettura della musica Braille" : "Braille music reading lessons",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (UnauthorizedAccessException)
             {
-                MessageBox.Show(owner, "Windows did not allow the Braille music reading lessons to be read. Check the SpeakTab folder permissions.",
-                    "Braille music reading lessons", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(owner, AppLocale.Language == "it-IT"
+                    ? "Windows non consente di leggere le lezioni di musica Braille. Controlla le autorizzazioni della cartella SpeakTab."
+                    : "Windows did not allow the Braille music reading lessons to be read. Check the SpeakTab folder permissions.",
+                    AppLocale.Language == "it-IT" ? "Lezioni di lettura della musica Braille" : "Braille music reading lessons", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (InvalidDataException ex)
             {
-                MessageBox.Show(owner, ex.Message, "Braille music reading lessons",
+                MessageBox.Show(owner, ex.Message, AppLocale.Language == "it-IT" ? "Lezioni di lettura della musica Braille" : "Braille music reading lessons",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
@@ -136,7 +150,9 @@ namespace AccessibleGuitarTabReader
             compositionDraft = draft;
             compositionAscii = ascii;
             AccessibleName = exercisesOnly ? "Braille music course" : "Braille music entry";
-            Text = AccessibleName + " - SpeakTab";
+            Text = (AppLocale.Language == "it-IT"
+                ? exercisesOnly ? "Corso di musica Braille" : "Inserimento di musica Braille"
+                : AccessibleName) + " - SpeakTab";
             Size = new Size(870, 660);
             MinimumSize = new Size(720, 580);
             StartPosition = FormStartPosition.CenterParent;
@@ -150,7 +166,7 @@ namespace AccessibleGuitarTabReader
             layout.Controls.Add(heading);
             if (!exercisesOnly) lessons.Items.Add("Compose with Braille");
             for (int index = 0; index < BrailleCourse.Lessons.Length; index++)
-                lessons.Items.Add((index + 1) + ". " + BrailleMusicEntry.Titles[BrailleCourse.Lessons[index].Exercise]);
+                lessons.Items.Add((index + 1) + ". " + CourseText(BrailleMusicEntry.Titles[BrailleCourse.Lessons[index].Exercise]));
             var lessonChooser = new TableLayoutPanel { ColumnCount = 1, AutoSize = true, Dock = DockStyle.Top };
             lessons.Dock = DockStyle.Top;
             lessonChooser.Controls.Add(lessons);
@@ -232,7 +248,7 @@ namespace AccessibleGuitarTabReader
                 {
                     signList.Items.AddRange(lesson.Signs.Cast<object>().ToArray());
                     signList.SelectedIndex = 0;
-                    workedExample.Text = lesson.Example;
+                    workedExample.Text = CourseText(lesson.Example);
                 }
                 foreach (Control field in new Control[] { signList, signExplanation, signCells, workedExample, workedCells, computerDisplay })
                     field.Visible = !composing;
@@ -240,11 +256,16 @@ namespace AccessibleGuitarTabReader
                     layout.RowStyles[row].Height = composing ? 0 : heights[row];
                 layout.RowStyles[12].Height = 0;
                 directions.Text = composing
-                    ? ComposerEntrySession.Position(score, position) + ". " + BrailleMusicEntry.Directions
-                    : "Practice lesson " + (lessons.SelectedIndex + 1) + " of " + BrailleCourse.Lessons.Length +
-                        ". " + BrailleMusicEntry.Titles[ExerciseIndex] + ".\r\n\r\n" +
-                        lesson.Explanation + "\r\n\r\nTry it. " + BrailleMusicEntry.Lessons[ExerciseIndex] +
-                        "\r\n\r\nUse numbered dots, six-key Braille or your display. In numbered entry, spaces separate cells and a slash divides measures. Enter in the music field starts a second hand on a new line when the task requires one; it does not check the exercise. Tab to Check exercise and press Space for feedback. If feedback names a difference, correct that position and check again. Read selected practice lesson gives the worked answer without checking.";
+                    ? ComposerEntrySession.Position(score, position) + ". " + CourseText(BrailleMusicEntry.Directions)
+                    : AppLocale.Language == "it-IT"
+                        ? "Lezione di pratica " + (lessons.SelectedIndex + 1) + " di " + BrailleCourse.Lessons.Length +
+                            ". " + CourseText(BrailleMusicEntry.Titles[ExerciseIndex]) + ".\r\n\r\n" +
+                            CourseText(lesson.Explanation) + "\r\n\r\nProva tu. " + CourseText(BrailleMusicEntry.Lessons[ExerciseIndex]) +
+                            "\r\n\r\nUsa punti numerati, il Braille a sei tasti o il display. Con i punti numerati, gli spazi separano le celle e la barra separa le battute. Enter nel campo della musica inizia una seconda mano su una nuova riga se l'esercizio lo richiede; non verifica la risposta. Premi Tab fino a Verifica esercizio, poi Space per ricevere un riscontro. Se il riscontro indica una differenza, correggi quella posizione e verifica ancora. Leggi la lezione di esercitazione selezionata mostra la risposta svolta senza verifica."
+                        : "Practice lesson " + (lessons.SelectedIndex + 1) + " of " + BrailleCourse.Lessons.Length +
+                            ". " + CourseText(BrailleMusicEntry.Titles[ExerciseIndex]) + ".\r\n\r\n" +
+                            CourseText(lesson.Explanation) + "\r\n\r\nTry it. " + CourseText(BrailleMusicEntry.Lessons[ExerciseIndex]) +
+                            "\r\n\r\nUse numbered dots, six-key Braille or your display. In numbered entry, spaces separate cells and a slash divides measures. Enter in the music field starts a second hand on a new line when the task requires one; it does not check the exercise. Tab to Check exercise and press Space for feedback. If feedback names a difference, correct that position and check again. Read selected practice lesson gives the worked answer without checking.";
                 RefreshTeachingCells();
                 feedback.Clear();
             };
@@ -327,7 +348,7 @@ namespace AccessibleGuitarTabReader
         private Button AddButton(Control parent, string label, Action action)
         {
             var button = new Button { Text = label, AccessibleName = label, AutoSize = true };
-            button.Click += delegate { try { action(); } catch (Exception e) { Report(e.GetBaseException().Message); } };
+            button.Click += delegate { try { action(); } catch (Exception e) { Report(BrailleMusicEntry.LocalizeError(e.GetBaseException().Message)); } };
             parent.Controls.Add(button);
             return button;
         }
@@ -342,7 +363,7 @@ namespace AccessibleGuitarTabReader
         private void ReadTeachingSign()
         {
             var sign = signList.SelectedItem as BrailleTeachingSign;
-            signExplanation.Text = sign == null ? "" : sign.Name + ". Dots " + sign.Dots + ". " + sign.Meaning;
+            signExplanation.Text = sign == null ? "" : CourseText(sign.Name) + (AppLocale.Language == "it-IT" ? ". Punti " : ". Dots ") + sign.Dots + ". " + CourseText(sign.Meaning);
             signExplanation.Select(0, 0);
             RefreshTeachingCells();
         }
@@ -357,7 +378,7 @@ namespace AccessibleGuitarTabReader
 
         private void SetTeachingCells(TextBox field, string dots, string label)
         {
-            field.AccessibleName = computerDisplay.Checked ? "Braille music display line" : label;
+            field.AccessibleName = ItalianControls.Translate(computerDisplay.Checked ? "Braille music display line" : label, false);
             field.Text = dots == null ? "" : computerDisplay.Checked
                 ? BrailleMusicEntry.EnteredBrf(dots).TrimEnd('\r','\n')
                 : BrailleMusicEntry.EnteredCells(dots);
@@ -383,14 +404,15 @@ namespace AccessibleGuitarTabReader
                 else TranslateMusicXml(owner);
             }
             catch (Exception error) {
-                MessageBox.Show(owner, error.Message, "Export Braille music", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(owner, BrailleMusicEntry.LocalizeError(error.Message), AppLocale.Language == "it-IT" ? "Esporta musica Braille" : "Export Braille music", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
         private static void TranslateMusicXml(IWin32Window owner)
         {
             using (var file = new OpenFileDialog {
-                Title = "Choose a MusicXML score", Filter = "MusicXML scores (*.musicxml;*.mxl;*.xml)|*.musicxml;*.mxl;*.xml"
+                Title = AppLocale.Language == "it-IT" ? "Scegli uno spartito MusicXML" : "Choose a MusicXML score",
+                Filter = AppLocale.Language == "it-IT" ? "Spartiti MusicXML (*.musicxml;*.mxl;*.xml)|*.musicxml;*.mxl;*.xml" : "MusicXML scores (*.musicxml;*.mxl;*.xml)|*.musicxml;*.mxl;*.xml"
             })
             {
                 if (file.ShowDialog(owner) == DialogResult.OK) PreviewTranslatedScore(owner,file.FileName);
@@ -401,8 +423,11 @@ namespace AccessibleGuitarTabReader
         {
             string brf=PianoBrailleTranscription.FromMusicXml(source);
             string name=System.IO.Path.GetFileNameWithoutExtension(source)+" - Braille music.brf";
-            using(var preview=new BrailleScoreViewer(brf,"Translated Braille music","Save translated music as BRF",
-                "Close translated music",window=>SaveBrfAndConfirm(brf,name,window)))
+            using(var preview=new BrailleScoreViewer(brf,
+                AppLocale.Language == "it-IT" ? "Musica Braille trascritta" : "Translated Braille music",
+                AppLocale.Language == "it-IT" ? "Salva la musica trascritta come BRF" : "Save translated music as BRF",
+                AppLocale.Language == "it-IT" ? "Chiudi la musica trascritta" : "Close translated music",
+                window=>SaveBrfAndConfirm(brf,name,window)))
                 preview.ShowDialog(owner);
         }
 
@@ -417,7 +442,7 @@ namespace AccessibleGuitarTabReader
             if (owner == null || owner == this)
             {
                 if (SaveBrfToFile(contents, suggestedName, this))
-                    Report("Saved the Braille music as BRF.");
+                    Report(AppLocale.Language == "it-IT" ? "Musica Braille salvata come BRF." : "Saved the Braille music as BRF.");
             }
             else SaveBrfAndConfirm(contents, suggestedName, owner);
         }
@@ -425,13 +450,14 @@ namespace AccessibleGuitarTabReader
         private static void SaveBrfAndConfirm(string contents, string suggestedName, IWin32Window owner)
         {
             if (SaveBrfToFile(contents, suggestedName, owner))
-                MessageBox.Show(owner,"Saved the Braille music as BRF.","Braille music");
+                MessageBox.Show(owner,AppLocale.Language == "it-IT" ? "Musica Braille salvata come BRF." : "Saved the Braille music as BRF.",AppLocale.Language == "it-IT" ? "Musica Braille" : "Braille music");
         }
 
         private static bool SaveBrfToFile(string contents, string suggestedName, IWin32Window owner)
         {
             using (var file = new SaveFileDialog {
-                Title = "Save Braille music as BRF", Filter = "Braille Ready Format (*.brf)|*.brf",
+                Title = AppLocale.Language == "it-IT" ? "Salva la musica Braille come BRF" : "Save Braille music as BRF",
+                Filter = AppLocale.Language == "it-IT" ? "Formato Braille Ready (*.brf)|*.brf" : "Braille Ready Format (*.brf)|*.brf",
                 DefaultExt = "brf", AddExtension = true, FileName = suggestedName
             })
                 if (file.ShowDialog(owner) == DialogResult.OK)
@@ -453,45 +479,57 @@ namespace AccessibleGuitarTabReader
         private void Check()
         {
             string feedback = BrailleMusicEntry.LessonFeedback(ExerciseIndex, Entry());
-            Report(feedback ?? "Correct. Choose another Braille music exercise or Hear passage to listen again.");
+            Report(feedback ?? (AppLocale.Language == "it-IT"
+                ? "Corretto. Scegli un altro esercizio di musica Braille oppure premi Ascolta il passaggio per riascoltarlo."
+                : "Correct. Choose another Braille music exercise or Hear passage to listen again."));
         }
 
         private void ReadSelectedPracticeLesson()
         {
             var lesson = CurrentLesson;
             if (lesson == null) return;
-            string title = BrailleMusicEntry.Titles[lesson.Exercise];
+            string title = CourseText(BrailleMusicEntry.Titles[lesson.Exercise]);
             var reading = new StringBuilder();
-            reading.AppendLine("Practice lesson " + (lessons.SelectedIndex + 1) + " of " + BrailleCourse.Lessons.Length + ". " + title + ".");
+            bool italian = AppLocale.Language == "it-IT";
+            reading.AppendLine((italian ? "Lezione di pratica " : "Practice lesson ") + (lessons.SelectedIndex + 1) +
+                (italian ? " di " : " of ") + BrailleCourse.Lessons.Length + ". " + title + ".");
             reading.AppendLine();
-            reading.AppendLine("Music signs");
-            reading.AppendLine(lesson.Explanation);
+            reading.AppendLine(italian ? "Segni musicali" : "Music signs");
+            reading.AppendLine(CourseText(lesson.Explanation));
             foreach (var sign in lesson.Signs)
-                reading.AppendLine(sign.Name + ": dots " + sign.Dots + ". " + sign.Meaning);
+                reading.AppendLine(CourseText(sign.Name) + (italian ? ": punti " : ": dots ") + sign.Dots + ". " + CourseText(sign.Meaning));
             reading.AppendLine();
-            reading.AppendLine("Worked example");
-            reading.AppendLine(lesson.Example);
+            reading.AppendLine(italian ? "Esempio svolto" : "Worked example");
+            reading.AppendLine(CourseText(lesson.Example));
             reading.AppendLine(lesson.ExampleDots);
             reading.AppendLine();
-            reading.AppendLine("Optional checked task");
-            reading.AppendLine(BrailleMusicEntry.Lessons[lesson.Exercise]);
+            reading.AppendLine(italian ? "Esercizio facoltativo con verifica" : "Optional checked task");
+            reading.AppendLine(CourseText(BrailleMusicEntry.Lessons[lesson.Exercise]));
             reading.AppendLine();
-            reading.AppendLine("Example answer in numbered dots");
+            reading.AppendLine(italian ? "Risposta di esempio in punti numerati" : "Example answer in numbered dots");
             reading.AppendLine(BrailleMusicEntry.Answers[lesson.Exercise]);
             reading.AppendLine();
-            reading.AppendLine("If a later check reports a difference, correct the first named position and check again. You can compare your cells with the example answer here.");
+            reading.AppendLine(italian
+                ? "Se una verifica successiva segnala una differenza, correggi la prima posizione indicata e verifica ancora. Puoi confrontare le tue celle con la risposta di esempio."
+                : "If a later check reports a difference, correct the first named position and check again. You can compare your cells with the example answer here.");
             reading.AppendLine();
-            reading.AppendLine("Close this reading to return to the course. To enter an answer for feedback, choose Start checked practice (Alt+S). Reading this lesson does not require a check.");
+            reading.AppendLine(italian
+                ? "Chiudi questa lettura per tornare al corso. Per inserire una risposta e ricevere un riscontro, scegli Avvia esercitazione verificata (Alt+S). Leggere questa lezione non richiede una verifica."
+                : "Close this reading to return to the course. To enter an answer for feedback, choose Start checked practice (Alt+S). Reading this lesson does not require a check.");
             using (var viewer = new HelpForm(reading.ToString(),
-                "SpeakTab - Practice lesson: " + title, "Selected Braille music practice lesson"))
+                (italian ? "SpeakTab - Lezione di pratica: " : "SpeakTab - Practice lesson: ") + title,
+                italian ? "Lezione di pratica Braille selezionata" : "Selected Braille music practice lesson"))
                 viewer.ShowDialog(this);
         }
 
         private void StartCheckedPractice()
         {
             if (CurrentLesson == null) return;
-            feedback.Announce("Checked practice for " + BrailleMusicEntry.Titles[ExerciseIndex] +
-                ". Enter the passage in Braille music cells or numbered dots. Tab to Check exercise and press Space for feedback.");
+            feedback.Announce(AppLocale.Language == "it-IT"
+                ? "Esercitazione verificata: " + CourseText(BrailleMusicEntry.Titles[ExerciseIndex]) +
+                    ". Inserisci il passaggio in celle Braille musicali o punti numerati. Premi Tab fino a Verifica esercizio, poi Space per ricevere un riscontro."
+                : "Checked practice for " + BrailleMusicEntry.Titles[ExerciseIndex] +
+                    ". Enter the passage in Braille music cells or numbered dots. Tab to Check exercise and press Space for feedback.");
             cells.Focus();
             cells.SelectionStart = 0;
         }
@@ -499,7 +537,8 @@ namespace AccessibleGuitarTabReader
         private void Answer()
         {
             answerDots = BrailleMusicEntry.Answers[ExerciseIndex];
-            feedback.Text = "Example answer in numbered dots. " + answerDots + "\r\nTab to feel the answer cells.";
+            feedback.Text = (AppLocale.Language == "it-IT" ? "Risposta di esempio in punti numerati. " : "Example answer in numbered dots. ") +
+                answerDots + (AppLocale.Language == "it-IT" ? "\r\nPremi Tab per leggere le celle della risposta." : "\r\nTab to feel the answer cells.");
             RefreshTeachingCells();
             ((TableLayoutPanel)answerCells.Parent).RowStyles[12].Height = 65;
             answerCells.Visible = true;
@@ -528,9 +567,11 @@ namespace AccessibleGuitarTabReader
             plan.Duration = Math.Min(plan.Duration, 30);
             plan.Sounds.RemoveAll(sound => sound.Start >= plan.Duration);
             foreach (var sound in plan.Sounds) sound.Duration = Math.Min(sound.Duration, plan.Duration - sound.Start);
-            if (plan.Sounds.Count == 0) { Report("This passage contains rests only."); return; }
+            if (plan.Sounds.Count == 0) { Report(AppLocale.Language == "it-IT" ? "Questo passaggio contiene solo pause." : "This passage contains rests only."); return; }
             audio.PlayWave(MultiInstrumentPlayback.Render(plan, new BeatChart { SourceInstrumentName = "Piano" }, CancellationToken.None, stereo: true));
-            Report(clipped ? "Playing the first part of this long Braille passage." : "Playing the Braille passage.");
+            Report(AppLocale.Language == "it-IT"
+                ? clipped ? "Riproduzione della prima parte di questo lungo passaggio Braille." : "Riproduzione del passaggio Braille."
+                : clipped ? "Playing the first part of this long Braille passage." : "Playing the Braille passage.");
         }
 
         private void PlayLast()
@@ -539,8 +580,12 @@ namespace AccessibleGuitarTabReader
             {
                 var document = Passage();
                 var entry = document.Events.Last();
-                string name = entry.Rest ? "Rest" : String.Join(" plus ", entry.Pitches.Select(ScoreComposer.NoteName));
-                string description = name + ", " + entry.Duration + ", measure " + entry.Measure + ", beat " + entry.Beat.ToString("0.##", CultureInfo.InvariantCulture);
+                string name = entry.Rest
+                    ? AppLocale.Language == "it-IT" ? "Pausa" : "Rest"
+                    : String.Join(AppLocale.Language == "it-IT" ? " più " : " plus ", entry.Pitches.Select(ScoreComposer.NoteName));
+                string description = AppLocale.Language == "it-IT"
+                    ? name + ", " + ItalianDuration(entry.Duration) + ", battuta " + entry.Measure + ", movimento " + entry.Beat.ToString("0.##", CultureInfo.InvariantCulture)
+                    : name + ", " + entry.Duration + ", measure " + entry.Measure + ", beat " + entry.Beat.ToString("0.##", CultureInfo.InvariantCulture);
                 if (lastFeedback == description) return;
                 lastFeedback = description;
                 if (!entry.Rest)
@@ -558,7 +603,21 @@ namespace AccessibleGuitarTabReader
                 feedback.Announce(description);
             }
             catch (System.IO.InvalidDataException) { } // The user may be in the middle of a multi-cell sign.
-            catch (Exception error) { feedback.Text = error.GetBaseException().Message; }
+            catch (Exception error) { feedback.Text = BrailleMusicEntry.LocalizeError(error.GetBaseException().Message); }
+        }
+
+        private static string ItalianDuration(string written)
+        {
+            string[] english = { "whole", "half", "quarter", "eighth", "sixteenth", "32nd", "64th", "128th" };
+            string[] italian = { "semibreve", "minima", "semiminima", "croma", "semicroma", "biscroma", "semibiscroma", "fusa" };
+            string value = (written ?? "").Trim();
+            for (int index = 0; index < english.Length; index++)
+                if (String.Equals(value, english[index], StringComparison.OrdinalIgnoreCase)) return italian[index];
+            if (value.StartsWith("dotted ", StringComparison.OrdinalIgnoreCase))
+                return ItalianDuration(value.Substring(7)) + " puntata";
+            if (value.StartsWith("double dotted ", StringComparison.OrdinalIgnoreCase))
+                return ItalianDuration(value.Substring(14)) + " con doppio punto";
+            return value.Replace("beats", "movimenti").Replace("beat", "movimento");
         }
     }
 
@@ -581,10 +640,14 @@ namespace AccessibleGuitarTabReader
         internal static ReadingLesson[] ParseLessons(string source, out string introduction)
         {
             if (String.IsNullOrWhiteSpace(source))
-                throw new InvalidDataException("The Braille music reading course is empty.");
+                throw new InvalidDataException(AppLocale.Language == "it-IT"
+                    ? "Il corso di lettura della musica Braille è vuoto."
+                    : "The Braille music reading course is empty.");
             var headings = Regex.Matches(source, @"(?m)^(?<number>[0-9]{2})[ \t]+(?<title>[^\r\n]+)");
             if (headings.Count != 22)
-                throw new InvalidDataException("The Braille music reading course must have 22 numbered lessons. Please reinstall the complete SpeakTab package.");
+                throw new InvalidDataException(AppLocale.Language == "it-IT"
+                    ? "Il corso di lettura della musica Braille deve contenere 22 lezioni numerate. Reinstalla il pacchetto SpeakTab completo."
+                    : "The Braille music reading course must have 22 numbered lessons. Please reinstall the complete SpeakTab package.");
             introduction = source.Substring(0, headings[0].Index).Trim();
             var result = new ReadingLesson[headings.Count];
             for (int index = 0; index < headings.Count; index++)
@@ -592,12 +655,16 @@ namespace AccessibleGuitarTabReader
                 Match heading = headings[index];
                 int number = Int32.Parse(heading.Groups["number"].Value, CultureInfo.InvariantCulture);
                 if (number != index + 1)
-                    throw new InvalidDataException("The Braille music reading course lesson numbers are out of order.");
+                    throw new InvalidDataException(AppLocale.Language == "it-IT"
+                        ? "I numeri delle lezioni del corso di musica Braille sono fuori ordine."
+                        : "The Braille music reading course lesson numbers are out of order.");
                 int start = heading.Index + heading.Length;
                 int end = index + 1 < headings.Count ? headings[index + 1].Index : source.Length;
                 string body = source.Substring(start, end - start).Trim();
                 if (body.Length == 0)
-                    throw new InvalidDataException("Braille music reading lesson " + number + " has no text.");
+                    throw new InvalidDataException(AppLocale.Language == "it-IT"
+                        ? "La lezione di lettura della musica Braille " + number + " non contiene testo."
+                        : "Braille music reading lesson " + number + " has no text.");
                 result[index] = new ReadingLesson(heading.Groups["title"].Value.Trim(), body);
             }
             return result;
@@ -664,8 +731,10 @@ namespace AccessibleGuitarTabReader
             int index = LessonList.SelectedIndex;
             if (index < 0) return;
             var lesson = Lessons[index];
-            CourseStatus.Text = "Lesson " + (index + 1) + " of " + Lessons.Length + ". " + lesson.Title + ".";
-            LessonText.Text = "Lesson " + (index + 1) + " of " + Lessons.Length + ". " + lesson.Title + ".\r\n\r\n" + lesson.Body;
+            string prefix = (AppLocale.Language == "it-IT" ? "Lezione " : "Lesson ") + (index + 1) +
+                (AppLocale.Language == "it-IT" ? " di " : " of ") + Lessons.Length + ". " + lesson.Title + ".";
+            CourseStatus.Text = prefix;
+            LessonText.Text = prefix + "\r\n\r\n" + lesson.Body;
             LessonText.SelectionStart = 0;
             previous.Enabled = index > 0;
             next.Enabled = index + 1 < Lessons.Length;

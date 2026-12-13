@@ -12,6 +12,7 @@ namespace AccessibleGuitarTabReader
     {
         public static readonly string[] Topics = TutorialContent76.Topics;
         public static readonly string[] Lessons = TutorialContent76.Lessons;
+        private readonly TutorialLesson[] displayedLessons;
         private int stepIndex;
         private CheckBox wholeLesson;
         private Button previousStep, nextStep;
@@ -27,6 +28,7 @@ namespace AccessibleGuitarTabReader
         public TutorialsForm(Func<string, CancellationToken, Task> audioReader = null, int initialTopic = 0, Action practice = null)
         {
             readAloud = audioReader ?? ((text, token) => WindowsReaderVoice.SpeakAsync(text, token, 0));
+            displayedLessons = Enumerable.Range(0, TutorialContent76.All.Length).Select(LocalizedLesson).ToArray();
             Text = "SpeakTab - Guided tutorials";
             StartPosition = FormStartPosition.CenterParent;
             Size = new Size(800, 620);
@@ -51,7 +53,7 @@ namespace AccessibleGuitarTabReader
 
             topics = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, AccessibleName = "Tutorial topics",
                 AccessibleDescription = "Reading and composing written lessons are together. Braille music reading lessons and checked exercises have their own buttons after the lesson text." };
-            topics.Items.AddRange(Topics);
+            topics.Items.AddRange(displayedLessons.Select(lesson => lesson.Title).ToArray());
             topics.SelectedIndexChanged += delegate { if (topics.SelectedIndex >= 0) { stepIndex=0; DisplayStep(false); } };
             layout.Controls.Add(topics, 0, 1);
 
@@ -78,7 +80,11 @@ namespace AccessibleGuitarTabReader
             stopAudio = new Button { Text = "&Stop audio", Width = 110, Enabled = false, AccessibleName = "Stop tutorial audio" };
             stopAudio.Click += delegate { StopLessonAudio(); };
             var usingTutorials = new Button { Text = "&Using tutorials", AutoSize = true, AccessibleName = "Using tutorials" };
-            usingTutorials.Click += delegate { MessageBox.Show(this, "Ctrl+Shift+H opens Guided tutorials. Choose a lesson with Up or Down, then Tab to its text. Previous step and Next step move within the lesson; Show whole lesson displays every step. Checked practice is optional. Choose Read whole practice lesson there to read all its steps without checking your work. Alt+Tab returns to SpeakTab to try an action.", "Using tutorials", MessageBoxButtons.OK, MessageBoxIcon.Information); };
+            usingTutorials.Click += delegate { MessageBox.Show(this,
+                AppLocale.Language == "it-IT"
+                    ? "Ctrl+Shift+H apre i Tutorial guidati. Scegli una lezione con Freccia su o Freccia giù, poi premi Tab per raggiungere il testo. Passo precedente e Passo successivo scorrono la lezione; Mostra tutta la lezione visualizza tutti i passi. Gli esercizi con verifica sono facoltativi. In quella finestra scegli Leggi l'intera lezione pratica per leggere tutti i passi senza verificare il lavoro. Alt+Tab torna a SpeakTab per provare un'azione."
+                    : "Ctrl+Shift+H opens Guided tutorials. Choose a lesson with Up or Down, then Tab to its text. Previous step and Next step move within the lesson; Show whole lesson displays every step. Checked practice is optional. Choose Read whole practice lesson there to read all its steps without checking your work. Alt+Tab returns to SpeakTab to try an action.",
+                AppLocale.Language == "it-IT" ? "Uso dei tutorial" : "Using tutorials", MessageBoxButtons.OK, MessageBoxIcon.Information); };
             if (practice != null)
             {
                 var handsOn = new Button { Text = "Checked practice exercises", AutoSize = true, AccessibleName = "Checked practice exercises", AccessibleDescription = "Opens the separate exercises. Your guided topic stays selected." };
@@ -114,7 +120,7 @@ namespace AccessibleGuitarTabReader
             nextStep=new Button{Text="&Next step",AutoSize=true,AccessibleName="Next step"};
             wholeLesson=new CheckBox{Text="Show &whole lesson",AutoSize=true,AccessibleName="Show whole lesson"};
             previousStep.Click+=delegate{if(stepIndex>0){stepIndex--;DisplayStep(true);}};
-            nextStep.Click+=delegate{if(topics.SelectedIndex>=0&&stepIndex<TutorialContent76.All[topics.SelectedIndex].Steps.Length-1){stepIndex++;DisplayStep(true);}};
+            nextStep.Click+=delegate{if(topics.SelectedIndex>=0&&stepIndex<displayedLessons[topics.SelectedIndex].Steps.Length-1){stepIndex++;DisplayStep(true);}};
             wholeLesson.CheckedChanged+=delegate{DisplayStep(false);};
             stepActions.Controls.Add(previousStep);stepActions.Controls.Add(nextStep);stepActions.Controls.Add(wholeLesson);
             layout.Controls.Add(stepActions,0,2);
@@ -126,16 +132,30 @@ namespace AccessibleGuitarTabReader
 
         internal void SetReturnTarget(Form target) { returnTarget = target; }
 
+        internal static TutorialLesson LocalizedLesson(int index)
+        {
+            var english = TutorialContent76.All[index];
+            return new TutorialLesson
+            {
+                Title = AppLocale.TutorialText("lesson." + index + ".title", english.Title),
+                Introduction = AppLocale.TutorialText("lesson." + index + ".introduction", english.Introduction),
+                Steps = Enumerable.Range(0, english.Steps.Length)
+                    .Select(step => AppLocale.TutorialText("lesson." + index + ".step." + step, english.Steps[step])).ToArray()
+            };
+        }
+
         private void DisplayStep(bool focusText)
         {
             if(topics.SelectedIndex<0||steps==null||wholeLesson==null)return;
             StopLessonAudio();
-            var lesson=TutorialContent76.All[topics.SelectedIndex];
+            var lesson=displayedLessons[topics.SelectedIndex];
             steps.Text=wholeLesson.Checked?lesson.FullText:lesson.Title+"\r\n\r\n"+lesson.Steps[stepIndex];
             steps.SelectionStart=0;steps.SelectionLength=0;steps.ScrollToCaret();
             previousStep.Enabled=!wholeLesson.Checked&&stepIndex>0;
             nextStep.Enabled=!wholeLesson.Checked&&stepIndex<lesson.Steps.Length-1;
-            audioStatus.Text="Lesson "+(topics.SelectedIndex+1)+" of "+Topics.Length+". "+(wholeLesson.Checked?"Whole lesson.":"Step "+(stepIndex+1)+" of "+lesson.Steps.Length+".")+" Audio stopped.";
+            audioStatus.Text=AppLocale.Language == "it-IT"
+                ? "Lezione "+(topics.SelectedIndex+1)+" di "+Topics.Length+". "+(wholeLesson.Checked?"Lezione completa.":"Passo "+(stepIndex+1)+" di "+lesson.Steps.Length+".")+" Audio interrotto."
+                : "Lesson "+(topics.SelectedIndex+1)+" of "+Topics.Length+". "+(wholeLesson.Checked?"Whole lesson.":"Step "+(stepIndex+1)+" of "+lesson.Steps.Length+".")+" Audio stopped.";
             if(focusText)steps.Focus();
         }
 
@@ -147,21 +167,27 @@ namespace AccessibleGuitarTabReader
             audioPlayback = current;
             playAudio.Enabled = false;
             stopAudio.Enabled = true;
-            audioStatus.Text = "Reading " + Topics[topics.SelectedIndex] + " with local Windows voice. Press Stop audio to interrupt.";
+            audioStatus.Text = AppLocale.Language == "it-IT"
+                ? "Lettura di " + displayedLessons[topics.SelectedIndex].Title + " con la voce locale di Windows. Premi Interrompi audio per fermarla."
+                : "Reading " + Topics[topics.SelectedIndex] + " with local Windows voice. Press Stop audio to interrupt.";
             try
             {
                 await readAloud(steps.Text, current.Token);
                 if (Object.ReferenceEquals(audioPlayback, current) && !IsDisposed)
-                    audioStatus.Text = "Finished reading " + Topics[topics.SelectedIndex] + ".";
+                    audioStatus.Text = AppLocale.Language == "it-IT"
+                        ? "Lettura completata: " + displayedLessons[topics.SelectedIndex].Title + "."
+                        : "Finished reading " + Topics[topics.SelectedIndex] + ".";
             }
             catch (OperationCanceledException)
             {
-                if (Object.ReferenceEquals(audioPlayback, current) && !IsDisposed) audioStatus.Text = "Lesson audio stopped.";
+                if (Object.ReferenceEquals(audioPlayback, current) && !IsDisposed) audioStatus.Text = AppLocale.Language == "it-IT" ? "Audio della lezione interrotto." : "Lesson audio stopped.";
             }
             catch (Exception ex)
             {
                 if (Object.ReferenceEquals(audioPlayback, current) && !IsDisposed)
-                    audioStatus.Text = "Windows voice could not read this lesson. " + ex.Message + " The written steps remain available.";
+                    audioStatus.Text = AppLocale.Language == "it-IT"
+                        ? "La voce di Windows non ha potuto leggere questa lezione. " + ex.Message + " I passi scritti restano disponibili."
+                        : "Windows voice could not read this lesson. " + ex.Message + " The written steps remain available.";
             }
             finally
             {
@@ -187,7 +213,7 @@ namespace AccessibleGuitarTabReader
                 catch (ObjectDisposedException) { } // The reader already finished.
                 catch (AggregateException error) { System.Diagnostics.Debug.WriteLine(error); }
             });
-            if (!IsDisposed) { playAudio.Enabled = true; stopAudio.Enabled = false; audioStatus.Text = "Lesson audio stopped."; }
+            if (!IsDisposed) { playAudio.Enabled = true; stopAudio.Enabled = false; audioStatus.Text = AppLocale.Language == "it-IT" ? "Audio della lezione interrotto." : "Lesson audio stopped."; }
         }
     }
 }

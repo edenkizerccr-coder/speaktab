@@ -3,7 +3,24 @@ namespace AccessibleGuitarTabReader {
 public sealed class ControlGuideEntry {
  public string Screen,Names,Purpose,Use,Choices,Result,Recovery;
  public string Title {get{return Names.Split('|')[0];}}
- public string Text(){var b=new StringBuilder(Title+"\r\n\r\n"+Purpose+"\r\n\r\nHow to use it\r\n"+Use);if(!String.IsNullOrEmpty(Choices))b.Append("\r\n\r\nWhat the choices mean\r\n"+Choices);return b.ToString()+"\r\n\r\nWhat happens next\r\n"+Result+"\r\n\r\nIf you change your mind\r\n"+Recovery;}
+ public string LocaleKey {get{return Screen+"|"+Names+"|"+Purpose;}}
+ public string Text(){
+  if(AppLocale.Language=="it-IT"){
+   string key=LocaleKey;
+   var b=new StringBuilder(AppLocale.ControlGuideText(key+".title")+"\r\n\r\n"+
+    AppLocale.ControlGuideText(key+".purpose")+"\r\n\r\nCome usarlo\r\n"+
+    AppLocale.ControlGuideText(key+".use"));
+   if(!String.IsNullOrEmpty(Choices))b.Append("\r\n\r\nSignificato delle scelte\r\n"+
+    AppLocale.ControlGuideText(key+".choices"));
+   return b.ToString()+"\r\n\r\nChe cosa succede dopo\r\n"+
+    AppLocale.ControlGuideText(key+".result")+"\r\n\r\nSe cambi idea\r\n"+
+    AppLocale.ControlGuideText(key+".recovery");
+  }
+  var english=new StringBuilder(Title+"\r\n\r\n"+Purpose+"\r\n\r\nHow to use it\r\n"+Use);
+  if(!String.IsNullOrEmpty(Choices))english.Append("\r\n\r\nWhat the choices mean\r\n"+Choices);
+  return english.ToString()+"\r\n\r\nWhat happens next\r\n"+Result+
+   "\r\n\r\nIf you change your mind\r\n"+Recovery;
+ }
 }
 public static partial class ControlGuide {
  static readonly List<ControlGuideEntry> entries=new List<ControlGuideEntry>();

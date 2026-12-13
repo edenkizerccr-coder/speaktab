@@ -1,0 +1,405 @@
+Corso di lettura della musica Braille di SpeakTab
+
+Per SpeakTab 1.0.96 per Windows
+
+Queste 22 lezioni presuppongono che tu sappia già leggere il Braille a sei punti. Insegnano i segni della musica Braille attraverso esempi svolti. Negli esempi numerati, un gruppo come 1456 indica i punti di una cella musicale; gli spazi separano le celle. Leggere una lezione non verifica il tuo lavoro.
+
+Apri Guida > Corso di musica Braille (Alt+H, poi 8). Premi Tab fino a Leggi 22 lezioni di musica Braille, poi Spazio. Il corso apre la lezione 1 in Lezione corrente di musica Braille. Ctrl+L porta all'elenco delle lezioni; Ctrl+Page Down e Ctrl+Page Up passano alla lezione successiva e precedente. Alt+N e Alt+P usano i pulsanti Lezione successiva e Lezione precedente. Alt+I legge l'introduzione al corso.
+
+Per inserire musica, premi Alt+E per Esercizi verificati. Scegli uno dei 23 esercizi. Alt+R apre Leggi la lezione di esercitazione selezionata, con segni, esempio svolto, compito e risposta, senza verificare un passaggio. Alt+S avvia l'esercitazione verificata e porta a Celle di musica Braille o punti numerati. Premi Tab fino a Verifica esercizio, poi Spazio per ricevere un riscontro. In quel campo, Invio avvia la seconda mano su una nuova riga; non verifica l'esercizio.
+
+I riferimenti delle lezioni rimandano al Music Braille Code (2015) della Braille Authority of North America, disponibile in PDF e BRF all'indirizzo https://brailleauthority.org/music/music.html.
+
+01 Leggi le note C4 e una pausa di semiminima
+
+La musica Braille combina altezza e durata scritta nella cella della nota. Il punto 5, qui scritto 5, indica l'ottava 4, che inizia dal Do centrale. I punti 1456 indicano C semiminima; i punti 1236 indicano una pausa di semiminima. In 4/4 ciascuno occupa un movimento. Il segno di ottava non occupa tempo.
+
+Leggi la prima battuta dell'esempio svolto
+
+Leggi 5 1456 1236 1456 1236. Le celle indicano C4 semiminima, pausa di semiminima, C4 semiminima, pausa di semiminima. Conta C, silenzio, C, silenzio nei movimenti da 1 a 4. Puoi leggere l'esempio senza inserire nulla.
+
+Leggi la melodia di due battute
+
+Le altre celle di semiminima sono D 156, E 1246, F 12456, G 1256, A 246 e B 2456. Con questi segni, leggi la battuta 1 come 5 1456 156 1246 12456 e la battuta 2 come 5 1256 1246 156 1456. Indicano C4 D4 E4 F4, poi G4 E4 D4 C4: tutte semiminime. Se scambi la pausa per una nota, confronta i punti 1236 della pausa con i punti 1456 della semiminima C. Per provare l'inserimento, premi Alt+E per Esercizi verificati.
+
+Se qualcosa non va
+Confronta C semiminima, punti 1456, con la pausa di semiminima, punti 1236. Il segno di ottava 5 indica il registro e non occupa tempo.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 1, 2.1, 3 e 29.3.
+
+02 Leggi entrambe le mani del pianoforte insieme
+
+La linea della mano destra inizia con 46 345 e quella della mano sinistra con 456 345. L'ottava 3 è 456. C semibreve è 13456. Un segno d'intervallo aggiunge un'altezza con la stessa durata della nota iniziale: 35 aggiunge una quinta e 346 una terza. In una normale linea della mano sinistra conta gli intervalli verso l'alto; nella mano destra, verso il basso.
+
+Leggi gli accordi di basso sotto la melodia
+
+Leggi la melodia della mano destra della lezione 1 con un accordo della mano sinistra sotto ogni battuta. Nella prima battuta la mano sinistra tiene C3 con G3; nella seconda tiene C3 con E3. Ogni accordo inizia con la prima nota melodica della sua battuta e dura quattro movimenti.
+
+Allinea entrambe le mani sulla stanghetta
+
+La mano destra inizia con 46 345 e le due battute della lezione 1. La mano sinistra inizia con 456 345. La sua prima battuta è 456 13456 35 e la seconda è 456 13456 346. Quattro note melodiche suonano sopra ogni accordo di basso.
+
+Se qualcosa non va
+Controlla prima il segno della mano. Conta i segni dell'intervallo verso il basso nella mano destra e verso l'alto nella mano sinistra.
+
+BANA, Music Braille Code, 2015. Vedi le sezioni 2.1, 9.2 e 29.1–29.3.
+
+03 Leggi il cambiamento del ritmo su due battute
+
+Inizia con le celle di croma da C a B, nell'ordine: 145, 15, 124, 1245, 125, 24 e 245. Per formare una semiminima aggiungi il punto 6 nella cella; per una minima aggiungi il punto 3, per una semibreve entrambi. Un punto 3 separato dopo la nota aggiunge metà della sua durata. La pausa di croma è 1346 e la pausa di semiminima è 1236.
+
+Leggi la nota puntata e la pausa
+
+Leggi un nuovo ritmo della mano destra sopra gli accordi di basso tenuti della lezione 2. La battuta 1 contiene C4 semiminima puntata, una pausa di croma e D4 minima. La battuta 2 contiene E4 e F4 crome, G4 semiminima, una pausa di semiminima e C4 semiminima. Conta anche il tempo di silenzio mentre il basso continua a suonare.
+
+Individua ogni attacco nel ritmo mutevole
+
+La battuta 1 della mano destra è 5 1456 3 1346 135. La pausa occupa la seconda metà del movimento 2 e D4 inizia nel movimento 3. La battuta 2 è 5 124 1245 1256 1236 1456. Le due crome condividono il movimento 1, G4 inizia nel movimento 2 e il movimento 3 è silenzioso nella mano destra.
+
+Se qualcosa non va
+Il punto 3 separato allunga la nota precedente; un punto nella cella della nota ne cambia il valore di base. Conta la pausa di croma come metà movimento di semiminima.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 2.1, 2.3 e 5.
+
+04 Leggi valori lunghi e brevi
+
+Una stessa cella di nota può indicare due valori ritmici. Le coppie sono semibreve e semicroma, minima e biscroma, semiminima e semibiscroma, croma e valore di centoventottesimo. Indicazione di tempo e raggruppamento spesso chiariscono il valore corretto. Il segno esplicito dei valori lunghi è 45 126 2; quello dei valori brevi è 6 126 2. Il gruppo dei valori di duecentocinquantaseiesimo ha un prefisso distinto.
+
+Leggi le stesse celle in una battuta e in un frammento
+
+Leggi 5 1456 156 1246 12456 come una battuta intera di 4/4. Quali durate riempiono la battuta? Ora leggi solo 5 1456 156 come un breve frammento. Cerca cosa distinguerebbe i suoi valori più lunghi e più brevi.
+
+Risolvere semiminime e sessantaquattresimi
+
+Quattro semiminime riempiono la battuta in 4/4. Il frammento più breve dà l'ottava e due celle di nota. Senza il resto della battuta, potrebbero essere semiminime o semibiscrome. Il segno dei valori lunghi indica le semiminime.
+
+Se qualcosa non va
+Un frammento breve può non chiarire se usare il valore lungo o breve. Prima di decidere, cerca il segno di valore oppure un contesto sufficiente dato dall'indicazione di tempo.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 2.4 e 8.1.
+
+05 Trova l'ottava dall'intervallo
+
+L'ottava 4 inizia al Do centrale. Per l'ottava 5 usa i punti 46. Una seconda o una terza possono passare all'ottava successiva senza un nuovo segno di ottava. Una quarta o una quinta necessitano del segno quando cambiano ottava. Una sesta o più ha bisogno di un segno di ottava. Una nuova riga necessita anche di un segno di ottava per la nota di apertura.
+
+Leggi B oltre il confine dell'ottava
+
+Leggi 5 2456 1456 come due note di semiminima. Poi considera C4 seguito da G4. Decidi se G richiede un altro segno di ottava.
+
+Controlla l'ottava dell'altezza successiva
+
+Il primo esempio sale da B4 a C5, un intervallo di seconda. C4 seguito da G4 si legge 5 1456 1256: la quinta rimane nell'ottava 4.
+
+Se qualcosa non va
+Da B4 a C5 è un passo, quindi l'ottava può cambiare senza un secondo segno. Un salto più ampio segue le regole del segno di ottava di cui sopra.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 3.1 e 3.2.
+
+06 Leggi le alterazioni e le armature di chiave
+
+Il diesis è 146, il bemolle 126 e il bequadro 16. Metti l'alterazione prima della nota. Se serve anche il segno di ottava, mettilo tra alterazione e nota. Leggi le alterazioni secondo la tonalità e la battuta in cui compaiono.
+
+Leggi Fa diesis e Fa naturale
+
+Leggi 146 5 12456 16 12456. Il primo F è diesis e il secondo è naturale; sono entrambi semiminime nell'ottava 4. Per altre alterazioni, confronta i segni di doppio diesis, doppio bemolle e quarto di tono nella tabella 6 di BANA.
+
+Controlla l'ordine di alterazione, ottava e altezza
+
+Le due note si leggono 146 5 12456 16 12456. Il doppio diesis ripete 146 e il doppio bemolle ripete 126. Per un'alterazione di un quarto di tono consulta la forma microtonale specifica nella tabella 6.
+
+Se qualcosa non va
+Leggi l'alterazione prima della nota. Il bequadro 16 appartiene al secondo F, non al primo.
+
+BANA, Music Braille Code, 2015. Vedi le sezioni 6.1–6.5.
+
+07 Leggi l'indicazione del tempo e il silenzio
+
+Un'indicazione di tempo numerica inizia con l'indicatore numerico 3456. Leggi il numeratore nelle cifre della parte superiore della cella, poi il denominatore in quelle della parte inferiore. In questi esempi, 4/4 si legge 3456 145 256 e 6/8 si legge 3456 124 236. Una pausa di battuta intera riempie tutta la battuta anche se l'indicazione di tempo contiene meno di quattro movimenti di semiminima.
+
+Confronta due indicazioni di tempo
+
+Leggi le due indicazioni di tempo sopra, quindi confrontale con BANA Tabella 7. Per una pausa di battuta intera in 3/4, quanti movimenti di semiminima sono silenziosi?
+
+Conta una battuta intera di silenzio
+
+Entrambe le indicazioni di tempo iniziano con 3456. In 4/4 seguono le celle 145 256, in 6/8 le celle 124 236. In una battuta di 3/4 completamente silenziosa conta tre movimenti di semiminima.
+
+Se qualcosa non va
+La pausa di battuta intera occupa tutta la battuta. In 3/4 equivale a tre movimenti di semiminima di silenzio.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 5.1, 5.3 e 7.1.
+
+08 Leggi una terzina e i gruppi con travatura
+
+Una terzina colloca tre note nel tempo normalmente occupato da due note dello stesso valore scritto. Il segno di terzina in una sola cella usa i punti 23. La sezione 8 del Music Braille Code di BANA descrive anche i segni numerati dei gruppi irregolari e il modo in cui la travatura influisce sul valore scritto delle note brevi.
+
+Colloca tre crome in un movimento
+
+Leggi 23 5 145 15 124 come C4, D4 e E4 in una terzina di croma. Il segno 23 viene prima dell'ottava e della prima nota. Conta il gruppo nel tempo di due crome ordinarie.
+
+Controlla la suddivisione della terzina
+
+Metti 23 all'inizio del gruppo. Ciascuna croma della terzina dura un terzo di movimento di semiminima. Le tre crome insieme riempiono un movimento.
+
+Se qualcosa non va
+Il segno di terzina 23 apre il gruppo. Conta le tre crome in un movimento di semiminima.
+
+BANA, Music Braille Code, 2015. Vedi le sezioni 8.1–8.6.
+
+09 Leggi gli accordi con intervalli
+
+Per note della stessa durata che iniziano insieme, scrivi un'altezza e usa i segni d'intervallo per le altre note dell'accordo. Nella normale scrittura pianistica della mano destra, inizia dalla nota più alta e conta gli intervalli verso il basso; nella mano sinistra, inizia dalla più bassa e conta verso l'alto. I punti 346 indicano una terza.
+
+Leggi un accordo in ciascuna mano
+
+Leggi un accordo di semiminima della mano destra con E4 come ancoraggio e C4 una terza sotto. Per le stesse altezze nella mano sinistra, decidi quale altezza ancora l'accordo quando gli intervalli contano verso l'alto.
+
+Conta la terza a partire dalla nota iniziale in ciascuna mano
+
+Nella mano destra, 5 1246 346 indica E4 con una terza sotto, C4. Nella mano sinistra, C4 è la nota iniziale dell'accordo e la terza sale fino a E4.
+
+Se qualcosa non va
+Per la mano destra, inizia dall'altezza dell'accordo più alta e conta l'intervallo alla rovescia. Per la mano sinistra, iniziare dal più basso e contare verso l'alto.
+
+BANA, Music Braille Code, 2015. Vedi le sezioni 9.1–9.5.
+
+10 Tieni una nota oltre un movimento o una battuta
+
+Una legatura di valore tra due note mantiene la stessa altezza scritta da una nota alla successiva. Le sue celle sono 4 14. Per legare un accordo intero o una nota implicita in un'altra figura si usano forme o posizioni diverse.
+
+Leggi il Do centrale legato attraverso una stanghetta
+
+Leggi un Do centrale come semibreve in due battute consecutive, unite dalla legatura di valore 4 14. Conta entrambe le battute mentre attacchi la nota una sola volta.
+
+Ascolta un attacco su due battute
+
+Su una riga, le celle sono 5 13456 4 14, un limite di battuta, quindi 13456. C4 suona una volta e rimane fermo per tutta la seconda battuta. Se la continuazione inizia con una nuova riga, è necessario un segno di ottava di apertura.
+
+Se qualcosa non va
+La legatura 4 14 segue la prima nota. La nota corrispondente dopo il confine continua il suo suono senza un secondo attacco.
+
+BANA, Music Braille Code, 2015. Vedi le sezioni 10.1–10.3.
+
+11 Leggi una seconda voce nella mano destra
+
+Il segno in-accord permette di scrivere una dopo l'altra due voci simultanee nella stessa battuta. Il segno per la battuta intera è 126 345; la nuova voce riparte dal movimento 1. Nella normale scrittura per la mano destra, scrivi prima la voce superiore. La prima nota dopo il segno richiede un segno di ottava. Nell'esempio, l'ottava 3 è 456, l'ottava 2 è 45, G semibreve è 12356, A minima è 234 e B minima è 2345.
+
+Leggi due ritmi con la mano destra
+
+Leggi la melodia della mano destra della lezione 2 tenendo G3 sotto di essa nella battuta 1. Nella battuta 2, la voce interna contiene A3 minima e B3 minima, con il cambio nel movimento 3. Entrambi gli accordi della mano sinistra sono un'ottava più bassi che nella lezione 2.
+
+Allinea entrambe le voci della mano destra con il basso
+
+Aggiungi 126 345 456 12356 alla battuta 1 della mano destra. Aggiungi 126 345 456 234 2345 alla battuta 2. L'ottava 2 è 45, quindi le battute della mano sinistra sono 45 13456 35 e 45 13456 346. Il basso, la voce interiore e la melodia iniziano insieme.
+
+Se qualcosa non va
+Il segno in-accord fa ripartire l'altra voce dal movimento 1, non dalla fine della prima. Controlla il segno di ottava della prima nota di quella voce.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 11, 12 e 29.
+
+12 Distingui legature di frase e tremolo
+
+Una legatura di frase collega note anche di altezze diverse; la legatura breve semplice è il punto 14. Il tremolo richiede attacchi ripetuti. Le semicrome ripetute usano 45 123; quelle alternate usano 46 123. Leggi le altezze e il segno per capire quale esecuzione è indicata.
+
+Leggi una legatura e confronta i tremoli
+
+Leggi 5 1456 14 156 come C4 semiminima legata nella frase a D4 semiminima. Poi confronta i due segni di tremolo con la tabella 14 di BANA. La legatura collega la frase; il tremolo richiede attacchi ripetuti.
+
+Distingui la legatura dagli attacchi ripetuti
+
+La legatura si legge 5 1456 14 156. Il segno del tremolo per semicrome ripetute è 45 123; per semicrome alternate è 46 123.
+
+Se qualcosa non va
+Una legatura collega la frase. Un segno di tremolo richiede attacchi ripetuti; confrontare 45 123 con 46 123.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 13 e 14.
+
+13 Leggi diteggiatura e ornamenti
+
+La diteggiatura indica quale dito usare per un'altezza. Il punto 1 indica il dito 1, i punti 12 il dito 2 e i punti 123 il dito 3. Un ornamento modifica le altezze o gli attacchi attorno a una nota. I punti 235 indicano un trillo; il diesis 146 prima del trillo ne alza l'alterazione.
+
+Leggere i segni delle dita e un trillo
+
+Leggi 1, 12 e 123 come dita 1, 2 e 3. Quindi confronta 235 con 146 235: il secondo trillo ha un'inflessione acuta. Utilizza le Tabelle BANA 15 e 16 per verificarne la collocazione con una nota.
+
+Controlla i primi tre segni di diteggiatura e il trillo
+
+I primi tre segni di diteggiatura sono 1, 12 e 123. Per il trillo alterato dal diesis, il diesis 146 viene prima del trillo 235.
+
+Se qualcosa non va
+Un segno del dito segue l'altezza che segna. Il diesis 146 precede il segno del trillo 235 quando il trillo è flesso.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 15 e 16.
+
+14 Segui ripetizioni e salti
+
+Una ripetizione stampata rimanda l'esecutore attraverso un passaggio. La ripetizione di apertura è 126 2356 e la ripetizione di chiusura è 126 23. Il Braille abbrevia anche la musica che si ripete all'interno di una battuta. Da capo ritorna all'inizio, dal segno a un luogo segnato. Leggi le istruzioni sui finali, Fine o coda per determinare il percorso.
+
+Leggi una coppia di battute ripetute
+
+Immagina le battute 1 e 2 tra i segni di ripetizione di apertura e chiusura, con la battuta 3 dopo di esse. Leggi l'ordine di riproduzione una volta durante la ripetizione, quindi controlla i segni nella Tabella 17 di BANA.
+
+Controlla l'ordine di esecuzione e i segni di ripetizione
+
+L'ordine di esecuzione è battute 1, 2, 1, 2, 3. Il segno iniziale di ripetizione si legge 126 2356, quello finale 126 23.
+
+Se qualcosa non va
+Trova prima i segni di ripetizione di apertura e chiusura, quindi applica qualsiasi istruzione di fine, Fine o coda.
+
+BANA, Music Braille Code, 2015. Vedi le sezioni 17–20.
+
+15 Leggi l'espressione e le letture alternative
+
+Un segno dinamico indica l'intensità a partire da un punto. Piano, p, è 345 1234; forte, f, è 345 124. La forcella del crescendo inizia con 345 14 e termina con 345 25; quella del diminuendo inizia con 345 145 e termina con 345 256. Dopo un segno di forcella, indica l'ottava della nota successiva. Un separatore punto 3 può seguire il segno della mano. I segni editoriali possono indicare una variante distinta dalla lettura principale.
+
+Leggi una frase di quattro note con le forcine
+
+Leggi l'esempio svolto per la mano destra qui sotto: C4, D4, E4 e F4 sono semiminime. Le prime due diventano progressivamente più forti, le ultime due più deboli. La mano sinistra tiene C3 con G3. Dopo aver letto le celle, confronta le forcelle con la tabella 22 di BANA.
+
+Individua ogni aumento e diminuzione di volume
+
+Mano destra: 46 345 3 345 14 5 1456 156 345 25 345 145 5 1246 12456 345 256. Mano sinistra: 456 345 456 13456 35. Il crescendo si apre con 345 14 e si chiude con 345 25. il diminuendo si apre con 345 145 e si chiude con 345 256. Ogni apertura o chiusura richiede un'ottava sulla nota successiva. Per p utilizzare il 345 1234 e per la f utilizzare il 345 124.
+
+Se qualcosa non va
+Abbina ogni apertura della forcina al suo segno di chiusura e leggi nuovamente l'ottava sulla nota successiva.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 21 e 22.
+
+16 Leggi le sigle degli accordi e i prospetti con melodia e accordi
+
+Un prospetto con melodia e accordi può allineare le sigle degli accordi alla melodia o alle parole cantate. Un accordo con basso indicato dopo la barra usa i punti 34 per la barra: C/E indica E al basso, C/G indica G al basso. La sigla indica l'armonia; la posizione indica quando cambia. Il musicista sceglie le note dell'accordo, se non sono già specificate.
+
+Leggi il basso in un accordo con barra
+
+Confronta C/E con C/G e dai un nome a ciascuna nota bassa. Quindi utilizzare BANA Tabella 23 per verificare dove appartiene un simbolo di accordo accanto alla melodia o alle parole cantate.
+
+Individua un cambio di accordo rispetto al testo cantato
+
+E è il basso di C/E e G il basso di C/G. La barra è composta da punti 34. Posiziona la nuova armonia nella sillaba o nella posizione musicale in cui avviene il cambiamento.
+
+Se qualcosa non va
+Leggi separatamente la fondamentale e il basso dopo la barra: C/E indica ancora un accordo di C, con E al basso.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 23, 27 e 36.
+
+17 Leggi archi e chitarra
+
+La notazione del pentagramma di chitarra è scritta un'ottava sopra il suo suono e normalmente legge gli intervalli degli accordi verso il basso. Il violoncello legge gli intervalli verso l'alto anche in chiave di violino. Un segno di corda di chitarra viene prima della sua nota o intervallo: la corda 3 è 146 123, la corda 4 è 146 2 e la corda 6 è 146 23. Una diteggiatura segue la sua altezza: il dito 2 è 12, il dito 3 è 123 e una corda aperta è 13. L'archetto inferiore del violoncello è 126 12.
+
+Leggi i segni delle corde della chitarra e del violoncello
+
+Leggi la sequenza qui sotto di altezze scritte e diteggiature della chitarra. Contiene A4 con F4 una terza sotto, dita 2 e 3, poi E3 a corda vuota in una seconda voce. Leggi l'esempio del violoncello come C3 con una quinta sopra sotto un'arcata in giù. Confronta l'ordine dei segni di corda con la tabella 24 e la sezione 26.5 di BANA.
+
+Separare le informazioni sulla corda, sul dito e sull'altezza
+
+I segni delle corde sono 146 123 per la corda 3, 146 2 per la corda 4 e 146 23 per la corda 6. La sequenza separata di altezze e diteggiature della chitarra è 5 2346 12 346 123 126 345 456 12346 13. Suona A3, F3 ed E2. Per includere i numeri delle corde nella trascrizione, metti ciascun segno di due celle prima della nota o dell'intervallo corrispondente, nell'ordine della sezione 26.5. Per il violoncello, 126 12 456 13456 35 indica un'arcata in giù su C3 e G3.
+
+Se qualcosa non va
+Il segno di una corda di chitarra viene prima della sua altezza o intervallo; segue il segno del dito. L'intonazione della chitarra scritta suona un'ottava più bassa.
+
+BANA, Music Braille Code, 2015. Vedi le sezioni 24–26.
+
+18 Leggi il layout della tastiera e dell'arpa
+
+Nella disposizione battuta su battuta, mani e parti si allineano per battuta. Un diagramma dei pedali dell'arpa usa bemolle 12, bequadro 2 e diesis 23 per ciascun pedale; i punti 123 separano il gruppo del piede sinistro da quello del piede destro. Le mani della tastiera, i pedali dell'arpa, i piedi dell'organo e le file della fisarmonica usano segni diversi. Nel Lettore per Windows, Alt+Shift+B apre il pannello sperimentale di musica Braille per uno spartito MusicXML; Ctrl+Page Up e Ctrl+Page Down si muovono per battuta, Ctrl+2 torna allo spartito ed Escape chiude il pannello attivo.
+
+Leggi lo schema del pedale dell'arpa
+
+Leggi il diagramma svolto qui sotto: Re bemolle, Do naturale, Si diesis, Mi naturale, Fa bemolle, Sol naturale e La diesis. Secondo la sezione 31.2.3 di BANA, il diagramma sta su una riga propria sopra la musica della mano destra. Per un esercizio separato, premi Alt+E per Esercizi verificati; il campo Celle di musica Braille o punti numerati accetta le celle dopo che scegli Avvia esercitazione verificata (Alt+S).
+
+Controllare le posizioni del pedale sinistro e destro
+
+Il diagramma si legge 345 36 12 2 23 123 2 12 2 23 3. Bemolle è 12, bequadro 2 e diesis 23. I punti 123 separano il gruppo del piede sinistro da quello del destro. La mano destra si indica con 46 345 e la sinistra con 456 345. Abbassare il pedale di risonanza del pianoforte (126 14) e alzarlo (16 14) sono segni distinti.
+
+Se qualcosa non va
+I punti 123 dividono i gruppi di pedali. Leggi le sette posizioni in ordine prima di combinare il diagramma con le linee musicali.
+
+BANA, Music Braille Code, 2015. Vedi le sezioni 28–32.
+
+19 Leggi le parti d'insieme e le percussioni
+
+Quando le parti sono intrecciate, segui lo strumento, la sua trasposizione e le sue pause. Una nota di percussione senza altezza può avere un ritmo e una testa di nota scritti senza indicare un'altezza sonora. L'indicazione della mano destra è 123 e quella della sinistra è 1. L'etichetta dello strumento indica il suono; il segno della mano indica quale mano lo esegue.
+
+Leggi l'indicazione della mano in una parte di percussioni
+
+Leggi due semiminime in una parte chiamata Rullante: la prima ha i punti 123 per la mano destra, la seconda il punto 1 per la sinistra. Indica strumento e mano per ogni attacco, poi confronta i segni con la tabella 30 di BANA.
+
+Distingui il ritmo scritto dall'altezza sonora
+
+Il segno per la mano destra è 123 e quello per la sinistra è 1. L'etichetta della parte indica il rullante. La prima semiminima usa la mano destra, la seconda la sinistra. In una parte con più strumenti, usa etichette e chiave delle teste di nota per identificare il suono. Vedi la sezione 34 per le percussioni.
+
+Se qualcosa non va
+L'etichetta della parte indica il suono di percussione. Il segno della mano indica quale mano suona; nessuno dei due indica un'altezza precisa.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 24, 33 e 34.
+
+20 Leggi le parole cantate con le note
+
+La notazione vocale allinea le sillabe cantate alle loro note. Una legatura sillabica può estendere una sillaba su più altezze. In uno spartito corale identifica prima il cantante, poi segui insieme parole e musica di quella parte.
+
+Leggi una sillaba su più note
+
+Confronta C4, D4 ed E4 come tre semiminime che portano la stessa sillaba, «go», poi con le parole separate «one», «two» e «three». Leggi le due convenzioni nella sezione 35 di BANA prima di inserire il testo in uno spartito.
+
+Confronta le parole con ogni attacco
+
+Nel primo esempio una sillaba dura su tutte e tre le note. La sezione 35.2 descrive come una legatura sillabica contrassegna tale continuazione. Per sillabe separate, accoppia ciascuna con il suo attacco nella sezione 35.1. Segui le regole della riga di parola quando il testo continua su un'altra riga.
+
+Se qualcosa non va
+Una sillaba tenuta si estende su più note; parole distinte corrispondono ad attacchi distinti. Controlla prima la linea del cantante.
+
+BANA, Music Braille Code, 2015. Vedi le sezioni 35–38.
+
+21 Riconoscere gli schemi storici
+
+I layout storici includono riga su riga, sezione per sezione, partitura verticale e nota per nota. Identificare il layout ti aiuta a riconoscere quando le celle familiari hanno una funzione diversa.
+
+Leggi informazioni su un formato di trascrizione precedente
+
+Leggi la sezione 43 di BANA sulla notazione nota per nota. Confronta i toni e gli intervalli dell'accordo con l'accordo normale del pianoforte nella lezione 9. Questo è un confronto di lettura; non ti chiede di inserire la notazione storica.
+
+Interpretare i segni all'interno di quel layout
+
+Il formato storico nota per nota può scrivere i toni dell'accordo come note e dare ai segni di intervallo un altro ruolo. Identificare il formato di trascrizione prima di decidere cosa significa una cella familiare.
+
+Se qualcosa non va
+Identificare la disposizione storica prima di trattare una cella di intervallo come un normale intervallo di accordi moderni.
+
+BANA, Music Braille Code, 2015. Vedi le sezioni 39–43.
+
+22 Leggere un pezzo per pianoforte di quattro battute
+
+L'ultimo esempio svolto riunisce i segni precedenti in 4/4. La mano destra inizia con 46 345, la sinistra con 456 345 e una cella vuota separa le battute. La legatura di valore dell'accordo 46 14 segue l'accordo completo. Il segno di pedale abbassato 126 14 precede la nota; il segno di rilascio 16 14 segue l'attacco a cui appartiene. Il segno in-accord di battuta intera 126 345 fa ripartire un'altra voce dal movimento 1, con il suo segno di ottava iniziale.
+
+Leggi il pezzo per pianoforte di quattro battute
+
+Battuta 1. La mano destra suona C4, D4, E4 e F4 come semiminime, iniziando piano (p). La mano sinistra tiene C3 e G3 per quattro movimenti.
+
+Battuta 2. Forte (f) inizia prima delle semiminime G4, E4, D4 e C4 della mano destra. La mano sinistra tiene C3 ed E3.
+
+Battuta 3. L'accordo di semiminima E4–C4 della mano destra è legato in valore tra i movimenti 1 e 2; G4 inizia nel movimento 3 e una pausa occupa il movimento 4. La mano sinistra suona C3 semiminima puntata sotto il pedale, G3 croma con rilascio del pedale, poi E3 minima.
+
+Battuta 4. La mano destra suona C4 semiminima puntata, una pausa di croma e D4 minima sopra un G3 tenuto in un'altra voce. La mano sinistra tiene insieme C3 e G3. Ogni battuta ha quattro movimenti.
+
+Leggi le celle dell'esempio una mano e una battuta alla volta
+
+Mano destra, battuta 1. Inizia la riga con 46 345. La battuta è 3 345 1234 5 1456 156 1246 12456. Le quattro semiminime iniziano piano.
+
+Mano sinistra, battuta 1. Inizia la riga con 456 345. La battuta è 456 13456 35. C3 e G3 suonano insieme sotto le quattro semiminime.
+
+Mano destra, battuta 2: 345 124 5 1256 1246 156 1456. Il segno di forte precede G4.
+
+Mano sinistra, battuta 2: 456 13456 346. C3 ed E3 suonano insieme per tutti e quattro i movimenti.
+
+Mano destra, battuta 3: 5 1246 346 46 14 1246 346 1256 1236. L'accordo ha un solo attacco tra i movimenti 1 e 2. G4 inizia nel movimento 3; il movimento 4 è silenzioso.
+
+Mano sinistra, battuta 3: 126 14 456 1456 3 125 16 14 1234. Il pedale si abbassa prima di C3. G3 croma occupa la seconda metà del movimento 2 e porta il segno di rilascio. E3 suona nei movimenti 3 e 4.
+
+Mano destra, battuta 4: 5 1456 3 1346 135 126 345 456 12356. C4 e la pausa successiva occupano i primi due movimenti, D4 gli ultimi due. La seconda voce tiene G3 per tutta la battuta.
+
+Mano sinistra, battuta 4: 456 13456 35. C3 e G3 durano quattro movimenti sotto i ritmi indipendenti della mano destra.
+
+Se qualcosa non va
+Leggi una mano e una battuta alla volta. Poi allinea le voci sul movimento 1 dopo il segno in-accord e conta ogni pausa e legatura di valore prima di unire le mani.
+
+BANA, Music Braille Code, 2015. Vedi sezioni 2, 3, 9, 10.2, 11.1, 22.3.3 e 29.10.

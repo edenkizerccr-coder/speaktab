@@ -1,0 +1,5 @@
+SpeakTab per Windows 1.0.96 — Controlli software
+
+Compila l'app 1.0.96 da questo codice sorgente, poi esegui Windows/Check.ps1 -MainGate per la verifica della versione e tutti i controlli software standard. I controlli mirati devono coprire la traduzione italiana dei menu, dei dialoghi, dell'aiuto F1, dei tutorial e dei riferimenti, i percorsi dei comandi da tastiera, il ritorno all'inglese, la sospensione del riconoscimento locale degli spartiti stampati, il ritorno del focus dopo Stop nel Lettore, la navigazione degli accordi e la riproduzione. Registra i risultati effettivi e l'impronta SHA-256 dell'eseguibile insieme alla versione; una compilazione riuscita da sola non dimostra che tutte le verifiche siano passate.
+
+Questi sono controlli software. Le prove pratiche con JAWS, display Braille, altoparlanti, microfono e pedale MIDI fisico sono separate. Usa il piano JAWS 2026 con il nuovo eseguibile e annota passaggi, focus e testo letto quando un comando si comporta diversamente sul tuo sistema.

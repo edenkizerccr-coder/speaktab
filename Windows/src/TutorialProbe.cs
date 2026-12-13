@@ -52,17 +52,17 @@ class TutorialProbe
                 TutorialsForm.Lessons[11].Contains("Alt+T: Read available PDF text") &&
                 TutorialsForm.Lessons[11].Contains("Alt+A: Open in-app AI repair") &&
                 TutorialsForm.Lessons[11].Contains("Alt+W: Prepare ChatGPT website") &&
-                TutorialsForm.Lessons[11].Contains("F2") &&
-                TutorialsForm.Lessons[11].Contains("Read downloaded sheet music") &&
+                TutorialsForm.Lessons[11].Contains("Local printed-staff recognition is unavailable") &&
+                !TutorialsForm.Lessons[11].Contains("Read downloaded sheet music") &&
                 TutorialsForm.Lessons[11].Contains("Choose PDF reading") &&
                 TutorialsForm.Lessons[11].Contains("Tab to Yes") &&
                 TutorialsForm.Lessons[11].Contains("Tab to No") &&
                 TutorialsForm.Lessons[11].Contains("Tab to Cancel") &&
-                TutorialsForm.Lessons[11].Contains("Read printed sheet locally") &&
+                !TutorialsForm.Lessons[11].Contains("Read printed sheet locally") &&
                 TutorialsForm.Lessons[11].Contains("F5: Send the PDF") &&
                 TutorialsForm.Lessons[11].Contains("F6: Read progress") &&
                 TutorialsForm.Lessons[11].Contains("Alt+O: Open"),
-                "Basic PDF lesson teaches the original file, local and connected choices, coverage choice, and repair result");
+                "Basic PDF lesson teaches the original file, paused local recognition, connected choices, coverage choice, and repair result");
             Check(!TutorialsForm.Lessons[12].Contains("F9"), "Written ChatGPT lesson stays independent of the AI teacher stop key");
             Check(TutorialsForm.Lessons[7].Contains("stop listening") &&
                 TutorialsForm.Lessons[7].Contains("default microphone") &&

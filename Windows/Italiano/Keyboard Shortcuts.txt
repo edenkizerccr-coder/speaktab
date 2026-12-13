@@ -1,0 +1,635 @@
+﻿Scorciatoie da tastiera di SpeakTab per Windows 1.0.96.
+Le sequenze di tasti sono indicate nell'ordine in cui vanno premute.
+
+Contenuto
+- Apri e importa musica
+- Salva ed esporta
+- Leggere e navigare in una partitura
+- Riproduzione e suono
+- Esercizi e segnalibri
+- Compositore
+- PDF e riparazione dello spartito
+- Domande e insegnante sull'intelligenza artificiale
+- Controllo vocale
+- Musica Braille
+- Impostazioni e Guida
+- Percorsi del menù
+
+## Apri e importa musica
+
+Ctrl+O: Apri un file o una lettura salvata
+Ctrl+Shift+O: Apri file (alias precedente per Ctrl+O)
+Ctrl+Shift+F: Trova la notazione
+F2: Trova tablature e prospetti di accordi...
+Ctrl+D: Apri un esempio di esercitazione incluso
+Ctrl+N: Nuova tablatura testuale
+Ctrl+Shift+V: Incolla la tablatura della pagina web copiata
+Ctrl+Shift+A: Abbina gli accordi copiati alla partitura
+Ctrl+R: Chiedere informazioni o correggere il testo letto
+Ctrl+Enter nella tablatura testuale: Leggere il testo della tablatura inserito
+Ctrl+V nel Lettore: Importa l'indirizzo web o il testo della tablatura copiati
+Alt+A in Incolla testo della pagina: Incolla il testo degli appunti
+Alt+Shift+I: Esamina il riepilogo dell'importazione
+Escape durante l'importazione web: annulla l'importazione in sospeso
+
+## Salva ed esporta
+
+Ctrl+S nel Lettore: Salva file
+Alt+F, poi 7: Esporta file musicali
+Alt+Shift+O: Riapri la lettura del testo salvato collegato
+
+## Leggere e navigare in una partitura
+
+### Leggi lo spartito attuale
+
+Ctrl+T: Scegli la parte musicale
+Ctrl+1: Leggi la fonte musicale o il riepilogo della partitura
+Ctrl+2: Porta il focus su Note e accordi
+Ctrl+3: Spiegare il movimento attuale
+Ctrl+4: Porta il focus su Accordatura
+F11 nel Lettore: Segnala la posizione attuale
+Shift+F11: Ripete l'ultimo messaggio di Lettore
+Alt+W: Torna ad aprire Compositore
+Ctrl+C con il focus sullo spartito: Copia la spiegazione corrente
+Ctrl+Shift+E nel Lettore: Copia la spiegazione attuale
+Ctrl+Shift+I: Apri le informazioni sul spartito
+Escape in Attributi del movimento: Ritorna a Note e accordi
+
+### Muoviti per movimento e battuta
+
+Left Arrow nello spartito: posizione scritta precedente
+Right Arrow nello spartito: posizione scritta successiva
+Up Arrow nello spartito: nota o elemento simultaneo precedente
+Down Arrow nello spartito: nota o elemento successivo simultaneo
+Ctrl+Shift+Up: Movimento precedente
+Ctrl+Shift+Down: Movimento successivo
+Ctrl+Page Up: Battuta precedente
+Ctrl+Page Down: Prossima battuta
+Ctrl+Left in Note e accordi: Battuta precedente
+Ctrl+Right in Note e accordi: Prossima battuta
+Alt+Shift+Page Up: Posizione dello spartito precedente
+Alt+Shift+Page Down: Posizione dello spartito successivo
+Ctrl+Home: Primo gruppo di note
+Ctrl+End: Ultimo gruppo di note
+Ctrl+G: Vai alla battuta
+Ctrl+M: Vai alla battuta
+Ctrl+F1: Seleziona il pentagramma 1
+Ctrl+F2: Seleziona il pentagramma 2
+Ctrl+Alt+Page Up: Nota scritta precedente o resto sul pentagramma selezionato
+Ctrl+Alt+Page Down: Prossima nota scritta o resto sul rigo selezionato
+
+### Ispezionare note e contrassegni
+
+Alt+Left: Cambio di accordo precedente
+Alt+Right: Prossimo cambio di accordo
+Ctrl+Alt+Y: Leggi Accordi e parole della battuta
+Alt+Shift+P: Segnala la posizione attuale
+Alt+Shift+M: Leggi le corde utilizzate in questa battuta
+Alt+Shift+S: Leggi le corde suonate a questo movimento
+Alt+Shift+Up: Corda precedente a questo movimento
+Alt+Shift+Down: Prossima corda a questo movimento
+Alt+Shift+Home: Prima corda a questo movimento
+Alt+Shift+End: Ultima corda a questo movimento
+Alt+Shift+L: Leggi i testi a questo movimento
+Alt+Shift+R: Leggi il riepilogo delle battute attuali
+Alt+Shift+C: Leggi l'accordo o i suggerimenti attuali
+Ctrl+F11: Riporta il ritmo della pratica
+Ctrl+Shift+W: Leggi il picking e lo strimpellamento scritti
+Alt+Shift+E: Spiega questo movimento
+Ctrl+Shift+G per impostazione predefinita: Trova una marcatura musicale
+Ctrl+Shift+D: Prossima dinamica
+Ctrl+Alt+D: Dinamica precedente
+Tab da Note e accordi: aprire Attributi del movimento
+
+### Attributi del movimento in modalità solo passo
+
+Ctrl+1 in Attributi del movimento: Leggi la riga di attributo 1
+Ctrl+2 in Attributi del movimento: Leggi la riga di attributo 2
+Ctrl+3 in Attributi del movimento: Leggi la riga di attributo 3
+Ctrl+4 in Attributi del movimento: Leggi la riga di attributo 4
+Ctrl+5 in Attributi del movimento: Leggi la riga di attributo 5
+Ctrl+6 in Attributi del movimento: Leggi la riga di attributo 6
+Ctrl+7 in Attributi del movimento: Leggi la riga di attributo 7
+Ctrl+8 in Attributi del movimento: Leggi la riga di attributo 8
+Ctrl+9 in Attributi del movimento: Leggi la riga di attributo 9
+
+### Spostarsi tra le sezioni
+
+Alt+Shift+Left: Sezione precedente
+Alt+Shift+Right: Sezione successiva
+
+### Opzioni di lettura
+
+Alt+Shift+N: Attiva/disattiva la lettura della sola presentazione
+F3: Salta Attributi del movimento ora
+Alt+Shift+Q: Attiva/disattiva spiegazioni concise
+Alt+Shift+F: Attiva/disattiva le coppie compatte di corde e tasti
+
+## Riproduzione e suono
+
+Ctrl+P nel Lettore: Riproduci o metti in pausa
+Ctrl+Shift+P: Interrompe la riproduzione e torna alla movimento corrente del Lettore
+Ctrl+Shift+M: Riproduci parti controllate
+Ctrl+Shift+Page Down: Diminuisci la velocità di riproduzione del 10%
+Ctrl+Shift+Page Up: Aumenta la velocità di riproduzione del 10%
+Ctrl+Alt+Shift+5: Ripristina la velocità normale (100%)
+Ctrl+Shift+F8: Segnala la velocità di riproduzione corrente
+F12: Attiva o disattiva gli annunci durante la riproduzione
+Escape durante la riproduzione nel Lettore: interrompe la riproduzione e torna alla movimento corrente del Lettore
+
+### Pedale MIDI
+
+Ctrl+Alt+F7: Aprire il comando a pedale MIDI
+Alt+L in Controllo pedale MIDI: Impara l'azione selezionata
+Alt+C in Controllo pedale MIDI: Cancella l'assegnazione selezionata
+Alt+E in Controllo pedale MIDI: Attiva/disattiva il controllo del pedale
+Alt+S in Controllo pedale MIDI: Salva compiti
+
+## Esercizi e segnalibri
+
+### Riproduzione in loop
+
+Ctrl+Shift+9: Impostazioni ad anello aperto e velocità per un intervallo di battuta
+Ctrl+Shift+L: Impostazioni ad anello aperto e velocità per la battuta della corrente
+Ctrl+Shift+1: Imposta l'inizio della ripetizione sul movimento selezionato
+Ctrl+Shift+2: Imposta la fine del loop e abilita la ripetizione
+Ctrl+Shift+0: Cancella la ripetizione
+Ctrl+Shift+8: Interrompere gli aumenti automatici di velocità
+
+### Segnalibri
+
+Ctrl+B: Aggiungi la posizione corrente ai segnalibri
+Ctrl+Shift+J: Vai al segnalibro più recente
+Alt+Shift+K: Scegli un segnalibro salvato
+Alt+Shift+1: Vai al segnalibro 1
+Alt+Shift+2: Vai al segnalibro 2
+Alt+Shift+3: Vai al segnalibro 3
+Alt+Shift+4: Vai al segnalibro 4
+Alt+Shift+5: Vai al segnalibro 5
+Alt+Shift+6: Vai al segnalibro 6
+Alt+Shift+7: Vai al segnalibro 7
+Alt+Shift+8: Vai al segnalibro 8
+Alt+Shift+9: Vai al segnalibro 9
+Alt+Shift+0: Vai al segnalibro 10
+
+### Note pratiche
+
+Ctrl+Shift+Y: Scrivi o modifica promemoria di esercizi
+Ctrl+Alt+1: Vai alla nota pratica 1
+Ctrl+Alt+2: Vai alla nota pratica 2
+Ctrl+Alt+3: Vai alla nota pratica 3
+Ctrl+Alt+4: Vai alla nota pratica 4
+Ctrl+Alt+5: Vai alla nota pratica 5
+Ctrl+Alt+6: Vai alla nota pratica 6
+Ctrl+Alt+7: Vai alla nota pratica 7
+Ctrl+Alt+8: Vai alla nota pratica 8
+Ctrl+Alt+9: Vai alla nota pratica 9
+Ctrl+Alt+0: Vai alla nota pratica 10
+
+### Esercizi pratici controllati
+
+Alt+O negli esercizi di pratica con verifica: Apri l'attività del passaggio selezionato
+Alt+K negli esercizi di pratica con verifica: Controlla il passaggio e continua
+Alt+E negli esercizi di pratica con verifica: Leggi l'intera lezione pratica
+
+## Compositore
+
+### Crea e salva
+
+Ctrl+Shift+N: Nuovo spartito
+Ctrl+S nel Compositore: Salva progetto modificabile
+Ctrl+Shift+S nel Compositore: Salva con nome
+Ctrl+Shift+T: Imposta il tempo e l'armatura di chiave
+
+### Inserire note e descrizioni
+
+Ctrl+E nel Compositore: Apri Inserisci note
+Ctrl+E in Inserisci note: Porta il focus all'inserimento di note o accordi
+Ctrl+Alt+U in Inserisci note: Porta il focus su Durata
+Enter in Inserisci note: aggiunge la nota o l'accordo selezionato
+Ctrl+Alt+A in Inserisci note: Aggiungi l'altezza selezionata all'accordo
+Ctrl+M in Inserisci note: Porta il focus su Battuta
+Ctrl+Alt+B in Inserisci note: Porta il focus su Movimento
+Ctrl+Alt+D in Inserisci note: Porta il focus su Dinamica
+Ctrl+Alt+W in Inserisci note: Porta il focus su Direzione scritta o nota
+Ctrl+Alt+Z in Inserisci note: Rimuove l'ultima nota o accordo inserito
+Ctrl+Z nel selettore delle note: Rimuove l'ultima nota o accordo inserito
+F11 in Inserisci note: Segnala la nota selezionata e la posizione successiva
+Ctrl+D nel Compositore: Porta il focus su Descrivi la musica da aggiungere o modificare
+Ctrl+Enter nel Compositore: Anteprima della musica descritta
+Ctrl+Shift+Enter nel Compositore: Applica la modifica rivista
+Alt+I nel Compositore: Interpreta la descrizione con ChatGPT
+
+### Rivedi e modifica la musica applicata
+
+Ctrl+Alt+G nel Compositore: Porta il focus su Lettura dello spartito inserito nella scheda Spartito
+Ctrl+Alt+G in Inserisci note: Porta il focus sulle note inserite senza chiudere la finestra
+Left Arrow in Lettura dello spartito inserito: posizione scritta precedente
+Right Arrow in Lettura dello spartito inserito: posizione scritta successiva
+Up Arrow in Lettura dello spartito inserito: nota o pentagramma simultanei precedenti
+Down Arrow in Lettura dello spartito inserito: Nota o pentagramma simultanei successivi
+Ctrl+Page Up in Lettura dello spartito inserito: Battuta precedente
+Ctrl+Page Down in Lettura dello spartito inserito: Prossima battuta
+Ctrl+Alt+Enter: Apri la musica applicata in Lettore
+Ctrl+Alt+R: Leggi la musica applicata come testo
+Ctrl+P nel Compositore: Riproduci lo spartito applicato
+Ctrl+2 nel Compositore: Ritorna al Lettore
+Enter nello Spartito: modifica l'evento selezionato
+Ctrl+Alt+E nello Spartito: Modifica evento selezionato
+Delete nello Spartito: elimina l'evento selezionato
+Ctrl+L nello Spartito: Modifica il testo della nota selezionata
+Ctrl+G nello Spartito: Vai alla battuta
+Ctrl+M nello Spartito: Vai alla battuta
+Ctrl+Z nel Compositore, fuori da un campo di testo: Annulla la modifica dello spartito
+Ctrl+Y nel Compositore, fuori da un campo di testo: Ripeti la modifica dello spartito
+Ctrl+Alt+E nel Lettore: Modifica come composizione
+
+### Pagine e strumenti del compositore
+
+Ctrl+Tab: Pagina successiva del Compositore
+Ctrl+Shift+Tab: Pagina precedente del compositore
+F11 nel Compositore: Segnala la pagina corrente
+Ctrl+K: Apri i comandi di Compositore
+F10 nel Compositore: Ritorna al menu principale
+
+## PDF e riparazione dello spartito
+
+Ctrl+Shift+R: Preparare la riparazione sul sito Web ChatGPT
+Alt+T nella finestra Riparazione: Scegli il formato della partitura riparata
+F5 nella finestra Riparazione: Invia file per la riparazione
+F6 nella finestra Riparazione: Leggi lo stato e i dettagli della riparazione
+F7 nella finestra Riparazione: Concentrati sulla conversazione sulla riparazione
+F8 nella finestra di riparazione: Porta il focus sul messaggio per la riparazione con ChatGPT
+Alt+G nella finestra Riparazione: Riparare i passaggi segnalati
+Alt+U nella finestra Riparazione: Utilizzare l'ultima lettura rivista
+Alt+O nella finestra Riparazione: Apri la lettura salvata
+Alt+Z nella finestra Riparazione: Salva lo spartito recuperato nel formato selezionato
+Ctrl+Enter nella finestra Riparazione: Invia messaggio di discussione
+Ctrl+Shift+Enter nella finestra Riparazione: Ripara lo spartito usando la conversazione
+Ctrl+2 nella finestra Riparazione: Ritorna alla partitura principale
+
+## Domande e insegnante sull'intelligenza artificiale
+
+### Domande scritte in Reader
+
+Ctrl+Shift+C: Mostra o nascondi domande scritte sull'intelligenza artificiale
+Ctrl+Alt+J: Scegli il servizio di risposta
+F4 nel Lettore: Collegare ChatGPT
+Ctrl+Alt+M: Scegli il modello di risposta scritta
+Ctrl+Alt+C: Segnala lo stato del servizio di risposta
+F5 nel Lettore: Porta il focus sulla domanda scritta
+F6 nel Lettore: Leggi la risposta scritta completa
+F7 nel Lettore: Riproduci la risposta scritta
+Enter nella domanda scritta: Invia domanda
+Escape nelle domande scritte: chiudere le domande e tornare allo spartito
+Ctrl+Alt+S: Attiva/disattiva le risposte scritte parlate
+Ctrl+Alt+H: Riavvia la dettatura delle domande dopo le risposte
+
+### Conversazione ChatGPT in Composer
+
+F4 nel Compositore: Collega ChatGPT o carica modelli
+F5 nel Compositore: Messa a fuoco ChatGPT risposta
+F6 nella conversazione del Compositore: Leggi l'ultima domanda o risposta
+Ctrl+Alt+M nel Compositore: Porta il focus sull'elenco dei modelli ChatGPT
+Enter nella risposta ChatGPT: Invia risposta
+Shift+Enter nella risposta ChatGPT: Inserisci riga
+
+### Insegnante di intelligenza artificiale
+
+F8 nel Lettore: Avvia insegnante di intelligenza artificiale continua
+F9 nel Lettore: Ferma l'insegnante e il microfono dell'IA
+Ctrl+Alt+I: Leggi lo stato dell'insegnante AI
+Ctrl+Alt+T: Prova la voce dell'insegnante AI
+Ctrl+Shift+K: Apri la chiave dell'insegnante AI e la configurazione vocale
+Ctrl+Alt+O: Apri la configurazione dell'insegnante AI
+Ctrl+Alt+V: Apri la configurazione dell'insegnante AI su Voice
+Ctrl+Alt+K: Apri la configurazione dell'insegnante AI su Salva; salva quando sei dentro
+Ctrl+Alt+F: Aggiungi il file di riferimento della lezione
+Ctrl+Alt+Up: Aumenta la velocità del parlato dell'insegnante
+Ctrl+Alt+Down: Diminuire la velocità del parlato dell'insegnante
+
+## Controllo vocale
+
+Ctrl+Alt+L: Attiva/disattiva il controllo vocale
+Ctrl+Shift+X: Apri le frasi di controllo vocale
+
+## Musica Braille
+
+Alt+Shift+B: Apri o metti a fuoco il pannello musicale Braille
+Ctrl+Up Arrow nel pannello Braille: Posizione scritta precedente
+Ctrl+Down Arrow nel pannello Braille: Prossima posizione scritta
+Ctrl+Left Arrow nel pannello Braille: Battuta precedente
+Ctrl+Right Arrow nel pannello Braille: Prossima battuta
+Ctrl+Page Up nel pannello Braille: Battuta precedente
+Ctrl+Page Down nel pannello Braille: Prossima battuta
+Escape nel pannello Braille: chiude il pannello e torna allo spartito
+Ctrl+L nel corso Braille: Elenco delle lezioni mirate
+Ctrl+Page Up nel corso Braille: Lezione precedente
+Ctrl+Page Down nel corso Braille: Prossima lezione
+Alt+R negli esercizi Braille: Leggi la lezione pratica selezionata
+Alt+S negli esercizi Braille: Inizia la pratica controllata
+
+## Impostazioni e Guida
+
+Ctrl+5: Metti a fuoco il percorso di lettura salvato
+F1: Spiegare il controllo mirato
+Alt+H, poi K: Apri i comandi da tastiera
+Alt+S, poi K, poi M: Visualizza o modifica le scorciatoie opzionali
+Ctrl+Alt+P: Trova un comando
+Ctrl+Shift+H: Apri tutorial guidati
+Ctrl+Shift+U: Apri la guida per l'utente
+Ctrl+Shift+B: Segnala un bug o invia un'e-mail allo sviluppatore
+Alt+F4: Esci da SpeakTab
+
+## Percorsi del menù
+
+### Menù archivio
+
+Alt+F, poi O: Apri file
+Alt+F, poi F: Trova musica
+Alt+F, poi 8: Trova e importa musica dal web
+Alt+F, poi 8, poi Q: Trova la notazione
+Alt+F, poi 8, poi F: Trova tablature e prospetti di accordi...
+Alt+F, poi D: Demo pratica aperta
+Alt+F, poi 0: Utilizza tablature e schemi di accordi copiati
+Alt+F, poi 0, poi N: Nuova tablatura per incollare
+Alt+F, poi 0, poi P: Incolla la tablatura della pagina web copiata
+Alt+F, poi 0, poi C: Abbina gli accordi copiati alla partitura
+Alt+F, poi 0, poi B: Leggi il testo della tablatura
+Alt+F, poi 8, poi I: tablatura Importa dall'indirizzo web
+Alt+F, poi S: Salva file (Lettore)
+Alt+F, poi 7: Esporta file musicali
+Alt+F, poi J: Nuovo spartito
+Alt+F, poi S: Salva progetto (Compositore)
+Alt+F, poi X: Salva con nome
+Alt+F, poi E: Modifica come composizione
+Alt+F, poi 9: PDF e riparazione dello spartito
+Alt+F, poi 9, poi R: Ripara con IA
+Alt+F, poi 9, poi N: Ripara un altro file con AI
+Alt+F, poi 9, poi K: Esaminare le note di riparazione
+Alt+F, poi 9, poi Z: Preparare la riparazione sul sito Web ChatGPT
+Alt+F, poi 9, poi 1: Continua la riparazione PDF salvata
+Alt+F, poi 9, poi 4: Musica corretta in una copia
+Alt+F, poi L: Gestisci file di riferimento
+Alt+F, poi I: Uscita
+
+### Navigazione nel menu
+
+Alt+N, poi 1: Scegli la parte musicale
+Alt+N, poi M: Fonte musicale o riepilogo della partitura
+Alt+N, poi B: movimenti e accordi: torna alla partitura
+Alt+N, poi E: Spiegazione del movimento attuale
+Alt+N, poi T: Sintonia
+Alt+N, poi R: Stato del lettore: ultimo messaggio
+Alt+N, poi W: Torna ad aprire Compositore
+Alt+N, poi V: Posizione precedente (Left Arrow nel spartito)
+Alt+N, poi X: Posizione successiva (Right Arrow nel spartito)
+Alt+N, poi S: Spostati per movimento su tutti i pentagrammi
+Alt+N, poi S, poi P: Movimento precedente
+Alt+N, poi S, poi N: Movimento successivo
+Alt+N, poi J: Vai alla barra o battuta
+Alt+N, poi P: Battuta precedente
+Alt+N, poi N: Prossima battuta
+Alt+N, poi I: Primo gruppo di note
+Alt+N, poi L: Ultimo gruppo di note
+Alt+N, poi D: pentagramma del pianoforte
+Alt+N, poi D, poi 1: Seleziona il pentagramma 1
+Alt+N, poi D, poi 2: Seleziona il pentagramma 2
+Alt+N, poi D, poi C: Scegli il pentagramma
+Alt+N, poi D, poi E: Prossima nota scritta o resto sul rigo selezionato
+Alt+N, poi D, poi R: Nota scritta precedente o resto sul pentagramma selezionato
+Alt+N, poi D, poi A: Leggi il pentagramma selezionato in questa battuta
+Alt+N, poi O: Cambio di accordo precedente
+Alt+N, poi Y: Battuta accordi e testi
+Alt+N, poi H: Prossimo cambio di accordo
+Alt+N, poi G: Leggi posizione e dettagli musicali
+Alt+N, poi G, poi W: Dove sono?
+Alt+N, poi G, poi A: Spiegare la battuta successiva
+Alt+N, poi G, poi I: Spiegare la battuta precedente
+Alt+N, poi G, poi N: Spiega il prossimo accordo
+Alt+N, poi G, poi V: Spiega l'accordo precedente
+Alt+N, poi G, poi T: Corde utilizzate in questa battuta
+Alt+N, poi G, poi D: Testi stampati a questo movimento
+Alt+N, poi G, poi C: Sintesi delle battute attuali
+Alt+N, poi G, poi U: Accordo o suggerimenti attuali
+Alt+N, poi G, poi M: Esercitati con il ritmo
+Alt+N, poi Z: Picking e strimpellatura scritta
+Alt+N, poi K: Informazioni sul spartito
+Alt+N, poi U: Muoversi attraverso le sezioni
+Alt+N, poi U, poi P: Sezione precedente
+Alt+N, poi U, poi N: Sezione successiva
+Alt+N, poi U, poi G: Vai all'introduzione
+Alt+N, poi U, poi O: Vai al verso
+Alt+N, poi U, poi T: Vai al coro
+Alt+N, poi U, poi B: Vai al ponte
+Alt+N, poi U, poi U: Vai all'outro
+Alt+N, poi A: Trova un contrassegno
+Alt+N, poi F: Trova segni musicali
+Alt+N, poi F, poi D: Dinamica
+Alt+N, poi F, poi D, poi N: Prossima dinamica
+Alt+N, poi F, poi D, poi P: Dinamica precedente
+Alt+N, poi F, poi B: Curve
+Alt+N, poi F, poi B, poi N: Prossima curva
+Alt+N, poi F, poi B, poi P: Piega precedente
+Alt+N, poi F, poi S: Diapositive
+Alt+N, poi F, poi S, poi N: Diapositiva successiva
+Alt+N, poi F, poi S, poi P: Diapositiva precedente
+Alt+N, poi F, poi T: Trilli
+Alt+N, poi F, poi T, poi N: Prossimo trillo
+Alt+N, poi F, poi T, poi P: Trillo precedente
+Alt+N, poi F, poi V: Vibrato
+Alt+N, poi F, poi V, poi N: Prossimo vibrato
+Alt+N, poi F, poi V, poi P: Vibrato precedente
+Alt+N, poi 5: Pannello musicale Braille
+
+### Menù di riproduzione
+
+Alt+P, poi P: Riproduci o metti in pausa
+Alt+P, poi S: Interrompi e torna al movimento corrente di Lettore
+Alt+P, poi D: Riduci la velocità del 10%
+Alt+P, poi U: Aumenta la velocità del 10%
+Alt+P, poi N: Velocità normale (100%)
+Alt+P, poi C: Velocità di riproduzione attuale
+Alt+P, poi M: Riproduci parti controllate
+Alt+P, poi Q: Disattiva o riprendi gli annunci durante la riproduzione
+
+### Menù di pratica
+
+Alt+R, poi L: Eseguire il loop di un intervallo di battuta
+Alt+R, poi O: Battuta della corrente di anello
+Alt+R, poi E: Imposta l'inizio della ripetizione sul movimento selezionato
+Alt+R, poi T: Imposta la fine del loop e abilita la ripetizione
+Alt+R, poi C: Cancella la ripetizione
+Alt+R, poi P: Interrompe l'aumento automatico della velocità di riproduzione
+Alt+R, poi A: Stato di aumento automatico della velocità
+Alt+R, poi D: Esercitati con la batteria: non è necessaria alcuna canzone
+Alt+R, poi J: Smetti di esercitarti con la batteria
+Alt+R, poi B: Aggiungi questa posizione ai segnalibri
+Alt+R, poi G: Vai al segnalibro più recente
+Alt+R, poi H: Scegli un segnalibro salvato
+Alt+R, poi Q: Passa al segnalibro numerato
+Alt+R, poi Q, poi G: Vai al segnalibro 1
+Alt+R, poi Q, poi O: Vai al segnalibro 2
+Alt+R, poi Q, poi T: Vai al segnalibro 3
+Alt+R, poi Q, poi B: Vai al segnalibro 4
+Alt+R, poi Q, poi K: Vai al segnalibro 5
+Alt+R, poi Q, poi M: Vai al segnalibro 6
+Alt+R, poi Q, poi A: Vai al segnalibro 7
+Alt+R, poi Q, poi R: Vai al segnalibro 8
+Alt+R, poi Q, poi 9: Vai al segnalibro 9
+Alt+R, poi Q, poi 1: Vai al segnalibro 10
+Alt+R, poi W: Scrivi o modifica un promemoria di pratica
+Alt+R, poi R: Leggi la nota pratica salvata
+Alt+R, poi I: Rivedi le note pratiche salvate
+Alt+R, poi U: Salva la posizione di pratica corrente
+Alt+R, poi Y: Esaminare il riepilogo e le incertezze delle importazioni
+Alt+R, poi Z: Vai alla nota pratica numerata
+Alt+R, poi Z, poi G: Vai alla nota pratica 1
+Alt+R, poi Z, poi O: Vai alla nota pratica 2
+Alt+R, poi Z, poi T: Vai alla nota pratica 3
+Alt+R, poi Z, poi P: Vai alla nota pratica 4
+Alt+R, poi Z, poi R: Vai alla nota pratica 5
+Alt+R, poi Z, poi A: Vai alla nota pratica 6
+Alt+R, poi Z, poi C: Vai alla nota pratica 7
+Alt+R, poi Z, poi I: Vai alla nota pratica 8
+Alt+R, poi Z, poi E: Vai alla nota pratica 9
+Alt+R, poi Z, poi N: Vai alla nota pratica 10
+Alt+R, poi 0: Importa appunti pratici da Markdown
+
+### Menù ChatGPT, Claude e Gemini
+
+Alt+C, poi O: Apri o nascondi domande scritte sull'intelligenza artificiale
+Alt+C, poi J: Scegli il servizio di risposta
+Alt+C, poi F: Porta il focus sulla domanda scritta
+Alt+C, poi E: Leggi la risposta scritta completa
+Alt+C, poi N: Rispondi allo stato del servizio
+Alt+C, poi L: Silenziare temporaneamente il discorso di risposta scritta
+Alt+C, poi U: Riprendere il discorso di risposta scritta
+Alt+C, poi Y: Riproduci la risposta scritta
+
+### Menu insegnante AI
+
+Alt+A, poi S: Avvia insegnante di intelligenza artificiale continua
+Alt+A, poi T: Ferma l'insegnante e il microfono dell'IA
+Alt+A, poi B: Leggi lo stato dell'insegnante AI
+Alt+A, poi F: Prova la voce dell'insegnante AI
+
+### Menù di controllo vocale
+
+Alt+V, poi G: Attivazione/disattivazione del controllo vocale
+Alt+V, poi J: Finestra di controllo vocale
+
+### Menù Impostazioni
+
+Alt+S, poi L: Linguaggio dell'interfaccia
+Alt+S, poi R: Impostazioni di lettura
+Alt+S, poi R, poi M: Nomi delle note
+Alt+S, poi W: Mostra la guida di benvenuto all'avvio
+Alt+S, poi K: Impostazioni della tastiera
+Alt+S, poi K, poi M: Personalizza le scorciatoie da tastiera
+Alt+S, poi R, poi I: Etichette delle altezze delle note
+Alt+S, poi R, poi S: Mostra le etichette del pentagramma e della voce
+Alt+S, poi R, poi P: Lettura di sola presentazione
+Alt+S, poi R, poi B: Salta Attributi del movimento ora
+Alt+S, poi R, poi K: Salta le battute vuote durante la navigazione
+Alt+S, poi R, poi N: I numeri di Nashville
+Alt+S, poi R, poi C: Spiegazioni concise
+Alt+S, poi R, poi O: Coppie corde-tasti compatte
+Alt+S, poi P: Impostazioni di riproduzione e pratica
+Alt+S, poi P, poi D: Opzioni predefinite di velocità, tempo e chitarra
+Alt+S, poi P, poi A: Applica le impostazioni predefinite di riproduzione a questa lettura
+Alt+S, poi P, poi F: Segui la riproduzione
+Alt+S, poi P, poi S: Velocità, tempo e suono dello strumento
+Alt+S, poi P, poi L: Parti di riproduzione
+Alt+S, poi P, poi O: Conteggio iniziale di quattro movimenti prima della riproduzione
+Alt+S, poi P, poi I: Comando a pedale MIDI
+Alt+S, poi P, poi P: Suona le note mentre ti muovi
+Alt+S, poi P, poi R: Lettore di font sonori
+Alt+S, poi P, poi R, poi U: Utilizza SoundFont automatico
+Alt+S, poi P, poi R, poi C: Scegli il file SoundFont
+Alt+S, poi P, poi R, poi S: Usa i suoni incorporati
+Alt+S, poi P, poi B: Suono di chitarra acustica integrato
+Alt+S, poi P, poi B, poi S: Chitarra acustica SoundFont
+Alt+S, poi P, poi B, poi O: Chitarra acustica originale
+Alt+S, poi S: Impostazioni delle letture salvate
+Alt+S, poi S, poi F: Scegli la cartella delle letture salvate
+Alt+S, poi S, poi P: Percorso di lettura salvato
+Alt+S, poi C: Impostazioni della risposta scritta
+Alt+S, poi C, poi P: Pronuncia le risposte scritte attivando/disattivando
+Alt+S, poi C, poi O: Riavviare la dettatura delle domande scritte dopo le risposte
+Alt+S, poi C, poi H: Scegli il modello di risposta scritta
+Alt+S, poi C, poi N: Collega ChatGPT per domande e riparazioni
+Alt+S, poi C, poi R: Aggiorna i modelli di risposta selezionati
+Alt+S, poi A: Impostazioni dell'insegnante AI
+Alt+S, poi A, poi A: Voce dell'insegnante AI e configurazione dei tasti
+Alt+S, poi A, poi T: Profilo dell'insegnante e onboarding parlato
+Alt+S, poi A, poi D: Aggiungi file di riferimento
+Alt+S, poi V: Impostazioni del controllo vocale
+Alt+S, poi V, poi L: Impostazioni dei comandi vocali locali
+Alt+S, poi B: Imposta il Braille per JAWS
+
+### Menù Aiuto
+
+Alt+H, poi E: Controlla gli aggiornamenti
+Alt+H, poi K: Comandi da tastiera
+Alt+H, poi F: Trova un comando
+Alt+H, poi G: Tutorial guidati
+Alt+H, poi U: Guida per l'utente
+Alt+H, poi B: Segnala un bug/invia un'e-mail allo sviluppatore
+Alt+H, poi X: Frasi di controllo vocale
+Alt+H, poi 8: Corso di musica Braille
+
+### Scorciatoie vecchie che funzionano ancora
+
+Alt+F, poi 1: Continua la riparazione PDF salvata
+Alt+F, poi 2: Torna ad aprire Compositore (Lettore)
+Alt+F, poi 3: Esporta la composizione MIDI nel Compositore
+Alt+F, poi 3: Esporta MIDI nel lettore
+Alt+F, poi 4: Musica corretta in una copia
+Alt+F, poi 6: Esporta lo spartito Guitar Pro come MusicXML
+Alt+F, poi 8, poi D: Demo pratica aperta
+Alt+F, poi 9, poi A: Apri file (alias precedente)
+Alt+F, poi 9, poi M: Scegli il file musicale riparato (il selettore si avvia in Musica riparata)
+Alt+F, poi A: Apri file (alias precedente)
+Alt+F, poi B: Leggere il testo della tablatura inserito
+Alt+F, poi C: Abbina gli accordi copiati alla partitura
+Alt+F, poi G: Libreria di lettura del testo salvata
+Alt+F, poi H: Mostra la lettura salvata nella cartella
+Alt+F, poi K: Esaminare le note di riparazione
+Alt+F, poi M: Scegli il file musicale riparato (il selettore si avvia in Musica riparata)
+Alt+F, poi N: Nuova tablatura testuale
+Alt+F, poi P: Incolla la tablatura della pagina web copiata
+Alt+F, poi Q: Trova la notazione
+Alt+F, poi R: Ripara con l'intelligenza artificiale
+Alt+F, poi T: Scegli la parte musicale
+Alt+F, poi U: Esportazione Braille testuale BRF
+Alt+F, poi V: Apri la lettura salvata
+Alt+F, poi W: Esporta copia di lettura come testo, Markdown o HTML
+Alt+F, poi Y: Copia il percorso di lettura salvato
+Alt+F, poi Z: Preparare la riparazione sul sito Web ChatGPT
+Alt+C, poi C: Collega ChatGPT per domande e riparazioni
+Alt+C, poi H: Scegli il modello di risposta scritta
+Alt+C, poi R: Aggiorna i modelli di risposta selezionati
+Alt+V, poi A: Apri Insegnante AI Salva
+Alt+V, poi B: Leggi lo stato dell'insegnante AI
+Alt+V, poi D: Aggiungi riferimento alla lezione
+Alt+V, poi E: Riproduci la risposta scritta
+Alt+V, poi F: Prova la voce dell'insegnante AI
+Alt+V, poi H: Aumenta la velocità del parlato dell'insegnante
+Alt+V, poi I: Attiva/disattiva la riproduzione degli annunci
+Alt+V, poi L: Discorso di risposta scritta in silenzio
+Alt+V, poi O: Apri la configurazione della chiave dell'insegnante AI
+Alt+V, poi R: Riprendere il discorso di risposta scritta
+Alt+V, poi S: Inizia insegnante di intelligenza artificiale
+Alt+V, poi T: Ferma l'insegnante di intelligenza artificiale
+Alt+V, poi W: Diminuire la velocità del parlato dell'insegnante
+Alt+V, poi X: Frasi di controllo vocale
+Alt+S, poi V, poi A: Apri la voce dell'insegnante AI e la configurazione dei tasti
+Alt+S, poi V, poi C: Scegli la voce dell'insegnante AI
+Alt+S, poi V, poi H: Scegli il modello di risposta scritta
+Alt+S, poi V, poi N: Collega ChatGPT per domande e riparazioni
+Alt+S, poi V, poi O: Riavvia la dettatura delle domande dopo le risposte
+Alt+S, poi V, poi S: Attiva/disattiva le risposte scritte parlate
+Alt+S, poi V, poi T: Apri il profilo dell'insegnante e l'onboarding parlato
+Alt+K: Scorciatoia diretta precedente per i comandi da tastiera (Aiuto > Comandi da tastiera è Alt+H, quindi K)
+Ctrl+Shift+F11: Segnala la velocità di riproduzione (chiave precedente; JAWS potrebbe intercettare; utilizzare Ctrl+Shift+F8)
