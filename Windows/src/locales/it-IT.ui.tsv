@@ -1394,3 +1394,11 @@ SpeakTab - User guide	SpeakTab - Manuale utente
 The Word manual is missing. Keep its Guides folder with SpeakTab.exe.	Il manuale Word manca. Tieni la sua cartella Guides accanto a SpeakTab.exe.
 Word manual opened.	Manuale Word aperto.
 The introduction preference could not be saved. Settings > Show welcome guide at startup remains available.	Impossibile salvare la preferenza dell'introduzione. Impostazioni > Mostra la guida di benvenuto all'avvio resta disponibile.
+SpeakTab playback error	Errore di riproduzione di SpeakTab
+Could not resume playback:	Impossibile riprendere la riproduzione:
+Unsupported music file extension.	Estensione di file musicale non supportata.
+Nylon acoustic guitar	Chitarra acustica in nylon
+The nylon guitar recordings are missing.	Le registrazioni della chitarra in nylon mancano.
+Invalid nylon guitar recording bank.	Banca di registrazioni della chitarra in nylon non valida.
+Invalid nylon guitar sample.	Campione della chitarra in nylon non valido.
+Unexpected nylon guitar sample data.	Dati del campione della chitarra in nylon inattesi.
