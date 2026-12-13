@@ -361,11 +361,12 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
     }
     internal string PracticeCheckFeedback()
     {
-        if(candidate!=null)return "Your changes are waiting in Review changes. Tab to Apply reviewed changes and press Space or Enter. Ctrl+Shift+Enter also applies.";
-        if(score.Events.Count==0)return "The practice score has no applied notes yet.";
+        if(candidate!=null)return AppLocale.PracticeText("practice.composer.pending", "Your changes are waiting in Review changes. Tab to Apply reviewed changes and press Space or Enter. Ctrl+Shift+Enter also applies.");
+        if(score.Events.Count==0)return AppLocale.PracticeText("practice.composer.empty", "The practice score has no applied notes yet.");
         var events=score.Events.OrderBy(item=>item.Measure).ThenBy(item=>item.Beat).Take(4)
-            .Select(item=>ScoreComposer.Describe(score,item));
-        return "Applied in this practice score: "+String.Join(" ",events)+(score.Events.Count>4?" There are more events.":"");
+            .Select(item=>AppLocale.Language=="it-IT" ? ItalianComposerReadout.Describe(score,item) : ScoreComposer.Describe(score,item));
+        return AppLocale.PracticeText("practice.composer.applied", "Applied in this practice score: ").TrimEnd()+" "+String.Join(" ",events)
+            +(score.Events.Count>4?AppLocale.PracticeText("practice.composer.more", " There are more events."):"");
     }
 
     internal bool CheckPracticeTask(string check)
@@ -586,14 +587,14 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
                 ((ToolStripMenuItem)item.Tag).ShortcutKeys==(Keys.Control|Keys.S));
             if(save!=null)
             {
-                save.Text="&Save project...";
-                save.AccessibleName="Save project, shortcut Ctrl+S";
-                save.AccessibleDescription="Menu keys Alt F, then S. Save the editable composition and unfinished entry. Ctrl+S opens the same command.";
+                save.Text=AppLocale.Language=="it-IT"?"&Salva progetto...":"&Save project...";
+                save.AccessibleName=ItalianControls.Translate("Save project, shortcut Ctrl+S",false);
+                save.AccessibleDescription=ItalianControls.Translate("Menu keys Alt F, then S. Save the editable composition and unfinished entry. Ctrl+S opens the same command.",false);
                 save.ShortcutKeyDisplayString="Ctrl+S";
-                var saveAs=new ToolStripMenuItem("Save as... (&X)"){
+                var saveAs=new ToolStripMenuItem(AppLocale.Language=="it-IT"?"Salva come... (&X)":"Save as... (&X)"){
                     Name="ComposerSaveAs", ShortcutKeyDisplayString="Ctrl+Shift+S",
-                    AccessibleName="Save as, shortcut Ctrl+Shift+S",
-                    AccessibleDescription="Menu keys Alt F, then X. Choose editable project, MusicXML, Guitar Pro or MIDI in Save as type. Ctrl+Shift+S opens this command."
+                    AccessibleName=ItalianControls.Translate("Save as, shortcut Ctrl+Shift+S",false),
+                    AccessibleDescription=ItalianControls.Translate("Menu keys Alt F, then X. Choose editable project, MusicXML, Guitar Pro or MIDI in Save as type. Ctrl+Shift+S opens this command.",false)
                 };
                 saveAs.Click+=delegate{Try(SaveAs);};file.DropDownItems.Insert(file.DropDownItems.IndexOf(save)+1,saveAs);
             }
@@ -744,15 +745,16 @@ public sealed partial class ScoreComposerForm : EscapeDialog {
         if(key==(Keys.Control|Keys.Alt|Keys.R)){ReadAddedText();return true;}if(key==(Keys.Control|Keys.D2)&&ScoreWindowNavigation.Return(this))return true;if(key==Keys.F5){AnswerComposerQuestion();return true;}if(key==Keys.F6){ReadComposerReply();return true;}if(key==Keys.Enter&&composerReply.ContainsFocus){var send=InterpretComposerAsync(true);return true;}if(key==Keys.F10){MainMenu();return true;}if(key==Keys.F4){FocusComposerChatOptions();var load=ConnectModelsAsync();return true;}if(key==(Keys.Control|Keys.Alt|Keys.M)){FocusComposerChatOptions();return true;}if(key==(Keys.Control|Keys.L)){try{Preview(ComposerDialogs.Lyrics(this,score,Selected()));}catch(Exception e){MessageBox.Show(this,e.GetBaseException().Message,"Lyrics",MessageBoxButtons.OK,MessageBoxIcon.Information);}return true;}if(key==Keys.F1){Help();return true;}if(key==(Keys.Control|Keys.Shift|Keys.N)){Try(NewScore);return true;}if(key==(Keys.Control|Keys.E)){Try(ChooseNotes);return true;}if(key==(Keys.Control|Keys.S)){Try(Save);return true;}if(key==(Keys.Control|Keys.Enter)){Try(PreviewDirect);return true;}if(key==(Keys.Control|Keys.Shift|Keys.Enter)){Try(ApplyProposal);return true;}if(key==(Keys.Control|Keys.P)){var unused=PlayAsync(false);return true;}if(key==Keys.Escape&&(playing||pending!=null||dictation!=null)){Stop();return true;}if(!(ActiveControl is TextBoxBase)&&key==(Keys.Control|Keys.Z)){Try(Undo);return true;}if(!(ActiveControl is TextBoxBase)&&key==(Keys.Control|Keys.Y)){Try(Redo);return true;}return base.ProcessCmdKey(ref msg,key);}
     void ShowComposerTutorials(){var reader=Owner as ReaderForm;if(reader!=null){reader.ShowTutorials(FeatureTutorials.ComposerStart,this);return;}if(composerTutorials!=null&&!composerTutorials.IsDisposed){composerTutorials.Activate();return;}composerTutorials=new TutorialsForm(null,FeatureTutorials.ComposerStart,null);composerTutorials.Show(this);}
     void Help(){ContextHelp.Show(this); }
-    public static readonly string HelpText="Composing reference — note entry\r\n\r\n"+ComposerLanguageReference.Text+"\r\n\r\n"+String.Join("\r\n\r\n",TutorialContent76.Lessons.Skip(14))+"\r\n\r\n"+String.Join("\r\n\r\n",ControlGuide.Entries.Where(e=>e.Screen=="Composer"||e.Screen=="Fields").Select(e=>e.Text()));
+    public static string HelpText { get { return (AppLocale.Language == "it-IT" ? "Riferimento per la composizione — inserimento di note" : "Composing reference — note entry")+"\r\n\r\n"+ComposerLanguageReference.Text+"\r\n\r\n"+String.Join("\r\n\r\n",Enumerable.Range(14,TutorialContent76.All.Length-14).Select(index=>TutorialsForm.LocalizedLesson(index).FullText))+"\r\n\r\n"+String.Join("\r\n\r\n",ControlGuide.Entries.Where(e=>e.Screen=="Composer"||e.Screen=="Fields").Select(e=>e.Text())); } }
     string EntryHelp()
     {
         if (SelectedPart().Kind != "Piano") return HelpText;
-        return "Composing reference — Piano\r\n\r\n" + ComposerLanguageReference.PianoText +
-            "\r\n\r\n" + TutorialContent76.All.Single(lesson => lesson.Title == "Write piano music on upper and lower staves").FullText;
+        int pianoLesson=Array.FindIndex(TutorialContent76.All,lesson => lesson.Title == "Write piano music on upper and lower staves");
+        return (AppLocale.Language == "it-IT" ? "Riferimento per la composizione — pianoforte" : "Composing reference — Piano")+"\r\n\r\n" + ComposerLanguageReference.PianoText +
+            "\r\n\r\n" + TutorialsForm.LocalizedLesson(pianoLesson).FullText;
     }
 
-    void FullHelp(){using(var help=new HelpForm(EntryHelp(),"SpeakTab - Composing reference","Composing reference"))help.ShowDialog(this);}
+    void FullHelp(){using(var help=new HelpForm(EntryHelp(),AppLocale.Language=="it-IT"?"SpeakTab - Riferimento per la composizione":"SpeakTab - Composing reference",AppLocale.Language=="it-IT"?"Riferimento per la composizione":"Composing reference"))help.ShowDialog(this);}
 
 }
 }

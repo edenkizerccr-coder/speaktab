@@ -1,0 +1,27 @@
+SpeakTab 1.0.96 — Piano di verifica pratica con JAWS (non ancora eseguito)
+
+Usa la tua configurazione abituale di JAWS e uno spartito che conosci. Salva il lavoro prima della prova. Questi passaggi descrivono ciò che va verificato; non attestano che SpeakTab sia già stato accettato sul tuo dispositivo.
+
+1. Apri lo spartito con Ctrl+O. Ctrl+2 porta all'elenco della musica. Freccia destra e Freccia sinistra devono spostarsi nel tempo musicale; Freccia su e Freccia giù devono esaminare note, corde o righe di testo simultanee.
+
+2. Seleziona una posizione e premi Tab. Il focus deve passare al campo di sola lettura Attributi del movimento. Leggi note, durate, pause, parole e segni forniti. Ctrl+2 torna alla stessa posizione dello spartito.
+
+3. Premi Ctrl+Shift+H per Aiuto > Tutorial guidati (Alt+H, poi G). Scegli un argomento di sola lettura e premi Tab fino ai passaggi del tutorial. Verifica che il primo passaggio descriva un'azione concreta. Svolgila in SpeakTab, torna al tutorial e scegli Passaggio successivo. Mostra l'intera lezione presenta scopo e passaggi; il pulsante separato Esercizi di pratica verificata apre controlli interattivi.
+
+4. Premi Ctrl+Shift+U per Aiuto > Manuale utente (Alt+H, poi U). L'elenco delle intestazioni deve includere argomenti su strumenti, composizione e lingua dei comandi vocali. Scegline uno, premi Tab fino alla sezione e leggi il contenuto. Escape chiude la guida; Ctrl+2 torna alla musica.
+
+5. Nel Compositore, Ctrl+E apre Inserisci note. Scegli parte, pentagramma, posizione, durata e altezza o suono di percussione. Enter deve registrare l'evento e annunciare la posizione successiva. Tab passa tra i controlli. Rivedi una proposta prima di applicarla; Ctrl+S conserva anche il lavoro incompleto.
+
+6. Premi Ctrl+Shift+F8 nel Lettore e verifica che la percentuale di velocità attuale sia annunciata e mostrata in uno stato leggibile. Ctrl+Shift+F11 è una vecchia combinazione compatibile che JAWS può usare per Contenuto della barra di sistema. In uno spartito con più parti, scegli le parti con Alt+S, poi P, poi L; Ctrl+Shift+M deve riprodurre quelle selezionate. Controlla un accordo, una sillaba, l'uscita da un gruppo irregolare e una correzione. Annota ogni nome di controllo mancante, focus inatteso, lettura incompleta o posizione errata, con passaggi e risultato esatti.
+
+7. Apri una griglia di accordi o uno spartito con Ctrl+O. Apri Impostazioni > Lettura > Numeri di Nashville con Alt+S, poi R, poi N e scegli una tonalità maggiore scritta o una tonica maggiore. Verifica che JAWS legga insieme la sigla di accordo stampata e il numero. In una griglia con quattro movimenti dedotti, usa Freccia destra dal movimento 1 ai movimenti 2, 3 e 4. Le posizioni successive devono essere annunciate senza inventare Mantieni o ripetere l'accordo. Seleziona una battuta con accordi e testo forniti usando Ctrl+Page Up o Ctrl+Page Down, poi premi Ctrl+Alt+Y. Il focus deve passare al testo di sola lettura Accordi e testo della battuta; cambi e parole devono essere in ordine di movimento. Escape torna al Lettore.
+
+8. Apri con Ctrl+O una griglia testuale fornita con numeri di Nashville e testo. Premi Ctrl+1 per leggere la fonte originale, spostati con Freccia su o Freccia giù, poi premi Ctrl+Alt+Y. Verifica che Accordi e testo della riga della griglia presenti insieme numeri stampati e parole, e dica che la riga della fonte non è una battuta musicale verificata. Escape torna alla fonte; Ctrl+1, Freccia su o Freccia giù, poi Ctrl+Alt+Y legge un'altra riga.
+
+9. Con uno spartito aperto, premi Ctrl+2 e seleziona un movimento. Avvia la riproduzione con Ctrl+P, poi fermala con Ctrl+Shift+P oppure Riproduzione > Stop (Alt+P, poi S). Verifica che JAWS torni allo stesso movimento in Note e accordi. Ripeti premendo Escape durante la riproduzione.
+
+10. Apri Impostazioni > Lingua dell'interfaccia con Alt+S, poi L, scegli Italiano, salva e riavvia SpeakTab. Verifica che JAWS annunci in italiano menu del Lettore e del Compositore, pagine di benvenuto, aiuto F1, tutorial, guida e riferimento da tastiera, mentre le combinazioni esistenti conservano i percorsi. Se preferisci l'inglese, sceglilo dallo stesso controllo e riavvia.
+
+Il Controllo vocale è facoltativo. Puoi leggere le frasi accettate anche quando l'ascolto è spento. Le risposte sono testo per il lettore di schermo; l'insegnante connesso e la lettura ad alta voce di Windows usano controlli separati. Esegui le prove del microfono e dell'ascolto separatamente dalle prove dei tasti. Le frasi fisse del Controllo vocale restano in inglese; il riferimento italiano le presenta letteralmente.
+
+Scelte per PDF: premi Ctrl+O oppure File > Apri (Alt+F, poi O) e seleziona un PDF. Verifica che JAWS legga Riparazione con ChatGPT in SpeakTab, Prompt per il sito ChatGPT o Work e Leggi il testo PDF disponibile (limitato). Uno spartito già convertito si apre direttamente nel Lettore con Ctrl+O. L'ultima scelta può estrarre testo o usare OCR locale su vere griglie di accordi o tablature a sei corde; non trascrive note su pentagramma stampato in MusicXML. Durante una riparazione AI, Stato riparazione e Tempo trascorso devono poter essere letti con Tab e F6; il tempo trascorso non è una percentuale di completamento. Questa è una prova pratica da svolgere, non una dichiarazione di esito positivo con JAWS fisico.

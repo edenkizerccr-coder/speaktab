@@ -103,6 +103,25 @@ namespace AccessibleGuitarTabReader
         internal static string Reference()
         {
             var lines = new List<string>();
+            if (AppLocale.Language == "it-IT")
+            {
+                string[] values = { "crome", "semiminime", "minime", "semibrevi" };
+                for (int i = 0; i < Lengths.Length; i++)
+                    lines.Add("Note di " + values[i] + ". " + String.Join(", ", Notes.Select((note, pitch) =>
+                        "CDEFGAB"[pitch] + " punti " + DotNumbers(note | Lengths[i]))) +
+                        ". Pausa: punti " + DotNumbers(Rests[i]) + ".");
+                lines.Add("Ottave da 1 a 7. " + String.Join(", ", Octaves.Skip(1).Select((dots, index) =>
+                    (index + 1) + " usa i punti " + DotNumbers(dots))) + ".");
+                lines.Add("Diesis 146, bemolle 126, bequadro 16. Doppio diesis 146 146, doppio bemolle 126 126. Il punto 3 aggiunge metà della durata. Legatura di valore 4 14. Valori brevi 6 126 2. Valori lunghi 45 126 2.");
+                lines.Add("Le dinamiche usano il segno di parola 345. Piano è 345 1234, mezzo forte 345 134 124 e forte 345 124. Prima di un segno che inizia con il punto 1, 2 o 3, aggiungi un punto 3 dopo la dinamica. Dai alla nota successiva un segno di ottava.");
+                lines.Add("Il crescendo inizia con 345 14 e termina con 345 25. Il diminuendo inizia con 345 145 e termina con 345 256. Inserisci il segno di chiusura dopo l'ultima nota o accordo interessato. La prima nota dopo l'apertura o la chiusura della forcella richiede un segno di ottava.");
+                lines.Add("Per arpeggiare un accordo pianistico su un pentagramma, metti 345 13 prima dell'accordo dal basso verso l'alto, oppure 345 13 13 dall'alto verso il basso.");
+                lines.Add("Per la chitarra usa le altezze scritte, un'ottava sopra il suono. Gli intervalli dell'accordo si leggono verso il basso per chitarra e violino, verso l'alto per violoncello. Il dito 1 è 1, il dito 2 è 12, il dito 3 è 123 e il dito 4 è 2. Usa 13 per una corda a vuoto della chitarra o di uno strumento ad arco.");
+                lines.Add("Intervalli di accordo da 2 a 8. " + String.Join(", ", Intervals.Skip(1).Select((dots, index) =>
+                    (index + 2) + " usa i punti " + DotNumbers(dots))) +
+                    ". Nella chiave di violino o nella mano destra gli intervalli scendono; nella chiave di basso o nella mano sinistra salgono.");
+                return String.Join(Environment.NewLine + Environment.NewLine, lines);
+            }
             for (int i = 0; i < Lengths.Length; i++)
                 lines.Add(Types[i] + " notes. " + String.Join(", ", Notes.Select((note, pitch) => "CDEFGAB"[pitch] + " dots " + DotNumbers(note | Lengths[i]))) + ". Rest dots " + DotNumbers(Rests[i]) + ".");
             lines.Add("Octaves 1 through 7. " + String.Join(", ", Octaves.Skip(1).Select((dots, index) => (index + 1) + " uses dots " + DotNumbers(dots))) + ".");
@@ -749,10 +768,36 @@ namespace AccessibleGuitarTabReader
             return LessonFeedback(index, text) == null;
         }
 
+        internal static string LocalizeError(string message)
+        {
+            if (AppLocale.Language != "it-IT" || String.IsNullOrEmpty(message)) return message;
+            Match dynamicError = Regex.Match(message, @"^Invalid dot group '([^']+)'\. Enter each dot once, using digits 1 through 6\.$");
+            if (dynamicError.Success)
+                return "Gruppo di punti non valido '" + dynamicError.Groups[1].Value +
+                    "'. Inserisci ogni punto una sola volta, usando le cifre da 1 a 6.";
+            dynamicError = Regex.Match(message, @"^Unsupported sign at cell (\d+), dots ([1-6]+)\. Open Braille music signs for supported notation\.$");
+            if (dynamicError.Success)
+                return "Segno non supportato nella cella " + dynamicError.Groups[1].Value +
+                    ", punti " + dynamicError.Groups[2].Value +
+                    ". Apri Segni della musica Braille per vedere la notazione supportata.";
+            dynamicError = Regex.Match(message, @"^Complete the tuplet with (\d+) notes or rests\.$");
+            if (dynamicError.Success)
+                return "Completa il gruppo irregolare con " + dynamicError.Groups[1].Value + " note o pause.";
+            dynamicError = Regex.Match(message, @"^The last section does not reach the end of measure (\d+)\.$");
+            if (dynamicError.Success)
+                return "L'ultima sezione non arriva alla fine della battuta " + dynamicError.Groups[1].Value + ".";
+            try { return AppLocale.BrailleCourseText(message); }
+            catch (System.IO.InvalidDataException)
+            {
+                return "La sequenza Braille non è valida. Controlla i segni, le battute e le ottave, poi riprova.";
+            }
+        }
+
         internal static string LessonFeedback(int index, string text)
         {
             var given = Practice(text);
             var expected = Practice(Answers[index]);
+            bool italian = AppLocale.Language == "it-IT";
             Func<ComposerEvent, string> notes = entry => String.Join(",", entry.Pitches.Select(pitch => pitch.Name + ":" + pitch.TieNext + ":" + pitch.Finger).OrderBy(value => value));
             for (int i = 0; i < Math.Min(given.Events.Count, expected.Events.Count); i++)
             {
@@ -762,19 +807,30 @@ namespace AccessibleGuitarTabReader
                     actual.Beat != target.Beat || actual.Duration != target.Duration || actual.TupletActual != target.TupletActual ||
                     actual.TupletNormal != target.TupletNormal || actual.Dynamic != target.Dynamic || actual.Articulation != target.Articulation ||
                     actual.Rest != target.Rest || actual.Fermata != target.Fermata || actual.Arpeggio != target.Arpeggio || notes(actual) != notes(target))
-                    return "Check this position. Expected " + ScoreComposer.Describe(expected, target) +
-                        ". Your entry has " + ScoreComposer.Describe(given, actual) + ".";
+                    return italian
+                        ? "Controlla questa posizione. Atteso: " + ScoreComposer.Describe(expected, target) +
+                            ". Hai inserito: " + ScoreComposer.Describe(given, actual) + "."
+                        : "Check this position. Expected " + ScoreComposer.Describe(expected, target) +
+                            ". Your entry has " + ScoreComposer.Describe(given, actual) + ".";
             }
             if (given.Events.Count < expected.Events.Count)
-                return "The next event is missing. Expected " + ScoreComposer.Describe(expected, expected.Events[given.Events.Count]) + ".";
+                return italian ? "Manca l'evento successivo. Atteso: " +
+                    ScoreComposer.Describe(expected, expected.Events[given.Events.Count]) + "." :
+                    "The next event is missing. Expected " + ScoreComposer.Describe(expected, expected.Events[given.Events.Count]) + ".";
             if (given.Events.Count > expected.Events.Count)
-                return "There is an extra event. " + ScoreComposer.Describe(given, given.Events[expected.Events.Count]) + ".";
+                return italian ? "C'è un evento in più: " +
+                    ScoreComposer.Describe(given, given.Events[expected.Events.Count]) + "." :
+                    "There is an extra event. " + ScoreComposer.Describe(given, given.Events[expected.Events.Count]) + ".";
             var actualSpans = given.Spans.Select(span => ComposerExpression.Describe(given, span));
             var expectedSpans = expected.Spans.Select(span => ComposerExpression.Describe(expected, span));
             if (!actualSpans.SequenceEqual(expectedSpans))
-                return "Check the expression markings. " + (expected.Spans.Count == 0
-                    ? "This exercise has no expression ranges."
-                    : String.Join(". ", expectedSpans) + ".");
+                return italian
+                    ? "Controlla i segni di espressione. " + (expected.Spans.Count == 0
+                        ? "Questo esercizio non ha intervalli di espressione."
+                        : String.Join(". ", expectedSpans) + ".")
+                    : "Check the expression markings. " + (expected.Spans.Count == 0
+                        ? "This exercise has no expression ranges."
+                        : String.Join(". ", expectedSpans) + ".");
             return null;
         }
     }

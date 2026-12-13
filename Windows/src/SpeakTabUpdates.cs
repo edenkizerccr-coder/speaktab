@@ -55,8 +55,9 @@ namespace AccessibleGuitarTabReader {
   public static bool Allowed(string name){
    if(String.IsNullOrEmpty(name)||name.Contains("\\")||name.StartsWith("/")||name.Contains(":")||name.Contains("\0"))return false;
    foreach(string part in name.Split('/'))if(part==".."||part==".")return false;
-   if(name.EndsWith("/"))return name.StartsWith("MusicRecognition/")||name.StartsWith("fixtures/")||name.StartsWith("licenses/");
+   if(name.EndsWith("/"))return name.StartsWith("MusicRecognition/")||name.StartsWith("fixtures/")||name.StartsWith("licenses/")||name=="Italiano/";
    if(name.StartsWith("MusicRecognition/"))return true;
+   if(name.StartsWith("Italiano/"))return name.Split('/').Length==2 && (Array.IndexOf(ReleaseHelp.Documents,name.Substring(9))>=0 || name=="Italiano/SpeakTab Braille Music Lessons.txt");
    if(name.StartsWith("fixtures/")||name.StartsWith("licenses/"))return name.Split('/').Length==2;
    return name=="SpeakTab.exe" || name=="FOR TESTERS - Read this.txt" || Array.IndexOf(ReleaseHelp.Documents,name)>=0;
   }

@@ -45,7 +45,7 @@ Solo voice has one unaccompanied singer. SATB and barbershop each have four sepa
 
 Violin bow, finger and string markings are written information. Harp pedal diagrams do not retune entered notes or certify that a passage is playable. Written techniques do not synthesize a performance. High-G ukulele has a re-entrant tuning: string 4 is higher than string 3. Choose explicit high-G or low-G tuning before entering frets.
 
-PDFs were typeset from the sample MusicXML with MuseScore. They provide visual references and optional recognition experiments. Prefer MusicXML to read the supplied notes and rhythm directly. PDF recognition may misread or omit music; compare a conversion with the XML or project. Printed engraving is not supplied by the SpeakTab composer itself.
+PDFs were typeset from the sample MusicXML with MuseScore. They provide visual references. Prefer MusicXML to read the supplied notes and rhythm directly. Local printed-staff recognition is unavailable in SpeakTab 1.0.96. If you convert a PDF with a separate notation tool or optional AI repair, compare every note, part and measure with the supplied XML or project. Printed engraving is not supplied by the SpeakTab composer itself.
 
 The full manual's final chapter and **Try the free original practice scores** in Guided tutorials explain both reading and editing. All examples are optional; your own music can be used instead. The accompanying **LICENSE.txt** applies only to these original exercises. The app and its bundled libraries retain their own licences. File hashes are in **Samples.SHA256.csv**.
 

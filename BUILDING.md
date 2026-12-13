@@ -34,12 +34,9 @@ All paths below are inside [`Windows/`](Windows).
 | `licenses/` | Licenses and notices for the third-party libraries and sounds. |
 | `CurrentReadingChecks116.json`, `OptionalFixtureChecks.json`, `PrivateDesktopLauncher.cs`, `fixtures/` | Used by `Check.ps1`. The checks also use the top-level [`Samples/`](Samples) folder. |
 
-Two large runtime components are not in Git, because the app loads them while running rather than building them in. They ship only in the [app download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.95/SpeakTab-Windows.zip):
+The [app download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.96/SpeakTab-Windows.zip) includes original practice samples, guides and `MusicRecognition/SoundFonts/Airfont_380_final.sf2`, an optional 263 MB soundfont that exceeds GitHub's 100 MB file limit. These package files are not needed to compile the app; copy their `MusicRecognition` folder beside your built `SpeakTab-1.0.exe` to try the packaged samples and soundfont.
 
-- `MusicRecognition/`: Audiveris 5.11.0 with its own Java runtime, used to recognise printed music.
-- `MusicRecognition/SoundFonts/Airfont_380_final.sf2`: an optional 263 MB soundfont, over GitHub's 100 MB file limit.
-
-To try a build with those features, copy the `MusicRecognition` folder from the app download next to your built `SpeakTab-1.0.exe`; it includes the optional soundfont.
+Local printed-staff recognition is paused in Windows 1.0.96. The download does not include the Audiveris app, Java runtime or recognition data. Source code for that workflow remains in this repository for review.
 
 ### Third-party components
 

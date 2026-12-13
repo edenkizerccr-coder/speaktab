@@ -239,6 +239,9 @@ namespace AccessibleGuitarTabReader
 
     public static class SheetMusicRecognition
     {
+        // The bundled printed-staff recognizer is paused for the 1.0.96 release.
+        // Keep the reader implementation for review, but do not offer it in the app.
+        public static bool OfferedInRelease { get { return false; } }
         private static string Quote(string value) { if(value.Contains("\""))throw new IOException("Unsupported quote in file path.");return "\""+value.TrimEnd('\\')+"\""; }
         public static Task<string[]> RecognizeAsync(string input,string engine,string output,CancellationToken token){return RecognizeAsync(input,engine,output,token,null);}
         public static async Task<string[]> RecognizeAsync(string input,string engine,string output,CancellationToken token,Action<string> progress)

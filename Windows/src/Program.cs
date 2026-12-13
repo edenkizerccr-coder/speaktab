@@ -227,7 +227,7 @@ namespace AccessibleGuitarTabReader
         }
 
 
-        private const string FindTabsText =
+        private const string EnglishFindTabsText =
             "HOW TO FIND A TAB THIS APP CAN READ\r\n\r\n" +
             "Press Ctrl+O to open a song file, or copy selectable tab text from a webpage and press Ctrl+Shift+V. " +
             "Press Ctrl+D for the included practice example. A complete tester package also has original sample files in its fixtures folder. " +
@@ -245,12 +245,13 @@ namespace AccessibleGuitarTabReader
             "If you downloaded a Guitar Pro file, text file, or PDF: press Ctrl+O in this app. Choose the folder holding your file, select it, and press Enter. Playable readings can be saved as accessible description text.\r\n\r\n" +
             "If a web page shows chord bars or six-string tab lines as selectable text: copy the text, return to this app, " +
             "then press Ctrl+V from the beat list, or Ctrl+Shift+V from anywhere in the app. The app pastes, reads, and saves the description text. " +
-            "F2 searches supported public sources and lists music only after an import check. Enter or Alt+D opens a selected music result in SpeakTab. Open selected page and Ultimate Guitar in browser are separate website actions. No checked result does not prove a song is unavailable. For printed staff notation, press F2, then Tab to Read downloaded sheet music and press Enter to open the local sheet reader.\r\n\r\n" +
+            "F2 searches supported public sources and lists music only after an import check. Enter or Alt+D opens a selected music result in SpeakTab. Open selected page and Ultimate Guitar in browser are separate website actions. No checked result does not prove a song is unavailable. Open a saved MusicXML or other supported score with Ctrl+O.\r\n\r\n" +
             "For a PDF, choose Read available PDF text (limited) only when it contains a real chord chart or six-string tab. That choice can use local OCR on a scan, but it does not turn printed staff notes into a MusicXML score. Check extracted words and chords with Ctrl+1 because OCR can make mistakes. " +
             "A chord-and-lyrics page without beat marks " +
             "gets an inferred four-beat practice count, not exact recording timing. " +
             "The optional practice demo uses a beat-by-beat practice count because its chord sheet " +
             "does not contain six-string fret tab or exact recorded rhythm. Press Ctrl+D to open that example.";
+        private static string FindTabsText { get { return AppLocale.ComposerReferenceText("reader.find-tabs-help", EnglishFindTabsText); } }
 
         private MainChatPanel mainChat;
         private TableLayoutPanel readerLayout;
@@ -1690,6 +1691,13 @@ namespace AccessibleGuitarTabReader
         private bool localSheetReaderPending;
         private void QueueLocalSheetMusicReader(string path = null)
         {
+            if (!SheetMusicRecognition.OfferedInRelease)
+            {
+                AnnounceReaderStatus(AppLocale.Language=="it-IT"
+                    ? "Il riconoscimento locale degli spartiti stampati non è disponibile in questa versione. Apri uno spartito strutturato con Ctrl+O oppure scegli la riparazione IA facoltativa per il PDF o l'immagine originale."
+                    : "Local printed-sheet recognition is unavailable in this release. Open a structured score with Ctrl+O, or choose optional AI repair for the original PDF or image.");
+                return;
+            }
             if (localSheetReaderPending) return;
             localSheetReaderPending = true;
             // Finish processing the accelerator before starting a modal reader.
@@ -2201,7 +2209,9 @@ namespace AccessibleGuitarTabReader
                     ? " Parte letta: " + chart.SelectedPartName + ". Ctrl+T sceglie un'altra parte."
                     : " Reading " + chart.SelectedPartName +
                         ". Press Ctrl+T to choose which part to read.";
-            if(chart.PdfTotalPages>0 && chart.PdfReadPages<chart.PdfTotalPages){string coverage="PARTIAL PDF IMPORT: Read "+chart.PdfReadPages+" of "+chart.PdfTotalPages+" pages. Review the source summary with Ctrl+1. Ctrl+Shift+B reports missing music.";introLabel.Text=coverage;statusBox.Text=coverage;lastImportProblem=coverage;}
+            if(chart.PdfTotalPages>0 && chart.PdfReadPages<chart.PdfTotalPages){string coverage=AppLocale.Language=="it-IT"
+                ?"IMPORTAZIONE PDF PARZIALE: lette "+chart.PdfReadPages+" di "+chart.PdfTotalPages+" pagine. Controlla il riepilogo della fonte con Ctrl+1. Ctrl+Shift+B segnala la musica mancante."
+                :"PARTIAL PDF IMPORT: Read "+chart.PdfReadPages+" of "+chart.PdfTotalPages+" pages. Review the source summary with Ctrl+1. Ctrl+Shift+B reports missing music.";introLabel.Text=coverage;statusBox.Text=coverage;lastImportProblem=coverage;}
             if (guitarPro || IsGuitarProPath("score" + (savedSourceExtension ?? extension)))
             {
                 string opening = LeadingRestNotice(chart);
@@ -2370,10 +2380,15 @@ namespace AccessibleGuitarTabReader
             }
             loadingFile = true;
             string startingText = sourceBox.Text;
-            statusBox.Text = "Loading " + Path.GetFileName(path) + ". " +
-                (Path.GetExtension(path).Equals(".pdf", StringComparison.OrdinalIgnoreCase)
-                    ? "If this PDF is a scan, text recognition may take a minute. The reading window remains usable."
-                    : "Please wait.");
+            statusBox.Text = AppLocale.Language=="it-IT"
+                ? "Caricamento di " + Path.GetFileName(path) + ". " +
+                    (Path.GetExtension(path).Equals(".pdf", StringComparison.OrdinalIgnoreCase)
+                        ? "Se questo PDF è una scansione, il riconoscimento del testo potrebbe richiedere un minuto. La finestra di lettura resta utilizzabile."
+                        : "Attendi.")
+                : "Loading " + Path.GetFileName(path) + ". " +
+                    (Path.GetExtension(path).Equals(".pdf", StringComparison.OrdinalIgnoreCase)
+                        ? "If this PDF is a scan, text recognition may take a minute. The reading window remains usable."
+                        : "Please wait.");
             statusBox.Focus();
             Task<OpenResult> task = Task.Factory.StartNew(delegate { return ReadFile(path); });
             task.ContinueWith(delegate(Task<OpenResult> completed)
@@ -2563,6 +2578,18 @@ namespace AccessibleGuitarTabReader
 
         private static string PdfPageEvidence(OpenResult result)
         {
+            if (AppLocale.Language == "it-IT")
+            {
+                if (result == null || result.PdfTotalPages <= 0)
+                    return "Impossibile verificare il numero di pagine del PDF.";
+                return "Il PDF ha " + result.PdfTotalPages + (result.PdfTotalPages == 1 ? " pagina" : " pagine") +
+                    "; il testo selezionabile è stato trovato in " + result.PdfSelectableTextPages +
+                    (result.PdfSelectableTextPages == 1 ? " pagina" : " pagine") + " e " +
+                    result.PdfOcrCandidatePages +
+                    (result.PdfOcrCandidatePages == 1 ? " pagina era candidata al riconoscimento del testo" :
+                        " pagine erano candidate al riconoscimento del testo") +
+                    ". Questi conteggi non verificano le note stampate.";
+            }
             if (result == null || result.PdfTotalPages <= 0)
                 return "PDF page count could not be verified.";
             return "PDF has " + result.PdfTotalPages + (result.PdfTotalPages == 1 ? " page" : " pages") +
@@ -2576,24 +2603,33 @@ namespace AccessibleGuitarTabReader
 
         private static string PdfNoMusicGuidance(OpenResult result)
         {
+            if (AppLocale.Language == "it-IT")
+                return PdfPageEvidence(result) +
+                    " Non sono state importate posizioni affidabili di tablatura o accordi. Prova uno spartito strutturato corrispondente oppure la riparazione IA facoltativa di una copia separata. L'originale resta intatto. Se la musica suona o sembra errata, usa l'aiuto IA disponibile o chiedi a un musicista di aiutarti a correggerla.";
             return PdfPageEvidence(result) +
-                " No reliable tab or chord positions were imported. Try reading the printed sheet locally; " +
-                "recognition may miss notes or pages. If still incomplete, optional AI repair of a separate " +
+                " No reliable tab or chord positions were imported. Try a matching structured score or optional AI repair of a separate " +
                 "copy may help. The original is preserved. If something sounds or seems wrong, try available AI help or work with a musician or someone who can help correct it.";
         }
 
         private static string PdfTextMusicGuidance(OpenResult result, bool inferredChords)
         {
+            if (AppLocale.Language == "it-IT")
+                return PdfPageEvidence(result) +
+                    (inferredChords
+                        ? " Questa è una guida agli accordi con quattro movimenti dedotti dal testo PDF, non note stampate verificate. Se è stato necessario il riconoscimento del testo, i nomi degli accordi e l'allineamento delle parole potrebbero essere errati."
+                        : " I gruppi di note della tablatura testuale sono stati importati con indicazioni stimate dei movimenti, ma le pagine dello spartito grafico e la durata esatta delle note non sono verificate.") +
+                    " Se la musica sembra errata, usa l'aiuto IA disponibile o chiedi a qualcuno di aiutarti a correggerla. Conserva il PDF originale per il confronto.";
             return PdfPageEvidence(result) +
                 (inferredChords
                     ? " This is an inferred four-beat chord guide from PDF text, not verified printed notes. " +
                       "If OCR was needed, chord names and lyric alignment may be wrong."
                     : " Text tab note groups were imported with estimated beat labels, but graphic score pages and exact note timing are not verified.") +
-                " If the music seems wrong, try available AI help or work with someone who can help correct it. F2, then Tab to Read downloaded sheet music and press Enter to open the local sheet reader.";
+                " If the music seems wrong, try available AI help or work with someone who can help correct it. Keep the original PDF for comparison.";
         }
 
         private static bool CanOfferLocalSheetReader(string path)
         {
+            if (!SheetMusicRecognition.OfferedInRelease) return false;
             if (!String.Equals(Path.GetExtension(path), ".pdf", StringComparison.OrdinalIgnoreCase))
                 return false;
             try { return new FileInfo(path).Length <= 50L * 1024L * 1024L; }
@@ -2602,6 +2638,11 @@ namespace AccessibleGuitarTabReader
 
         private void ShowLocalSheetMusicReader(string path)
         {
+            if (!SheetMusicRecognition.OfferedInRelease)
+            {
+                AnnounceReaderStatus("Local printed-sheet recognition is unavailable in this release. Open a structured score with Ctrl+O, or choose optional AI repair for the original PDF or image.");
+                return;
+            }
             using (var sheet = new SheetMusicReaderForm())
             {
                 if (!String.IsNullOrWhiteSpace(path))
@@ -2636,14 +2677,19 @@ namespace AccessibleGuitarTabReader
             bool isPdf = String.Equals(Path.GetExtension(path), ".pdf", StringComparison.OrdinalIgnoreCase);
             if(result!=null && result.Error!=null && result.Error.StartsWith("MULTIPLE_PDF_GUITARS:"))
             {
-                if(!Visible){lastImportProblem=result.Error;statusBox.Text=result.Error;return;}
-                DialogResult part=MessageBox.Show(this,"This PDF has two guitar parts.\r\nYes: read guitar 1, upper tab staves.\r\nNo: read guitar 2, lower tab staves.\r\nCancel: choose another file.\r\nReopen the PDF to change parts.","Choose one PDF guitar part",MessageBoxButtons.YesNoCancel,MessageBoxIcon.Question);
+                if(!Visible){lastImportProblem=AppLocale.Language=="it-IT"?"Questo PDF contiene due parti di chitarra. Aprilo per scegliere quale leggere.":result.Error;statusBox.Text=lastImportProblem;return;}
+                DialogResult part=MessageBox.Show(this,
+                    AppLocale.Language=="it-IT"
+                        ? "Questo PDF contiene due parti di chitarra.\r\nSì: leggi la chitarra 1, sui pentagrammi di tablatura superiori.\r\nNo: leggi la chitarra 2, sui pentagrammi di tablatura inferiori.\r\nAnnulla: scegli un altro file.\r\nRiapri il PDF per cambiare parte."
+                        : "This PDF has two guitar parts.\r\nYes: read guitar 1, upper tab staves.\r\nNo: read guitar 2, lower tab staves.\r\nCancel: choose another file.\r\nReopen the PDF to change parts.",
+                    AppLocale.Language=="it-IT"?"Scegli una parte di chitarra del PDF":"Choose one PDF guitar part",MessageBoxButtons.YesNoCancel,MessageBoxIcon.Question);
                 if(part!=DialogResult.Cancel)FinishOpenPath(path,ReadFilePart(path,part==DialogResult.Yes?1:2));
                 return;
             }
             if (result == null || !String.IsNullOrEmpty(result.Error))
             {
-                string message = result == null ? "The file could not be read." : result.Error;
+                string message = isPdf && AppLocale.Language=="it-IT"
+                    ? "Impossibile leggere la musica dal PDF." : result == null ? "The file could not be read." : result.Error;
                 if (isPdf) message += " " + PdfNoMusicGuidance(result);
                 lastImportProblem = message;
                 currentPath = path;
@@ -2658,18 +2704,28 @@ namespace AccessibleGuitarTabReader
                 int numberPositions = result.Chart.Beats.Count(beat => beat.Beat == 1);
                 BeatChart tab = result.PdfAlternativeChart;
                 DialogResult choice = MessageBox.Show(this,
-                    "Two different readings were found in this PDF.\r\n\r\n" +
-                    "Yes: Read the named Nashville number chart with supplied lyrics (" + numberPositions +
-                    " printed chord positions). Each position uses an inferred four-beat practice count.\r\n\r\n" +
-                    "No: Read selectable string/fret positions (" + tab.Beats.Count + " on " +
-                    tab.PdfReadPages + " of " + tab.PdfTotalPages +
-                    " PDF pages). This may be incomplete or mistaken; compare it with the PDF.\r\n\r\n" +
-                    "Cancel: Keep the previous reading.",
-                    "Choose PDF reading", MessageBoxButtons.YesNoCancel,
+                    AppLocale.Language=="it-IT"
+                        ? "Sono state trovate due letture diverse in questo PDF.\r\n\r\n" +
+                          "Sì: leggi il prospetto numerico Nashville con le parole fornite (" + numberPositions +
+                          " posizioni di accordi stampate). Ogni posizione usa un conteggio dedotto di quattro movimenti per l'esercitazione.\r\n\r\n" +
+                          "No: leggi le posizioni selezionabili di corda e tasto (" + tab.Beats.Count + " su " +
+                          tab.PdfReadPages + " di " + tab.PdfTotalPages +
+                          " pagine PDF). La lettura potrebbe essere incompleta o errata; confrontala con il PDF.\r\n\r\n" +
+                          "Annulla: mantieni la lettura precedente."
+                        : "Two different readings were found in this PDF.\r\n\r\n" +
+                          "Yes: Read the named Nashville number chart with supplied lyrics (" + numberPositions +
+                          " printed chord positions). Each position uses an inferred four-beat practice count.\r\n\r\n" +
+                          "No: Read selectable string/fret positions (" + tab.Beats.Count + " on " +
+                          tab.PdfReadPages + " of " + tab.PdfTotalPages +
+                          " PDF pages). This may be incomplete or mistaken; compare it with the PDF.\r\n\r\n" +
+                          "Cancel: Keep the previous reading.",
+                    AppLocale.Language=="it-IT"?"Scegli la lettura del PDF":"Choose PDF reading", MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
                 if (choice == DialogResult.Cancel)
                 {
-                    statusBox.Text = "PDF reading selection canceled. The previous reading is unchanged.";
+                    statusBox.Text = AppLocale.Language=="it-IT"
+                        ? "Scelta della lettura PDF annullata. La lettura precedente non è cambiata."
+                        : "PDF reading selection canceled. The previous reading is unchanged.";
                     return;
                 }
                 if (choice == DialogResult.No) result.Chart = tab;
@@ -2712,7 +2768,9 @@ namespace AccessibleGuitarTabReader
             ClearSavedReading();
             sourceBox.ReadOnly = false;
             sourceBox.AccessibleName = "Imported tab or chord chart text";
-            sourceBox.AccessibleDescription = "Text extracted from the file, including PDFs. Press Control Enter to read it again.";
+            sourceBox.AccessibleDescription = AppLocale.Language=="it-IT"
+                ? "Testo estratto dal file, compresi i PDF. Premi Ctrl+Invio per rileggerlo."
+                : "Text extracted from the file, including PDFs. Press Control Enter to read it again.";
             string embeddedRepairNotes;
             sourceBox.Text = InAppRemediation.SeparateTextRepairNotes(result.Text,out embeddedRepairNotes);
             sourceBox.Modified = false;
@@ -2738,7 +2796,9 @@ namespace AccessibleGuitarTabReader
                     string guidance = PdfNoMusicGuidance(result);
                     detailBox.Text = guidance;
                     statusBox.Text = guidance;
-                    introLabel.Text = "No verified music positions were imported from this PDF.";
+                    introLabel.Text = AppLocale.Language=="it-IT"
+                        ? "Da questo PDF non sono state importate posizioni musicali verificate."
+                        : "No verified music positions were imported from this PDF.";
                     lastImportProblem = guidance;
                     OfferImportRecovery(path, guidance, CanOfferLocalSheetReader(path));
                     return;
@@ -2753,7 +2813,9 @@ namespace AccessibleGuitarTabReader
             if (pdfNotice != null && !statusBox.Text.Contains(pdfNotice))
                 statusBox.Text = (statusBox.Text + " " + pdfNotice).Trim();
             if (!String.IsNullOrWhiteSpace(textRepairNotes))
-                statusBox.Text += " Repaired text reading. No selectable parts. Ctrl+T lets you choose a playable score.";
+                statusBox.Text += AppLocale.Language=="it-IT"
+                    ? " Lettura testuale riparata. Non ci sono parti selezionabili. Ctrl+T permette di scegliere uno spartito riproducibile."
+                    : " Repaired text reading. No selectable parts. Ctrl+T lets you choose a playable score.";
             ShowRepairNotesIfNeededOnOpen(path);
         }
 
@@ -2879,7 +2941,9 @@ namespace AccessibleGuitarTabReader
                     }
                     detailBox.Text = "No compatible chord-bar chart or six-string tab was found. " + chordReason + " " +
                                      "Use bars such as | F | G | or six lines such as e|--0--|, B|--1--|, G|--0--|, D|--2--|, A|--3--|, E|-----|.";
-                    if(String.Equals(Path.GetExtension(currentPath),".pdf",StringComparison.OrdinalIgnoreCase))detailBox.Text="This PDF may contain real tablature or notation, but the reader could not recover reliable string/fret positions or a chord chart. Extracted text alone is not a successful music import. Use Help > Report a bug (Ctrl+Shift+B), or try a Guitar Pro/MusicXML version.";
+                    if(String.Equals(Path.GetExtension(currentPath),".pdf",StringComparison.OrdinalIgnoreCase))detailBox.Text=AppLocale.Language=="it-IT"
+                        ?"Questo PDF potrebbe contenere tablatura o notazione, ma il lettore non è riuscito a recuperare posizioni affidabili di corda e tasto né un prospetto di accordi. Il solo testo estratto non costituisce un'importazione musicale riuscita. Usa Aiuto > Segnala un problema (Ctrl+Shift+B) oppure prova una versione Guitar Pro o MusicXML."
+                        :"This PDF may contain real tablature or notation, but the reader could not recover reliable string/fret positions or a chord chart. Extracted text alone is not a successful music import. Use Help > Report a bug (Ctrl+Shift+B), or try a Guitar Pro/MusicXML version.";
                     lastImportProblem = detailBox.Text;
                     statusBox.Text = "No playable reading was imported. Ctrl+Shift+B reports the problem; F2 finds another version; Ctrl+1 reviews the extracted text.";
                     if (Visible && !String.Equals(Path.GetExtension(currentPath), ".pdf", StringComparison.OrdinalIgnoreCase))
@@ -3763,8 +3827,12 @@ namespace AccessibleGuitarTabReader
         {
             string text;
             try { text = ReleaseHelp.Load(AppDomain.CurrentDomain.BaseDirectory, fileName); }
-            catch (IOException) { text = "This help document could not be read. Extract the complete current package, keeping its text documents with the app, and try again."; }
-            catch (UnauthorizedAccessException) { text = "Windows did not allow this help document to be read. Check the extracted package folder permissions."; }
+            catch (IOException) { text = AppLocale.Language == "it-IT"
+                ? "Impossibile leggere questo documento di aiuto. Estrai il pacchetto completo e tieni i documenti di testo insieme a SpeakTab, poi riprova."
+                : "This help document could not be read. Extract the complete current package, keeping its text documents with the app, and try again."; }
+            catch (UnauthorizedAccessException) { text = AppLocale.Language == "it-IT"
+                ? "Windows non ha consentito la lettura di questo documento di aiuto. Controlla le autorizzazioni della cartella estratta."
+                : "Windows did not allow this help document to be read. Check the extracted package folder permissions."; }
             if (fileName == "SpeakTab User Guide.txt")
             {
                 ShowWorkWindow(new UserGuideForm(text));
@@ -3809,7 +3877,9 @@ namespace AccessibleGuitarTabReader
 
         private void ShowFindFormats()
         {
-            ShowWorkWindow(new HelpForm(FindTabsText, "How to find usable guitar tabs", "How to find usable tabs"));
+            ShowWorkWindow(new HelpForm(FindTabsText,
+                AppLocale.Language == "it-IT" ? "Come trovare musica leggibile da SpeakTab" : "How to find usable guitar tabs",
+                AppLocale.Language == "it-IT" ? "Come trovare musica leggibile" : "How to find usable tabs"));
         }
 
         private void PreparePrintedTextTuning(string source)
@@ -3958,11 +4028,14 @@ namespace AccessibleGuitarTabReader
         public static string Load(string appFolder, string fileName)
         {
             if (Array.IndexOf(Documents, fileName) < 0) throw new ArgumentException("Unknown help document.");
-            string path = Path.Combine(appFolder, fileName);
+            string relative = AppLocale.Language == "it-IT" ? Path.Combine("Italiano", fileName) : fileName;
+            string path = Path.Combine(appFolder, relative);
             // Developer builds run from src; their release documents are one folder above.
             if (!File.Exists(path) && String.Equals(new DirectoryInfo(appFolder).Name, "src", StringComparison.OrdinalIgnoreCase))
-                path = Path.Combine(new DirectoryInfo(appFolder).Parent.FullName, fileName);
-            if (!File.Exists(path)) return "This help document is missing: " + fileName + ". Extract the complete current package and keep its text documents with SpeakTab.exe.";
+                path = Path.Combine(new DirectoryInfo(appFolder).Parent.FullName, relative);
+            if (!File.Exists(path)) return AppLocale.Language == "it-IT"
+                ? "Manca il documento di aiuto in italiano: " + fileName + ". Estrai il pacchetto completo e tieni la cartella Italiano con SpeakTab.exe."
+                : "This help document is missing: " + fileName + ". Extract the complete current package and keep its text documents with SpeakTab.exe.";
             return File.ReadAllText(path, Encoding.UTF8);
         }
     }

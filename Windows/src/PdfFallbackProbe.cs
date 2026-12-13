@@ -49,8 +49,20 @@ internal static class PdfFallbackProbe
         return path;
     }
 
+    private static bool HasSheetButton(Control root)
+    {
+        foreach (Control child in root.Controls)
+        {
+            Button button = child as Button;
+            if (button != null && button.Text.Contains("printed sheet")) return true;
+            if (HasSheetButton(child)) return true;
+        }
+        return false;
+    }
+
     public static int Main()
     {
+        Check(!SheetMusicRecognition.OfferedInRelease, "Local printed-staff recognition is paused in this release.");
         string pdf = MakePlainPdf();
         try
         {
@@ -76,16 +88,18 @@ internal static class PdfFallbackProbe
                 string message = status.Text;
                 Check(message.Contains("1 page") && message.Contains("No reliable tab or chord positions"),
                     "PDF fallback did not report coverage and zero music positions.");
-                Check(message.Contains("printed sheet locally") && message.Contains("optional AI repair") &&
+                Check(message.Contains("matching structured score") && message.Contains("optional AI repair") &&
                     message.Contains("original is preserved"),
-                    "PDF fallback did not give the local-first and optional-AI route.");
+                    "PDF fallback did not give the structured-score and optional-AI route.");
             }
 
-            using (ImportRecoveryForm choice = new ImportRecoveryForm("Original audit", true))
+            using (ImportRecoveryForm choice = new ImportRecoveryForm("Original audit", false))
             {
                 Button first = choice.AcceptButton as Button;
-                Check(first != null && first.Text.Contains("printed sheet locally"),
-                    "Local sheet choice is not the default recovery action.");
+                Check(first != null && first.Text.Contains("AI"),
+                    "Optional AI repair is the default recovery choice when local recognition is paused.");
+                Check(!HasSheetButton(choice),
+                    "Paused local sheet recognition is not offered in recovery.");
             }
 
             object ocrResult = Activator.CreateInstance(type, true);
@@ -97,7 +111,7 @@ internal static class PdfFallbackProbe
                 warning.Contains("not verified printed notes") && warning.Contains("OCR"),
                 "OCR-derived chord guide could be mistaken for verified printed notes.");
 
-            Console.WriteLine("PASS: plain PDF offers local sheet reading first; headless path shows no modal; page and OCR uncertainty and optional AI are explicit.");
+            Console.WriteLine("PASS: plain PDF offers structured-score guidance and optional AI; headless path shows no modal; page and OCR uncertainty and optional AI are explicit.");
             return 0;
         }
         catch (Exception exception)

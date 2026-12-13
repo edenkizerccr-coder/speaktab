@@ -1,4 +1,4 @@
-using System;using System.Collections.Generic;using System.IO;using System.Linq;using System.Reflection;using AccessibleGuitarTabReader;
+using System;using System.Collections.Generic;using System.IO;using System.Linq;using System.Reflection;using System.Text.RegularExpressions;using AccessibleGuitarTabReader;
 class ComposerLanguageReferenceProbe {
 static void Check(bool b,string s){if(!b)throw new Exception(s);Console.WriteLine("PASS: "+s);}
 static ComposerDocument Parse(string text,ComposerDocument d=null,ComposerContext c=null){d=d??new ComposerDocument();return ScoreComposer.Apply(d,ComposerLanguage.Local(d,c??new ComposerContext(),text));}
@@ -28,6 +28,46 @@ Reject(()=>Parse("C4 and E4 quarter notes"),"Ambiguous and is rejected as the re
 var simultaneous=(List<ComposerPitch>)typeof(ScoreComposerForm).Assembly.GetType("AccessibleGuitarTabReader.ComposerDialogs").GetMethod("ParsePitches").Invoke(null,new object[]{"C4\nE4",new ComposerPart()});Check(simultaneous.Count==2,"The event editing box treats its separate lines as simultaneous pitches");
 string language=ComposerLanguageReference.Text,words=ComposerLanguageReference.VoiceWords;foreach(string phrase in VoiceNavigationForm.Commands)Check(words.IndexOf(phrase,StringComparison.OrdinalIgnoreCase)>=0,"Complete voice word reference: "+phrase);foreach(var alias in VoiceNavigationForm.AlternativePhrases)Check(words.IndexOf(alias.Key,StringComparison.OrdinalIgnoreCase)>=0&&words.IndexOf(alias.Value,StringComparison.OrdinalIgnoreCase)>=0,"Complete voice alternative: "+alias.Key);
 Check(ScoreComposerForm.HelpText.Contains(language)&&language.Contains("A named measure uses the visible Entry beat")&&language.Contains("A new line or semicolon does not advance the beat")&&language.Contains("Starting position and options")&&language.Contains("Start dictation")&&words.Contains("screen-reader-only"),"The actual composing reference includes language rules and separates the microphone routes");
+var select=typeof(ScoreComposerForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale",true)
+ .GetMethod("Select",BindingFlags.NonPublic|BindingFlags.Static);
+select.Invoke(null,new object[]{"it-IT"});
+try{
+ string italian=ComposerLanguageReference.Text;
+ string piano=ComposerLanguageReference.PianoText;
+ string voice=ComposerLanguageReference.VoiceWords;
+ var shortcut=new Regex(@"(?:(?:Ctrl|Alt|Shift)\+)+(?:Page\s*(?:Up|Down)|Left|Right|Enter|Tab|Space|[A-Z0-9])|\bF(?:1[0-2]|[1-9])\b");
+ foreach(Match key in shortcut.Matches(language))
+  Check(italian.Contains(key.Value),"Italian composing reference preserves "+key.Value);
+ Check(italian.StartsWith("RIFERIMENTO PER LA COMPOSIZIONE") && italian.Contains("E4") &&
+  italian.Contains("measure 1 beat 1 C4 quarter note then E4 quarter note") &&
+  !italian.Contains("A named measure uses the visible Entry beat"),
+  "Italian composing reference keeps literal English parser examples but Italian explanation");
+ Check(piano.Contains(italian) && piano.Contains("Ctrl+Shift+H") && piano.Contains("pentagramma 2"),
+  "Italian piano reference includes piano guidance and the complete composing routes");
+ foreach(string phrase in VoiceNavigationForm.Commands)
+  Check(voice.IndexOf(phrase,StringComparison.OrdinalIgnoreCase)>=0,"Italian voice reference keeps accepted phrase: "+phrase);
+ foreach(var alias in VoiceNavigationForm.AlternativePhrases)
+  Check(voice.IndexOf(alias.Key,StringComparison.OrdinalIgnoreCase)>=0&&voice.IndexOf(alias.Value,StringComparison.OrdinalIgnoreCase)>=0,
+   "Italian voice reference keeps accepted alternative: "+alias.Key);
+ Check(VoiceNavigationForm.ExactPhraseHelp==voice,
+  "Italian exact-phrase button opens the complete localized voice reference");
+ Check(ScoreLookupCatalog.Guide.StartsWith("TROVARE UNO SPARTITO") &&
+  ScoreLookupCatalog.Guide.Contains("Ctrl+Page Down") && !ScoreLookupCatalog.Guide.Contains("Use Ctrl+Shift+F"),
+  "Italian notation-source F1 guide preserves score navigation keys");
+ Check(ReaderForm.VoiceModeHelp.StartsWith("STRUMENTI VOCALI DI SPEAKTAB") &&
+  ReaderForm.VoiceModeHelp.Contains("Ctrl+Shift+X") && !ReaderForm.VoiceModeHelp.Contains("Written ChatGPT"),
+  "Italian speech-tools help explains the three microphone routes in Italian");
+ string tabs=(string)typeof(ReaderForm)
+  .GetProperty("FindTabsText",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null);
+ Check(tabs.StartsWith("COME TROVARE MUSICA LEGGIBILE") && tabs.Contains("Ctrl+O") &&
+  tabs.Contains("non disponibile") && !tabs.Contains("HOW TO FIND A TAB"),
+  "Italian Find tabs help states the printed-sheet pause and keeps file routes");
+ Check(voice.StartsWith("RIFERIMENTO COMPLETO AI COMANDI VOCALI") && voice.Contains("frasi inglesi fisse") &&
+  voice.Contains("go to measure NUMBER") && !voice.Contains("These are the fixed words"),
+  "Italian voice reference identifies the required English spoken grammar without English explanatory prose");
+}finally{select.Invoke(null,new object[]{"en-US"});}
+Check(ComposerLanguageReference.Text==language && ComposerLanguageReference.VoiceWords==words,
+ "Returning to English restores the complete original references");
 string root=Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,".."));string manual=File.ReadAllText(Path.Combine(root,"docs/SpeakTab User Manual.txt")).Replace("\r\n","\n");string reference=File.ReadAllText(Path.Combine(root,"docs/Composer language and voice words.txt")).Replace("\r\n","\n");Check(reference.Contains("A new line or semicolon does not advance the beat")&&reference.Contains("Starting position and options")&&reference.Contains("Score tools")&&reference.Contains("Alt+I"),"The dedicated public language reference retains current parser and Composer control rules");Check(manual.Contains("Starting position and options")&&manual.Contains("Score tools")&&manual.Contains("Ctrl+Alt+B")&&manual.Contains("Alt+I"),"The manual integrates Composer controls and the optional ChatGPT route");
 return 0;}catch(Exception e){Console.WriteLine(e.GetBaseException());return 1;}}
 }

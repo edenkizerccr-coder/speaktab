@@ -360,7 +360,10 @@ namespace AccessibleGuitarTabReader
             bottomActions.Controls.Add(ActionButton("Paste page &text", "Import selectable tab or chord text only; pictures and interactive players need a file instead, Control Shift V", delegate{PastePageText();}));
             bottomActions.Controls.Add(ActionButton("Read PDF or image with AI", "Recover a saved webpage PDF or image with AI; choose the file and review before sending", delegate { AiFileRecoveryRequested=true; DialogResult=DialogResult.OK; Close(); }));
             bottomActions.Controls.Add(ActionButton("Open downloaded &file", "Choose a downloaded PDF, Guitar Pro, MuseScore, MusicXML, or text file", OnOpenFileClick));
-            bottomActions.Controls.Add(ActionButton("Read downloaded &sheet music", "Read a purchased piano or classical PDF, scanned sheet, or MusicXML score", delegate { using (var sheet = new SheetMusicReaderForm()) sheet.ShowDialog(this); }));
+            string sheetUnavailable = AppLocale.Text("search.sheet.unavailable",
+                "Local printed-sheet recognition is unavailable in this release. Use Open downloaded file for a MusicXML score, or Read PDF or image with AI for optional repair.");
+            bottomActions.Controls.Add(ActionButton("Read downloaded &sheet music (unavailable)", sheetUnavailable,
+                delegate { statusBox.Text = sheetUnavailable; statusBox.Focus(); }));
             Button close = ActionButton("&Close", "Close tab search", delegate { Close(); });
             bottomActions.Controls.Add(close);
             bottom.Controls.Add(bottomActions, 0, 0);

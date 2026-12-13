@@ -1,6 +1,6 @@
-SpeakTab for Windows Quick Start
+﻿SpeakTab for Windows Quick Start
 
-Version 1.0.95
+Version 1.0.96
 
 ## Understand the two workspaces
 
@@ -240,7 +240,7 @@ Written questions can use a ChatGPT account, a Claude Console API key or a Googl
 - Ctrl+Shift+U: Open the User guide.
 - Ctrl+R: Open local reading review and correction.
 
-For a printed PDF, press Ctrl+O and inspect its reading choices. For local staff reading, press F2, Tab to Read downloaded sheet music and Enter; in Import PDF or scanned music, choose the saved PDF or image with Choose PDF, image or MusicXML. If This file needs help opens after a PDF import, Tab to Read printed sheet locally and press Enter; the original PDF is selected. The AI repair request distinguishes staff, TAB, letter-name and Nashville-number charts, lyrics-only pages and mixtures. It keeps supplied lyrics separate from optional suggested chords and asks for source uncertainties. Opening a choice sends nothing; compare every returned page with the original.
+For a printed PDF, press Ctrl+O and inspect its reading choices. Local printed-staff recognition is unavailable in this release because it can omit or misread parts. Alt+T reads available PDF text; Alt+A opens optional in-app AI repair, and Alt+W prepares website prompts. The AI repair request distinguishes staff, TAB, letter-name and Nashville-number charts, lyrics-only pages and mixtures. It keeps supplied lyrics separate from optional suggested chords and asks for source uncertainties. Opening a choice sends nothing; compare every returned page, part and measure with the original.
 
 If Choose PDF reading appears for both a named Nashville chart and selectable string/fret text, Tab to Yes and press Enter for the chart with supplied lyrics, Tab to No and press Enter for the separate string/fret reading, or Tab to Cancel and press Enter to keep the previous reading. Use the dialog's position and page counts to check coverage; chart beat counts are inferred.
 

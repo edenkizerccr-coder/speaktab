@@ -19,6 +19,12 @@ namespace AccessibleGuitarTabReader
         private const string ItalianUiResource = "SpeakTab.Locale.it-IT.ui";
         private const string ItalianExplainResource = "SpeakTab.Locale.it-IT.explain";
         private const string ItalianWelcomeResource = "SpeakTab.Locale.it-IT.welcome";
+        private const string ItalianContextResource = "SpeakTab.Locale.it-IT.context";
+        private const string ItalianControlGuideResource = "SpeakTab.Locale.it-IT.control-guide";
+        private const string ItalianTutorialResource = "SpeakTab.Locale.it-IT.tutorials";
+        private const string ItalianComposerReferenceResource = "SpeakTab.Locale.it-IT.composer-reference";
+        private const string ItalianBrailleCourseResource = "SpeakTab.Locale.it-IT.braille-course";
+        private const string ItalianPracticeResource = "SpeakTab.Locale.it-IT.practice";
         private static readonly Lazy<Dictionary<string, string>> Italian =
             new Lazy<Dictionary<string, string>>(LoadItalian);
         private static readonly Lazy<Dictionary<string, string>> ItalianUi =
@@ -27,6 +33,18 @@ namespace AccessibleGuitarTabReader
             new Lazy<Dictionary<string, string>>(LoadItalianExplain);
         private static readonly Lazy<Dictionary<string, string>> ItalianWelcome =
             new Lazy<Dictionary<string, string>>(LoadItalianWelcome);
+        private static readonly Lazy<Dictionary<string, string>> ItalianContext =
+            new Lazy<Dictionary<string, string>>(LoadItalianContext);
+        private static readonly Lazy<Dictionary<string, string>> ItalianControlGuide =
+            new Lazy<Dictionary<string, string>>(LoadItalianControlGuide);
+        private static readonly Lazy<Dictionary<string, string>> ItalianTutorials =
+            new Lazy<Dictionary<string, string>>(LoadItalianTutorials);
+        private static readonly Lazy<Dictionary<string, string>> ItalianComposerReference =
+            new Lazy<Dictionary<string, string>>(LoadItalianComposerReference);
+        private static readonly Lazy<Dictionary<string, string>> ItalianBrailleCourse =
+            new Lazy<Dictionary<string, string>>(LoadItalianBrailleCourse);
+        private static readonly Lazy<Dictionary<string, string>> ItalianPractice =
+            new Lazy<Dictionary<string, string>>(LoadItalianPractice);
         private static string language = "en-US";
         // Null follows the language default; an explicit choice is independent of it.
         private static bool? pitchSolfege;
@@ -125,6 +143,12 @@ namespace AccessibleGuitarTabReader
                 var uiCatalog = ItalianUi.Value;
                 var explanationCatalog = ItalianExplain.Value;
                 var welcomeCatalog = ItalianWelcome.Value;
+                var contextCatalog = ItalianContext.Value;
+                var controlGuideCatalog = ItalianControlGuide.Value;
+                var tutorialCatalog = ItalianTutorials.Value;
+                var composerReferenceCatalog = ItalianComposerReference.Value;
+                var brailleCourseCatalog = ItalianBrailleCourse.Value;
+                var practiceCatalog = ItalianPractice.Value;
                 language = "it-IT";
                 return;
             }
@@ -242,6 +266,67 @@ namespace AccessibleGuitarTabReader
             return missing;
         }
 
+        internal static string ContextText(string key)
+        {
+            if (language != "it-IT") throw new InvalidOperationException("Italian context help was requested in English mode.");
+            string value;
+            if (!ItalianContext.Value.TryGetValue(key, out value))
+                throw new InvalidDataException("Missing Italian context help topic: " + key);
+            return value;
+        }
+
+        internal static string ControlGuideText(string key)
+        {
+            if (language != "it-IT") throw new InvalidOperationException("Italian control help was requested in English mode.");
+            string value;
+            if (!ItalianControlGuide.Value.TryGetValue(key, out value))
+                throw new InvalidDataException("Missing Italian control help: " + key);
+            return value;
+        }
+
+        internal static string TutorialText(string key, string english)
+        {
+            if (String.IsNullOrWhiteSpace(key)) throw new ArgumentException("A tutorial key is required.", "key");
+            if (english == null) throw new ArgumentNullException("english");
+            if (language != "it-IT") return english;
+            string value;
+            if (!ItalianTutorials.Value.TryGetValue(key, out value))
+                throw new InvalidDataException("Missing Italian tutorial text: " + key);
+            return value;
+        }
+
+        internal static string ComposerReferenceText(string key, string english)
+        {
+            if (String.IsNullOrWhiteSpace(key)) throw new ArgumentException("A reference key is required.", "key");
+            if (english == null) throw new ArgumentNullException("english");
+            if (language != "it-IT") return english;
+            string value;
+            if (!ItalianComposerReference.Value.TryGetValue(key, out value))
+                throw new InvalidDataException("Missing Italian composing reference: " + key);
+            return value;
+        }
+
+        internal static string BrailleCourseText(string english)
+        {
+            if (english == null) throw new ArgumentNullException("english");
+            if (language != "it-IT" || english.Length == 0) return english;
+            string value;
+            if (!ItalianBrailleCourse.Value.TryGetValue(english, out value))
+                throw new InvalidDataException("Missing Italian Braille music course text: " + english);
+            return value;
+        }
+
+        internal static string PracticeText(string key, string english)
+        {
+            if (String.IsNullOrWhiteSpace(key)) throw new ArgumentException("A practice key is required.", "key");
+            if (english == null) throw new ArgumentNullException("english");
+            if (language != "it-IT") return english;
+            string value;
+            if (!ItalianPractice.Value.TryGetValue(key, out value))
+                throw new InvalidDataException("Missing Italian checked practice text: " + key);
+            return value;
+        }
+
         private static Dictionary<string, string> LoadItalian()
         {
             return LoadCatalog(ItalianResource);
@@ -260,6 +345,36 @@ namespace AccessibleGuitarTabReader
         private static Dictionary<string, string> LoadItalianWelcome()
         {
             return LoadCatalog(ItalianWelcomeResource);
+        }
+
+        private static Dictionary<string, string> LoadItalianContext()
+        {
+            return LoadCatalog(ItalianContextResource);
+        }
+
+        private static Dictionary<string, string> LoadItalianControlGuide()
+        {
+            return LoadCatalog(ItalianControlGuideResource);
+        }
+
+        private static Dictionary<string, string> LoadItalianTutorials()
+        {
+            return LoadCatalog(ItalianTutorialResource);
+        }
+
+        private static Dictionary<string, string> LoadItalianComposerReference()
+        {
+            return LoadCatalog(ItalianComposerReferenceResource);
+        }
+
+        private static Dictionary<string, string> LoadItalianBrailleCourse()
+        {
+            return LoadCatalog(ItalianBrailleCourseResource);
+        }
+
+        private static Dictionary<string, string> LoadItalianPractice()
+        {
+            return LoadCatalog(ItalianPracticeResource);
         }
 
         private static Dictionary<string, string> LoadCatalog(string resourceName)

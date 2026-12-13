@@ -1,0 +1,144 @@
+# Italian checked-practice lesson text; English names remain stable task IDs.
+practice.name.0	Leggere uno spartito MusicXML
+practice.step.0.0.text	Con Tab raggiungi «Apri l'attività di questo passaggio» e premi Spazio per aprire lo spartito MusicXML di tre battute. Premi Ctrl+2 per portare il cursore sulla musica. Freccia destra passa alla posizione scritta successiva, comprese le pause. Premila una volta, poi premi Tab per leggere tutti gli attributi del movimento. La pausa scritta si trova alla battuta 1, movimento 1,75. Freccia sinistra torna alla posizione precedente.
+practice.step.0.0.result	La pausa scritta alla battuta 1, movimento 1,75 è selezionata; il controllo con tutti gli attributi del movimento ha il focus.
+practice.step.0.1.text	Premi Ctrl+2 per tornare alla musica, poi premi una volta Freccia sinistra. La posizione selezionata è il primo accordo C alla battuta 1, movimento 1.
+practice.step.0.1.result	È selezionato il primo accordo C alla battuta 1, movimento 1.
+practice.step.0.2.text	Premi Alt+Freccia destra per passare al prossimo cambio di accordo. La battuta 2 ripete C, quindi il prossimo accordo diverso è G alla battuta 3, movimento 1. La seconda occorrenza di C viene saltata.
+practice.step.0.2.result	È selezionato l'accordo G alla battuta 3, movimento 1.
+practice.step.0.3.text	Con l'accordo G selezionato, premi F11 per «Dove sono». Leggi la posizione nel testo di stato. Se ti sposti, torna al primo C con Ctrl+2 e usa Alt+Freccia destra per raggiungere di nuovo G.
+practice.step.0.3.result	«Dove sono» indica battuta 3, movimento 1; l'accordo G resta selezionato.
+practice.step.0.4.text	Con lo stesso accordo G selezionato, premi Ctrl+F11 per conoscere il tempo in questa posizione. Il tempo scritto è 90 BPM; il resoconto indica anche il tempo effettivo di riproduzione.
+practice.step.0.4.result	Il testo di stato indica il tempo scritto di 90 BPM e il tempo effettivo all'accordo G.
+practice.step.0.5.text	Premi Ctrl+3 per leggere la spiegazione della posizione selezionata con il livello di dettaglio scelto. Il focus passa alla spiegazione. Se invece premi Tab dalla musica, ottieni tutti gli attributi del movimento.
+practice.step.0.5.result	La spiegazione nel livello di dettaglio scelto ha il focus sull'accordo G.
+practice.step.0.6.text	Premi Ctrl+2 per tornare alla musica, poi Alt+Freccia sinistra per il cambio di accordo precedente. Il C della battuta 2 ripete quello della battuta 1, quindi il precedente accordo diverso è il primo C.
+practice.step.0.6.result	È selezionato il primo accordo C alla battuta 1, movimento 1.
+practice.step.0.7.text	Premi Ctrl+PageDown per andare alla prima posizione scritta della battuta successiva. Freccia sinistra e Freccia destra passano tra le posizioni scritte, compresa la pausa al movimento 1,75; Ctrl+PageDown e Ctrl+PageUp passano tra le battute.
+practice.step.0.7.result	È selezionato l'accordo C ripetuto alla battuta 2, movimento 1.
+practice.step.0.8.text	Premi Ctrl+PageUp per tornare alla prima posizione scritta della battuta 1.
+practice.step.0.8.result	È selezionato il primo accordo C alla battuta 1, movimento 1.
+practice.name.1	Avviare e interrompere la riproduzione
+practice.step.1.0.text	Scegli «Apri l'attività di questo passaggio» per portare il focus sullo spartito di esercitazione. Premi Ctrl+P e attendi che inizi la riproduzione.
+practice.step.1.0.result	SpeakTab avvia la riproduzione al pianoforte.
+practice.step.1.1.text	Torna al lettore con «Apri l'attività di questo passaggio» oppure Alt+Tab. Premi Ctrl+Shift+P anche se il breve brano è già terminato.
+practice.step.1.1.result	Il lettore riceve il comando Interrompi e la riproduzione si ferma.
+practice.name.2	Ripetere una battuta
+practice.step.2.0.text	«Apri l'attività di questo passaggio» apre la finestra per ripetere un intervallo di battute. Dal lettore puoi aprirla con Ctrl+Shift+9. Con Tab raggiungi «Prima battuta» e «Ultima battuta» e imposta entrambi i valori su 1. Lascia disattivata la velocità graduale, poi raggiungi «Attiva ripetizione» con Tab e premi Spazio.
+practice.step.2.0.result	La ripetizione salvata comprende tutta la battuta 1.
+practice.step.2.1.text	Torna al lettore. Premi Ctrl+Shift+0, usando lo zero sopra le lettere, per cancellare la ripetizione. Anche il menu Esercitazione, Alt+R poi C, la cancella. Prima di cancellarla puoi ascoltarla con Ctrl+P e interromperla con Ctrl+Shift+P.
+practice.step.2.1.result	Nel lettore non è più impostato alcun intervallo da ripetere.
+practice.name.3	Salvare un appunto e un segnalibro
+practice.step.3.0.text	«Apri l'attività di questo passaggio» apre l'editor degli appunti alla battuta 1, movimento 1. Dal lettore, Ctrl+Shift+Y apre lo stesso editor. Scrivi un promemoria, raggiungi «Salva appunto» con Tab e premi Spazio. Per eliminare un appunto, svuota il testo e scegli di nuovo «Salva appunto».
+practice.step.3.0.result	Un appunto di esercitazione con testo è salvato alla battuta 1, movimento 1.
+practice.step.3.1.text	Torna al lettore e premi Ctrl+B per aggiungere un segnalibro in questa posizione.
+practice.step.3.1.result	Il segnalibro più recente si trova alla battuta 1, movimento 1.
+practice.step.3.2.text	Premi Ctrl+PageDown per spostarti dalla battuta del segnalibro.
+practice.step.3.2.result	Il cursore si trova alla battuta 2, movimento 1.
+practice.step.3.3.text	Premi Ctrl+Shift+J per tornare al segnalibro più recente.
+practice.step.3.3.result	Il lettore torna alla battuta 1, movimento 1.
+practice.name.4	Comporre e rivedere musica con indicazioni
+practice.step.4.0.text	Per creare uno spartito personale, premi Ctrl+Shift+N dal Lettore o dal Compositore. Nel Compositore puoi anche raggiungere «Nuovo spartito» con Tab e premere Spazio. Nel selettore dei modelli, scegli le «Parti» con Freccia su o Freccia giù, poi raggiungi «Crea spartito» con Tab e premi Spazio. Per questo esercizio, scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», raggiungi «Descrivi la musica da aggiungere o modificare» con Tab; se è aperta un'altra scheda, usa Ctrl+Tab. La sintassi musicale da digitare resta in inglese: scrivi m1 b1 C4 qn p then D4 qn. In alternativa: measure 1 beat 1 C4 quarter note p then D4 quarter note. Per aggiungere subito il crescendo, premi Invio per una nuova riga e scrivi crescendo from beat 1 to beat 2. La verifica di questo passaggio cerca le note e l'indicazione p. Premi Ctrl+Enter per l'anteprima. Nella scheda «Rivedi modifiche», raggiungi «Applica le modifiche esaminate» con Tab e premi Spazio o Invio; Ctrl+Shift+Enter è la scorciatoia diretta.
+practice.step.4.0.result	Alla battuta 1 c'è C4 semiminima sul movimento 1 con dinamica piano (p), seguito da D4 semiminima sul movimento 2.
+practice.step.4.1.text	Un crescendo indica un aumento graduale del volume. Se lo hai già aggiunto insieme alle note, scegli «Verifica questo passaggio e continua». Altrimenti scegli «Apri l'attività di questo passaggio». Per usare i controlli, premi Ctrl+K per i comandi del Compositore, digita louder, premi Freccia giù e poi Invio su «Aggiungi crescendo». Con Tab scegli il pianoforte e il pentagramma superiore. Imposta «Battuta iniziale» e «Battuta finale» su 1, «Movimento iniziale» su 1 e «Movimento finale» su 2. Lascia «Dinamica iniziale» su p e «Dinamica finale» su f. Raggiungi «Anteprima modifica» con Tab e premi Spazio. In alternativa, nel campo «Descrivi la musica da aggiungere o modificare» scrivi in inglese crescendo from beat 1 to beat 2 e premi Ctrl+Enter. Puoi anche scrivere get louder o cresc. Se inserisci note e crescendo insieme, metti il crescendo su una riga separata sotto le note. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter o raggiungi «Applica le modifiche esaminate» con Tab e premi Spazio.
+practice.step.4.1.result	Un crescendo è applicato tra le due note.
+practice.step.4.2.text	Scegli «Apri l'attività di questo passaggio» con Tab e Spazio. La composizione si apre nel Lettore di SpeakTab. Premi Ctrl+2 per portare il focus sulla musica. Usa Freccia sinistra e Freccia destra per passare tra le posizioni scritte, Ctrl+PageUp e Ctrl+PageDown per cambiare battuta e Tab per la descrizione completa. Premi Ctrl+P per riprodurre e Ctrl+Shift+P per fermarti. Il Compositore resta aperto. Alt+Tab cambia finestra; Alt+F4 chiude l'anteprima del Lettore. Torna alla lezione con Alt+Tab e scegli «Verifica questo passaggio e continua».
+practice.step.4.2.result	Lo spartito di esercitazione è aperto nel Lettore navigabile.
+practice.step.4.3.text	Scegli «Apri l'attività di questo passaggio» per portare il focus su «Musica scritta nell'ordine delle battute» nella scheda «Spartito». Se serve, passa alla scheda con Ctrl+Tab e raggiungi l'elenco con Tab. Seleziona D4 alla battuta 1, movimento 2 con Freccia su o Freccia giù. Raggiungi «Elimina evento selezionato» con Tab e premi Spazio. In «Rivedi modifiche», verifica che la proposta riguardi soltanto D4, poi raggiungi «Applica le modifiche esaminate» con Tab e premi Spazio o Invio. Ctrl+Shift+Enter applica direttamente la proposta esaminata. Per togliere una sola altezza da un accordo, usa invece «Modifica evento selezionato».
+practice.step.4.3.result	D4 è stato eliminato; C4 con l'indicazione p resta nello spartito.
+practice.step.4.4.text	Torna al Compositore dell'esercizio. Porta il focus sull'elenco dello spartito o su un pulsante, poi premi Ctrl+Z. Puoi anche raggiungere «Annulla» con Tab e premere Spazio. Fuori dai campi di testo, Ctrl+Y ripristina una modifica annullata.
+practice.step.4.4.result	D4 torna accanto a C4 con l'indicazione p.
+practice.name.5	Trovare le indicazioni dinamiche scritte
+practice.step.5.0.text	Premi Alt+O per aprire lo spartito separato di due battute alla battuta 1, movimento 1. Nel Lettore premi Ctrl+Shift+D per trovare la prossima indicazione dinamica scritta, poi Tab per tutti i dettagli del movimento. Ctrl+2 torna alla musica.
+practice.step.5.0.result	Il cursore è alla battuta 1, movimento 2, con l'indicazione mezzo forte.
+practice.step.5.1.text	Premi di nuovo Ctrl+Shift+D. Freccia destra e Freccia sinistra passano tra le posizioni scritte; Ctrl+PageDown e Ctrl+PageUp cambiano battuta.
+practice.step.5.1.result	Il cursore è alla battuta 2, movimento 2, con l'indicazione piano.
+practice.step.5.2.text	Premi Ctrl+Alt+D per trovare l'indicazione dinamica scritta precedente.
+practice.step.5.2.result	Il cursore torna alla battuta 1, movimento 2.
+practice.name.6	Ripetere un passaggio tra due battute
+practice.step.6.0.text	Premi Alt+O per aprire lo spartito separato di due battute alla battuta 1, movimento 1. Nel Lettore premi una volta Freccia destra, poi Ctrl+Shift+1 per fissare l'inizio della ripetizione. Premi Ctrl+PageDown per andare al primo movimento della battuta 2. Premi Ctrl+Shift+2 per fissare la fine e attivare la ripetizione.
+practice.step.6.0.result	La ripetizione inizia alla battuta 1, movimento 2, e termina alla battuta 2, movimento 1.
+practice.step.6.1.text	Premi Ctrl+P per ascoltare il passaggio e Ctrl+Shift+P per fermarti. Premi Ctrl+Shift+0, usando lo zero sopra le lettere, per cancellare la ripetizione. Puoi anche usare il menu Esercitazione con Alt+R poi C.
+practice.step.6.1.result	Non restano punti iniziale o finale della ripetizione.
+practice.name.7	Eliminare un segnalibro e conservare l'appunto
+practice.step.7.0.text	Premi Alt+O per aprire lo spartito separato e l'editor degli appunti alla battuta 1, movimento 1. Scrivi un promemoria, raggiungi «Salva appunto» con Tab e premi Spazio. In seguito Ctrl+Shift+Y riapre l'editor. L'appunto appartiene a quel movimento.
+practice.step.7.0.result	Un appunto di esercitazione è salvato sul movimento iniziale.
+practice.step.7.1.text	Nella stessa posizione premi Ctrl+B per salvare un segnalibro accanto all'appunto.
+practice.step.7.1.result	Il movimento iniziale ha il segnalibro più recente.
+practice.step.7.2.text	Premi Alt+Shift+K per «Scegli un segnalibro salvato». Seleziona quello iniziale con Freccia su o Freccia giù. Raggiungi «Elimina il segnalibro selezionato» con Tab e premi Spazio. Alla conferma, raggiungi «Sì» con Tab e premi Spazio.
+practice.step.7.2.result	Il segnalibro è eliminato; l'appunto resta.
+practice.name.8	Cancellare un appunto di esercitazione
+practice.step.8.0.text	Premi Alt+O per aprire lo spartito separato e l'editor degli appunti alla battuta 1, movimento 1. Scrivi un promemoria, raggiungi «Salva appunto» con Tab e premi Spazio. In seguito Ctrl+Shift+Y riapre l'editor.
+practice.step.8.0.result	Il movimento iniziale contiene un appunto di esercitazione.
+practice.step.8.1.text	Premi di nuovo Ctrl+Shift+Y. Nel campo dell'appunto, premi Ctrl+A e poi Canc. Raggiungi «Salva appunto» con Tab e premi Spazio.
+practice.step.8.1.result	L'appunto di esercitazione è stato cancellato.
+practice.name.9	Inserire e annullare una nota di pianoforte
+practice.step.9.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 C4 quarter\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.9.0.result	Una semiminima C4 è inserita all'inizio.
+practice.step.9.1.text	Nella scheda «Spartito», porta il focus sull'elenco della musica scritta oppure raggiungi «Annulla» con Tab e premi Spazio. Fuori da un campo di testo, Ctrl+Z esegue lo stesso comando.
+practice.step.9.1.result	La nota appena applicata è stata annullata.
+practice.step.9.2.text	Fuori da un campo di testo, premi Ctrl+Y. In alternativa raggiungi «Ripristina» con Tab e premi Spazio.
+practice.step.9.2.result	La semiminima C4 torna nello spartito.
+practice.name.10	Scrivere ritmi frazionari su una nota grave tenuta
+practice.step.10.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 left hand C3 whole note\r\nmeasure 1 beat 1 right hand C4 plus E4 plus G4 for 1.5 beats\r\nbeat 2.5 E4 eighth note\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.10.0.result	Sul pentagramma inferiore C3 dura quattro movimenti. Sul pentagramma superiore l'accordo dura un movimento e mezzo; E4 inizia al movimento 2,5.
+practice.name.11	Arpeggiare e ripetere un accordo di chitarra
+practice.step.11.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 downstrum 6-3 plus 5-2 plus 4-0 plus 3-0 plus 2-3 plus 1-3 for 2.5 beats then upstroke repeat chord for 1.5 beats\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.11.0.result	Lo stesso accordo a sei corde ha una pennata verso il basso al movimento 1 e una verso l'alto al movimento 3,5.
+practice.name.12	Scrivere un armonico naturale
+practice.step.12.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 string 1 fret 0 natural harmonic touch fret 12 for 1 beat\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.12.0.result	La prima corda a vuoto, sfiorata al dodicesimo tasto, produce E5 per un movimento.
+practice.name.13	Scrivere un legato ascendente sulla chitarra
+practice.step.13.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 string 1 fret 3 eighth then hammer-on to fret 5 eighth\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.13.0.result	Due crome sulla prima corda usano il terzo e il quinto tasto; la seconda è collegata con un legato ascendente.
+practice.name.14	Aggiungere una parola cantata e una dinamica
+practice.step.14.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 C4 quarter mf lyric "blue"\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.14.0.result	La semiminima C4 ha la dinamica mezzo forte e la parola cantata «blue».
+practice.name.15	Scrivere un vibrato ampio per violino
+practice.step.15.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 C4 half wide vibrato\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.15.0.result	La parte del violino contiene una minima con vibrato ampio.
+practice.name.16	Indicare la direzione dell'arco del violino
+practice.step.16.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 A4 quarter\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.16.0.result	Una semiminima A4 è inserita nella parte del violino.
+practice.step.16.1.text	Premi Ctrl+Tab finché è selezionata la scheda «Spartito». Raggiungi «Musica scritta nell'ordine delle battute» con Tab e seleziona A4 con Freccia su o Freccia giù. Con Tab o Shift+Tab raggiungi «Segni per corde o arpa» e premi Spazio. Raggiungi «Direzione dell'arco» con Tab e scegli l'arcata verso il basso. Raggiungi «Anteprima modifica» con Tab e premi Spazio. Leggi la proposta in «Rivedi modifiche», poi raggiungi «Applica le modifiche esaminate» con Tab e premi Spazio o Invio. Ctrl+Shift+Enter è la scorciatoia diretta.
+practice.step.16.1.result	Lo stesso A4 porta un segno di arcata verso il basso.
+practice.name.17	Scrivere un diagramma dei pedali dell'arpa
+practice.step.17.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 C4 quarter\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.17.0.result	Una semiminima C4 è inserita nella parte dell'arpa.
+practice.step.17.1.text	Premi Ctrl+Tab finché è selezionata la scheda «Spartito». Raggiungi «Musica scritta nell'ordine delle battute» con Tab e seleziona C4. Con Tab o Shift+Tab raggiungi «Segni per corde o arpa» e premi Spazio. Raggiungi «Scrivi l'impostazione dei sette pedali in questa posizione» con Tab e premi Spazio. Imposta B su -1 e F su 1, lasciando gli altri a 0. Raggiungi «Anteprima modifica» con Tab e premi Spazio. Leggi «Rivedi modifiche», poi raggiungi «Applica le modifiche esaminate» con Tab e premi Spazio o Invio. Ctrl+Shift+Enter è la scorciatoia diretta.
+practice.step.17.1.result	C4 mantiene la propria altezza e porta le impostazioni di tutti e sette i pedali, compresi B bemolle e F diesis.
+practice.name.18	Scrivere colpi di batteria con nomi
+practice.step.18.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 Bass Drum 1 plus Closed Hi-Hat quarter\r\nmeasure 1 beat 2 Acoustic Snare quarter\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.18.0.result	Bass Drum 1 e Closed Hi-Hat iniziano insieme; Acoustic Snare inizia al movimento 2.
+practice.name.19	Scrivere note intonate per timpani
+practice.step.19.0.text	Scegli «Apri l'attività di questo passaggio» per usare lo spartito separato. Nella scheda «Inserisci musica», digita esattamente questo esempio in inglese, mantenendo le interruzioni di riga:\r\n\r\nmeasure 1 beat 1 D2 quarter then A2 quarter\r\n\r\nPremi Ctrl+Enter per ascoltare l'anteprima. Leggi «Rivedi modifiche», poi premi Ctrl+Shift+Enter per applicare la proposta esaminata. Se l'anteprima richiede una correzione, scegli «Scarta la proposta». Fuori da un campo di testo, Ctrl+Z annulla una modifica applicata.
+practice.step.19.0.result	I timpani suonano D2 al movimento 1 e A2 al movimento 2.
+practice.error.navigation	La lezione di navigazione richiede lo spartito originale di tre battute. Elimina la copia di esercitazione e riapri l'attività.
+practice.error.score	La lezione richiede lo spartito originale di due battute. Elimina la copia di esercitazione e riapri l'attività.
+practice.feedback.current	Selezione attuale:
+practice.feedback.fractionalRest	Premi Ctrl+2, poi una volta Freccia destra dal primo C. Premi Tab per gli attributi completi del movimento sulla pausa scritta al movimento 1,75.
+practice.feedback.changedChord	Seleziona il primo C alla battuta 1, movimento 1, poi premi Alt+Freccia destra. Il C ripetuto alla battuta 2 viene saltato.
+practice.feedback.location	Seleziona G alla battuta 3, movimento 1, poi premi F11. Leggi «Dove sono» nel testo di stato.
+practice.feedback.currentTempo	Seleziona G alla battuta 3, movimento 1, poi premi Ctrl+F11. Leggi il tempo scritto e quello effettivo nel testo di stato.
+practice.feedback.styledExplanation	Seleziona G alla battuta 3, movimento 1, poi premi Ctrl+3. Tab dalla musica apre invece tutti gli attributi del movimento.
+practice.feedback.secondChordMeasure	Seleziona il primo C alla battuta 1, poi premi Ctrl+PageDown per raggiungere la battuta 2, movimento 1.
+practice.feedback.firstChord	Premi Ctrl+2 per portare il focus sulla musica, poi torna alla battuta 1, movimento 1 con Freccia sinistra o Alt+Freccia sinistra, come indicato nel passaggio.
+practice.complete	Lezione completata. Scegli un'altra lezione o elimina la copia di esercitazione.
+practice.expected	Risultato atteso.
+practice.whole.title	Lezione di esercitazione completa
+practice.whole.intro	Leggi con calma. Chiudendo questa vista torni al passaggio corrente senza modificare il lavoro.
+practice.expected.heading	Risultato atteso
+practice.error.open	Impossibile aprire questa attività. Riprova; se il problema persiste, elimina la copia di esercitazione e riaprila.
+practice.check.complete	Questa lezione è completa. Scegli un'altra lezione.
+practice.check.needs	Questo passaggio richiede:
+practice.check.return	Raggiungi «Apri l'attività di questo passaggio» con Tab e premi Spazio per tornare alla copia di esercitazione.
+practice.error.check	Impossibile verificare il passaggio. Riapri l’attività e riprova.
+practice.delete.question.prefix	Eliminare il lavoro di esercitazione per «
+practice.delete.question.suffix	» e reimpostare la lezione? I file salvati o esportati separatamente restano nelle loro cartelle.
+practice.delete.title	Elimina la copia di esercitazione
+practice.delete.done	Copia di esercitazione eliminata e lezione reimpostata.
+practice.error.delete	Impossibile eliminare la copia di esercitazione. Chiudi lo spartito dell’esercizio e riprova.
+practice.composer.pending	Le modifiche sono in attesa in Rivedi modifiche. Raggiungi «Applica le modifiche esaminate» con Tab e premi Spazio o Invio. Anche Ctrl+Shift+Enter le applica.
+practice.composer.empty	Lo spartito di esercitazione non ha ancora note applicate.
+practice.composer.applied	Applicati in questo spartito di esercitazione:
+practice.composer.more	 Sono presenti altri eventi.

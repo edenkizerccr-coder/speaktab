@@ -4,7 +4,7 @@ English source text is always the stored original. Italian text is applied
 when a window is shown, so switching back to English restores the original
 text and keeps saved keyboard-shortcut paths working.
 
-There are four UTF-8 catalogs, each a tab-separated file with one
+The UTF-8 catalogs are tab-separated files with one
 `key<TAB>Italian` row per entry:
 
 | File | Use |
@@ -13,6 +13,12 @@ There are four UTF-8 catalogs, each a tab-separated file with one
 | `it-IT.ui.tsv` | English menu labels, control labels and menu descriptions. Add a row here to translate ordinary interface text without changing C# code. |
 | `it-IT.explain.tsv` | Read-only explanations in setting dialogs. Kept separate because a dialog title and its explanation can be the same English words. |
 | `it-IT.welcome.tsv` | The ten Welcome guide pages, indexed by page number. |
+| `it-IT.context.tsv` | F1 context help topics. |
+| `it-IT.control-guide.tsv` | Named-control F1 help. |
+| `it-IT.tutorials.tsv` | Guided tutorial lessons and steps. |
+| `it-IT.composer-reference.tsv` | Composing, voice-command, notation-source and search help pages. |
+| `it-IT.braille-course.tsv` | Checked Braille exercise instructions and sign explanations. |
+| `it-IT.practice.tsv` | Checked practice lessons and feedback. |
 
 Omit ampersands and an automatically appended single-letter access suffix
 from `it-IT.ui.tsv` keys, and omit ampersands from their Italian values. For
@@ -37,8 +43,11 @@ chooser. Dialog controls are translated when their window is shown, so a
 dialog needs catalog rows but no new C# code.
 
 Instrument sound names in the playback dialog intentionally stay in English:
-they are stored values used to choose a sound, not display-only text. Help and
-tutorials remain in English. All ten Welcome guide pages are translated.
+they are stored values used to choose a sound, not display-only text. F1 help,
+guided tutorials, checked practice and all ten Welcome pages have Italian
+resources. Literal typed Composer phrases and fixed Voice control phrases
+remain in English because those are the accepted commands; their explanations
+are in Italian.
 
 ## Check a change
 

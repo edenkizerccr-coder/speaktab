@@ -1,5 +1,5 @@
-SpeakTab for Windows 1.0.95 software checks
+SpeakTab for Windows 1.0.96 software checks
 
-The 1.0.95 app compiled from this source and passed the release gate and all 59 standard software checks. Focused checks also passed for title-first F2 music filenames, collision and path safety, source notes, Reader Stop focus return, playback-error acknowledgement, chord navigation, dynamic labels and nylon guitar playback. Run Windows/Check.ps1 for the standard software gate.
+Build the 1.0.96 app from this source, then run Windows/Check.ps1 -MainGate for the release gate and all 59 standard software checks. Focused checks should cover Italian menu and dialog translation, keyboard routes, the English round trip, the paused local printed-staff workflow, Reader Stop focus return, chord navigation and playback. Record the actual results and executable checksum with the release; a successful compile alone does not establish that these checks passed.
 
 These are software checks. Hands-on JAWS, Braille display, speaker, microphone and physical MIDI pedal checks remain separate. Use the JAWS 2026 Hands-on Check plan with the new executable and report exact steps, focus and speech if a command behaves differently on your setup.

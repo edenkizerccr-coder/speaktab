@@ -1,0 +1,280 @@
+# Italian Braille course content. Keys are exact English content strings.
+Start with three music signs: octave 4 is dot 5, C quarter is dots 1456, and quarter rest is dots 1236. In numbered entry, put a space between cells. This lesson uses one 4/4 measure, with each note or rest taking one quarter-note beat. Read the worked example, then enter the different order requested below.	Inizia con tre segni musicali: l'ottava 4 è il punto 5, C semiminima è 1456 e la pausa di semiminima è 1236. Nell'inserimento a punti numerati separa le celle con uno spazio. Questa lezione usa una battuta in 4/4: ogni nota o pausa dura un movimento di semiminima. Leggi l'esempio svolto, poi inserisci l'ordine diverso richiesto dall'esercizio.
+5 1456 1456 1236 1456 reads C4 quarter, C4 quarter, quarter rest, C4 quarter. The octave sign takes no musical time. Use the same three signs in a different order for the exercise.	5 1456 1456 1236 1456 indica C4 semiminima, C4 semiminima, pausa di semiminima, C4 semiminima. Il segno di ottava non occupa tempo musicale. Per l'esercizio usa gli stessi tre segni in un altro ordine.
+Octave 4	Ottava 4
+Place this before the first note to put it in the octave that starts at middle C.	Posizionalo prima della prima nota per inserirlo nell'ottava che inizia al Do centrale.
+C quarter	C semiminima
+Play C for one beat.	Suona C per un movimento.
+Quarter rest	Pausa di semiminima
+Be silent for one quarter-note beat.	Resta in silenzio per un movimento di semiminima.
+A note cell gives the letter and duration together. These quarter notes all include dot 6. Octave 4 starts at middle C. Use a blank between bars in Braille, or a slash in numbered-dot entry.	Una cella di nota indica insieme lettera e durata. Queste semiminime contengono tutte il punto 6. L'ottava 4 inizia dal Do centrale. In Braille separa le battute con una cella vuota; nell'inserimento a punti numerati usa una barra /.
+This example reads C4, E4, G4 and E4 as quarter notes in one measure.	L'esempio indica C4, E4, G4 ed E4 come semiminime in una battuta.
+D quarter	D semiminima
+Play D for one beat.	Suona D per un movimento.
+E quarter	E semiminima
+Play E for one beat.	Suona E per un movimento.
+F quarter	F semiminima
+Play F for one beat.	Suona F per un movimento.
+G quarter	G semiminima
+Play G for one beat.	Suona G per un movimento.
+A quarter	A semiminima
+Play A for one beat.	Suona A per un movimento.
+B quarter	B semiminima
+Play B for one beat.	Suona B per un movimento.
+Adding dot 3 to a basic eighth-note shape makes a half note. A separate dot 3 after the note is a rhythm dot. This example stays on a single staff.	Aggiungere il punto 3 nella cella di una croma forma una minima. Un punto 3 separato dopo la nota è invece un punto ritmico. Questo esempio resta su un solo pentagramma.
+Count C for two beats, silence for one beat, and D for one beat.	Conta C per due movimenti, silenzio per un movimento e D per un movimento.
+C half	C minima
+Play C for two beats.	Suona C per due movimenti.
+Half rest	Pausa di minima
+Be silent for two quarter-note beats.	Resta in silenzio per due movimenti di semiminima.
+If the next note lies a second or third away, its letter tells you the new octave. For a fourth or fifth, mark a change of octave. A sixth or larger interval needs an octave sign.	Se la nota successiva dista una seconda o una terza, la sua lettera permette di riconoscere la nuova ottava. Per una quarta o una quinta indica il cambio di ottava. Una sesta o un intervallo maggiore richiede il segno di ottava.
+The example rises from B4 to C5. The first sign selects octave 4; the second note crosses middle-register B without a new octave sign.	L'esempio sale da B4 a C5. Il primo segno sceglie l'ottava 4; la seconda nota oltrepassa B senza un altro segno di ottava.
+Longer values	Valori lunghi
+Read the following cells as their longer rhythmic values. For example, C with dots 13456 is a whole note.	Leggi le celle successive secondo i valori ritmici lunghi. Per esempio, C con i punti 13456 indica una semibreve.
+Octave 5	Ottava 5
+Put it before a note when octave 5 must be stated. Here the rise from B to C already identifies it.	Mettilo prima di una nota quando deve essere dichiarata l'ottava 5. Qui già l'ascesa da B a C lo identifica.
+An accidental goes before the note. If the note also needs an octave, the octave mark sits between the accidental and the note.	L'alterazione precede la nota. Se serve anche un segno di ottava, mettilo tra l'alterazione e la nota.
+Read E-flat. The flat comes first, then octave 4 and the E quarter cell.	Leggi E bemolle: prima il bemolle, poi il segno dell'ottava 4 e la cella di E semiminima.
+Sharp	Diesis
+Raises a note by a semitone.	Alza una nota di un semitono.
+Flat	Bemolle
+Lowers a note by a semitone.	Abbassa una nota di un semitono.
+Natural	Bequadro
+Restores the note to its unaltered form.	Ripristina la nota alla sua forma inalterata.
+A note cell can have two rhythmic values. A complete measure can make the value clear. A short fragment can use a value sign to tell the reader.	Una cella di nota può avere due valori ritmici. Una battuta completa può chiarire quale usare; in un frammento breve, un segno di valore lo indica esplicitamente.
+G with dots 12356 is a whole note after the longer sign or a sixteenth after the shorter sign. This example explicitly makes it a sixteenth.	G, punti 12356, è una semibreve dopo il segno dei valori lunghi oppure una semicroma dopo quello dei valori brevi. Qui il segno indica esplicitamente la semicroma.
+Shorter values	Valori brevi
+Read the following cells as their shorter values. For example, C with dots 13456 is a sixteenth.	Leggi le celle successive secondo i valori ritmici brevi. Per esempio, C con i punti 13456 indica una semicroma.
+C whole or sixteenth	C semibreve o semicroma
+Use the meter or value sign to choose four quarter beats or one quarter of a beat.	Usa l'indicazione di tempo o il segno di valore per scegliere tra quattro movimenti di semiminima e un quarto di movimento.
+D whole or sixteenth	D semibreve o semicroma
+The D has the same choice of lengths as C, with a different pitch cell.	La cella di D permette la stessa scelta di durate di C, ma indica un'altezza diversa.
+A tie sustains the pitch through the second note. Keep counting the measure boundary. For a tie over the barline, the repeated pitch is known from the first note.	La legatura di valore prolunga l'altezza nella seconda nota. Continua a contare anche oltre la stanghetta di battuta. Quando la legatura attraversa la stanghetta, l'altezza ripetuta si ricava dalla prima nota.
+This example holds G4 through two whole notes. Read the two tie cells before the measure boundary.	L'esempio tiene G4 per due semibrevi. Leggi le due celle della legatura prima del confine tra battute.
+Whole C	C semibreve
+Hold C for four quarter-note beats in these examples. The same dots can represent a sixteenth in the shorter-value group.	In questi esempi tieni C per quattro movimenti di semiminima. Gli stessi punti possono indicare una semicroma nel gruppo dei valori brevi.
+Note tie	Legatura di valore
+Put these cells after the first note to hold through the next note of the same pitch.	Metti queste celle dopo la prima nota per prolungarne il suono nella nota successiva della stessa altezza.
+G whole	G semibreve
+Play G for four beats in this measure.	Suona G per quattro movimenti in questa battuta.
+The extreme ends of the piano have doubled octave signs. Each repeated dot is a separate cell. Use the longer-value sign to establish these quarter notes.	Agli estremi della tastiera del pianoforte si usano segni di ottava raddoppiati. Ogni punto ripetuto occupa una cella distinta. Il segno dei valori lunghi stabilisce che queste note siano semiminime.
+This example moves from the lowest A on the piano to the highest C.	L'esempio passa dal La più basso al Do più alto del pianoforte.
+Octave 0	Ottava 0
+Two separate dot 4 cells mark the small octave at the bottom of the piano.	Due celle separate con il punto 4 indicano l'ottava più bassa del pianoforte.
+Octave 8	Ottava 8
+Two separate dot 6 cells mark the top C on the piano.	Due celle separate con il punto 6 indicano il Do più alto del pianoforte.
+A chord starts with one pitch cell. A following interval adds another pitch with the anchor's duration. For a right-hand chord, start at the highest pitch and read downward.	Un accordo inizia con una cella di nota. Un successivo segno d'intervallo aggiunge un'altra altezza con la stessa durata della nota iniziale. Nella mano destra inizia dall'altezza maggiore e leggi gli intervalli verso il basso.
+Read G4 plus E4. G is the anchor. Count G, F, E for the descending third.	Leggi G4 insieme a E4. G è la nota iniziale. Conta G, F, E per la terza discendente.
+Third	Terza
+Read this after the anchor note. Count three letter names including the anchor. In the right hand count down; in the left hand count up.	Leggi questo segno dopo la nota iniziale. Conta tre nomi di note, compresa quella iniziale: verso il basso nella mano destra e verso l'alto nella sinistra.
+Practise the low notes on their own before adding the other hand. In this exercise the bare single line gives a bass melody. In a two-hand arrangement the left-hand line begins with its hand sign.	Esercitati prima sulle note basse da sole, poi aggiungi l'altra mano. In questo esercizio la singola linea contiene una melodia di basso. In una scrittura a due mani, la linea della mano sinistra inizia con il proprio segno di mano.
+In this one-line example, hold G3 for four beats. Read octave 3 before G.	Nell'esempio a una riga tieni G3 per quattro movimenti. Leggi il segno dell'ottava 3 prima di G.
+Left-hand line	Linea della mano sinistra
+These two cells identify the left-hand line. Start it on a new line, then give the first note an octave.	Queste due celle identificano la linea di sinistra. Inizia su una nuova riga, quindi assegna un'ottava alla prima nota.
+Octave 3	Ottava 3
+Place this before the first bass note. This octave starts at the C below middle C.	Posizionalo prima della prima nota bassa. Questa ottava inizia dal Do sotto il Do centrale.
+E whole	E semibreve
+Play E for four beats in this measure.	Suona E per quattro movimenti in questa battuta.
+Use the right-hand sign on line one and the left-hand sign on line two. Practise each line alone and count the same four beats in both lines. In the left-hand chords, count intervals upward.	Metti il segno della mano destra nella prima riga e quello della sinistra nella seconda. Esercitati su ciascuna riga da sola e conta gli stessi quattro movimenti in entrambe. Negli accordi della mano sinistra conta gli intervalli verso l'alto.
+This example pairs a sustained G4 with C3 and G3. The fifth above C makes G in the left hand.	L'esempio abbina G4 tenuto a C3 e G3. La quinta sopra C produce G nella mano sinistra.
+Right-hand line	Linea della mano destra
+These two cells identify the right-hand line. The note that follows still needs its own octave sign.	Queste due celle identificano la linea di destra. La nota che segue necessita ancora del proprio segno di ottava.
+Fifth	Quinta
+Read this after the anchor note. Count five letter names including the anchor. In the left hand, a fifth above C gives G.	Leggi questo dopo la nota di ancoraggio. Conta cinque nomi di lettere inclusa l'ancora. Nella mano sinistra, una quinta sopra Do dà Sol.
+A separate rhythm dot extends the preceding note. Eighth notes take half a beat each. Practise counting both hands so that a rest in one hand can happen while the other sounds.	Un punto ritmico separato prolunga la nota precedente. Le crome durano mezzo movimento ciascuna. Conta entrambe le mani: una può avere una pausa mentre l'altra suona.
+The upper line holds C for one and a half beats, rests for half a beat, then holds C for two beats. The bass sounds for all four beats.	La linea superiore tiene C per un movimento e mezzo, resta in silenzio per mezzo movimento, poi tiene C per due movimenti. Il basso suona per tutti e quattro i movimenti.
+Rhythm dot	Punto ritmico
+After a note or rest, add half its original length. A dotted quarter lasts one and a half beats.	Dopo una nota o una pausa, il punto aggiunge metà della durata originale. Una semiminima puntata dura un movimento e mezzo.
+Eighth rest	Pausa di croma
+Be silent for half a quarter-note beat.	Resta in silenzio per mezzo movimento di semiminima.
+D half	D minima
+Play D for two beats.	Suona D per due movimenti.
+E eighth	E croma
+Play E for half a beat.	Suona E per mezzo movimento.
+F eighth	F croma
+Play F for half a beat.	Suona F per mezzo movimento.
+A tie can hold one chord tone while the other is played again. Put the note tie after the tone that continues. A chord tie is a different sign.	Una legatura di valore può tenere una sola nota dell'accordo mentre un'altra viene suonata di nuovo. Metti la legatura dopo la nota che continua. Per legare tutto l'accordo si usa un segno diverso.
+Play G and E together twice, holding only E. The tie immediately follows the descending third in the first chord.	Suona G ed E insieme due volte, tenendo soltanto E. La legatura segue subito la terza discendente del primo accordo.
+Chord tie	Legatura di valore dell'accordo
+After the chord, tie all of its pitches into the next matching chord.	Dopo l'accordo, lega tutte le sue altezze al successivo accordo corrispondente.
+A triplet fits three equal notes in the time of two of that size. Three eighth-note triplets fit one quarter-note beat. Put the triplet prefix before the group.	Una terzina colloca tre note uguali nel tempo di due note dello stesso valore. Tre crome in terzina occupano un movimento di semiminima. Metti il segno di terzina prima del gruppo.
+Count the G, E and C group evenly during beat one. The three quarter notes that follow start on beats two, three and four.	Conta uniformemente G, E e C nel primo movimento. Le tre semiminime successive iniziano nei movimenti 2, 3 e 4.
+Triplet	Terzina
+This sign before the first note makes the next three eighths occupy one beat.	Prima della prima nota, questo segno fa occupare alle tre crome successive un movimento.
+Dot 3 after a sign	Punto 3 dopo un segno
+A dot here separates the preceding sign from a cell starting with a left-column dot. It belongs to the sign boundary. A dot following a note or rest can instead extend its duration.	Un punto qui separa il segno precedente da una cella che inizia con un punto nella colonna di sinistra. Appartiene al confine del segno. Un punto che segue una nota o una pausa può invece prolungarne la durata.
+C eighth	C croma
+Play C for half a beat.	Suona C per mezzo movimento.
+D eighth	D croma
+Play D for half a beat.	Suona D per mezzo movimento.
+A dynamic sets the loudness from that point. Piano means soft; forte means loud. Start the next note with an octave sign.	Un segno dinamico stabilisce l'intensità da quel punto in avanti. Piano significa suonare a volume basso; forte a volume alto. Metti un segno di ottava prima della nota successiva.
+The example starts with a soft G and repeats G loudly on beat three.	L'esempio inizia con G piano e ripete G forte nel movimento 3.
+Piano, soft	Piano (volume basso)
+Play softly from this point. Give the next note an octave sign.	Suona piano da questo punto. Dai alla nota successiva un segno di ottava.
+Forte, loud	Forte (volume alto)
+Play loudly from this point. Give the next note an octave sign.	Suona ad alto volume da questo punto. Dai alla nota successiva un segno di ottava.
+Pedal marks follow the musical timing across both hands. Use pedal down before the attack and pedal up after the attack cell where the release belongs.	I segni di pedale seguono il tempo musicale di entrambe le mani. Metti il segno di pedale abbassato prima dell'attacco e quello di rilascio dopo la cella dell'attacco a cui si riferisce.
+The bass C lasts two beats under pedal. Release at the attack of G. The right hand has four quarter notes.	Il C basso dura due movimenti sotto il pedale. Rilascia il pedale all'attacco di G. La mano destra ha quattro semiminime.
+Sustain pedal down	Pedale di risonanza abbassato
+Place before the note at which the pedal goes down.	Posizionato prima della nota in corrispondenza della quale il pedale si abbassa.
+Sustain pedal up	Pedale di risonanza alzato
+Place after the note at whose attack the pedal is released.	Posizionato dopo la nota al cui attacco viene rilasciato il pedale.
+G eighth	G croma
+Play G for half a beat.	Suona G per mezzo movimento.
+E half	E minima
+Play E for two beats.	Suona E per due movimenti.
+A full in-accord divides one staff's measure into two voices. Finish the first voice's rhythm, insert the divider, and count the second voice again from beat one. Octave 2 is dots 45 before the first low C.	Il segno in-accord completo divide la battuta di un pentagramma in due voci. Termina il ritmo della prima voce, inserisci il separatore e conta la seconda voce di nuovo dal movimento 1. L'ottava 2 è indicata dai punti 45 prima del primo C basso.
+The right hand plays four G quarters while a lower C holds for the whole measure. The separate bass staff still begins at beat one.	La mano destra suona quattro G semiminime mentre un C più basso dura tutta la battuta. Anche il pentagramma separato del basso inizia nel movimento 1.
+Full-measure in-accord	In-accord a battuta intera
+Start a second voice at the beginning of the same measure and staff.	Fa ripartire la seconda voce sullo stesso pentagramma dal movimento 1.
+Octave 2	Ottava 2
+Put this before the first note in octave 2, including C2 in the bass line.	Mettilo prima della prima nota dell'ottava 2, incluso C2 nella linea di basso.
+A partial in-accord starts an independent voice during a measure. The measure division marks where the shared opening ends. The partial in-accord divides the voices that begin at that point.	Il segno in-accord parziale avvia una voce indipendente durante la battuta. Il segno di divisione della battuta indica dove termina l'inizio comune. L'in-accord parziale divide le voci che iniziano lì.
+Two C quarters are shared. Beginning on beat three, the top voice plays two D quarters while G holds for two beats.	Le prime due C semiminime sono comuni. Dal movimento 3, la voce superiore suona due D semiminime mentre G dura due movimenti.
+Measure division	Divisione della battuta
+Mark the point before the independent voices begin.	Segna il punto prima che inizino le voci indipendenti.
+Partial in-accord	In-accord parziale
+Return to the start of the divided section to read its other voice.	Riporta all'inizio della sezione divisa per leggere l'altra voce.
+G half	G minima
+Play G for two beats.	Suona G per due movimenti.
+A bracket slur connects a phrase across several notes, including across a measure boundary. Place its opening before the first note and its close after the final note in the phrase.	Una legatura di frase a parentesi collega più note anche attraverso la stanghetta di battuta. Metti il segno iniziale prima della prima nota e quello finale dopo l'ultima nota della frase.
+Connect the first three notes, C, D and E. The final F follows after the closing sign.	Collega le prime tre note C, D ed E. L'ultima nota F segue il segno di chiusura.
+Open bracket slur	Apertura della legatura di frase tra parentesi
+Begin the connected phrase at the next note.	Inizia la frase connessa alla nota successiva.
+Close bracket slur	Chiusura della legatura di frase tra parentesi
+End the phrase after the preceding note.	Termina la frase dopo la nota precedente.
+Articulation signs come before the notes they affect. They shape attacks or release while you keep counting the written rhythm.	I segni di articolazione precedono le note a cui si riferiscono. Cambiano l'attacco o il rilascio mentre continui a contare il ritmo scritto.
+Read four C quarters. Play the first short, accent the second, hold the third to its full length, and make the fourth especially short.	Leggi quattro C semiminime. Suona la prima breve, accentua la seconda, tieni la terza per tutta la sua durata e rendi la quarta ancora più breve.
+Staccato	Staccato
+Play the note short.	Suona la nota breve.
+Accent	Accento
+Emphasize the attack.	Enfatizza l'attacco.
+Tenuto	Tenuto
+Give the note its full length.	Dai alla nota tutta la sua lunghezza.
+Staccatissimo	Staccatissimo
+Play even shorter than ordinary staccato.	Suona anche più breve del normale staccato.
+Fingering follows the note or interval it belongs to. Give the anchor's finger before its interval, then give the added pitch's finger after the interval.	Il segno di diteggiatura segue la nota o l'intervallo a cui appartiene. Indica il dito della nota iniziale prima dell'intervallo, poi il dito dell'altezza aggiunta dopo l'intervallo.
+In this example, finger 5 plays G and finger 1 plays the third below, E. The last cells fill the bar with rests.	Nell'esempio il dito 5 suona G e il dito 1 suona la terza inferiore, E. Le ultime celle completano la battuta con pause.
+Piano finger 5	Dito 5 del pianoforte
+Use the little finger for the preceding pitch.	Usa il mignolo per la nota precedente.
+Piano finger 1	Dito 1 del pianoforte
+Use the thumb for the preceding pitch.	Usa il pollice per la nota precedente.
+Hairpins mark gradual loudness changes. Enter the opening before the first affected note and the closing after the last. An opening is followed by a new octave sign for the next note.	Le forcelle indicano cambiamenti graduali dell'intensità. Metti il segno iniziale prima della prima nota interessata e quello finale dopo l'ultima. Dopo l'apertura, la nota successiva richiede un nuovo segno di ottava.
+The four C quarters grow through beat two and soften through beat four. Follow the four hairpin signs in the cells.	Le quattro C semiminime aumentano d'intensità fino al movimento 2 e diminuiscono fino al movimento 4. Segui i quattro segni di forcella nelle celle.
+Begin crescendo	Inizio del crescendo
+Start getting louder.	Da qui aumenta progressivamente l'intensità.
+End crescendo	Fine del crescendo
+Finish the increase after this note.	Termina l'aumento d'intensità dopo questa nota.
+Begin diminuendo	Inizio del diminuendo
+Start getting softer.	Da qui diminuisci progressivamente l'intensità.
+End diminuendo	Fine del diminuendo
+Finish the decrease after this note.	Termina la diminuzione d'intensità dopo questa nota.
+This four-bar piece combines both hands, a change of dynamics, a held chord, pedal and an independent inner voice. Learn each hand first. Count each measure aloud and line up the hands at beat one.	Questo brano di quattro battute unisce entrambe le mani, un cambio di dinamica, un accordo tenuto, il pedale e una voce interna indipendente. Impara prima ciascuna mano. Conta ogni battuta ad alta voce e allinea le mani al movimento 1.
+This one-bar review keeps a whole bass chord below the upper notes. Repeat the E and C chord under a chord tie, then play G and rest.	Questo ripasso di una battuta tiene un accordo di basso come semibreve sotto le note superiori. Ripeti l'accordo E–C con una legatura di valore dell'accordo, poi suona G e una pausa.
+Tie all tones of the chord through the next chord.	Lega tutti i toni dell'accordo all'accordo successivo.
+Begin the lower voice on the same staff at beat one.	Fa ripartire la seconda voce sullo stesso pentagramma dal movimento 1.
+Two measure piano melody	Melodia pianistica di due battute
+Both piano hands	Entrambe le mani al pianoforte
+Two hands with changing rhythms	Due mani con ritmi diversi
+Octave changes	Cambi di ottava
+Accidentals	Alterazioni
+Sixteenth notes	Semicrome
+Ties across measures	Legature di valore tra battute
+Chord intervals	Intervalli negli accordi
+Work across the whole piano keyboard	Lavorare su tutta la tastiera del pianoforte
+Tie selected chord tones	Legare alcune note di un accordo
+Write two rhythms in one hand	Scrivere due ritmi in una mano
+Shape a phrase with dynamics	Dare forma a una frase con la dinamica
+Use the sustain pedal with both hands	Usare il pedale di risonanza con entrambe le mani
+Compose a four measure piano piece	Comporre un brano pianistico di quattro battute
+Play a triplet with a left-hand chord	Suonare una terzina con un accordo nella mano sinistra
+Add a voice halfway through a measure	Aggiungere una voce a metà battuta
+Connect a phrase across a bar line	Collegare una frase oltre la stanghetta di battuta
+Articulate four quarter notes	Articolare quattro semiminime
+Finger each note of a chord	Indicare la diteggiatura di ogni nota di un accordo
+Shape a phrase with hairpins	Dare forma a una frase con crescendo e diminuendo
+Read C4 notes and a quarter rest	Leggere note C4 e una pausa di semiminima
+Count half notes and rests	Contare minime e pause
+Read a single bass line	Leggere una sola linea di basso
+Play four quarter notes per measure. C through B use 1456, 156, 1246, 12456, 1256, 246 and 2456. Dot 5 opens each measure in octave 4. Write C D E F, then G E D C.	Suona quattro semiminime per battuta. Da C a B le celle sono 1456, 156, 1246, 12456, 1256, 246 e 2456. Il punto 5 apre ogni battuta nell'ottava 4. Scrivi C D E F, poi G E D C.
+Begin the right hand with 46 345. Write C4, D4, E4 and F4 as quarter notes in measure 1, then G4, E4, D4 and C4 as quarters in measure 2. Press Enter for a new line. Begin the left hand with 456 345, then write C3 with a fifth above for measure 1 and C3 with a third above for measure 2. Each chord lasts four beats. Octave 3 is 456, C whole is 13456, the fifth is 35 and the third is 346.	Apri la mano destra con 46 345. Scrivi C4, D4, E4 e F4 come semiminime nella battuta 1, poi G4, E4, D4 e C4 nella battuta 2. Premi Invio per una nuova riga. Apri la mano sinistra con 456 345, poi scrivi C3 con una quinta sopra nella battuta 1 e C3 con una terza sopra nella battuta 2. Ogni accordo dura quattro movimenti. L'ottava 3 è 456, C semibreve è 13456, la quinta è 35 e la terza è 346.
+In the left hand, hold C3 with G3 through measure 1 and C3 with E3 through measure 2. In right-hand measure 1 write C4 dotted quarter, eighth rest and D4 half. In measure 2 write E4 and F4 eighths, G4 quarter, quarter rest and C4 quarter. Use dots 3 for the rhythm dot, 1346 for eighth rest, and 1236 for quarter rest.	Nella mano sinistra tieni C3 con G3 per tutta la battuta 1 e C3 con E3 per tutta la battuta 2. Nella mano destra, battuta 1, scrivi C4 semiminima puntata, una pausa di croma e D4 minima. Nella battuta 2 scrivi E4 e F4 come crome, G4 semiminima, una pausa di semiminima e C4 semiminima. Usa il punto 3 per il punto ritmico, 1346 per la pausa di croma e 1236 per quella di semiminima.
+Begin with the longer-value sign, 45 126 2, to establish quarter notes in this short example. An octave sign can be omitted for a second or third. Write B quarter (dots 2456) in octave 4, then D in octave 5. The third crosses into octave 5 without a new octave sign.	Inizia con il segno dei valori lunghi 45 126 2, così le note di questo breve esempio sono semiminime. Puoi omettere un segno di ottava per un intervallo di seconda o terza. Scrivi B semiminima, punti 2456, nell'ottava 4, poi D nell'ottava 5. La terza attraversa il confine d'ottava senza un nuovo segno.
+Begin with the longer-value sign, 45 126 2, to establish quarter notes. Dots 146 mark sharp. Dots 16 mark natural. Enter an accidental before the octave sign when both are needed. Write an F-sharp quarter (F quarter is dots 12456) in octave 4 followed by an F-natural quarter.	Inizia con il segno dei valori lunghi 45 126 2 per indicare le semiminime. I punti 146 indicano il diesis; 16 il bequadro. Quando servono entrambi, scrivi l'alterazione prima del segno di ottava. Scrivi F diesis come semiminima nell'ottava 4 (F semiminima è 12456), poi F naturale come semiminima.
+Dots 6, 126, 2 select the shorter values. The C cell with dots 13456 can then mean a sixteenth. D sixteenth is dots 1356. Write C and D sixteenths in octave 4.	I punti 6 126 2 selezionano i valori brevi. La cella di C, punti 13456, indica allora una semicroma. D semicroma è 1356. Scrivi C e D come semicrome nell'ottava 4.
+Dots 4, 14 after a note tie it to the same pitch. C whole is dots 13456 in the default longer values. Write middle C as a whole note tied across a measure to another whole C. Use / between measures when typing numbered dots.	I punti 4 14 dopo una nota la legano alla nota successiva della stessa altezza. C semibreve è 13456 nel gruppo predefinito dei valori lunghi. Scrivi il Do centrale come semibreve legata oltre la stanghetta di battuta a un'altra semibreve C. Nell'inserimento a punti numerati usa / tra le battute.
+Begin with the longer-value sign, 45 126 2, to establish the quarter-note duration. In the piano right hand, write the highest note, followed by intervals down to the lower notes. Dots 346 add the third below. Write a quarter-note chord with E4 (dots 1246) over middle C.	Inizia con il segno dei valori lunghi 45 126 2 per indicare la semiminima. Nella mano destra del pianoforte scrivi prima la nota più alta, poi gli intervalli discendenti. I punti 346 aggiungono la terza inferiore. Scrivi un accordo di semiminima con E4, punti 1246, sopra il Do centrale.
+Use two dot 4 cells for the sub octave and two dot 6 cells for the super octave. In 4/4 write A0 and C8 as quarters with a longer-value sign, then rest for a half. A quarter is 246, C quarter is 1456, and the half rest is 136.	Usa due celle separate con il punto 4 per l'ottava più bassa e due celle separate con il punto 6 per quella più alta. In 4/4 scrivi A0 e C8 come semiminime, precedute dal segno dei valori lunghi, poi una pausa di minima. A semiminima è 246, C semiminima è 1456 e la pausa di minima è 136.
+In 4/4 write two identical E4 and C4 quarter-note chords, then a half rest. In the first chord, place 4 14 after its C4 interval to hold only C4 and play E4 again on beat 2.	In 4/4 scrivi due accordi identici di semiminima con E4 e C4, poi una pausa di minima. Nel primo accordo metti 4 14 dopo l'intervallo di C4 per tenere soltanto C4 mentre E4 viene suonato di nuovo nel movimento 2.
+Write both hands for two measures of 4/4. In the right hand write C4 D4 E4 F4 quarters above a held G3 in measure 1. In measure 2 write G4 E4 D4 C4 quarters above two halves, A3 then B3. In each measure put 126 345 between the voices. In the bass, hold C2 with G2 in measure 1 and C2 with E2 in measure 2.	Scrivi entrambe le mani per due battute in 4/4. Nella mano destra, battuta 1, scrivi C4 D4 E4 F4 come semiminime sopra G3 tenuto. Nella battuta 2 scrivi G4 E4 D4 C4 come semiminime sopra due minime, A3 poi B3. In ogni battuta metti 126 345 tra le voci. Nel basso tieni C2 con G2 nella battuta 1 e C2 con E2 nella battuta 2.
+Write C4 D4 E4 F4 as quarters in 4/4. Start piano with 345 1234, then change to forte with 345 124 before E4. Put dot 5 after each dynamic to identify octave 4. Listen for the louder third and fourth attacks.	Scrivi C4 D4 E4 F4 come semiminime in 4/4. Inizia piano con 345 1234, poi passa a forte con 345 124 prima di E4. Metti il punto 5 dopo ciascun segno dinamico per indicare l'ottava 4. Ascolta i due attacchi finali, più forti.
+In 4/4 play C4 D4 E4 F4 quarters in the right hand. In the left hand play C3 dotted quarter, G3 eighth, and E3 half. Put pedal down, 126 14, before C3. Put pedal up, 16 14, after G3. Listen for the right-hand C to sustain until the release.	In 4/4 suona C4 D4 E4 F4 come semiminime nella mano destra. Nella sinistra suona C3 semiminima puntata, G3 croma ed E3 minima. Metti il segno di pedale abbassato 126 14 prima di C3 e il segno di rilascio 16 14 dopo G3. Ascolta C della mano destra prolungato fino al rilascio.
+In measures 1 and 2, use the melody and chords from Both piano hands. Start the right hand piano, then mark forte at the start of measure 2. In measure 3 tie the E4 and C4 quarter chord across beats 1 and 2, then play G4 quarter and take a quarter rest. In the left hand use C3 dotted quarter under pedal, release at G3 eighth, and play E3 half. In measure 4 write C4 dotted quarter, eighth rest and D4 half above a held G3 in the right hand. Hold C3 and G3 in the left hand. The Word course gives the worked example.	Nelle battute 1 e 2 usa la melodia e gli accordi dell'esercizio Entrambe le mani al pianoforte. Inizia piano nella mano destra e passa a forte all'inizio della battuta 2. Nella battuta 3 lega l'accordo di semiminima E4–C4 tra i movimenti 1 e 2, poi suona G4 semiminima e una pausa di semiminima. Nella mano sinistra usa C3 semiminima puntata sotto il pedale, rilascia il pedale su G3 croma e suona E3 minima. Nella battuta 4 scrivi C4 semiminima puntata, pausa di croma e D4 minima sopra G3 tenuto nella mano destra. Tieni C3 e G3 nella sinistra. Il corso di lettura dà l'esempio svolto.
+In 4/4 start the right hand with C4, D4 and E4 as eighth-note triplets. Use dots 23 before the first note of the group. Follow with quarter notes F4, G4 and C4. Hold C3 and G3 together for the whole measure in the left hand.	In 4/4 inizia nella mano destra con C4, D4 ed E4 come terzina di crome. Metti i punti 23 prima della prima nota del gruppo. Prosegui con F4, G4 e C4 come semiminime. Nella mano sinistra tieni insieme C3 e G3 per l'intera battuta.
+Play right-hand C4, D4, E4 and F4 as quarters. Add a half-note G3 under E4 and F4 only. After D4, divide the measure with 46 13. Use 5 2 between the two branches of the second half. Begin with a larger-value sign, 45 126 2, to make the first half clear. Hold C3 and G3 in the left hand.	Suona C4, D4, E4 e F4 come semiminime nella mano destra. Aggiungi G3 minima soltanto sotto E4 e F4. Dopo D4 dividi la battuta con 46 13. Metti 5 2 tra i due rami della seconda metà. Inizia con il segno dei valori lunghi 45 126 2 per chiarire la prima metà. Nella mano sinistra tieni C3 e G3.
+Write two bars of quarters. Use C4, D4, E4 and F4 followed by G4, E4, D4 and C4. Open the bracket slur with 56 12 before the first C4. Close it with 45 23 after G4, the first note of measure 2. Listen for where the connected five-note phrase ends.	Scrivi due battute di semiminime: C4, D4, E4 e F4, poi G4, E4, D4 e C4. Apri la legatura di frase a parentesi con 56 12 prima del primo C4. Chiudila con 45 23 dopo G4, prima nota della battuta 2. Ascolta dove termina la frase collegata di cinque note.
+In the right hand, play C4 staccato, D4 accented, E4 tenuto, and F4 staccatissimo. Start C4 piano. The marks go before the note. Use 236, 46 236, 456 236 and 6 236 in that order. Hold a C3 and G3 chord in the left hand.	Nella mano destra suona C4 staccato, D4 accentato, E4 tenuto e F4 staccatissimo. Inizia piano su C4. I segni di articolazione precedono la nota: usa 236, 46 236, 456 236 e 6 236 nell'ordine. Nella mano sinistra tieni l'accordo C3 e G3.
+Play the right-hand quarter-note chord E4 and C4. Write E4 first and its finger 5 sign, dots 13. Add the descending third, dots 346, and then finger 1, dot 1, for C4. Fill the bar with a half rest and a quarter rest.	Suona l'accordo di semiminima E4–C4 nella mano destra. Scrivi prima E4 e il segno del dito 5, punti 13. Aggiungi la terza discendente, punti 346, poi il segno del dito 1, punto 1, per C4. Completa la battuta con una pausa di minima e una di semiminima.
+Play C4, D4, E4 and F4 as quarters in the right hand. Start crescendo with 345 14 before C4 and close with 345 25 after D4. Start diminuendo with 345 145 before E4 and close with 345 256 after F4. Mark octave 4 at both starts. Put a dot 3 after the right-hand sign before the first hairpin. Hold C3 and G3 for the measure in the left hand. Listen for the rise and fall.	Nella mano destra suona C4, D4, E4 e F4 come semiminime. Apri il crescendo con 345 14 prima di C4 e chiudilo con 345 25 dopo D4. Apri il diminuendo con 345 145 prima di E4 e chiudilo con 345 256 dopo F4. Indica l'ottava 4 a entrambi gli inizi. Metti un punto 3 dopo il segno della mano destra, prima della prima forcella. Nella sinistra tieni C3 e G3 per la battuta. Ascolta l'aumento e la diminuzione dell'intensità.
+Enter one 4/4 measure: C4 quarter, quarter rest, C4 quarter, C4 quarter. Use the three music signs taught in the explanation and worked example. In Braille music cells or numbered dots, separate numbered cells with spaces. Tab to Check exercise and press Space. Enter is only for starting a second hand on another line; this exercise has one line.	Inserisci una battuta in 4/4: C4 semiminima, pausa di semiminima, C4 semiminima, C4 semiminima. Usa i tre segni spiegati nella lezione e nell'esempio svolto. Nel campo Celle di musica Braille o punti numerati separa le celle numerate con spazi. Premi Tab fino a Verifica esercizio, poi Spazio. Invio serve soltanto per avviare una seconda mano su un'altra riga; questo esercizio usa una sola riga.
+Write C4 quarter, quarter rest and C4 half. Count one, silence, then hold for beats three and four.	Scrivi C4 semiminima, una pausa di semiminima e C4 minima. Conta un movimento, uno di silenzio, poi tieni la nota nei movimenti 3 e 4.
+In the first measure hold C3 for four beats. In the second measure hold E3 for four beats. Use octave 3 at the start of each measure.	Nella prima battuta tieni C3 per quattro movimenti. Nella seconda tieni E3 per quattro movimenti. Metti il segno dell'ottava 3 all'inizio di ciascuna battuta.
+Enter six-dot Unicode Braille or type one dot group per cell. In numbered entry, type / at a measure boundary. In Unicode Braille, use a blank between measures. Use one line for a single-staff part. For both hands on piano or harp, start the first line with 46 345 and press Enter for the second line, which starts with 456 345. Use an octave sign for the first note of each measure and enter the same number of measures on both lines. Use Learn Braille music for examples.	Inserisci celle Braille Unicode a sei punti oppure digita i punti numerati, un gruppo per cella. Nell'inserimento a punti numerati metti / tra le battute; nel Braille Unicode usa una cella vuota. Per una parte con un solo pentagramma usa una sola riga. Per entrambe le mani di pianoforte o arpa inizia la prima riga con 46 345, poi premi Invio e inizia la seconda con 456 345. Indica l'ottava della prima nota di ogni battuta e inserisci lo stesso numero di battute nelle due righe. Per gli esempi usa Impara la musica Braille.
+Computer Braille entry received an unsupported character. Check your input mode or type numbered dots.	L'inserimento Braille da computer contiene un carattere non supportato. Controlla la modalità di inserimento o digita i punti numerati.
+Enter between 1 and 2,000 characters of Braille music.	Inserisci tra 1 e 2.000 caratteri di musica Braille.
+Use six-dot Unicode Braille or numbered dots in one entry.	In un inserimento usa Braille Unicode a sei punti oppure punti numerati.
+Enter Braille music first.	Inserisci prima la musica Braille.
+Choose a Piano or Harp part at beat 1 and enter a right-hand line followed by a left-hand line.	Scegli una parte di pianoforte o arpa al movimento 1 e inserisci prima la riga della mano destra, poi quella della sinistra.
+Use the left-hand sign on the second line and enter the same number of measures in both hands.	Usa il segno della mano sinistra sulla seconda riga e inserisci lo stesso numero di battute con entrambe le mani.
+Choose a valid starting measure and beat in Enter music.	Scegli una battuta e un movimento iniziali validi in Inserisci musica.
+Choose a pitched staff part. Braille pitches do not supply tablature fingering.	Scegli una parte con pentagramma e altezze definite. Le altezze Braille non indicano la diteggiatura della tablatura.
+Use a measure break only after filling a measure and before another event.	Utilizzare un'interruzione di battuta solo dopo aver riempito una battuta e prima di un altro evento.
+Put the division or part-measure in-accord between complete passages.	Metti la divisione o il segno in-accord di battuta parziale tra passaggi completi.
+This in-accord exceeds the eight rhythm lines available on this staff.	Questo segno in-accord supera le otto linee ritmiche disponibili nel pentagramma.
+A measure division needs room for a following section.	Una divisione di battuta necessita di spazio per una sezione successiva.
+A full-measure in-accord needs music on both sides and starts at beat 1 of a complete measure.	Il segno in-accord di battuta intera richiede musica da entrambi i lati e riparte dal movimento 1 di una battuta completa.
+Enter pedal markings in the principal piano voice at a note or rest.	Inserisci i segni del pedale nella voce di pianoforte principale in corrispondenza di una nota o pausa.
+Finish the previous pedal range first.	Completa prima il tratto di pedale precedente.
+Pedal up must follow a later note or rest in the same hand as pedal down.	Il segno di pedale alzato deve seguire una nota o pausa successiva nella stessa mano del segno di pedale abbassato.
+Place a fermata after a complete note, chord or rest.	Metti la corona dopo una nota, un accordo o una pausa completi.
+Put the bow sign before its note or chord.	Metti il ​​segno dell'arco prima della sua nota o accordo.
+Put one harp pedal diagram before its note or rest.	Metti il ​​diagramma di un pedale dell'arpa prima della sua nota o pausa.
+Put the arpeggio sign before the first note of a piano chord.	Metti il ​​segno dell'arpeggio prima della prima nota di un accordo di pianoforte.
+Put a hairpin opening before the note in a piano voice. Close any earlier hairpin first.	Metti il segno iniziale della forcella prima della nota in una voce pianistica. Chiudi prima l'eventuale forcella precedente.
+Close the matching hairpin after its last note or chord in the same voice.	Chiudi la forcella corrispondente dopo l'ultima nota o accordo nella stessa voce.
+Put the dynamic before the accidental and octave sign of its note.	Metti il segno dinamico prima dell'alterazione e del segno di ottava della nota.
+Put one articulation before the note's accidental and octave sign.	Metti un solo segno di articolazione prima dell'alterazione e del segno di ottava della nota.
+Put a bracket slur outside the note's accidental and octave sign.	Metti la legatura di frase a parentesi fuori dall'alterazione e dal segno di ottava della nota.
+Close the current bracket slur before opening another.	Chiudi la legatura di frase a parentesi prima di aprirne un'altra.
+Close a bracket slur after a later note in the same voice.	Chiudi la legatura di frase a parentesi dopo una nota successiva nella stessa voce.
+Place a short slur after a note or chord.	Metti una legatura di frase breve dopo una nota o un accordo.
+Put a fingering sign immediately after its note or chord interval.	Metti un segno di diteggiatura immediatamente dopo la sua nota o intervallo di accordo.
+Start the tuplet before its first note or rest. Finish a previous group first.	Inizia il gruppo irregolare prima della prima nota o pausa. Completa prima l'eventuale gruppo precedente.
+Use a group of three, five, seven or nine notes.	Usa un gruppo di tre, cinque, sette o nove note.
+Put a tie immediately after its note or interval.	Metti la legatura di valore subito dopo la nota o l'intervallo interessato.
+This pitch already has a tie.	Questa altezza ha già una legatura di valore.
+A chord tie follows the completed chord and ties at least two shared pitches.	La legatura di valore dell'accordo segue l'accordo completo e lega almeno due altezze presenti in entrambi gli accordi.
+Put a chord interval directly after its note.	Inserisci un intervallo di accordo direttamente dopo la sua nota.
+This interval repeats a pitch already in the chord.	Questo intervallo ripete un'altezza già presente nell'accordo.
+Use one octave sign before the note.	Metti un solo segno di ottava prima della nota.
+Put one sharp, flat or natural before the octave sign and note.	Metti un solo diesis, bemolle o bequadro prima del segno di ottava e della nota.
+Use at most three rhythm dots after a note or rest.	Utilizzare al massimo tre punti ritmici dopo una nota o una pausa.
+Put dynamics, hairpins and articulations before a note or chord.	Metti dinamiche, forcelle e articolazioni prima della nota o dell'accordo.
+Only dot 5, the supplied-rest sign, may precede a rest.	Prima di una pausa è ammesso soltanto il punto 5, il segno di pausa fornito.
+Give the note after the dynamic or hairpin an octave sign.	Metti un segno di ottava prima della nota che segue una dinamica o una forcella.
+Enter an octave sign before the first note. Dot 5 sets octave 4.	Inserisci un segno di ottava prima della prima nota. Il punto 5 imposta l'ottava 4.
+Begin the bracket slur on a note or chord.	Inizia la legatura di frase a parentesi su una nota o un accordo.
+Complete the triplet with three notes or rests.	Completa la terzina con tre note o pause.
+Complete the sign with a note or rest.	Completa il segno con una nota o una pausa.
+Complete each hairpin with its matching closing sign.	Completa ogni forcella con il segno di chiusura corrispondente.
+Complete the bracket slur with its closing sign.	Completa la legatura di frase a parentesi con il segno finale.
+A chord tie needs at least two of the same pitches in the next chord.	La legatura di valore dell'accordo richiede almeno due altezze uguali nell'accordo successivo.
+A short slur needs a following note or chord in the same voice.	La legatura di frase breve richiede una nota o un accordo successivo nella stessa voce.
+A short slur must connect consecutive notes.	La legatura di frase breve deve collegare note consecutive.
+A phrase of more than four notes needs a long slur sign.	Una frase di più di quattro note richiede il segno di legatura di frase lunga.
+A converging slur needs a second phrase at the next note.	Una legatura convergente richiede una seconda frase a partire dalla nota successiva.
+Complete the pedal range with pedal up after a later note or rest.	Completa il tratto di pedale con un segno di rilascio dopo una nota o pausa successiva.
+A full harp diagram needs three pedal cells, dots 123, four more pedal cells and dot 3.	Un diagramma completo dell'arpa necessita di tre celle pedale, punti 123, altre quattro celle pedale e punto 3.
+Harp pedals use dots 12 for flat, dot 2 for natural and dots 23 for sharp.	I pedali dell'arpa usano i punti 12 per il bemolle, il punto 2 per il bequadro e i punti 23 per il diesis.
+Use pitches within the sub octave through the super octave.	Usa altezze comprese tra l'ottava più bassa e quella più alta supportate.
+Use a supported letter dynamic and put dot 3 before a following sign with dot 1, 2 or 3.	Usa un segno dinamico letterale supportato e metti il punto 3 prima di un segno successivo che inizi con il punto 1, 2 o 3.
