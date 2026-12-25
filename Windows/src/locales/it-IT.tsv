@@ -334,3 +334,8 @@ audio.analysis.source.guide	Guida agli accordi stimata dall'analisi audio: 4 mov
 audio.analysis.source.key	Tonalità stimata: {0}. Tempo stimato: {1:0} BPM.
 audio.analysis.source.warning	Gli accordi e la temporizzazione sono stime automatiche; confronta con l'audio originale.
 audio.analysis.source.bar	Battuta {0}: {1}.
+audio.analysis.source.missing	Impossibile trovare il file audio originale: {0}
+audio.analysis.preparing	Preparazione della riproduzione audio...
+audio.analysis.playing.notice	Riproduzione dell'audio originale con annunci degli accordi. Ctrl+P mette in pausa o riprende. Ctrl+Shift+P interrompe.
+audio.analysis.play.error	Impossibile riprodurre l'audio: {0}
+audio.analysis.chord	Accordo: {0}

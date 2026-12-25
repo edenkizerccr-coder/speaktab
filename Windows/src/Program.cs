@@ -158,6 +158,7 @@ namespace AccessibleGuitarTabReader
         private string lastSavedPath;
         private int[] openMidiNotes;
         private int nextPlayIndex;
+        private int nextAudioChordCue;
         private System.Threading.CancellationTokenSource playbackPending;
         private GuitarPlaybackPlan playbackPlan;
         private bool quietPlaybackAnnouncements;
@@ -1647,6 +1648,17 @@ namespace AccessibleGuitarTabReader
         {
             if(playbackPlan==null) { playTimer.Stop();return; }
             double elapsed=playbackClock.Elapsed.TotalSeconds;
+            if (IsAudioSourceReading() && !quietPlaybackAnnouncements)
+            {
+                while (nextAudioChordCue < beatChart.AudioChordCues.Count &&
+                    beatChart.AudioChordCues[nextAudioChordCue].Start <= elapsed + 0.05)
+                {
+                    string chord = beatChart.AudioChordCues[nextAudioChordCue].Chord;
+                    nextAudioChordCue++;
+                    if (!String.IsNullOrWhiteSpace(chord))
+                        AnnounceReaderStatus(String.Format(AppLocale.Text("audio.analysis.chord", "Chord: {0}"), chord));
+                }
+            }
             while(nextPlayIndex<playbackPlan.Positions.Count && playbackPlan.Positions[nextPlayIndex].Seconds<=elapsed)
             {
                 int playingPosition = playbackPlan.Positions[nextPlayIndex].Index;
@@ -2142,6 +2154,7 @@ namespace AccessibleGuitarTabReader
             StopPlayback();
             ClearSavedReading();
             beatChart = chart;
+            nextAudioChordCue = 0;
             nashvilleChoice = 0;
             document = null;
             ResetUserTuning();
@@ -3302,8 +3315,81 @@ namespace AccessibleGuitarTabReader
             FocusScore();
         }
 
+        private bool IsAudioSourceReading()
+        {
+            return beatChart != null && !String.IsNullOrWhiteSpace(beatChart.AudioSourcePath) &&
+                beatChart.AudioChordCues != null && beatChart.AudioChordCues.Count > 0;
+        }
+
+        private void PlayAudioSource()
+        {
+            StopPracticeDrums();
+            if (loadingFile) return;
+            string path = beatChart == null ? null : beatChart.AudioSourcePath;
+            if (String.IsNullOrWhiteSpace(path) || !File.Exists(path))
+            {
+                AnnounceReaderStatus(String.Format(AppLocale.Text("audio.analysis.source.missing",
+                    "The original audio file could not be found: {0}"), path ?? ""));
+                return;
+            }
+            StopPlaybackCore(false);
+            nextAudioChordCue = 0;
+            statusBox.Text = AppLocale.Text("audio.analysis.preparing", "Preparing audio playback...");
+            AudioPcmData pcm;
+            try { pcm = WavPcmFile.Load(path); }
+            catch (Exception error)
+            {
+                ShowPlaybackError(String.Format(AppLocale.Text("audio.analysis.play.error",
+                    "Could not play the audio: {0}"), error.GetBaseException().Message));
+                return;
+            }
+            GuitarPlaybackPlan plan = new GuitarPlaybackPlan();
+            plan.Duration = pcm.DurationSeconds;
+            plan.Notice = AppLocale.Text("audio.analysis.playing.notice",
+                "Original audio playback with chord announcements. Ctrl+P pauses or resumes. Ctrl+Shift+P stops.");
+            System.Threading.CancellationTokenSource pending = new System.Threading.CancellationTokenSource();
+            playbackPending = pending;
+            Task.Run(delegate
+            {
+                try
+                {
+                    StreamReaderPlayback(plan, pending, "", (ushort)pcm.Channels, pcm.Blocks(), (uint)pcm.SampleRate);
+                }
+                catch (OperationCanceledException) { }
+                catch (Exception error)
+                {
+                    try
+                    {
+                        BeginInvoke((MethodInvoker)delegate
+                        {
+                            if (!IsDisposed && Object.ReferenceEquals(playbackPending, pending))
+                            {
+                                StopPlaybackCore(false, false);
+                                ShowPlaybackError(String.Format(AppLocale.Text("audio.analysis.play.error",
+                                    "Could not play the audio: {0}"), error.GetBaseException().Message));
+                            }
+                        });
+                    }
+                    catch (InvalidOperationException) { }
+                }
+                finally
+                {
+                    try
+                    {
+                        BeginInvoke((MethodInvoker)delegate
+                        {
+                            if (Object.ReferenceEquals(playbackPending, pending)) playbackPending = null;
+                            pending.Dispose();
+                        });
+                    }
+                    catch (InvalidOperationException) { pending.Dispose(); }
+                }
+            });
+        }
+
         private async void PlayFromSelection()
         {
+            if (IsAudioSourceReading()) { PlayAudioSource(); return; }
             StopPracticeDrums();
             if(PositionCount()==0) { statusBox.Text="Open a chart before playing.";return; }
             if (loadingFile) return;
@@ -3390,6 +3476,13 @@ namespace AccessibleGuitarTabReader
             else playTimer.Start();
             if (IsLessonFile) { lessonPlayed = true; lessonStopped = false; }
             if (readerPlaybackPaused) return;
+            if (IsAudioSourceReading())
+            {
+                statusBox.Text = plan.Notice;
+                if (speedNotice.Length > 0 && !quietPlaybackAnnouncements)
+                    AnnounceReaderStatus(speedNotice + " " + plan.Notice);
+                return;
+            }
             statusBox.Text = "Playback speed " + playbackSpeed + " percent. " + plan.Notice +
                 " Ctrl+P pauses or resumes. Ctrl+Shift+P stops.";
             if (speedNotice.Length > 0 && !quietPlaybackAnnouncements)
@@ -3408,10 +3501,10 @@ namespace AccessibleGuitarTabReader
         }
 
         private void StreamReaderPlayback(GuitarPlaybackPlan plan, System.Threading.CancellationTokenSource pending,
-            string speedNotice, ushort channels, IEnumerable<byte[]> blocks)
+            string speedNotice, ushort channels, IEnumerable<byte[]> blocks, uint sampleRate = GuitarPlayback.SampleRate)
         {
             var token = pending.Token;
-            using (var output = new LiveVoiceAudio(GuitarPlayback.SampleRate, channels))
+            using (var output = new LiveVoiceAudio(sampleRate, channels))
             using (token.Register(output.Dispose))
             {
                 lock (readerPlaybackGate)

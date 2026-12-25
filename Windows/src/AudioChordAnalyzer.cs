@@ -62,7 +62,10 @@ namespace AccessibleGuitarTabReader
             float[] samples = LoadWavMono(path, TargetRate, out originalRate);
             if (samples.Length == 0) throw new InvalidDataException("The audio file contains no samples.");
             Report(progress, 8);
-            return AnalyzeSamples(samples, TargetRate, progress, token);
+            AudioChordAnalysisResult result = AnalyzeSamples(samples, TargetRate, progress, token);
+            result.Chart.AudioSourcePath = path;
+            result.Chart.AudioChordCues = result.Segments;
+            return result;
         }
 
         // Public for probes and future decoders. Samples are mono at sampleRate.

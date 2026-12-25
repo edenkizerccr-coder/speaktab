@@ -80,6 +80,13 @@ internal static class AudioChordProbe
                     Check(opened.Beats[0].ChordName == "C" && opened.Beats[4].ChordName == "G" &&
                         opened.Beats[8].ChordName == "Am" && opened.Beats[12].ChordName == "F",
                         "Opened audio guide keeps the detected chord order");
+                    Check(opened.AudioSourcePath == path, "Opened audio guide stores its source path");
+                    Check(opened.AudioChordCues != null && opened.AudioChordCues.Count >= 4,
+                        "Opened audio guide stores timed chord cues for playback announcements");
+                    bool audioReading = (bool)typeof(ReaderForm)
+                        .GetMethod("IsAudioSourceReading", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                        .Invoke(reader, null);
+                    Check(audioReading, "Reader recognizes the audio-backed chord guide");
                     reader.Close();
                 }
             }
