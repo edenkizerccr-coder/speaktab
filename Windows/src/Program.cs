@@ -1766,6 +1766,7 @@ namespace AccessibleGuitarTabReader
                 Title = forParts ? "This reading has no selectable parts. Choose a playable score." : "Open",
                 Filter = forParts ? scores : "All files (*.*)|*.*|" + scores +
                     "|PDF documents and scanned images|*.pdf;*.png;*.jpg;*.jpeg;*.tif;*.tiff" +
+                    "|" + AppLocale.Text("audio.analysis.filter", "Audio files for chord analysis (WAV PCM)") + "|*.wav;*.wave" +
                     "|Saved readings and text tabs|*.txt;*.md;*.tab;*.asc;*.chord;*.chords;*.crd;*.cho;*.pro" +
                     "|SpeakTab score projects|*.speaktabscore",
                 FilterIndex = 1, RestoreDirectory = true,
@@ -2354,6 +2355,39 @@ namespace AccessibleGuitarTabReader
                 "Copied chords matched", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
+        private void AnalyzeAudioChords(string path)
+        {
+            if (!ConfirmDiscard()) return;
+            CancelPendingOpen();
+            SavePracticePosition();
+            gradualSpeed.Disable(); gradualSpeedNotice = ""; loopEnabled = false; loopStart = -1; loopEnd = -1;
+            StopPracticeDrums();
+            StopPlayback();
+            AudioChordAnalysisResult result;
+            using (var dialog = new AudioChordAnalysisForm(path))
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                if (dialog.Error != null)
+                {
+                    if (RecoveryHandoff.IsFatal(dialog.Error)) throw dialog.Error;
+                    MessageBox.Show(this, String.Format(AppLocale.Text("audio.analysis.error",
+                        "Could not analyze the audio file: {0}"), dialog.Error.GetBaseException().Message),
+                        AppLocale.Text("audio.analysis.title", "Analyze audio for chords"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                result = dialog.Result;
+                if (result == null) return;
+            }
+            result.Chart.Title = Path.GetFileNameWithoutExtension(path);
+            DisplayBeatChart(result.Chart, path, false);
+            ReadingReadyForSave();
+            string message = String.Format(AppLocale.Text("audio.analysis.ready",
+                "Audio analysis complete: {0} bars, key {1}, about {2:0} BPM. Chords are estimates; compare with the original recording."),
+                result.Chart.Beats.Count / 4, result.KeyName, result.Bpm);
+            statusBox.Text = message;
+            AnnounceReaderStatus(message);
+        }
+
         public void OpenPath(string path)
         {
             if (IsComposerProject(path)) { OpenComposerProject(path, null); return; }
@@ -2364,6 +2398,18 @@ namespace AccessibleGuitarTabReader
                 if (new[] { ".png", ".jpg", ".jpeg", ".tif", ".tiff" }.Contains(extension))
                 {
                     ShowRepairWindow(new RemediationForm(path, null, mainChat.Connection, false, mainChat.SelectedModel));
+                    return;
+                }
+                if (extension == ".wav" || extension == ".wave")
+                {
+                    AnalyzeAudioChords(path);
+                    return;
+                }
+                if (new[] { ".mp3", ".flac", ".ogg", ".oga", ".m4a", ".aac", ".wma", ".aif", ".aiff", ".opus" }.Contains(extension))
+                {
+                    MessageBox.Show(this, AppLocale.Text("audio.analysis.unsupported",
+                        "Audio chord analysis currently reads uncompressed PCM WAV files. Convert this file to WAV (PCM) and open it again."),
+                        AppLocale.Text("audio.analysis.title", "Analyze audio for chords"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
             }

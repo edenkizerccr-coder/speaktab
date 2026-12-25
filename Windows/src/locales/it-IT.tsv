@@ -322,3 +322,15 @@ music.info.percussion.mark.tenutos	tenuti
 music.info.percussion.mark.tremolos	tremoli
 music.info.percussion.repeats	stanghette di ritornello scritte
 music.info.percussion.endings	finali alternativi per i passaggi {0}
+audio.analysis.title	Analisi degli accordi dall'audio
+audio.analysis.progress	Analisi dell'audio in corso... {0}%
+audio.analysis.label	Avanzamento dell'analisi degli accordi
+audio.analysis.filter	File audio per l'analisi degli accordi (WAV PCM)
+audio.analysis.unsupported	L'analisi degli accordi supporta per ora file WAV PCM non compressi. Converti il file in WAV (PCM) e riaprilo.
+audio.analysis.error	Impossibile analizzare il file audio: {0}
+audio.analysis.ready	Analisi audio completata: {0} battute, tonalità {1}, circa {2:0} BPM. Gli accordi sono stime: confronta con la registrazione originale.
+audio.analysis.notice	Stima dall'analisi audio: accordi, tonalità e tempo sono approssimativi. Confronta con la registrazione originale.
+audio.analysis.source.guide	Guida agli accordi stimata dall'analisi audio: 4 movimenti per battuta, un accordo per battuta.
+audio.analysis.source.key	Tonalità stimata: {0}. Tempo stimato: {1:0} BPM.
+audio.analysis.source.warning	Gli accordi e la temporizzazione sono stime automatiche; confronta con l'audio originale.
+audio.analysis.source.bar	Battuta {0}: {1}.
