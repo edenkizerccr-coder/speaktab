@@ -1656,7 +1656,11 @@ namespace AccessibleGuitarTabReader
                     string chord = beatChart.AudioChordCues[nextAudioChordCue].Chord;
                     nextAudioChordCue++;
                     if (!String.IsNullOrWhiteSpace(chord))
-                        AnnounceReaderStatus(String.Format(AppLocale.Text("audio.analysis.chord", "Chord: {0}"), chord));
+                    {
+                        ReaderStatusBox readerStatus = statusBox as ReaderStatusBox;
+                        if (readerStatus != null) readerStatus.BeginLiveCues();
+                        AnnounceReaderStatus(chord);
+                    }
                 }
             }
             while(nextPlayIndex<playbackPlan.Positions.Count && playbackPlan.Positions[nextPlayIndex].Seconds<=elapsed)
@@ -3591,6 +3595,8 @@ namespace AccessibleGuitarTabReader
                 readerPlaybackPaused = false;
             }
             playTimer.Stop();playbackClock.Stop();playbackPlan=null;audio.Stop();
+            ReaderStatusBox readerStatus = statusBox as ReaderStatusBox;
+            if (readerStatus != null) readerStatus.EndLiveCues();
             if(reportStatus && statusBox!=null && !IsDisposed)statusBox.Text="Playback stopped. Ctrl+P starts from the selected position.";
         }
 

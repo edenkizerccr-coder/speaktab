@@ -59,6 +59,19 @@ namespace AccessibleGuitarTabReader
             get { return base.Text; }
             set { base.Text = AppLocale.UiTextLoose(value); }
         }
+        private string liveCueDescription;
+        public void BeginLiveCues()
+        {
+            if (liveCueDescription != null) return;
+            liveCueDescription = AccessibleDescription ?? String.Empty;
+            AccessibleDescription = String.Empty;
+        }
+        public void EndLiveCues()
+        {
+            if (liveCueDescription == null) return;
+            AccessibleDescription = liveCueDescription;
+            liveCueDescription = null;
+        }
         public void Announce(string message)
         {
             string text = AppLocale.UiTextLoose(message);

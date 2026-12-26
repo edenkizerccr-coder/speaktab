@@ -338,4 +338,3 @@ audio.analysis.source.missing	Impossibile trovare il file audio originale: {0}
 audio.analysis.preparing	Preparazione della riproduzione audio...
 audio.analysis.playing.notice	Riproduzione dell'audio originale con annunci degli accordi. Ctrl+P mette in pausa o riprende. Ctrl+Shift+P interrompe.
 audio.analysis.play.error	Impossibile riprodurre l'audio: {0}
-audio.analysis.chord	Accordo: {0}

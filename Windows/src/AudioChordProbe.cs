@@ -105,6 +105,17 @@ internal static class AudioChordProbe
                 Check(italian.Chart.ImportNotice.Contains("Stima dall'analisi audio"), "Italian import notice");
             }
             finally { select.Invoke(null, new object[] { "en-US" }); }
+            var cueType = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.ReaderStatusBox", true);
+            var cue = (System.Windows.Forms.TextBox)Activator.CreateInstance(cueType);
+            cue.AccessibleDescription = "Current app status";
+            cueType.GetMethod("BeginLiveCues", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public).Invoke(cue, null);
+            cueType.GetMethod("Announce", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public).Invoke(cue, new object[] { "C" });
+            Check(cue.Text == "C" && cue.AccessibleName == "C" &&
+                String.IsNullOrEmpty(cue.AccessibleDescription),
+                "Live chord cues announce only the chord, without a status description");
+            cueType.GetMethod("EndLiveCues", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public).Invoke(cue, null);
+            Check(cue.AccessibleDescription == "Current app status",
+                "Stopping playback restores the status description");
             Console.WriteLine("Audio chord analysis passed.");
             return 0;
         }
