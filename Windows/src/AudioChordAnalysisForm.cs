@@ -15,6 +15,8 @@ namespace AccessibleGuitarTabReader
         private readonly Button cancel;
         private readonly CancellationTokenSource cancellation = new CancellationTokenSource();
 
+        private bool analyzing;
+
         public AudioChordAnalysisResult Result { get; private set; }
         public Exception Error { get; private set; }
 
@@ -64,37 +66,36 @@ namespace AccessibleGuitarTabReader
             layout.Controls.Add(row, 0, 2);
             Controls.Add(layout);
             CancelButton = cancel;
-            FormClosing += delegate { cancellation.Cancel(); };
+            FormClosing += delegate(object sender, FormClosingEventArgs e)
+            {
+                if (!analyzing) return;
+                cancellation.Cancel();
+                e.Cancel = true;
+                DialogResult = DialogResult.None;
+                cancel.Enabled = false;
+                label.Text = AppLocale.Text("audio.analysis.canceling", "Canceling audio analysis...");
+            };
         }
 
-        protected override void OnShown(EventArgs e)
+        protected override async void OnShown(EventArgs e)
         {
+            analyzing = true;
             base.OnShown(e);
-            Task.Run(delegate
+            try
             {
-                try
-                {
-                    Result = AudioChordAnalyzer.Analyze(path, delegate(int percent) { Report(percent); }, cancellation.Token);
-                }
-                catch (OperationCanceledException) { }
-                catch (Exception error) { Error = error; }
-            }).ContinueWith(delegate
-            {
-                if (IsDisposed) return;
-                try
-                {
-                    BeginInvoke((MethodInvoker)delegate
-                    {
-                        if (IsDisposed) return;
-                        if (Result != null || Error != null)
-                        {
-                            DialogResult = DialogResult.OK;
-                            Close();
-                        }
-                    });
-                }
-                catch (InvalidOperationException) { }
-            });
+                Result = await Task.Run(() => AudioChordAnalyzer.Analyze(path, Report, cancellation.Token));
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception error) { Error = error; }
+            finally { analyzing = false; }
+            DialogResult = cancellation.IsCancellationRequested ? DialogResult.Cancel : DialogResult.OK;
+            Close();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && !analyzing) cancellation.Dispose();
+            base.Dispose(disposing);
         }
 
         private void Report(int percent)
@@ -104,7 +105,7 @@ namespace AccessibleGuitarTabReader
             {
                 BeginInvoke((MethodInvoker)delegate
                 {
-                    if (IsDisposed) return;
+                    if (IsDisposed || cancellation.IsCancellationRequested) return;
                     int value = Math.Max(0, Math.Min(100, percent));
                     progress.Value = value;
                     label.Text = String.Format(AppLocale.Text("audio.analysis.progress", "Analyzing audio... {0}%"), value);

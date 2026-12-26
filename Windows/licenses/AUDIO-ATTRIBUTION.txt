@@ -16,8 +16,16 @@ Source: https://musical-artifacts.com/artifacts/635
 Thanks to Chris (Chessel85), developer of RecallScore, for introducing us to the sound bank and inspiring the pitch-only reading and web tab import workflows.
 RecallScore: https://github.com/Chessel85/RecallScore
 
-Audio chord analysis embeds five ChordNet models and the submission chord dictionary from lv-chordia (Music X Lab), used for on-device chord recognition. lv-chordia is distributed under the MIT License; see licenses/lv-chordia-MIT.txt. Thanks to Andrea Dessolis, author of Studio Player, for the lv-chordia implementation and reference.
-The on-device inference runtime is Microsoft ONNX Runtime, distributed under the MIT License; its VC++ runtime dependencies are also bundled. See licenses/onnxruntime-MIT.txt and licenses/onnxruntime-ThirdPartyNotices.txt.
-The lv-chordia models were converted to ONNX for local inference; the original recording is not modified by analysis or playback.
+Audio chord analysis uses the five ISMIR 2019 ChordNet checkpoints by Music X Lab, converted to ONNX, and the submission chord dictionary from lv-chordia. The project credits Junyan Jiang, Ke Chen, Wei Li and Gus Xia. Thanks to Andrea Dessolis, author of Studio Player, for the lv-chordia implementation and reference used by SpeakTab.
+Checkpoint manifest and original weight checksums: https://github.com/openmirlab/lv-chordia/blob/91f77c5f829cf5839b7a28af84728153eebd7a53/lv_chordia/config/checkpoints.toml
+Model and dictionary license: MIT, reproduced in lv-chordia-MIT.txt.
 
-Compressed audio decoding embeds libsndfile 1.2.2 (Erik de Castro Lopo and contributors, GNU Lesser General Public License version 2.1; see licenses/libsndfile-LGPL-2.1.txt; sources: https://github.com/libsndfile/libsndfile) for MP3, FLAC, OGG/Opus, AIFF and WAV. Formats not handled by libsndfile use the Windows Media Foundation codecs already installed with Windows.
+The C# hybrid constant-Q and tuning calculations follow librosa's analysis methods. See librosa-ISC.txt and https://github.com/librosa/librosa/tree/0.11.0 .
+The 2:1 resampling table stores 193 numeric coefficients from the measured impulse response of the SoX Resampler high-quality filter. SpeakTab applies this table with its own C# filter. Project: https://sourceforge.net/projects/soxr/ .
+
+On-device inference uses Microsoft's ONNX Runtime CPU 1.24.3 for x64 Windows. SpeakTab embeds the unmodified onnxruntime.dll from the official release. SHA-256 of the decompressed DLL: 6cd66092dbc72d681ed2c240c08ac6adc9a5dc86d6fe96fd46c47d1f8ed57c70. See onnxruntime-MIT.txt and onnxruntime-ThirdPartyNotices.txt.
+Runtime source and binary: https://github.com/microsoft/onnxruntime/releases/tag/v1.24.3
+The Microsoft Visual C++ x64 runtime is a separately installed prerequisite supplied by Microsoft: https://aka.ms/vc14/vc_redist.x64.exe .
+
+Audio decoding uses the PCM WAV reader and Windows Media Foundation. Users can separately install the optional libsndfile 1.2.2 Windows x64 decoder from the upstream ZIP. The optional DLL matches the upstream win64 release, SHA-256 4e3bd2de8e1485110eaebef8e1239471f73d608773831c323bf528e05645655e. libsndfile is distributed upstream under LGPL 2.1 or later. See libsndfile-LGPL-2.1.txt.
+Optional decoder release and source: https://github.com/libsndfile/libsndfile/releases/tag/1.2.2

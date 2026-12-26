@@ -245,7 +245,7 @@ namespace AccessibleGuitarTabReader
                 for (int i = 0; i < earlyCount; i++)
                 {
                     token.ThrowIfCancellationRequested();
-                    myY = AudioChordResampler.Decimate2(myY, Math.Sqrt(2.0));
+                    myY = AudioChordResampler.Decimate2(myY, Math.Sqrt(2.0), token);
                 }
                 double[] lengthsFullEarly;
                 double unusedCutoff;
@@ -282,7 +282,7 @@ namespace AccessibleGuitarTabReader
                         double fMaxNext = freqsFull[start - 1];
                         if (myHop % 2 == 0 && fMaxNext <= mySr / 5.0)
                         {
-                            myY = AudioChordResampler.Decimate2(myY, Math.Sqrt(2.0));
+                            myY = AudioChordResampler.Decimate2(myY, Math.Sqrt(2.0), token);
                         }
                     }
                 }

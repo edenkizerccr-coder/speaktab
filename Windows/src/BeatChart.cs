@@ -247,6 +247,8 @@ namespace AccessibleGuitarTabReader
         public string ImportNotice;
         // Local audio-source playback keeps the original recording and its
         // estimated chord timing beside the generated practice chart.
+        public double AudioFirstDownbeatSeconds;
+        public bool ShouldSerializeAudioFirstDownbeatSeconds() { return AudioFirstDownbeatSeconds > 0; }
         public string AudioSourcePath = String.Empty;
         public List<AudioChordSegment> AudioChordCues = new List<AudioChordSegment>();
         public bool ShouldSerializeAudioSourcePath() { return !String.IsNullOrEmpty(AudioSourcePath); }

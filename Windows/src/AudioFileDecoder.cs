@@ -1,15 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.IO.Compression;
-using System.Reflection;
+using System.Security.Cryptography;
+using System.Threading;
 using System.Runtime.InteropServices;
 
 namespace AccessibleGuitarTabReader
 {
-    // Decodes compressed audio files for chord analysis and original-audio
-    // playback. libsndfile handles MP3, FLAC, OGG/Opus, AIFF and WAV; Windows
-    // Media Foundation handles M4A/AAC/WMA and other system codecs.
+    // Try the installed Windows codecs first, then the optional offline decoder.
     internal static class AudioFileDecoder
     {
         private const int SfmRead = 0x10;
@@ -25,56 +23,66 @@ namespace AccessibleGuitarTabReader
                 extension == ".aifc" || extension == ".mp4" || extension == ".m4b";
         }
 
-        public static float[] LoadMono(string path, int targetRate, out int originalRate)
+        public static float[] LoadMono(string path, int targetRate, out int originalRate, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             string extension = Path.GetExtension(path ?? String.Empty).ToLowerInvariant();
             if (extension == ".wav" || extension == ".wave")
             {
-                try { return AudioChordAnalyzer.LoadWavMono(path, targetRate, out originalRate); }
+                try { return AudioChordAnalyzer.LoadWavMono(path, targetRate, out originalRate, token); }
                 catch (InvalidDataException) { }
             }
             float[] mono;
             int sampleRate;
             try
             {
-                mono = DecodeMonoWithSndFile(path, out sampleRate);
+                mono = DecodeMonoWithMediaFoundation(path, out sampleRate, token);
             }
-            catch (Exception first)
+            catch (Exception error)
             {
-                if (first is OutOfMemoryException || first is StackOverflowException) throw;
-                try { mono = DecodeMonoWithMediaFoundation(path, out sampleRate); }
-                catch (Exception second)
-                {
-                    if (second is OutOfMemoryException || second is StackOverflowException) throw;
-                    throw new InvalidDataException("Could not decode the audio file: " + second.GetBaseException().Message);
-                }
+                if (!CanTryOptionalDecoder(error)) throw;
+                token.ThrowIfCancellationRequested();
+                RequireSupportedFallback(extension);
+                mono = DecodeMonoWithSndFile(path, out sampleRate, token);
             }
             originalRate = sampleRate;
-            return AudioChordResampler.ResampleToTarget(mono, sampleRate, targetRate);
+            return AudioChordResampler.ResampleToTarget(mono, sampleRate, targetRate, token);
         }
 
-        public static AudioPcmData LoadPcm16(string path)
+        public static AudioPcmData LoadPcm16(string path, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             string extension = Path.GetExtension(path ?? String.Empty).ToLowerInvariant();
             if (extension == ".wav" || extension == ".wave")
             {
-                try { return WavPcmFile.Load(path); }
+                try { return WavPcmFile.Load(path, token); }
                 catch (InvalidDataException) { }
             }
-            try { return DecodePcmWithSndFile(path); }
-            catch (Exception first)
+            try { return DecodePcmWithMediaFoundation(path, token); }
+            catch (Exception error)
             {
-                if (first is OutOfMemoryException || first is StackOverflowException) throw;
-                try { return DecodePcmWithMediaFoundation(path); }
-                catch (Exception second)
-                {
-                    if (second is OutOfMemoryException || second is StackOverflowException) throw;
-                    throw new InvalidDataException("Could not decode the audio file: " + second.GetBaseException().Message);
-                }
+                if (!CanTryOptionalDecoder(error)) throw;
+                token.ThrowIfCancellationRequested();
+                RequireSupportedFallback(extension);
+                return DecodePcmWithSndFile(path, token);
             }
         }
 
-        private static float[] DecodeMonoWithSndFile(string path, out int sampleRate)
+        private static bool CanTryOptionalDecoder(Exception error)
+        {
+            return error is NotSupportedException || error is DllNotFoundException ||
+                error is EntryPointNotFoundException || error is COMException;
+        }
+
+        private static void RequireSupportedFallback(string extension)
+        {
+            if (extension == ".m4a" || extension == ".aac" || extension == ".wma" ||
+                extension == ".mp4" || extension == ".m4b")
+                throw new InvalidDataException(AppLocale.Text("audio.decoder.windows",
+                    "Windows could not decode this recording. Check that it plays in Windows Media Player, or open a PCM WAV copy with Ctrl+O."));
+        }
+
+        private static float[] DecodeMonoWithSndFile(string path, out int sampleRate, CancellationToken token)
         {
             SndFileApi api = SndFileApi.Instance;
             SfInfo info;
@@ -97,6 +105,7 @@ namespace AccessibleGuitarTabReader
                 {
                     while (true)
                     {
+                        token.ThrowIfCancellationRequested();
                         long read = api.ReadFloat(handle, native, chunkFrames);
                         if (read <= 0) break;
                         int count = (int)(read * channels);
@@ -135,7 +144,7 @@ namespace AccessibleGuitarTabReader
             }
         }
 
-        private static AudioPcmData DecodePcmWithSndFile(string path)
+        private static AudioPcmData DecodePcmWithSndFile(string path, CancellationToken token)
         {
             SndFileApi api = SndFileApi.Instance;
             SfInfo info;
@@ -160,6 +169,7 @@ namespace AccessibleGuitarTabReader
                 {
                     while (true)
                     {
+                        token.ThrowIfCancellationRequested();
                         long read = api.ReadShort(handle, native, chunkFrames);
                         if (read <= 0) break;
                         int count = (int)(read * channels);
@@ -224,17 +234,18 @@ namespace AccessibleGuitarTabReader
             }
         }
 
-        private static float[] DecodeMonoWithMediaFoundation(string path, out int sampleRate)
+        private static float[] DecodeMonoWithMediaFoundation(string path, out int sampleRate, CancellationToken token)
         {
             byte[] pcm;
             int channels;
-            MediaFoundationDecoder.DecodePcm16(path, out sampleRate, out channels, out pcm);
+            MediaFoundationDecoder.DecodePcm16(path, out sampleRate, out channels, out pcm, token);
             if (channels <= 0) throw new InvalidDataException("The audio file has an invalid channel layout.");
             int frames = pcm.Length / (channels * 2);
             if (frames == 0) throw new InvalidDataException("The audio file contains no samples.");
             float[] mono = new float[frames];
             for (int frame = 0; frame < frames; frame++)
             {
+                if ((frame & 4095) == 0) token.ThrowIfCancellationRequested();
                 double sum = 0.0;
                 int offset = frame * channels * 2;
                 for (int channel = 0; channel < channels; channel++)
@@ -247,11 +258,11 @@ namespace AccessibleGuitarTabReader
             return mono;
         }
 
-        private static AudioPcmData DecodePcmWithMediaFoundation(string path)
+        private static AudioPcmData DecodePcmWithMediaFoundation(string path, CancellationToken token)
         {
             int sampleRate, channels;
             byte[] pcm;
-            MediaFoundationDecoder.DecodePcm16(path, out sampleRate, out channels, out pcm);
+            MediaFoundationDecoder.DecodePcm16(path, out sampleRate, out channels, out pcm, token);
             if (channels <= 0) throw new InvalidDataException("The audio file has an invalid channel layout.");
             int frames = pcm.Length / (channels * 2);
             if (frames == 0) throw new InvalidDataException("The audio file contains no samples.");
@@ -266,6 +277,7 @@ namespace AccessibleGuitarTabReader
                 output = new byte[frames * 2];
                 for (int frame = 0; frame < frames; frame++)
                 {
+                    if ((frame & 4095) == 0) token.ThrowIfCancellationRequested();
                     int sum = 0;
                     int offset = frame * channels * 2;
                     for (int channel = 0; channel < channels; channel++)
@@ -312,39 +324,38 @@ namespace AccessibleGuitarTabReader
                     if (instance != null) return instance;
                     lock (Sync)
                     {
-                        if (instance == null) instance = new SndFileApi();
+                        if (instance == null) instance = new SndFileApi(
+                            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                            AppDomain.CurrentDomain.BaseDirectory);
                         return instance;
                     }
                 }
             }
 
-            private SndFileApi()
+            private SndFileApi(string localAppData, string applicationDirectory)
             {
-                string directory = Path.Combine(Path.GetTempPath(), "SpeakTab.AudioChord");
-                Directory.CreateDirectory(directory);
-                string destination = Path.Combine(directory, "sndfile.dll");
-                byte[] data = ReadGzipResource("sndfile.dll.gz");
-                if (!File.Exists(destination) || new FileInfo(destination).Length != data.Length)
+                const string expected = "4e3bd2de8e1485110eaebef8e1239471f73d608773831c323bf528e05645655e";
+                string destination = Path.Combine(localAppData,
+                    "SpeakTab", "Codecs", "libsndfile-1.2.2", "sndfile.dll");
+                if (!File.Exists(destination))
+                    destination = Path.Combine(applicationDirectory, "sndfile.dll");
+                string recovery = AppLocale.Text("audio.decoder.optional",
+                    @"Windows could not decode this recording. Open a PCM WAV copy with Ctrl+O, or copy bin\sndfile.dll from the official libsndfile-1.2.2-win64.zip beside the SpeakTab executable and try again.");
+                if (!File.Exists(destination))
+                    throw new InvalidDataException(recovery);
+                // Keep the verified file locked against writes or replacement until the loader maps it.
+                using (FileStream file = new FileStream(destination, FileMode.Open, FileAccess.Read, FileShare.Read))
+                using (SHA256 sha = SHA256.Create())
                 {
-                    string temporary = destination + ".tmp-" + System.Diagnostics.Process.GetCurrentProcess().Id;
-                    File.WriteAllBytes(temporary, data);
-                    try
-                    {
-                        if (File.Exists(destination)) File.Delete(destination);
-                        File.Move(temporary, destination);
-                    }
-                    catch (IOException)
-                    {
-                        if (!File.Exists(destination) || new FileInfo(destination).Length != data.Length) throw;
-                    }
-                    finally
-                    {
-                        if (File.Exists(temporary)) File.Delete(temporary);
-                    }
+                    string actual = BitConverter.ToString(sha.ComputeHash(file)).Replace("-", "");
+                    if (!String.Equals(expected, actual, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException(String.Format(AppLocale.Text("audio.decoder.mismatch",
+                            "The optional decoder at {0} does not match the official 64-bit libsndfile 1.2.2 DLL. Replace that file with bin\\sndfile.dll from libsndfile-1.2.2-win64.zip, then open the recording again with Ctrl+O."), destination));
+                    const uint SearchSystem32 = 0x00000800;
+                    module = LoadLibraryEx(destination, IntPtr.Zero, SearchSystem32);
+                    if (module == IntPtr.Zero)
+                        throw new InvalidDataException(recovery);
                 }
-                module = LoadLibraryEx(destination, IntPtr.Zero, 0x00000008);
-                if (module == IntPtr.Zero)
-                    throw new InvalidOperationException("Could not load the audio decoder (error " + Marshal.GetLastWin32Error() + ").");
                 open = (OpenDelegate)GetDelegate("sf_wchar_open", typeof(OpenDelegate));
                 readFloat = (ReadFloatDelegate)GetDelegate("sf_readf_float", typeof(ReadFloatDelegate));
                 readShort = (ReadShortDelegate)GetDelegate("sf_readf_short", typeof(ReadShortDelegate));
@@ -393,22 +404,6 @@ namespace AccessibleGuitarTabReader
                 return System.Text.Encoding.UTF8.GetString(bytes.ToArray()).Trim();
             }
 
-            private static byte[] ReadGzipResource(string name)
-            {
-                using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name))
-                {
-                    if (stream == null) throw new InvalidOperationException("The audio decoder resource is missing.");
-                    using (GZipStream gzip = new GZipStream(stream, CompressionMode.Decompress))
-                    using (MemoryStream output = new MemoryStream())
-                    {
-                        byte[] buffer = new byte[65536];
-                        int read;
-                        while ((read = gzip.Read(buffer, 0, buffer.Length)) > 0) output.Write(buffer, 0, read);
-                        return output.ToArray();
-                    }
-                }
-            }
-
             [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
             private static extern IntPtr LoadLibraryEx(string path, IntPtr file, uint flags);
 
@@ -444,7 +439,7 @@ namespace AccessibleGuitarTabReader
             private static Guid MF_MT_AUDIO_BITS_PER_SAMPLE = new Guid("f2deb57f-40fa-4764-aa33-ed4f2d1ff669");
             private const uint FirstAudioStream = 0xFFFFFFFD;
 
-            public static void DecodePcm16(string path, out int sampleRate, out int channels, out byte[] pcm)
+            public static void DecodePcm16(string path, out int sampleRate, out int channels, out byte[] pcm, CancellationToken token)
             {
                 EnsureStarted();
                 IMFSourceReader reader = null;
@@ -458,21 +453,23 @@ namespace AccessibleGuitarTabReader
                     Guid subtype = MFAudioFormat_PCM;
                     Check(type.SetGUID(ref MF_MT_MAJOR_TYPE, ref major), "Setting audio major type");
                     Check(type.SetGUID(ref MF_MT_SUBTYPE, ref subtype), "Setting PCM output type");
+                    Check(type.SetUINT32(ref MF_MT_AUDIO_BITS_PER_SAMPLE, 16), "Selecting 16-bit PCM output");
                     Check(reader.SetCurrentMediaType(FirstAudioStream, IntPtr.Zero, type), "Selecting PCM output");
                     Check(reader.GetCurrentMediaType(FirstAudioStream, out current), "Reading output format");
                     uint rate, channelCount, bits;
                     Check(current.GetUINT32(ref MF_MT_AUDIO_SAMPLES_PER_SECOND, out rate), "Reading sample rate");
                     Check(current.GetUINT32(ref MF_MT_AUDIO_NUM_CHANNELS, out channelCount), "Reading channel count");
                     Check(current.GetUINT32(ref MF_MT_AUDIO_BITS_PER_SAMPLE, out bits), "Reading sample width");
-                    if (rate == 0 || channelCount == 0 || bits != 16)
-                        throw new InvalidDataException("The audio decoder returned an unsupported PCM format.");
+                    if (rate == 0 || rate > Int32.MaxValue || channelCount == 0 || channelCount > UInt16.MaxValue || bits != 16)
+                        throw new NotSupportedException("The audio decoder returned an unsupported PCM format.");
                     sampleRate = (int)rate;
                     channels = (int)channelCount;
-                    long maxFrames = (long)sampleRate * MaxAnalysisSeconds;
+                    long maxBytes = Math.Min(Int32.MaxValue, (long)sampleRate * MaxAnalysisSeconds * channels * 2);
                     MemoryStream output = new MemoryStream();
                     int emptyReads = 0;
                     while (true)
                     {
+                        token.ThrowIfCancellationRequested();
                         uint actual, flags;
                         long timestamp;
                         IMFSample sample;
@@ -489,6 +486,8 @@ namespace AccessibleGuitarTabReader
                                 Check(buffer.Lock(out pointer, out maxLength, out currentLength), "Locking audio buffer");
                                 try
                                 {
+                                    if (currentLength > maxBytes - output.Length)
+                                        throw new InvalidDataException("The audio file is too long to play.");
                                     byte[] chunk = new byte[currentLength];
                                     Marshal.Copy(pointer, chunk, 0, (int)currentLength);
                                     output.Write(chunk, 0, chunk.Length);
@@ -510,8 +509,6 @@ namespace AccessibleGuitarTabReader
                             if (emptyReads > 100) break;
                         }
                         if ((flags & 2) != 0) break;
-                        if (output.Length > maxFrames * channels * 2)
-                            throw new InvalidDataException("The audio file is too long to play.");
                     }
                     pcm = output.ToArray();
                     if (pcm.Length == 0) throw new InvalidDataException("The audio file contains no samples.");
@@ -537,7 +534,7 @@ namespace AccessibleGuitarTabReader
 
             private static void Check(int hr, string action)
             {
-                if (hr < 0) throw new InvalidDataException(action + " failed (Windows Media Foundation code 0x" + hr.ToString("X8") + ").");
+                if (hr < 0) throw new NotSupportedException(action + " failed (Windows Media Foundation code 0x" + hr.ToString("X8") + ").");
             }
 
             [DllImport("mfplat.dll")]

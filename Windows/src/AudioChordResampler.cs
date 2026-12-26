@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
+using System.Threading;
 
 namespace AccessibleGuitarTabReader
 {
@@ -33,17 +34,17 @@ namespace AccessibleGuitarTabReader
             }
         }
 
-        public static float[] ResampleToTarget(float[] input, int sourceRate, int targetRate)
+        public static float[] ResampleToTarget(float[] input, int sourceRate, int targetRate, CancellationToken token)
         {
             if (input == null) throw new ArgumentNullException("input");
             if (sourceRate <= 0 || targetRate <= 0) throw new ArgumentOutOfRangeException("sourceRate");
             if (sourceRate == targetRate) return input;
             // librosa.load resamples without the scale=True energy factor.
-            if (sourceRate == targetRate * 2) return Decimate2(input, 1.0);
-            return ResampleRational(input, sourceRate, targetRate, 1.0);
+            if (sourceRate == targetRate * 2) return Decimate2(input, 1.0, token);
+            return ResampleRational(input, sourceRate, targetRate, 1.0, token);
         }
 
-        public static float[] Decimate2(float[] input, double scale)
+        public static float[] Decimate2(float[] input, double scale, CancellationToken token)
         {
             if (input == null) throw new ArgumentNullException("input");
             int length = input.Length;
@@ -52,6 +53,7 @@ namespace AccessibleGuitarTabReader
             if (length == 0) return output;
             for (int k = 0; k < outputLength; k++)
             {
+                if ((k & 1023) == 0) token.ThrowIfCancellationRequested();
                 int center = k * 2;
                 double sum = DecimateKernel[0] * input[center];
                 int maxLag = Math.Min(KernelHalf, Math.Max(center, length - 1 - center));
@@ -69,7 +71,7 @@ namespace AccessibleGuitarTabReader
             return output;
         }
 
-        private static float[] ResampleRational(float[] input, int sourceRate, int targetRate, double scale)
+        private static float[] ResampleRational(float[] input, int sourceRate, int targetRate, double scale, CancellationToken token)
         {
             int inputLength = input.Length;
             if (inputLength == 0) return new float[0];
@@ -90,6 +92,7 @@ namespace AccessibleGuitarTabReader
             double[] weights = new double[(int)((long)den * taps)];
             for (int phase = 0; phase < den; phase++)
             {
+                if ((phase & 1023) == 0) token.ThrowIfCancellationRequested();
                 long numerator = (long)phase * num;
                 phaseBase[phase] = (int)(numerator / den);
                 double fraction = (double)(numerator % den) / den;
@@ -114,6 +117,7 @@ namespace AccessibleGuitarTabReader
             long baseIndex = 0;
             for (int j = 0; j < outputLength; j++)
             {
+                if ((j & 1023) == 0) token.ThrowIfCancellationRequested();
                 int center = (int)(baseIndex + phaseBase[currentPhase]);
                 int start = center - radius + 1;
                 int offset = currentPhase * taps;

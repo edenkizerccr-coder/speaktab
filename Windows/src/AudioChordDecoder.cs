@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using System.Threading;
 
 namespace AccessibleGuitarTabReader
 {
@@ -259,7 +260,7 @@ namespace AccessibleGuitarTabReader
             return Double.Parse(formatted, CultureInfo.InvariantCulture);
         }
 
-        public static List<AudioChordSegment> Decode(float[][] probabilities, int frames, double sampleRate)
+        public static List<AudioChordSegment> Decode(float[][] probabilities, int frames, double sampleRate, CancellationToken token)
         {
             if (probabilities == null) throw new ArgumentNullException("probabilities");
             if (frames <= 0) throw new ArgumentOutOfRangeException("frames");
@@ -285,6 +286,7 @@ namespace AccessibleGuitarTabReader
             short[] back = new short[frames * stateCount];
             for (int frame = 0; frame < frames; frame++)
             {
+                if ((frame & 31) == 0) token.ThrowIfCancellationRequested();
                 int offsetTriad = frame * HeadDimensions[0];
                 int offsetBass = frame * HeadDimensions[1];
                 int offsetSeventh = frame * HeadDimensions[2];

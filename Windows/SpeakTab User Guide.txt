@@ -8,7 +8,7 @@ This guide covers the current Windows Reader, Composer, practice, repair and hel
 
 SpeakTab helps you read, hear and practise music. It can describe the notes and rhythms in a score, read guitar tabs and tablature for other instruments, and report the chord changes in a song. You can read those descriptions with a screen reader or refreshable Braille display. If a score has several parts, you can follow the instrument or voice you want to learn and listen to that part as you practise.
 
-Start with a music file you already have, or try an included practice piece. You can search for more music later. SpeakTab reads supported score files, text tabs and chord charts. You can also open a supported audio recording to estimate a chord guide and play the recording while its detected chords are announced. The music may be written for one instrument or voice, or for several parts together.
+Start with a music file you already have, or try an included practice piece. You can search for more music later. SpeakTab reads supported score files, text tabs and chord charts. Press Ctrl+O to open a supported recording and estimate its chords. Press Ctrl+P to play the recording and hear the detected chord changes. The music may be written for one instrument or voice, or for several parts together.
 
 The file determines which details are available. For example, a score may give you the pitches and rhythm of a passage without saying which fingers to use.
 
@@ -144,15 +144,19 @@ Editable SpeakTab projects: .speaktabscore
 SpeakTab can estimate a chord guide from a recording without a score. The analysis runs locally on your computer and does not change the original audio file.
 
 - Ctrl+O: Open a WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA or AIFF file.
-- Escape or Cancel in Analyze audio for chords: Close the analysis without opening a guide.
+- Escape or Cancel in Analyze audio for chords: Cancel the analysis and return to the previous reading.
 
 SpeakTab reads the recording, estimates the key, tempo and one chord for each bar in four-beat bars, then opens the result as a chord guide in the Reader. When analysis finishes, Status reports the number of bars, key and approximate tempo. Music source or score summary (Ctrl+1) gives the same estimate and lists the chord found for every bar. Files longer than 30 minutes are refused.
 
 The chords, key and tempo are automatic estimates, not a verified transcription. The guide can miss passing chords, use a different chord spelling or place a change at a different beat from the recording. Compare it with the recording, especially before using it to practise.
 
-Detected chord names follow the interface language and the Note names setting. With English and letter note names, SpeakTab shows F major, D minor, No chord and B flat major with F in the bass. With Italian and Do/Re/Mi note names, it shows Fa maggiore, Re minore, Nessun accordo and Si bemolle maggiore con il basso in Fa. Slash chords name the bass note as well as the main chord.
+Detected chord names follow the interface language and the Note names setting (Alt+S, then R, then M). With English and letter note names, SpeakTab shows F major, D minor, No chord and B flat major with F in the bass. With Italian and Do/Re/Mi note names, it shows Fa maggiore, Re minore, Nessun accordo and Si bemolle maggiore con il basso in Fa. Slash chords name the bass note as well as the main chord.
 
-If a file cannot be decoded, SpeakTab shows an error message instead of opening a guide. Use one of the listed audio formats; APE, WV, MKA, MPC, RealAudio and DSD files are not supported.
+Chord analysis requires x64 Windows and the Microsoft Visual C++ v14 x64 Redistributable. If SpeakTab asks for this component, download the installer from Microsoft at https://aka.ms/vc14/vc_redist.x64.exe, run it, then reopen SpeakTab and press Ctrl+O to try the recording again.
+
+If Windows cannot open a recording, use a PCM WAV copy. SpeakTab reads PCM WAV directly. To keep the original format for MP3, FLAC, Ogg/Vorbis, Opus, AIFF or WAV, you can install the optional 64-bit libsndfile decoder.
+
+Download the libsndfile 1.2.2 Windows 64-bit ZIP from https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2-win64.zip. Open the ZIP and copy libsndfile-1.2.2-win64\bin\sndfile.dll into the folder containing the SpeakTab application. If that folder is read-only, copy the DLL to %LOCALAPPDATA%\SpeakTab\Codecs\libsndfile-1.2.2 instead. Create that folder if necessary. Open SpeakTab and press Ctrl+O to retry the file. M4A/AAC, WMA, MP4 and M4B require a compatible Windows decoder or a PCM WAV copy. APE, WV, MKA, MPC, RealAudio and DSD files are unsupported.
 
 ## Moving through the music
 
@@ -420,17 +424,19 @@ Enter the speed percentage and choose Apply. If the score supplies no tempo, set
 
 ### Playing an audio guide
 
-When you open a recording, Ctrl+P plays the original audio instead of a synthesized score. Ctrl+P pauses or resumes, and Ctrl+Shift+P stops and returns focus to Notes and chords. Original audio plays at its recorded speed; the speed controls apply to score playback, not to the recording.
+In Notes and chords, use Left or Right Arrow to select a beat, or Ctrl+Page Up or Ctrl+Page Down to move by measure. Press Ctrl+P to play the original recording from the selected beat. Starting at the first beat includes any lead-in. If the selected beat falls past the end of the recording, choose an earlier beat.
 
-As playback reaches each detected chord, SpeakTab announces its name and shows it in Status. The announcement contains only the chord name, without an added alert label. The guide shows four beats per bar and one chord per bar.
+Press Ctrl+P again to pause or resume in place. Ctrl+Shift+P stops and returns focus to Notes and chords. Escape cancels playback preparation. To repeat a range, press Ctrl+Shift+9 to set the first and last measures, then Ctrl+P. Playback starts at the loop start and repeats through its last beat at the recorded speed.
+
+As playback reaches each detected chord, SpeakTab announces its name and shows it in Status. The guide shows four beats per bar and one chord per bar. To move the selection as the recording plays, turn on Follow playback with Alt+S, then P, then F. F12 quiets announcements and suspends automatic following until announcements resume.
 
 - F12: Silence or resume playback announcements, including chord names. While announcements are silent, chord cues are skipped instead of being saved to speak later.
 
 ### Changing playback volume
 
-These controls change the volume of music playback in the Reader, including score playback and original audio playback. They do not change screen-reader speech or spoken answers from ChatGPT.
+The following shortcuts adjust the volume of score playback and original recordings independently of speech. If you already assigned one of these keys to another command, that assignment takes priority. The volume command remains available in the Playback menu.
 
-- Ctrl+Alt+Plus (+): Increase playback volume by ten percentage points.
+- Ctrl+Alt+Plus (+): Increase playback volume by ten percentage points. On a US keyboard press Ctrl+Alt with the =/+ key, without Shift.
 - Ctrl+Alt+Minus (-): Decrease playback volume by ten percentage points.
 - Ctrl+Alt+Space: Mute or unmute playback.
 - Ctrl+Alt+Period (.): Report the current playback volume.
@@ -708,7 +714,7 @@ In Save file, choose the folder and enter a name in File name. Use Save as type 
 
 A Text (.txt) reading keeps the selected part, descriptions, your place, practice loop, playback speed, practice tempo, instrument sound, reminders and any tuning you entered. Open the saved .txt file with Ctrl+O from wherever you saved it, even if the original score is unavailable. Keep the original if you may want another part or the full notation.
 
-A Text reading created from an audio recording also keeps the estimated chord guide and the path to the original audio file. Playback uses that audio file while it remains in place; if it has moved, SpeakTab reports that it cannot find it.
+A Text reading created from an audio recording also keeps the estimated chord guide and the path to the original audio file. If playback reports that the original file is missing, restore it to its original location or press Ctrl+O to open the recording from its new location and create a fresh guide.
 
 If you close or switch with unsaved changes, SpeakTab asks whether to save, leave without saving or keep the reading open. If a save fails, SpeakTab reports the problem and keeps your reading open. Check the folder or file name, then press Ctrl+S to try again.
 
@@ -1641,7 +1647,7 @@ In the Composer this plays the applied score, as does the Play score button.
 - Ctrl+Alt+Space: Mute or unmute playback
 - Alt+P, then R: Current playback volume
 - Ctrl+Alt+Period (.): Current playback volume
-- Alt+P, then A: Play checked parts (M)
+- Alt+P, then A: Play checked parts
 - Ctrl+Shift+M: Play checked parts (M)
 - Alt+P, then Q: Silence or resume playback announcements (Q)
 - F12: Silence or resume playback announcements (Q)
@@ -2110,7 +2116,7 @@ These assigned Windows commands are grouped by task. Where a key has more than o
 - Ctrl+Shift+Page Up: Increase playback speed 10%
 - Ctrl+Alt+Shift+5: Restore normal speed (100%)
 - Ctrl+Shift+F8: Report current playback speed
-- Ctrl+Alt+Plus (+): Increase playback volume 10%
+- Ctrl+Alt+Plus (+): Increase playback volume 10% (US keyboard: Ctrl+Alt with the =/+ key, without Shift)
 - Ctrl+Alt+Minus (-): Decrease playback volume 10%
 - Ctrl+Alt+Space: Mute or unmute playback
 - Ctrl+Alt+Period (.): Report current playback volume

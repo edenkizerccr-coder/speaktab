@@ -165,6 +165,8 @@ namespace AccessibleGuitarTabReader
         private int[] openMidiNotes;
         private int nextPlayIndex;
         private int nextAudioChordCue;
+        private AudioPcmData activeAudioPcm;
+        private BeatChart activeAudioChart;
         private System.Threading.CancellationTokenSource playbackPending;
         private GuitarPlaybackPlan playbackPlan;
         private bool quietPlaybackAnnouncements;
@@ -707,10 +709,10 @@ namespace AccessibleGuitarTabReader
             playback.DropDownItems.Add(NewMenuItem("&Normal speed (100%)", Keys.None, delegate { ChangePlaybackSpeed(100); }));
             playback.DropDownItems.Add(NewMenuItem("&Current playback speed", Keys.None, delegate { AnnounceReaderStatus("Playback speed " + playbackSpeed + " percent."); statusBox.Focus(); }));
             playback.DropDownItems.Add(new ToolStripSeparator());
-            playback.DropDownItems.Add(NewMenuItem("Volume up 10%", Keys.Control | Keys.Alt | Keys.Oemplus, delegate { ChangePlaybackVolume(10); }));
-            playback.DropDownItems.Add(NewMenuItem("Volume down 10%", Keys.Control | Keys.Alt | Keys.OemMinus, delegate { ChangePlaybackVolume(-10); }));
-            playback.DropDownItems.Add(NewMenuItem("Mute or unmute playback", Keys.Control | Keys.Alt | Keys.Space, delegate { TogglePlaybackMute(); }));
-            playback.DropDownItems.Add(NewMenuItem("Current playback volume", Keys.Control | Keys.Alt | Keys.OemPeriod, delegate { ReportPlaybackVolume(); }));
+            playback.DropDownItems.Add(NewMenuItem("Volume up 10%", Keys.None, delegate { ChangePlaybackVolume(10); }));
+            playback.DropDownItems.Add(NewMenuItem("Volume down 10%", Keys.None, delegate { ChangePlaybackVolume(-10); }));
+            playback.DropDownItems.Add(NewMenuItem("Mute or unmute playback", Keys.None, delegate { TogglePlaybackMute(); }));
+            playback.DropDownItems.Add(NewMenuItem("Current playback volume", Keys.None, delegate { ReportPlaybackVolume(); }));
             playback.DropDownItems.Add(new ToolStripSeparator());
             ToolStripMenuItem help = new ToolStripMenuItem("&Help");
             help.DropDownItems.Add(NewMenuItem("&Guided tutorials...", Keys.None, delegate { ShowTutorials(); }));
@@ -830,6 +832,7 @@ namespace AccessibleGuitarTabReader
             // Appended numeric mnemonics are display labels, not part of saved IDs.
             readerShortcutActions.Single(a=>a.Id=="Voice > Teacher profile and spoken onboarding...").Item.Text="Teacher profile and spoken onboarding... (&0)";
             readerShortcutActions.Single(a=>a.Id=="Playback > Play from selection").Item.Text="&Play or pause";
+            readerShortcutActions.Single(a=>a.Id=="Playback > Play checked parts (M)").Item.Text="Pl&ay checked parts";
             ShortcutAccess.Menus(menu.Items,"");
             OrganizeFileMenu(file, navigate, repairAnother);
             AddReaderSettingsMenu(menu, navigate, playback, practice, voiceMenu, chat, help);
@@ -1223,11 +1226,7 @@ namespace AccessibleGuitarTabReader
             else if (e.KeyData == (Keys.Control | Keys.Home) && eventList.Focused) { GoToGlobalPosition(NavigationStart(0), eventList.Focused); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.End) && eventList.Focused) { GoToGlobalPosition(NavigationStart(PositionCount() - 1), eventList.Focused); e.SuppressKeyPress = true; }
             else if (e.Control && e.Shift && e.KeyCode == Keys.P) { OnStopClick(sender,e); e.SuppressKeyPress = true; }
-            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.Oemplus)) { ChangePlaybackVolume(10); e.SuppressKeyPress = true; }
-            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.OemMinus)) { ChangePlaybackVolume(-10); e.SuppressKeyPress = true; }
-            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.Space)) { TogglePlaybackMute(); e.SuppressKeyPress = true; }
-            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.OemPeriod)) { ReportPlaybackVolume(); e.SuppressKeyPress = true; }
-            else if (e.KeyData == (Keys.Control | Keys.P)) { PlayFromSelection(); e.SuppressKeyPress = true; }
+            else if (e.KeyData == (Keys.Control | Keys.P)) { ReaderPlayPause(null); e.SuppressKeyPress = true; }
             else if (e.Control && e.Shift && e.KeyCode == Keys.O) { QueueOpenDialog(); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.O)) { e.SuppressKeyPress = true; QueueOpenDialog(); }
             else if (e.KeyData == (Keys.Control | Keys.T)) { ChooseGuitarPart(); e.SuppressKeyPress = true; }
@@ -1675,7 +1674,8 @@ namespace AccessibleGuitarTabReader
             if (IsAudioSourceReading())
             {
                 while (nextAudioChordCue < beatChart.AudioChordCues.Count &&
-                    beatChart.AudioChordCues[nextAudioChordCue].Start <= elapsed + 0.05)
+                    beatChart.AudioChordCues[nextAudioChordCue].Start < playbackPlan.AudioStartSeconds + playbackPlan.Duration &&
+                    beatChart.AudioChordCues[nextAudioChordCue].Start <= playbackPlan.AudioStartSeconds + elapsed)
                 {
                     string chord = beatChart.AudioChordCues[nextAudioChordCue].Chord;
                     nextAudioChordCue++;
@@ -1702,7 +1702,7 @@ namespace AccessibleGuitarTabReader
             if (elapsed < playbackPlan.Duration) return;
             if (loopEnabled && loopStart >= 0 && loopEnd >= loopStart)
             {
-                AdvanceGradualSpeed();
+                if (!IsAudioSourceReading()) AdvanceGradualSpeed();
                 if (playingPartMix) PlayCheckedParts(true);
                 else PlayFromSelection();
             }
@@ -3310,7 +3310,7 @@ namespace AccessibleGuitarTabReader
         {
             int next = Math.Max(0, Math.Min(100, playbackVolume + delta));
             playbackVolume = next;
-            if (playbackMuted && next > 0) playbackMuted = false;
+            if (playbackMuted && delta > 0 && next > 0) playbackMuted = false;
             ApplyPlaybackVolume();
             if (playbackMuted)
                 AnnounceLiveMessage(AppLocale.Text("playback.volume.muted", "Playback muted."));
@@ -3338,6 +3338,12 @@ namespace AccessibleGuitarTabReader
 
         private string ChangePlaybackSpeed(int requestedPercent)
         {
+            if (IsAudioSourceReading())
+            {
+                string notice = AppLocale.Text("audio.analysis.play.original.speed", "The recording plays at its original speed.");
+                AnnounceReaderStatus(notice);
+                return notice;
+            }
             bool wasGradual=gradualSpeed.Enabled;gradualSpeed.Disable();gradualSpeedNotice="";
             int next = Math.Max(25, Math.Min(200, requestedPercent));
             bool changed = next != playbackSpeed;
@@ -3388,7 +3394,7 @@ namespace AccessibleGuitarTabReader
                 beatChart.AudioChordCues != null && beatChart.AudioChordCues.Count > 0;
         }
 
-        private void PlayAudioSource()
+        private async void PlayAudioSource()
         {
             StopPracticeDrums();
             if (loadingFile) return;
@@ -3399,59 +3405,48 @@ namespace AccessibleGuitarTabReader
                     "The original audio file could not be found: {0}"), path ?? ""));
                 return;
             }
-            StopPlaybackCore(false);
-            nextAudioChordCue = 0;
-            statusBox.Text = AppLocale.Text("audio.analysis.preparing", "Preparing audio playback...");
-            AudioPcmData pcm;
-            try { pcm = AudioFileDecoder.LoadPcm16(path); }
+            var chart = beatChart;
+            int selected = loopEnabled ? loopStart : Math.Max(0, SelectedGlobalIndex());
+            int end = loopEnabled ? loopEnd + 1 : -1;
+            // A repeating loop can reuse its decoded recording until the user stops.
+            AudioPcmData pcm = Object.ReferenceEquals(activeAudioChart, chart) ? activeAudioPcm : null;
+            StopPlaybackCore(false, false);
+            var pending = new System.Threading.CancellationTokenSource();
+            playbackPending = pending;
+            try
+            {
+                if (pcm == null)
+                {
+                    statusBox.Text = AppLocale.Text("audio.analysis.preparing", "Preparing audio playback...");
+                    pcm = await Task.Run(() => AudioFileDecoder.LoadPcm16(path, pending.Token), pending.Token);
+                }
+                pending.Token.ThrowIfCancellationRequested();
+                GuitarPlaybackPlan plan = pcm.PlanRange(chart, selected, end);
+                plan.Notice = AppLocale.Text("audio.analysis.playing.notice",
+                    "Original audio playback with chord announcements. Ctrl+P pauses or resumes. Ctrl+Shift+P stops.");
+                activeAudioChart = chart;
+                activeAudioPcm = pcm;
+                nextAudioChordCue = 0;
+                while (nextAudioChordCue < chart.AudioChordCues.Count &&
+                    chart.AudioChordCues[nextAudioChordCue].End <= plan.AudioStartSeconds) nextAudioChordCue++;
+                await Task.Run(() => StreamReaderPlayback(plan, pending, "", (ushort)pcm.Channels,
+                    pcm.Blocks(plan), (uint)pcm.SampleRate), pending.Token);
+            }
+            catch (OperationCanceledException) { }
             catch (Exception error)
             {
-                ShowPlaybackError(String.Format(AppLocale.Text("audio.analysis.play.error",
-                    "Could not play the audio: {0}"), error.GetBaseException().Message));
-                return;
+                if (!IsDisposed && Object.ReferenceEquals(playbackPending, pending))
+                {
+                    StopPlaybackCore(false, false);
+                    ShowPlaybackError(String.Format(AppLocale.Text("audio.analysis.play.error",
+                        "Could not play the audio: {0}"), error.GetBaseException().Message));
+                }
             }
-            GuitarPlaybackPlan plan = new GuitarPlaybackPlan();
-            plan.Duration = pcm.DurationSeconds;
-            plan.Notice = AppLocale.Text("audio.analysis.playing.notice",
-                "Original audio playback with chord announcements. Ctrl+P pauses or resumes. Ctrl+Shift+P stops.");
-            System.Threading.CancellationTokenSource pending = new System.Threading.CancellationTokenSource();
-            playbackPending = pending;
-            Task.Run(delegate
+            finally
             {
-                try
-                {
-                    StreamReaderPlayback(plan, pending, "", (ushort)pcm.Channels, pcm.Blocks(), (uint)pcm.SampleRate);
-                }
-                catch (OperationCanceledException) { }
-                catch (Exception error)
-                {
-                    try
-                    {
-                        BeginInvoke((MethodInvoker)delegate
-                        {
-                            if (!IsDisposed && Object.ReferenceEquals(playbackPending, pending))
-                            {
-                                StopPlaybackCore(false, false);
-                                ShowPlaybackError(String.Format(AppLocale.Text("audio.analysis.play.error",
-                                    "Could not play the audio: {0}"), error.GetBaseException().Message));
-                            }
-                        });
-                    }
-                    catch (InvalidOperationException) { }
-                }
-                finally
-                {
-                    try
-                    {
-                        BeginInvoke((MethodInvoker)delegate
-                        {
-                            if (Object.ReferenceEquals(playbackPending, pending)) playbackPending = null;
-                            pending.Dispose();
-                        });
-                    }
-                    catch (InvalidOperationException) { pending.Dispose(); }
-                }
-            });
+                if (Object.ReferenceEquals(playbackPending, pending)) playbackPending = null;
+                pending.Dispose();
+            }
         }
 
         private async void PlayFromSelection()
@@ -3658,6 +3653,8 @@ namespace AccessibleGuitarTabReader
                 readerPlaybackOutput = null;
                 readerPlaybackPaused = false;
             }
+            activeAudioChart = null;
+            activeAudioPcm = null;
             playTimer.Stop();playbackClock.Stop();playbackPlan=null;audio.Stop();
             ReaderStatusBox readerStatus = statusBox as ReaderStatusBox;
             if (readerStatus != null) readerStatus.EndLiveCues();

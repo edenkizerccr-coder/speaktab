@@ -58,6 +58,7 @@ $sources += (Join-Path $work 'AudioChordAnalyzer.cs')
 $sources += (Join-Path $work 'AudioChordResampler.cs')
 $sources += (Join-Path $work 'AudioChordCqt.cs')
 $sources += (Join-Path $work 'AudioChordOrt.cs')
+$sources += (Join-Path $work 'AudioNativeLibrary.cs')
 $sources += (Join-Path $work 'AudioChordDecoder.cs')
 $sources += (Join-Path $work 'AudioChordNames.cs')
 $sources += (Join-Path $work 'AudioFileDecoder.cs')
@@ -105,11 +106,6 @@ $compilerArguments87=@('/nologo',$target,$main,'/platform:anycpu','/optimize+',
  ('/resource:'+(Join-Path $assets 'chordnet_3.gz')+',chordnet_3.gz'),
  ('/resource:'+(Join-Path $assets 'chordnet_4.gz')+',chordnet_4.gz'),
  ('/resource:'+(Join-Path $assets 'onnxruntime.dll.gz')+',onnxruntime.dll.gz'),
- ('/resource:'+(Join-Path $assets 'msvcp140.dll.gz')+',msvcp140.dll.gz'),
- ('/resource:'+(Join-Path $assets 'msvcp140_1.dll.gz')+',msvcp140_1.dll.gz'),
- ('/resource:'+(Join-Path $assets 'vcruntime140.dll.gz')+',vcruntime140.dll.gz'),
- ('/resource:'+(Join-Path $assets 'vcruntime140_1.dll.gz')+',vcruntime140_1.dll.gz'),
- ('/resource:'+(Join-Path $assets 'sndfile.dll.gz')+',sndfile.dll.gz'),
  ('/out:'+$output))+$sources
 $responseFile87=Join-Path $work 'SpeakTab.compile.rsp'
 [IO.File]::WriteAllLines($responseFile87,@($compilerArguments87|ForEach-Object {'"'+$_+'"'}),[Text.UTF8Encoding]::new($false))

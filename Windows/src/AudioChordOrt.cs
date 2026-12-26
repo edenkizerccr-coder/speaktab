@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -9,9 +9,7 @@ using System.Threading;
 
 namespace AccessibleGuitarTabReader
 {
-    // Minimal C# wrapper over the ONNX Runtime C API. The native runtime and
-    // its VC++ dependencies are embedded as gzip resources and extracted to a
-    // per-user temporary folder on first use.
+    // ONNX Runtime is embedded. Windows supplies its installed Visual C++ dependencies.
     internal sealed class AudioChordOnnx : IDisposable
     {
         private const int ModelCount = 5;
@@ -21,7 +19,6 @@ namespace AccessibleGuitarTabReader
         private static readonly object NativeLock = new object();
         private static bool nativeReady;
         private static NativeApi native;
-        private static readonly List<IntPtr> loadedModules = new List<IntPtr>();
 
         private readonly IntPtr environment;
         private readonly IntPtr sessionOptions;
@@ -32,7 +29,7 @@ namespace AccessibleGuitarTabReader
         private readonly List<IntPtr> nameStrings = new List<IntPtr>();
         private bool disposed;
 
-        public AudioChordOnnx()
+        public AudioChordOnnx(CancellationToken token)
         {
             EnsureNative();
             IntPtr logId = AllocUtf8("SpeakTab.AudioChord");
@@ -54,6 +51,7 @@ namespace AccessibleGuitarTabReader
             {
                 for (int i = 0; i < ModelCount; i++)
                 {
+                    token.ThrowIfCancellationRequested();
                     byte[] model = ReadGzipResource("chordnet_" + i + ".gz");
                     GCHandle pin = GCHandle.Alloc(model, GCHandleType.Pinned);
                     try
@@ -104,12 +102,26 @@ namespace AccessibleGuitarTabReader
             double[][] sums = new double[HeadCount][];
             for (int head = 0; head < HeadCount; head++)
                 sums[head] = new double[frames * HeadDimensions[head]];
-            for (int model = 0; model < ModelCount; model++)
+            IntPtr runOptions;
+            CheckStatus(native.CreateRunOptions(out runOptions));
+            try
             {
-                token.ThrowIfCancellationRequested();
-                if (progress != null) progress(model * 100 / ModelCount);
-                RunModel(model, input, frames, sums);
+                // ONNX allows termination from another thread. Unregister before freeing the options.
+                using (token.Register(delegate
+                {
+                    IntPtr status = native.RunOptionsSetTerminate(runOptions);
+                    if (status != IntPtr.Zero) native.ReleaseStatus(status);
+                }))
+                {
+                    for (int model = 0; model < ModelCount; model++)
+                    {
+                        token.ThrowIfCancellationRequested();
+                        if (progress != null) progress(model * 100 / ModelCount);
+                        RunModel(model, input, frames, sums, runOptions, token);
+                    }
+                }
             }
+            finally { native.ReleaseRunOptions(runOptions); }
             if (progress != null) progress(100);
             float[][] result = new float[HeadCount][];
             for (int head = 0; head < HeadCount; head++)
@@ -141,13 +153,8 @@ namespace AccessibleGuitarTabReader
             if (environment != IntPtr.Zero) native.ReleaseEnv(environment);
         }
 
-        private void RunModel(int modelIndex, float[] input, int frames, double[][] sums)
-        {
-            RunChunk(modelIndex, input, frames, sums, 0, frames);
-        }
-
-        private void RunChunk(int modelIndex, float[] input, int frames, double[][] sums,
-            int frameOffset, int totalFrames)
+        private void RunModel(int modelIndex, float[] input, int frames, double[][] sums,
+            IntPtr runOptions, CancellationToken token)
         {
             GCHandle dataHandle = GCHandle.Alloc(input, GCHandleType.Pinned);
             long[] shape = { 1, frames, AudioChordCqt.ModelBins };
@@ -166,9 +173,15 @@ namespace AccessibleGuitarTabReader
                 outputValues = Marshal.AllocHGlobal(HeadCount * IntPtr.Size);
                 for (int i = 0; i < HeadCount; i++)
                     Marshal.WriteIntPtr(outputValues, i * IntPtr.Size, IntPtr.Zero);
-                status = native.Run(sessions[modelIndex], IntPtr.Zero, inputNameBuffer, inputValues,
+                status = native.Run(sessions[modelIndex], runOptions, inputNameBuffer, inputValues,
                     (UIntPtr)1, outputNameBuffer, (UIntPtr)HeadCount, outputValues);
-                if (status != IntPtr.Zero) throw StatusException(status);
+                if (status != IntPtr.Zero)
+                {
+                    var error = StatusException(status);
+                    token.ThrowIfCancellationRequested();
+                    throw error;
+                }
+                token.ThrowIfCancellationRequested();
                 for (int head = 0; head < HeadCount; head++)
                 {
                     IntPtr value = Marshal.ReadIntPtr(outputValues, head * IntPtr.Size);
@@ -206,12 +219,7 @@ namespace AccessibleGuitarTabReader
                     float[] values = new float[valueCount];
                     Marshal.Copy(outputPtr, values, 0, valueCount);
                     double[] target = sums[head];
-                    for (int i = 0; i < valueCount; i++)
-                    {
-                        int frame = i / classes;
-                        int cls = i - frame * classes;
-                        target[(frameOffset + frame) * classes + cls] += values[i];
-                    }
+                    for (int i = 0; i < valueCount; i++) target[i] += values[i];
                 }
             }
             finally
@@ -239,20 +247,19 @@ namespace AccessibleGuitarTabReader
             {
                 if (nativeReady) return;
                 if (IntPtr.Size != 8)
-                    throw new PlatformNotSupportedException("The chord recognition model requires 64-bit Windows.");
-                string directory = Path.Combine(Path.GetTempPath(), "SpeakTab.AudioChord");
-                Directory.CreateDirectory(directory);
-                string[] dllNames = { "vcruntime140.dll", "vcruntime140_1.dll", "msvcp140.dll", "msvcp140_1.dll", "onnxruntime.dll" };
-                for (int i = 0; i < dllNames.Length; i++)
+                    throw new PlatformNotSupportedException(AppLocale.Text("audio.analysis.x64.required",
+                        "Chord analysis requires SpeakTab to run in x64 mode on Windows."));
+                IntPtr onnx;
+                try { onnx = AudioNativeLibrary.Load("onnxruntime.dll"); }
+                catch (System.ComponentModel.Win32Exception ex)
                 {
-                    string path = ExtractGzipResource(dllNames[i] + ".gz", Path.Combine(directory, dllNames[i]));
-                    IntPtr module = LoadLibraryEx(path, IntPtr.Zero, 0x00000008);
-                    if (module == IntPtr.Zero)
-                        throw new InvalidOperationException("Could not load the chord runtime " + dllNames[i] +
-                            " (error " + Marshal.GetLastWin32Error() + ").");
-                    loadedModules.Add(module);
+                    if (ex.NativeErrorCode == 193)
+                        throw new PlatformNotSupportedException(AppLocale.Text("audio.analysis.x64.required",
+                            "Chord analysis requires SpeakTab to run in x64 mode on Windows."));
+                    if (ex.NativeErrorCode != 126 && ex.NativeErrorCode != 127) throw;
+                    throw new InvalidOperationException(AppLocale.Text("audio.analysis.runtime.install",
+                        "Chord analysis needs the Microsoft Visual C++ x64 Redistributable. Install or update it from https://aka.ms/vc14/vc_redist.x64.exe, restart SpeakTab, and open the recording again with Ctrl+O."));
                 }
-                IntPtr onnx = loadedModules[loadedModules.Count - 1];
                 IntPtr getApiBaseAddress = GetProcAddress(onnx, "OrtGetApiBase");
                 if (getApiBaseAddress == IntPtr.Zero) throw new InvalidOperationException("The chord runtime entry point is missing.");
                 OrtGetApiBaseDelegate getApiBase = (OrtGetApiBaseDelegate)Marshal.GetDelegateForFunctionPointer(
@@ -272,6 +279,9 @@ namespace AccessibleGuitarTabReader
                 api.SetSessionGraphOptimizationLevel = GetFunction<SetIntDelegate>(apiPointer, 23);
                 api.SetIntraOpNumThreads = GetFunction<SetIntDelegate>(apiPointer, 24);
                 api.SetInterOpNumThreads = GetFunction<SetIntDelegate>(apiPointer, 25);
+                api.CreateRunOptions = GetFunction<CreateSessionOptionsDelegate>(apiPointer, 39);
+                api.RunOptionsSetTerminate = GetFunction<SetTerminateDelegate>(apiPointer, 46);
+                api.ReleaseRunOptions = GetFunction<ReleaseDelegate>(apiPointer, 97);
                 api.CreateTensorWithDataAsOrtValue = GetFunction<CreateTensorDelegate>(apiPointer, 49);
                 api.GetTensorMutableData = GetFunction<GetTensorMutableDataDelegate>(apiPointer, 51);
                 api.GetDimensionsCount = GetFunction<GetDimensionsCountDelegate>(apiPointer, 61);
@@ -353,36 +363,6 @@ namespace AccessibleGuitarTabReader
             }
         }
 
-        private static string ExtractGzipResource(string resourceName, string destination)
-        {
-            byte[] data = ReadGzipResource(resourceName);
-            try
-            {
-                if (File.Exists(destination) && new FileInfo(destination).Length == data.Length) return destination;
-            }
-            catch (IOException) { }
-            string temporary = destination + ".tmp-" + System.Diagnostics.Process.GetCurrentProcess().Id;
-            File.WriteAllBytes(temporary, data);
-            try
-            {
-                if (File.Exists(destination)) File.Delete(destination);
-                File.Move(temporary, destination);
-            }
-            catch (IOException)
-            {
-                if (File.Exists(destination) && new FileInfo(destination).Length == data.Length) return destination;
-                throw;
-            }
-            finally
-            {
-                if (File.Exists(temporary)) File.Delete(temporary);
-            }
-            return destination;
-        }
-
-        [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
-        private static extern IntPtr LoadLibraryEx(string path, IntPtr file, uint flags);
-
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Ansi)]
         private static extern IntPtr GetProcAddress(IntPtr module, string name);
 
@@ -397,6 +377,9 @@ namespace AccessibleGuitarTabReader
 
         [UnmanagedFunctionPointer(CallingConvention.StdCall)]
         private delegate IntPtr CreateSessionOptionsDelegate(out IntPtr options);
+
+        [UnmanagedFunctionPointer(CallingConvention.StdCall)]
+        private delegate IntPtr SetTerminateDelegate(IntPtr runOptions);
 
         [UnmanagedFunctionPointer(CallingConvention.StdCall)]
         private delegate IntPtr SetIntDelegate(IntPtr target, int value);
@@ -440,6 +423,9 @@ namespace AccessibleGuitarTabReader
             public CreateSessionFromArrayDelegate CreateSessionFromArray;
             public RunDelegate Run;
             public CreateSessionOptionsDelegate CreateSessionOptions;
+            public CreateSessionOptionsDelegate CreateRunOptions;
+            public SetTerminateDelegate RunOptionsSetTerminate;
+            public ReleaseDelegate ReleaseRunOptions;
             public SetIntDelegate SetSessionGraphOptimizationLevel;
             public SetIntDelegate SetIntraOpNumThreads;
             public SetIntDelegate SetInterOpNumThreads;

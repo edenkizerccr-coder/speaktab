@@ -133,7 +133,7 @@ Ctrl+Shift+Page Down: Decrease playback speed 10%
 Ctrl+Shift+Page Up: Increase playback speed 10%
 Ctrl+Alt+Shift+5: Restore normal speed (100%)
 Ctrl+Shift+F8: Report current playback speed
-Ctrl+Alt+Plus (+): Increase playback volume 10%
+Ctrl+Alt+Plus (+): Increase playback volume 10% (US keyboard: Ctrl+Alt with the =/+ key, without Shift)
 Ctrl+Alt+Minus (-): Decrease playback volume 10%
 Ctrl+Alt+Space: Mute or unmute playback
 Ctrl+Alt+Period (.): Report current playback volume

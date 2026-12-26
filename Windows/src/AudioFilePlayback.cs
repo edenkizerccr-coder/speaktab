@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading;
 
 namespace AccessibleGuitarTabReader
 {
@@ -13,16 +14,47 @@ namespace AccessibleGuitarTabReader
         public byte[] Pcm16;
         public double DurationSeconds;
 
-        public IEnumerable<byte[]> Blocks()
+        public GuitarPlaybackPlan PlanRange(BeatChart chart, int startIndex, int endExclusive)
+        {
+            if (startIndex < 0 || startIndex >= chart.Beats.Count)
+                throw new InvalidOperationException("Choose a position in the audio guide.");
+            double bpm = chart.PlaybackTempos.Count > 0 ? chart.PlaybackTempos[0].Bpm : 120;
+            if (!(bpm > 0) || Double.IsInfinity(bpm)) bpm = 120;
+            double secondsPerBeat = 60.0 / bpm;
+            // Index zero includes the lead-in before the first detected downbeat.
+            Func<int, double> beatTime = index => index == 0 ? 0 : chart.AudioFirstDownbeatSeconds + index * secondsPerBeat;
+            double start = beatTime(startIndex);
+            int endIndex = endExclusive < 0 ? chart.Beats.Count : Math.Min(chart.Beats.Count, endExclusive);
+            double end = endIndex == chart.Beats.Count ? DurationSeconds : Math.Min(DurationSeconds, beatTime(endIndex));
+            if (start >= end) throw new InvalidOperationException(AppLocale.Text("audio.analysis.play.beyond",
+                "The recording ends before this beat. Choose an earlier beat."));
+            var plan = new GuitarPlaybackPlan { AudioStartSeconds = start, Duration = end - start };
+            for (int i = startIndex; i < endIndex; i++)
+            {
+                double at = beatTime(i);
+                if (at >= end) break;
+                plan.Positions.Add(new PlaybackCursor { Index = i, Seconds = at - start });
+            }
+            return plan;
+        }
+
+        public IEnumerable<byte[]> Blocks(GuitarPlaybackPlan plan)
         {
             int blockBytes = Math.Max(2 * Channels, SampleRate * Channels * 2 / 20);
             blockBytes -= blockBytes % (2 * Channels);
             if (blockBytes <= 0) blockBytes = 2 * Channels;
-            for (int offset = 0; offset < Pcm16.Length; offset += blockBytes)
+            int frameBytes = 2 * Channels;
+            int totalFrames = Pcm16.Length / frameBytes;
+            int first = (int)Math.Min(totalFrames, Math.Round(plan.AudioStartSeconds * SampleRate));
+            int last = (int)Math.Min(totalFrames, Math.Round((plan.AudioStartSeconds + plan.Duration) * SampleRate));
+            int end = last * frameBytes;
+            int offset = first * frameBytes;
+            while (offset < end)
             {
-                int length = Math.Min(blockBytes, Pcm16.Length - offset);
+                int length = Math.Min(blockBytes, end - offset);
                 byte[] block = new byte[length];
                 Buffer.BlockCopy(Pcm16, offset, block, 0, length);
+                offset += length;
                 yield return block;
             }
         }
@@ -33,7 +65,7 @@ namespace AccessibleGuitarTabReader
         // Supports PCM and IEEE float WAV files. Multi-channel files above two
         // channels are mixed down to mono so the output device receives a
         // supported channel count.
-        public static AudioPcmData Load(string path)
+        public static AudioPcmData Load(string path, CancellationToken token)
         {
             using (FileStream stream = File.OpenRead(path))
             using (BinaryReader reader = new BinaryReader(stream))
@@ -90,20 +122,21 @@ namespace AccessibleGuitarTabReader
                 long maxBytes = Math.Min(dataLength, stream.Length - dataOffset);
                 long frameCount = maxBytes / frameBytes;
                 if (frameCount <= 0) throw new InvalidDataException("The WAV file contains no samples.");
-                if (frameCount > 22050L * 60L * 30L * 4L) throw new InvalidDataException("The audio file is too long to play.");
+                if (frameCount > (long)sampleRate * 60L * 30L) throw new IOException("The audio file is longer than the 30-minute playback limit.");
                 int outChannels = channels == 2 ? 2 : 1;
                 byte[] pcm = new byte[frameCount * outChannels * 2];
                 stream.Seek(dataOffset, SeekOrigin.Begin);
                 int position = 0;
                 for (long frame = 0; frame < frameCount; frame++)
                 {
+                    if ((frame & 4095) == 0) token.ThrowIfCancellationRequested();
                     double mono = 0.0;
                     double left = 0.0, right = 0.0;
                     for (int channel = 0; channel < channels; channel++)
                     {
                         double value;
-                        if (formatTag == 3 && bytesPerSample == 4) value = BitConverter.ToSingle(reader.ReadBytes(4), 0);
-                        else if (formatTag == 3 && bytesPerSample == 8) value = BitConverter.ToDouble(reader.ReadBytes(8), 0);
+                        if (formatTag == 3 && bytesPerSample == 4) value = reader.ReadSingle();
+                        else if (formatTag == 3 && bytesPerSample == 8) value = reader.ReadDouble();
                         else if (bytesPerSample == 1) value = (reader.ReadByte() - 128) / 128.0;
                         else if (bytesPerSample == 2) value = reader.ReadInt16() / 32768.0;
                         else if (bytesPerSample == 3)

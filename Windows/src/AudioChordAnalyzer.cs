@@ -37,7 +37,6 @@ namespace AccessibleGuitarTabReader
         private const int TargetRate = 22050;
         private const int FftSize = 8192;
         private const int HopSize = 2048;
-        private const int MaxMeasuresCount = 500;
 
         private static readonly string[] PitchNames = { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
         private static readonly string[] ItalianPitchNames = { "Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si" };
@@ -50,7 +49,7 @@ namespace AccessibleGuitarTabReader
             if (!File.Exists(path)) throw new FileNotFoundException("The audio file could not be found.", path);
             Report(progress, 2);
             int originalRate;
-            float[] samples = AudioFileDecoder.LoadMono(path, TargetRate, out originalRate);
+            float[] samples = AudioFileDecoder.LoadMono(path, TargetRate, out originalRate, token);
             if (samples.Length == 0) throw new InvalidDataException("The audio file contains no samples.");
             Report(progress, 8);
             AudioChordAnalysisResult result = AnalyzeSamples(samples, TargetRate, progress, token);
@@ -66,7 +65,7 @@ namespace AccessibleGuitarTabReader
             if (sampleRate <= 0) throw new ArgumentOutOfRangeException("sampleRate");
             if (samples.Length < 512) throw new InvalidDataException("The audio is too short to analyze.");
             token.ThrowIfCancellationRequested();
-            float[] mono = sampleRate == TargetRate ? samples : AudioChordResampler.ResampleToTarget(samples, sampleRate, TargetRate);
+            float[] mono = sampleRate == TargetRate ? samples : AudioChordResampler.ResampleToTarget(samples, sampleRate, TargetRate, token);
 
             double[] onset;
             double[] globalChroma;
@@ -85,7 +84,7 @@ namespace AccessibleGuitarTabReader
             Report(progress, 71);
 
             float[][] probabilities;
-            using (AudioChordOnnx onnx = new AudioChordOnnx())
+            using (AudioChordOnnx onnx = new AudioChordOnnx(token))
             {
                 probabilities = onnx.ComputeEnsemble(modelInput, frameCount, token, delegate(int percent)
                 {
@@ -93,7 +92,7 @@ namespace AccessibleGuitarTabReader
                 });
             }
             Report(progress, 95);
-            List<AudioChordSegment> spans = AudioChordDecoder.Decode(probabilities, frameCount, TargetRate);
+            List<AudioChordSegment> spans = AudioChordDecoder.Decode(probabilities, frameCount, TargetRate, token);
             if (spans == null || spans.Count == 0) throw new InvalidDataException("No recognizable chords were found in the audio.");
             for (int i = 0; i < spans.Count; i++)
                 spans[i].Chord = AudioChordNames.Display(spans[i].Chord);
@@ -105,14 +104,17 @@ namespace AccessibleGuitarTabReader
             int beatOffset;
             int downbeat;
             EstimateTempo(onset, tempoStates, hopSeconds, out bpm, out beatOffset, out downbeat);
-            List<ChordMeasure> measures = BuildMeasures(spans, hopSeconds, bpm, beatOffset, downbeat);
-            if (measures.Count == 0) measures = BuildFallbackMeasures(spans);
-            if (measures.Count > MaxMeasuresCount)
-                measures.RemoveRange(MaxMeasuresCount, measures.Count - MaxMeasuresCount);
+            double secondsPerBeat = 60.0 / bpm;
+            int lagFrames = Math.Max(1, (int)Math.Round(secondsPerBeat / hopSeconds));
+            double firstBarStart = (beatOffset + downbeat * lagFrames) * hopSeconds;
+            double duration = (double)mono.Length / TargetRate;
+            if (firstBarStart >= duration) firstBarStart = 0;
+            List<ChordMeasure> measures = BuildMeasures(spans, duration, firstBarStart, 4 * secondsPerBeat);
 
             string title = "Audio analysis";
             string keyName = KeyName(keyRoot, keyMinor);
             BeatChart chart = BeatChart.FromMeasures(title, measures);
+            chart.AudioFirstDownbeatSeconds = firstBarStart;
             chart.PlaybackTempos.Add(new PlaybackTempo { Quarter = 0, Bpm = bpm });
             chart.SourceText = BuildSourceText(title, measures, keyName, bpm);
             chart.ImportNotice = AppLocale.Text("audio.analysis.notice",
@@ -348,23 +350,20 @@ namespace AccessibleGuitarTabReader
             }
         }
 
-        private static List<ChordMeasure> BuildMeasures(List<AudioChordSegment> spans, double hopSeconds, double bpm, int beatOffset, int downbeat)
+        internal static List<ChordMeasure> BuildMeasures(List<AudioChordSegment> spans, double duration,
+            double firstBarStart, double barLength)
         {
-            List<ChordMeasure> measures = new List<ChordMeasure>();
-            double beatSeconds = 60.0 / bpm;
-            int lagFrames = Math.Max(1, (int)Math.Round(beatSeconds / hopSeconds));
-            double firstBarStart = (beatOffset + downbeat * lagFrames) * hopSeconds;
-            double barLength = 4.0 * beatSeconds;
-            double lastEnd = spans[spans.Count - 1].End;
-            string lastChord = null;
-            for (int bar = 0; bar < MaxMeasuresCount; bar++)
+            var measures = new List<ChordMeasure>();
+            int firstSpan = 0;
+            for (int bar = 0; ; bar++)
             {
                 double start = firstBarStart + bar * barLength;
-                if (start >= lastEnd - 0.2 * barLength) break;
-                double end = start + barLength;
-                string bestChord = null;
+                if (start >= duration) break;
+                double end = Math.Min(start + barLength, duration);
+                while (firstSpan + 1 < spans.Count && spans[firstSpan].End <= start) firstSpan++;
+                string bestChord = spans[firstSpan].Chord;
                 double bestOverlap = 0.0;
-                for (int i = 0; i < spans.Count; i++)
+                for (int i = firstSpan; i < spans.Count && spans[i].Start < end; i++)
                 {
                     double overlap = Math.Min(end, spans[i].End) - Math.Max(start, spans[i].Start);
                     if (overlap > bestOverlap)
@@ -373,27 +372,7 @@ namespace AccessibleGuitarTabReader
                         bestChord = spans[i].Chord;
                     }
                 }
-                if (bestChord == null)
-                {
-                    if (lastChord == null) continue;
-                    bestChord = lastChord;
-                }
-                ChordMeasure measure = new ChordMeasure();
-                measure.ChordName = bestChord;
-                measures.Add(measure);
-                lastChord = bestChord;
-            }
-            return measures;
-        }
-
-        private static List<ChordMeasure> BuildFallbackMeasures(List<AudioChordSegment> spans)
-        {
-            List<ChordMeasure> measures = new List<ChordMeasure>();
-            for (int i = 0; i < spans.Count && measures.Count < MaxMeasuresCount; i++)
-            {
-                ChordMeasure measure = new ChordMeasure();
-                measure.ChordName = spans[i].Chord;
-                measures.Add(measure);
+                measures.Add(new ChordMeasure { ChordName = bestChord });
             }
             return measures;
         }
@@ -467,7 +446,7 @@ namespace AccessibleGuitarTabReader
             }
         }
 
-        internal static float[] LoadWavMono(string path, int targetRate, out int originalRate)
+        internal static float[] LoadWavMono(string path, int targetRate, out int originalRate, CancellationToken token)
         {
             originalRate = 0;
             using (FileStream stream = File.OpenRead(path))
@@ -532,13 +511,28 @@ namespace AccessibleGuitarTabReader
                 long frameCountLong = maxBytes / frameBytes;
                 if (frameCountLong <= 0) throw new InvalidDataException("The WAV file contains no samples.");
                 if (frameCountLong > (long)sampleRate * 60L * 30L)
-                    throw new InvalidDataException("The audio file is longer than the 30-minute analysis limit.");
+                    throw new IOException("The audio file is longer than the 30-minute analysis limit.");
                 stream.Seek(dataOffset, SeekOrigin.Begin);
-                byte[] data = reader.ReadBytes((int)(frameCountLong * frameBytes));
+                // Read frames in blocks so cancellation does not wait for a complete WAV read.
+                int blockFrames = Math.Max(1, 65536 / frameBytes);
+                byte[] data = new byte[blockFrames * frameBytes];
                 float[] mono = new float[frameCountLong];
                 int position = 0;
                 for (long frame = 0; frame < frameCountLong; frame++)
                 {
+                    if (frame % blockFrames == 0)
+                    {
+                        token.ThrowIfCancellationRequested();
+                        int needed = (int)Math.Min(blockFrames, frameCountLong - frame) * frameBytes;
+                        int read = 0;
+                        while (read < needed)
+                        {
+                            int count = stream.Read(data, read, needed - read);
+                            if (count == 0) throw new EndOfStreamException();
+                            read += count;
+                        }
+                        position = 0;
+                    }
                     double sum = 0.0;
                     for (int channel = 0; channel < channels; channel++)
                     {
@@ -560,7 +554,7 @@ namespace AccessibleGuitarTabReader
                     mono[frame] = (float)(sum / channels);
                 }
                 originalRate = sampleRate;
-                return AudioChordResampler.ResampleToTarget(mono, sampleRate, targetRate);
+                return AudioChordResampler.ResampleToTarget(mono, sampleRate, targetRate, token);
             }
         }
     }

@@ -334,6 +334,8 @@ audio.analysis.source.guide	Guida agli accordi stimata dall'analisi audio: 4 mov
 audio.analysis.source.key	Tonalità stimata: {0}. Tempo stimato: {1:0} BPM.
 audio.analysis.source.warning	Gli accordi e la temporizzazione sono stime automatiche; confronta con l'audio originale.
 audio.analysis.source.bar	Battuta {0}: {1}.
+audio.analysis.x64.required	Per analizzare gli accordi, esegui SpeakTab in modalità x64 su Windows.
+audio.analysis.runtime.install	Per analizzare gli accordi serve Microsoft Visual C++ Redistributable x64. Installalo o aggiornalo da https://aka.ms/vc14/vc_redist.x64.exe, riavvia SpeakTab e riapri la registrazione con Ctrl+O.
 audio.analysis.source.missing	Impossibile trovare il file audio originale: {0}
 audio.analysis.preparing	Preparazione della riproduzione audio...
 audio.analysis.playing.notice	Riproduzione dell'audio originale con annunci degli accordi. Ctrl+P mette in pausa o riprende. Ctrl+Shift+P interrompe.
@@ -344,3 +346,9 @@ playback.volume.changed	Volume {0} percento.
 playback.volume.muted	Audio muto.
 playback.volume.unmuted	Audio riattivato. Volume {0} percento.
 audio.analysis.play.error	Impossibile riprodurre l'audio: {0}
+audio.analysis.play.beyond	La registrazione finisce prima di questo movimento. Scegli un movimento precedente.
+audio.analysis.play.original.speed	La registrazione viene riprodotta alla velocità originale.
+audio.analysis.canceling	Annullamento dell'analisi audio in corso...
+audio.decoder.windows	Windows non riesce a decodificare la registrazione. Verifica che sia riproducibile con Windows Media Player oppure apri una copia in formato WAV PCM con Ctrl+O.
+audio.decoder.optional	Windows non riesce a decodificare la registrazione. Apri una copia in formato WAV PCM con Ctrl+O oppure copia bin\sndfile.dll dall'archivio ufficiale libsndfile-1.2.2-win64.zip accanto all’eseguibile di SpeakTab e riprova.
+audio.decoder.mismatch	Il decoder facoltativo in {0} non corrisponde alla DLL ufficiale libsndfile 1.2.2 a 64 bit. Sostituisci quel file con bin\sndfile.dll dall’archivio libsndfile-1.2.2-win64.zip, poi riapri la registrazione con Ctrl+O.

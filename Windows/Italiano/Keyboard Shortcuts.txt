@@ -134,7 +134,7 @@ Ctrl+Shift+Page Down: Diminuisci la velocità di riproduzione del 10%
 Ctrl+Shift+Page Up: Aumenta la velocità di riproduzione del 10%
 Ctrl+Alt+Shift+5: Ripristina la velocità normale (100%)
 Ctrl+Shift+F8: Segnala la velocità di riproduzione corrente
-Ctrl+Alt+Più (+): Aumenta il volume di riproduzione del 10%
+Ctrl+Alt+Più (+): Aumenta il volume di riproduzione del 10% (tastiera statunitense: Ctrl+Alt con il tasto =/+, senza Shift)
 Ctrl+Alt+Meno (-): Diminuisci il volume di riproduzione del 10%
 Ctrl+Alt+Spazio: Silenzia o riattiva l'audio
 Ctrl+Alt+Punto (.): Segnala il volume di riproduzione attuale

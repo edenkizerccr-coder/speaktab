@@ -276,6 +276,10 @@ namespace AccessibleGuitarTabReader
             {"Open saved reading", Keys.Alt | Keys.Shift | Keys.O},
             {"Normal speed (100%)", Keys.Control | Keys.Alt | Keys.Shift | Keys.D5},
             {"Current playback speed", Keys.Control | Keys.Shift | Keys.F8},
+            {"Volume up 10%", Keys.Control | Keys.Alt | Keys.Oemplus},
+            {"Volume down 10%", Keys.Control | Keys.Alt | Keys.OemMinus},
+            {"Mute or unmute playback", Keys.Control | Keys.Alt | Keys.Space},
+            {"Current playback volume", Keys.Control | Keys.Alt | Keys.OemPeriod},
             {"Play checked parts (M)", Keys.Control | Keys.Shift | Keys.M},
             {"Copy current explanation (Ctrl+C in score)", Keys.Control | Keys.Shift | Keys.E},
         };

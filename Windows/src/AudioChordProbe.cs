@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading;
 using AccessibleGuitarTabReader;
@@ -10,13 +12,15 @@ using AccessibleGuitarTabReader;
 internal static class AudioChordProbe
 {
     [STAThread]
-    private static int Main()
+    private static int Main(string[] args)
     {
         try
         {
             AppContext.SetSwitch("Switch.UseLegacyAccessibilityFeatures", false);
             AppContext.SetSwitch("Switch.UseLegacyAccessibilityFeatures.2", false);
             AppContext.SetSwitch("Switch.UseLegacyAccessibilityFeatures.3", false);
+            CheckTransport();
+            if (Array.IndexOf(args, "--transport-only") >= 0) return 0;
             int rate = 22050;
             double bpm = 120.0;
             double beat = 60.0 / bpm;
@@ -155,6 +159,77 @@ internal static class AudioChordProbe
             Console.Error.WriteLine("FAIL: " + error.GetBaseException().Message);
             return 1;
         }
+    }
+
+    private static void CheckTransport()
+    {
+        var spans = new List<AudioChordSegment> {
+            new AudioChordSegment { Start = 0, End = 1200, Chord = "C major" }
+        };
+        var build = typeof(AudioChordAnalyzer).GetMethod("BuildMeasures", BindingFlags.Static | BindingFlags.NonPublic);
+        var measures = (List<ChordMeasure>)build.Invoke(null, new object[] { spans, 1200.0, 0.25, 2.0 });
+        Check(measures.Count == 600, "A 20-minute recording at 120 BPM includes all 600 bars");
+
+        string path = Path.Combine(Path.GetTempPath(), "speaktab-transport-" + Guid.NewGuid().ToString("N") + ".wav");
+        try
+        {
+            const int rate = 8000;
+            // A deterministic ramp marks frame locations; these samples are never sent to an output device.
+            float[] samples = new float[8 * rate];
+            for (int i = 0; i < samples.Length; i++) samples[i] = (i % 257) / 512.0f;
+            WriteWav(path, samples, rate);
+            BeatChart chart = BeatChart.FromMeasures("Recording", measures.GetRange(0, 4));
+            chart.AudioFirstDownbeatSeconds = 0.25;
+            chart.PlaybackTempos.Add(new PlaybackTempo { Quarter = 0, Bpm = 120 });
+            chart.AudioSourcePath = path;
+            chart.AudioChordCues.Add(new AudioChordSegment { Start = 0, End = 8, Chord = "C major" });
+            chart = SavedReadingStore.Decode(SavedReadingStore.Encode("", new SavedReadingData { Chart = chart })).Chart;
+            Check(chart.AudioFirstDownbeatSeconds == 0.25 && chart.AudioChordCues.Count == 1 &&
+                chart.AudioSourcePath == path, "Saved readings retain the recording, cues and downbeat offset");
+
+            var decoder = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AudioFileDecoder", true);
+            var load = decoder.GetMethod("LoadPcm16");
+            object data = load.Invoke(null, new object[] { path, CancellationToken.None });
+            var range = data.GetType().GetMethod("PlanRange");
+            var blocks = data.GetType().GetMethod("Blocks");
+            var loop = (GuitarPlaybackPlan)range.Invoke(data, new object[] { chart, 4, 8 });
+            Check(loop.AudioStartSeconds == 2.25 && loop.Duration == 2 && loop.Positions.Count == 4 &&
+                loop.Positions[0].Index == 4 && loop.Positions[3].Index == 7 && loop.Positions[3].Seconds == 1.5,
+                "A measure loop uses the selected beats, detected downbeat and original tempo");
+            var clip = ((IEnumerable<byte[]>)blocks.Invoke(data, new object[] { loop })).SelectMany(block => block).ToArray();
+            var source = (byte[])data.GetType().GetField("Pcm16").GetValue(data);
+            int first = (int)(loop.AudioStartSeconds * rate) * 2;
+            Check(clip.Length == 2 * rate * 2 && clip.SequenceEqual(source.Skip(first).Take(clip.Length)),
+                "The loop contains exactly the selected original PCM frames");
+            chart.AudioFirstDownbeatSeconds = 0;
+            var legacy = SavedReadingStore.Decode(SavedReadingStore.Encode("", new SavedReadingData { Chart = chart })).Chart;
+            var legacyPlan = (GuitarPlaybackPlan)range.Invoke(data, new object[] { legacy, 4, -1 });
+            Check(legacyPlan.AudioStartSeconds == 2, "An older guide without downbeat metadata uses its saved tempo and zero offset");
+            chart.AudioFirstDownbeatSeconds = 0.25;
+            var intro = (GuitarPlaybackPlan)range.Invoke(data, new object[] { chart, 0, -1 });
+            Check(intro.AudioStartSeconds == 0 && intro.Duration == 8 && intro.Positions[1].Seconds == 0.75,
+                "Starting at the first beat preserves the lead-in and follows the detected beat grid");
+            var tail = (GuitarPlaybackPlan)range.Invoke(data, new object[] { chart, 15, -1 });
+            Check(tail.AudioStartSeconds == 7.75 && tail.Duration == 0.25, "The last selected beat plays through the actual end");
+            using (var canceled = new CancellationTokenSource())
+            {
+                canceled.Cancel();
+                try { load.Invoke(null, new object[] { path, canceled.Token }); throw new Exception("Canceled decode ran"); }
+                catch (TargetInvocationException ex)
+                {
+                    Check(ex.InnerException is OperationCanceledException, "Canceled playback preparation skips decoding");
+                }
+            }
+            // One frame per second gives a small WAV whose header exceeds the duration limit.
+            WriteWav(path, new float[1801], 1);
+            try { load.Invoke(null, new object[] { path, CancellationToken.None }); throw new Exception("Oversized WAV accepted"); }
+            catch (TargetInvocationException ex)
+            {
+                Check(ex.InnerException is IOException && ex.InnerException.Message.Contains("30-minute"),
+                    "Oversized PCM WAV is rejected from its header before starting another decoder");
+            }
+        }
+        finally { if (File.Exists(path)) File.Delete(path); }
     }
 
     private static void Check(bool condition, string message)
