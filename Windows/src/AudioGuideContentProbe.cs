@@ -142,10 +142,21 @@ internal static class AudioGuideContentProbe
             content.Split(new[]{"turn"},StringSplitOptions.None).Length-1==2 &&
             content.Split(new[]{"the lantern glows"},StringSplitOptions.None).Length-1==1,
             "Source view retains two true word attacks but never repeats a held word or an untimed line.");
+        Check(!System.Text.RegularExpressions.Regex.IsMatch(content,
+            @"(?i)\bBeat\s+\d+\.\s*(?=(?:Beat|Measure)\s+\d+\.|$)"),
+            "Every generated beat heading has a real chord or lyric before the next position");
         Check(chart.Beats[4].SpokenText.IndexOf("A major",StringComparison.Ordinal)<0 &&
             !chart.Beats[4].SpokenText.Contains("unclear") &&
             chart.Beats.Where(b=>b.SpokenText.Contains("A major")).Count()==1,
             "Saved spoken beat descriptions omit carried chords and uncertainty labels.");
+        var sparse = Build(new List<AudioLyricCue>(),false,new List<AudioChordSegment> {
+            Span(0,7,"A major"), Span(7,10,"G major")
+        });
+        string sparseSource = sparse.SourceText;
+        Check(sparse.Beats.Count==20 && !sparseSource.Contains("Measure 2.") &&
+            !sparseSource.Contains("Measure 3.") && !sparseSource.Contains("Measure 5.") &&
+            sparseSource.Contains("Measure 4. Beat 3. G major"),
+            "A held chord keeps its timed beats but generates no blank source measures before or after its change");
         string source = chart.SourceText;
         InternalMethod("AudioChordAnalyzer","RefreshGuideSource").Invoke(null,new object[]{chart});
         Check(source==chart.SourceText,"Reopening the generated guide preserves its change-only source.");

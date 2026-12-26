@@ -70,7 +70,12 @@ namespace AccessibleGuitarTabReader
                 if(Int32.TryParse(root.GetAttribute("nashville"),out value) && value>=0 &&
                     value<NashvilleChoices().Length) nashvilleChoice=value;
                 if(nashvilleChoice>0)RebuildMeasureChoices(Math.Max(0,SelectedGlobalIndex()));
-                if(Int32.TryParse(root.GetAttribute("position"),out value)&&value>=0&&value<PositionCount()) { value=NavigationStart(value);GoToGlobalPosition(value,false);statusBox.Text=(String.IsNullOrWhiteSpace(lastImportProblem) ? "" : lastImportProblem+" ")+"Restored saved practice position. "+ShortPositionForDisplay(value); }
+                if(Int32.TryParse(root.GetAttribute("position"),out value)&&value>=0&&value<PositionCount())
+                {
+                    GoToGlobalPosition(NavigationStart(value),false);
+                    int selected=SelectedGlobalIndex();
+                    if(selected>=0)statusBox.Text=(String.IsNullOrWhiteSpace(lastImportProblem) ? "" : lastImportProblem+" ")+"Restored saved practice position. "+ShortPositionForDisplay(selected);
+                }
             } catch(Exception ex) { statusBox.Text="Saved practice position unavailable: "+ex.Message; }
         }
         private void LoadPracticePreferences()
@@ -271,6 +276,16 @@ namespace AccessibleGuitarTabReader
         {
             return beatChart != null && beatChart.TimingIsInferred &&
                 beatChart.ChordLyricCueVersion >= 1 && !IsAudioChordGuide();
+        }
+
+        private bool IsChordGuideReading()
+        {
+            return IsAudioChordGuide() || IsPrintedChordSheet();
+        }
+
+        private bool IsHiddenGuidePosition(int index)
+        {
+            return staticScoreRowsReady && IsChordGuideReading() && !staticFirstRow.ContainsKey(TimeStart(index));
         }
 
         // Chord sheets align words with printed symbols. Their four practice

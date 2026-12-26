@@ -62,7 +62,7 @@ namespace AccessibleGuitarTabReader {
   private List<PracticeExchangePosition> PracticeExchangePositions(){
    var notes=NumberedPracticeItems(true).ToDictionary(e=>Int32.Parse(e.GetAttribute("position")),e=>e.InnerText);var result=new List<PracticeExchangePosition>();
    for(int i=0;i<PositionCount();i++){
-    string note;notes.TryGetValue(i,out note);if(IsQuietTiePosition(i)&&String.IsNullOrWhiteSpace(note))continue;
+    string note;notes.TryGetValue(i,out note);if((IsHiddenGuidePosition(i)||IsQuietTiePosition(i))&&String.IsNullOrWhiteSpace(note))continue;
     if(beatChart!=null&&TimeStart(i)!=i&&String.IsNullOrWhiteSpace(note))continue;
     bool inferred=beatChart==null||beatChart.TimingIsInferred;
     string text=beatChart==null?FormatReadingOutputPosition(i):ShortScoreReadingPosition(i);

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-For SpeakTab 1.0.99
+For SpeakTab 1.0.100
 
 This guide covers the current Windows Reader, Composer, practice, repair and help commands. Features labelled experimental have their limits explained in the relevant sections.
 
@@ -24,7 +24,7 @@ If you write music, SpeakTab’s Composer lets you enter and edit notes, hear wh
 
 ### Download and start the Windows app
 
-Download SpeakTab 1.0.99 for Windows (ZIP) from the SpeakTab website:
+Download SpeakTab 1.0.100 for Windows (ZIP) from the SpeakTab website:
 
 https://speaktab.pages.dev/
 
@@ -99,7 +99,7 @@ A beat is the pulse you count as you play. A measure, also called a bar, groups 
 
 ### Tablature and chord charts
 
-Tablature, or tab, tells you where to play. On a fretted instrument, tab can give the string and fret. A chord chart gives chord names. When the chords are printed above lyrics, their placement helps you tell when to change chord as you sing. Press Ctrl+O to open a chord sheet. In Notes and chords, Left or Right Arrow moves by practice beat and Ctrl+Page Up or Ctrl+Page Down moves by measure. Each chord change and the words printed at that position appear once. Ctrl+1 shows the original sheet, including its full lyric lines.
+Tablature, or tab, tells you where to play. On a fretted instrument, tab can give the string and fret. A chord chart gives chord names. When the chords are printed above lyrics, their placement helps you tell when to change chord as you sing. Press Ctrl+O to open a chord sheet. In Notes and chords, Left or Right Arrow moves to the previous or next chord change or lyric cue. Ctrl+Page Up or Ctrl+Page Down moves by measure. A practice beat with only a number has no row. New words have their own place even when the chord holds. Ctrl+1 shows the original sheet, including its full lyric lines.
 
 ### An original file, a reading and a project
 
@@ -146,7 +146,7 @@ SpeakTab can estimate a chord guide from a recording without a score. Press Ctrl
 - Ctrl+O: Open a WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA or AIFF file.
 - Escape or Cancel in Analyze audio for chords: Cancel the analysis and return to the previous reading.
 
-SpeakTab estimates the key, tempo and chord changes and opens a chord guide in the Reader. Measure 1 begins with the first supported musical passage. The guide leaves out opening and closing material with no detected chord or supplied lyric line. In Notes and chords, press Left or Right Arrow to move by beat, or Ctrl+Page Up or Ctrl+Page Down to move by measure. The guide names the first chord, then names a chord only when it changes. A held chord can continue across several beats or measures. Where the chord is uncertain, the guide keeps your place and skips the chord announcement. Press Alt+Shift+C for Current chord or suggestions to hear the full chord at the selected beat or find out whether it is unclear. Press Ctrl+1 for Music source or score summary. The recording can be up to 30 minutes long.
+SpeakTab estimates the key, tempo and chord changes and opens a chord guide in the Reader. Measure 1 begins with the first supported musical passage. The guide leaves out opening and closing material with no detected chord or supplied lyric line. In Notes and chords, press Left or Right Arrow to reach the previous or next chord change or lyric cue. Ctrl+Page Up or Ctrl+Page Down moves by measure. The guide names the first chord and each change. During a held or uncertain chord, only beats with a new cue appear. A lyric on its own is selectable. The measure and beat numbers show where each cue occurs in the recording. Press Alt+Shift+C for Current chord or suggestions to hear the full chord at the selected beat or find out whether it is unclear. Press Ctrl+1 for Music source or score summary. The recording can be up to 30 minutes long.
 
 To include timed lyrics, place an LRC file beside the recording with the same base name and the .lrc extension, then press Ctrl+O to open the recording. A timed sung line in the LRC can begin before the first detected chord and still appear in measure 1. SpeakTab can also reuse a local timed analysis from SpeakTab Audio Chords that matches the recording. If neither source supplies lyrics, the Reader can use that companion’s installed offline recognizer and cached model to estimate words from the recording. Check those words by listening. When you move by beat, each timed word appears once where it starts. If only the line has a time, the whole line appears once where it starts. A word sung twice appears at both of its sung positions. Without usable lyrics, a chord guide still works.
 
@@ -173,7 +173,7 @@ In the full reading style, the two may sound alike. Use Tab when you want to che
 
 ### Move by position, beat or measure
 
-A written position may hold one note, a chord or a rest. A beat is the pulse you count, but two short notes can occupy separate positions within one beat. With focus in Notes and chords:
+Press Ctrl+2 to focus Notes and chords. Left or Right Arrow moves to the previous or next position with something to read. A new note, written rest, marking, chord change or lyric can have its own row. Empty beats have no row, so the beat or measure number can jump. A tied note keeps its written duration, and Ctrl+P plays the music with its original timing. A beat is the pulse you count, but two short notes can occupy separate positions within one beat. With focus in Notes and chords:
 
 - Right Arrow: Move to the next written position.
 - Left Arrow: Move to the previous written position.

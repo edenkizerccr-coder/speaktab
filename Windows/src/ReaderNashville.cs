@@ -129,7 +129,7 @@ namespace AccessibleGuitarTabReader
                         if (change.Length > 0 && !chords.Contains(change)) chords.Add(change);
                     }
                     else if (!String.IsNullOrWhiteSpace(step.ChordName) &&
-                        (!beatChart.TimingIsInferred || step.Beat == 1))
+                        (IsPrintedChordSheet() ? i == 0 || step.IsChange : !beatChart.TimingIsInferred || step.Beat == 1))
                     {
                         string chord = step.ChordName + NashvilleForChord(i, step.ChordName);
                         if (!chords.Contains(chord)) chords.Add(chord);

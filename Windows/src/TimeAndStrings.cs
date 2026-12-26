@@ -115,8 +115,14 @@ namespace AccessibleGuitarTabReader
                     if(TimeStart(position)!=position)continue;
                     if(IsQuietTiePosition(position))continue;
                     int choice=choiceIndexForPosition[position];
+                    int priorMeasure = readerContextMeasure;
                     PopulateTimeAndStrings(choice,position,false);
-                    if(staged.Items.Count==0)continue;
+                    if(staged.Items.Count==0)
+                    {
+                        // A hidden beat must not consume the next visible measure heading.
+                        if (IsChordGuideReading()) readerContextMeasure = priorMeasure;
+                        continue;
+                    }
                     staticFirstRow[position]=labels.Count;
                     staticHeadings[position]=currentScoreHeading;
                     if(currentStrokeCue.Length>0)staticStrokeCues[position]=currentStrokeCue;
@@ -173,6 +179,14 @@ namespace AccessibleGuitarTabReader
             eventList.EndUpdate();
             staticScoreRowsReady=true;
             eventList.AccessibleName=AppLocale.Language=="it-IT"?"Note e accordi":"Notes and chords";
+            if (IsChordGuideReading())
+            {
+                listLabel.Text = AppLocale.Language=="it-IT" ? "Accordi e testo." : "Chords and lyrics.";
+                eventList.AccessibleDescription = AppLocale.Language=="it-IT"
+                    ? "Freccia sinistra e destra scorrono gli accordi e il testo. Ctrl+freccia sinistra e destra cambiano battuta."
+                    : "Left and Right move between chord and lyric cues. Ctrl+Left and Ctrl+Right move by measure.";
+                return;
+            }
             eventList.AccessibleDescription=AppLocale.Language=="it-IT"
                 ?"Freccia su e giù scorrono tutte le righe del movimento corrente. Freccia sinistra e destra seguono il pentagramma selezionato oppure scorrono tutti i movimenti. Ctrl+freccia sinistra e destra spostano di battuta. Tab legge la spiegazione completa."
                 :"Up and Down move through every row at the current beat. Left and Right follow the selected staff when one is selected; otherwise they move through all beats. Ctrl Left and Right jump by measure. Tab reads the full explanation.";
@@ -185,7 +199,7 @@ namespace AccessibleGuitarTabReader
             var choice=measureChoices[choiceIndex];
             int position=requestedPosition>=0&&choice.PositionIndexes.Contains(requestedPosition)?requestedPosition:choice.PositionIndexes[0];
             position=TimeStart(position);
-            if(!staticFirstRow.ContainsKey(position) && IsQuietTiePosition(position))
+if(!staticFirstRow.ContainsKey(position) && (IsChordGuideReading() || IsQuietTiePosition(position)))
             {
                 int next = position;
                 while(next < PositionCount() && !staticFirstRow.ContainsKey(next)) next = TimeEnd(next) + 1;
@@ -478,7 +492,9 @@ namespace AccessibleGuitarTabReader
             bool writtenTiming=beatChart!=null && (IsGuitarProPath("score"+extension) ||
                 extension==".mscz" || extension==".mscx" || extension==".musicxml" ||
                 extension==".xml" || extension==".mxl" || beatChart.IsMidiImport);
-            if(writtenTiming)
+            if(IsChordGuideReading())
+                timing = "beat " + beatChart.Beats[position].Beat.ToString(CultureInfo.InvariantCulture);
+            else if(writtenTiming)
             {
                 var step=beatChart.Beats[position];
                 var found=System.Text.RegularExpressions.Regex.Match(step.SpokenText??String.Empty,
@@ -506,19 +522,22 @@ namespace AccessibleGuitarTabReader
                     ?beatChart.Beats[position].Beat.ToString("0.###",CultureInfo.InvariantCulture)
                     :timing.Replace("estimated beat ","").Replace("beat ","");
                 heading=readerMeasureEntry
-                    ?"Battuta "+choice.Number+(PositionHasNewAttack(position)?", movimento "+positionBeat:"")
+                    ?"Battuta "+choice.Number+(IsChordGuideReading() || PositionHasNewAttack(position)?", movimento "+positionBeat:"")
                     :"Movimento "+positionBeat;
             }
             else
                 heading=readerMeasureEntry?"Measure "+choice.Number+
-                    (PositionHasNewAttack(position)?", "+timing:""):
+                    (IsChordGuideReading() || PositionHasNewAttack(position)?", "+timing:""):
                     Char.ToUpperInvariant(timing[0])+timing.Substring(1);
 
             changingMeasure=true;
             if(!buildingStaticScoreRows)selectedMeasureIndex=choiceIndex;
             eventList.BeginUpdate();eventList.Items.Clear();visiblePositionIndexes.Clear();visibleStringIndexes.Clear();visibleScoreStaffs.Clear();
             bool stringRows=false,allStringLengths=true;
-            for(int s=0;s<(beatChart==null?6:Math.Max(beatChart.SourceStringCount,beatChart.Beats.Skip(TimeStart(position)).Take(TimeEnd(position)-TimeStart(position)+1).Select(b=>b.Frets==null?0:b.Frets.Length).DefaultIfEmpty(0).Max()));s++)
+            // Suggested fingerings are copied to all four practice beats by the chord-sheet loader.
+            bool showStrings = !IsPrintedChordSheet() || position==0 || beatChart.Beats[position].IsChange ||
+                beatChart.Beats[position].PlaybackNotes.Count>0;
+            for(int s=0;showStrings && s<(beatChart==null?6:Math.Max(beatChart.SourceStringCount,beatChart.Beats.Skip(TimeStart(position)).Take(TimeEnd(position)-TimeStart(position)+1).Select(b=>b.Frets==null?0:b.Frets.Length).DefaultIfEmpty(0).Max()));s++)
             {
                 bool hasDuration;
                 string row=StringAtTime(position,s,true,out hasDuration);if(row==null)continue;
@@ -690,25 +709,10 @@ namespace AccessibleGuitarTabReader
                 visiblePositionIndexes.Add(position);visibleStringIndexes.Add(-1);visibleScoreStaffs.Add(null);
             }
             currentStrokeCue=String.Join("; ",positionStrokes.Distinct());
-            // Keep a navigation row for each estimated beat. For older saved
-            // guides the generic fallback below would repeat the old spoken chord.
-            if (IsPrintedChordSheet() && !chordChangeAtTime && (stringRows || eventList.Items.Count == 0))
-            {
-                // Keep suggested fingerings available on their own string rows.
-                // Ordinary movement lands on the beat and its new printed words.
-                eventList.Items.Insert(0, String.Empty);
-                visiblePositionIndexes.Insert(0, position);
-                visibleStringIndexes.Insert(0, -1);
-                visibleScoreStaffs.Insert(0, null);
-            }
-            if(eventList.Items.Count==0 && IsAudioChordGuide())
-            {
-                eventList.Items.Add(String.Empty);
-                visiblePositionIndexes.Add(position);visibleStringIndexes.Add(-1);visibleScoreStaffs.Add(null);
-            }
+            // A lyric or a stroke can be the only event at this time. The beat clock alone is not a reader row.
             // A linked tie with a genuine instruction gets that instruction only.
             // Never manufacture an extra musical event to fill an empty list.
-            if(eventList.Items.Count==0 && beatChart!=null && !PositionHasNewAttack(position))
+            if(eventList.Items.Count==0 && beatChart!=null && (IsChordGuideReading() || !PositionHasNewAttack(position)))
             {
                 if(positionLyrics.Count>0){eventList.Items.Add(String.Join("; ",positionLyrics.ToArray())+".");positionLyrics.Clear();}
                 else if(currentStrokeCue.Length>0){eventList.Items.Add(String.Empty);}
