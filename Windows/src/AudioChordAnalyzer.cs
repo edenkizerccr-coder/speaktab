@@ -582,6 +582,7 @@ namespace AccessibleGuitarTabReader
                     if (line.Length > 0) source.AppendLine(line);
                 }
             }
+            int lastPrintedBar = -1;
             for (int i=0; i<chart.Beats.Count; i++)
             {
                 var beat = chart.Beats[i];
@@ -592,17 +593,16 @@ namespace AccessibleGuitarTabReader
                 beat.Detail = beat.SpokenText;
                 beat.IsChange = chord.Length > 0;
                 if (chart.AudioLyricCues != null && chart.AudioLyricCues.Count > 0) beat.LyricCue = lyric;
-                if (generated)
+                if (generated && (chord.Length > 0 || lyric.Length > 0))
                 {
-                    if (beat.Beat == 1) {
-                        if (i != 0) source.AppendLine();
+                    if (beat.Bar != lastPrintedBar) {
+                        if (lastPrintedBar >= 0) source.AppendLine();
                         source.Append(italian ? "Battuta " : "Measure ").Append(beat.Bar).Append('.');
+                        lastPrintedBar = beat.Bar;
                     }
-                    if (chord.Length > 0 || lyric.Length > 0) {
-                        if (beat.Beat != 1) source.Append(italian ? " Movimento " : " Beat ").Append(beat.Beat).Append('.');
-                        if (chord.Length > 0) source.Append(' ').Append(chord).Append('.');
-                        if (lyric.Length > 0) source.Append(' ').Append(lyric);
-                    }
+                    if (beat.Beat != 1) source.Append(italian ? " Movimento " : " Beat ").Append(beat.Beat).Append('.');
+                    if (chord.Length > 0) source.Append(' ').Append(chord).Append('.');
+                    if (lyric.Length > 0) source.Append(' ').Append(lyric);
                 }
             }
             if (generated) chart.SourceText = source.ToString().TrimEnd();

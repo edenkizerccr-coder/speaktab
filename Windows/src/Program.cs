@@ -1497,8 +1497,15 @@ namespace AccessibleGuitarTabReader
                 detailBox.Text = "No readable positions. Open a compatible file or copy its chord chart. Press F2 for examples.";
                 return;
             }
-            ClassifyEmptyMeasures();
             BuildStaticScoreRows();
+            ClassifyEmptyMeasures();
+            if (IsChordGuideReading() && eventList.Items.Count == 0)
+            {
+                detailBox.Text = AppLocale.Language == "it-IT"
+                    ? "Nessun cambio di accordo o testo da leggere in questa guida."
+                    : "This guide has no chord changes or lyrics to read.";
+                return;
+            }
             int requestedPosition = preferredGlobalIndex < 0 ? 0 : preferredGlobalIndex;
             int openingPosition = NavigationStart(requestedPosition);
             GoToGlobalPosition(openingPosition, false);
@@ -1535,7 +1542,7 @@ namespace AccessibleGuitarTabReader
             int selected = selectedMeasureIndex;
             int next = selected + direction;
             int skipped = 0;
-            while(skipEmptyMeasures && next >= 0 && next < measureChoices.Count && emptyMeasureChoices.Contains(next)) { skipped++; next += direction; }
+            while((skipEmptyMeasures || IsChordGuideReading()) && next >= 0 && next < measureChoices.Count && emptyMeasureChoices.Contains(next)) { skipped++; next += direction; }
             if (next < 0 || next >= measureChoices.Count)
             {
                 statusBox.Text = direction > 0 ? "Last measure." : "First measure.";
@@ -1575,10 +1582,10 @@ namespace AccessibleGuitarTabReader
             int next = current < 0 || current >= PositionCount() ? current + direction : direction > 0 ? TimeEnd(current) + 1 : TimeStart(current) - 1;
             int skipped = 0;
             while(next>=0&&next<PositionCount()){
-                if(skipEmptyMeasures&&emptyMeasureChoices.Contains(choiceIndexForPosition[next])){
+                if((skipEmptyMeasures || IsChordGuideReading())&&emptyMeasureChoices.Contains(choiceIndexForPosition[next])){
                     var empty=measureChoices[choiceIndexForPosition[next]].PositionIndexes;skipped++;
                     next=direction>0?empty[empty.Count-1]+1:empty[0]-1;
-                }else if(IsQuietTiePosition(next))next=direction>0?TimeEnd(next)+1:TimeStart(next)-1;
+                }else if(IsHiddenGuidePosition(next) || IsQuietTiePosition(next))next=direction>0?TimeEnd(next)+1:TimeStart(next)-1;
                 else break;
             }
             if (next < 0 || next >= PositionCount())
@@ -1686,7 +1693,7 @@ namespace AccessibleGuitarTabReader
             while(nextPlayIndex<playbackPlan.Positions.Count && playbackPlan.Positions[nextPlayIndex].Seconds<=elapsed)
             {
                 int playingPosition = playbackPlan.Positions[nextPlayIndex].Index;
-                if (followPlayback && !quietPlaybackAnnouncements &&
+                if (followPlayback && !quietPlaybackAnnouncements && !IsHiddenGuidePosition(playingPosition) &&
                     (braillePanelOpen || ((!skipEmptyMeasures || !emptyMeasureChoices.Contains(choiceIndexForPosition[playingPosition])) && !IsQuietTiePosition(playingPosition))))
                 {
                     advancingPlaybackSelection = true;

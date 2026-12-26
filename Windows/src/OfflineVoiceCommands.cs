@@ -18,10 +18,14 @@ namespace AccessibleGuitarTabReader
         private void ClassifyEmptyMeasures()
         {
             emptyMeasureChoices.Clear();
-            // Every estimated beat in an audio guide has a cue, even when its harmony is unclear.
-            if (IsAudioChordGuide()) return;
             for (int choice = 0; choice < measureChoices.Count; choice++)
             {
+                if (IsChordGuideReading())
+                {
+                    if (!measureChoices[choice].PositionIndexes.Exists(staticFirstRow.ContainsKey))
+                        emptyMeasureChoices.Add(choice);
+                    continue;
+                }
                 bool content = false;
                 foreach (int i in measureChoices[choice].PositionIndexes)
                 {
@@ -46,7 +50,7 @@ namespace AccessibleGuitarTabReader
         }
         private void AnnounceSkippedMeasures(int count)
         {
-            if (count < 4 || eventList.SelectedIndex < 0) return;
+            if (count < 4 || eventList.SelectedIndex < 0 || IsChordGuideReading()) return;
             string notice = " Skipped " + count + " empty measures. Original measure numbers and timing are preserved.";
             eventList.Items[eventList.SelectedIndex] = Convert.ToString(eventList.SelectedItem) + notice;
             statusBox.Text = SelectedStringStatus();

@@ -2,7 +2,7 @@
 
 ## Introduzione
 
-Per SpeakTab 1.0.99
+Per SpeakTab 1.0.100
 
 Questa guida copre gli attuali comandi di lettore, compositore, esercitazione, riparazione e guida Windows. Le funzionalità etichettate come sperimentali hanno i loro limiti spiegati nelle sezioni pertinenti.
 
@@ -24,7 +24,7 @@ Se scrivi musica, il compositore di SpeakTab ti consente di inserire e modificar
 
 ### Scarica e avvia l'app Windows
 
-Scarica SpeakTab 1.0.99 per Windows (ZIP) dal sito di SpeakTab:
+Scarica SpeakTab 1.0.100 per Windows (ZIP) dal sito di SpeakTab:
 
 https://speaktab.pages.dev/
 
@@ -99,7 +99,7 @@ Un movimento è la pulsazione che conti mentre suoni. Una battuta raggruppa più
 
 ### Tablature e schemi di accordi
 
-La tablatura, detta anche tab, indica dove suonare. Per uno strumento a tasti può indicare corda e tasto. Uno schema di accordi indica i nomi degli accordi; quando sono scritti sopra le parole, la loro posizione aiuta a capire quando cambiare accordo mentre canti. Premi Ctrl+O per aprire uno schema di accordi. In Note e accordi, Freccia sinistra o destra si sposta di un movimento di prova e Ctrl+Pagina su o Ctrl+Pagina giù di una battuta. Ogni cambio di accordo e le parole scritte in quella posizione compaiono una sola volta. Ctrl+1 mostra lo schema originale con le righe complete del testo.
+La tablatura, detta anche tab, indica dove suonare. Per uno strumento a tasti può indicare corda e tasto. Uno schema di accordi indica i nomi degli accordi; quando sono scritti sopra le parole, la loro posizione aiuta a capire quando cambiare accordo mentre canti. Premi Ctrl+O per aprire uno schema di accordi. In Note e accordi, Freccia sinistra o destra raggiunge il cambio di accordo o il testo precedente o successivo. Ctrl+Pagina su o Ctrl+Pagina giù si sposta per battuta. Un movimento di prova con il solo numero non ha una riga. Le parole nuove hanno una posizione propria anche se l’accordo rimane lo stesso. Ctrl+1 mostra lo schema originale con le righe complete del testo.
 
 ### Un file originale, una lettura e un progetto
 
@@ -146,7 +146,7 @@ SpeakTab può stimare una guida agli accordi da una registrazione senza spartito
 - Ctrl+O: Apri un file WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA o AIFF.
 - Escape o Annulla nella finestra Analisi degli accordi dall'audio: Annulla l'analisi e torna alla lettura precedente.
 
-SpeakTab stima la tonalità, il tempo e i cambi di accordo e apre una guida agli accordi nel Lettore. La prima battuta comincia con il primo passaggio musicale individuato. La guida esclude i tratti iniziali e finali per i quali non ha rilevato accordi né ricevuto una riga di testo sincronizzato. In Note e accordi, premi Freccia sinistra o Freccia destra per spostarti di un movimento, oppure Ctrl+Pagina su o Ctrl+Pagina giù per spostarti di una battuta. La guida indica il primo accordo e poi annuncia ogni cambio. Lo stesso accordo può durare più movimenti o più battute. Se l'accordo è incerto, la guida mantiene la posizione e salta l'annuncio. Premi Alt+Shift+C per Accordo corrente o suggerimenti per ascoltare il nome completo dell'accordo sul movimento selezionato o sapere se è incerto. Premi Ctrl+1 per Fonte musicale o riepilogo della partitura. La registrazione può durare fino a 30 minuti.
+SpeakTab stima la tonalità, il tempo e i cambi di accordo e apre una guida agli accordi nel Lettore. La prima battuta comincia con il primo passaggio musicale individuato. La guida esclude i tratti iniziali e finali per i quali non ha rilevato accordi né ricevuto una riga di testo sincronizzato. In Note e accordi, premi Freccia sinistra o destra per raggiungere il cambio di accordo o il testo precedente o successivo. Ctrl+Pagina su o Ctrl+Pagina giù si sposta per battuta. La guida indica il primo accordo e poi ogni cambio. Finché l’accordo rimane lo stesso o è incerto, compaiono solo i movimenti con una nuova indicazione. Puoi selezionare anche un movimento con il solo testo cantato. I numeri di battuta e movimento indicano la posizione nella registrazione. Premi Alt+Shift+C per Accordo corrente o suggerimenti per ascoltare il nome completo dell'accordo sul movimento selezionato o sapere se è incerto. Premi Ctrl+1 per Fonte musicale o riepilogo della partitura. La registrazione può durare fino a 30 minuti.
 
 Per includere il testo cantato sincronizzato, metti accanto alla registrazione un file LRC con lo stesso nome di base e l'estensione .lrc, poi premi Ctrl+O per aprire la registrazione. Se una riga cantata nel file LRC inizia prima del primo accordo rilevato, può comparire già nella prima battuta. SpeakTab può anche recuperare il testo da un'analisi sincronizzata della stessa registrazione già salvata in locale da SpeakTab Audio Chords. Se nessuna delle due fonti contiene testo, il Lettore può stimare le parole con il riconoscitore offline di SpeakTab Audio Chords e il modello già installato. Verifica le parole ascoltando la registrazione. Quando ti sposti di un movimento, ogni parola sincronizzata appare una sola volta, sul movimento in cui comincia. Se è sincronizzata solo la riga, la riga intera appare una volta all'inizio. Se una parola viene cantata due volte, compare entrambe le volte. La guida agli accordi funziona anche senza testo cantato.
 
@@ -173,7 +173,7 @@ Nello stile di lettura completo, i due potrebbero sembrare simili. Usa Tab quand
 
 ### Muoversi per posizione, movimento o battuta
 
-Una posizione scritta può contenere una nota, un accordo o una pausa. Un movimento è l'impulso che conti, ma due note brevi possono occupare posizioni separate all'interno di un movimento. Con focus su note e accordi:
+Premi Ctrl+2 per portare il focus su Note e accordi. Freccia sinistra o destra raggiunge la posizione precedente o successiva con qualcosa da leggere. Una nota, una pausa scritta, un’indicazione, un cambio di accordo o una parola possono avere una riga propria. I movimenti vuoti non hanno una riga, perciò i numeri di movimento o di battuta possono saltare. Una nota legata conserva la sua durata scritta e Ctrl+P riproduce la musica con i tempi originali. Un movimento è l'impulso che conti, ma due note brevi possono occupare posizioni separate all'interno di un movimento. Con focus su note e accordi:
 
 - Right Arrow: Passa alla posizione scritta successiva.
 - Left Arrow: Passa alla posizione scritta precedente.

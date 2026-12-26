@@ -80,6 +80,9 @@ class LyricLineProbe{
    Check(reopened.SourceText.Replace("\r","")==actual.SourceText.Replace("\r","") &&
        reopened.Chart.SourceText.Replace("\r","")==actual.SourceText.Replace("\r",""),
        "Every authored source line survives saving and reopening");
+   var shown=(System.Collections.Generic.List<int>)typeof(ReaderForm).GetField("visiblePositionIndexes",flags).GetValue(r);
+   Check(!shown.Any(i=>actual.Beats[i].Beat>1 && String.IsNullOrWhiteSpace(actual.Beats[i].LyricCue)),
+       "Inferred counting beats without printed words or changes do not become native rows");
    var cueLines=report.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)
        .Where(line=>line.Contains("Lyrics: ")).Select(line=>line.Substring(line.IndexOf("Lyrics: ")+8));
    Check(cueLines.SequenceEqual(actual.Beats.Where(b=>!String.IsNullOrWhiteSpace(b.LyricCue))

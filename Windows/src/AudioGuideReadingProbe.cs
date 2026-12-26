@@ -64,7 +64,9 @@ internal static class AudioGuideReadingProbe
         var positions = Get<List<int>>(reader, "visiblePositionIndexes");
         var score = Get<StableScoreList>(reader, "eventList");
         var allRows = String.Join("\n", score.Items.Cast<object>().Select(Convert.ToString));
-        Check(Enumerable.Range(0,12).All(positions.Contains), "All twelve estimated beats remain individually navigable");
+        Check(positions.Distinct().SequenceEqual(new[]{0,1,5,8}) &&
+            Get<BeatChart>(reader, "beatChart").Beats.Count == 12,
+            "Four event positions are readable while the saved twelve-beat timeline remains intact");
         Check(Count(allRows, "D minor") == 1 && Count(allRows, "G major") == 1 &&
             !allRows.Contains("Chord unclear") && !allRows.Contains("No chord"),
             "The score names the first chord and its one real change, including across a silent uncertainty");
@@ -94,14 +96,97 @@ internal static class AudioGuideReadingProbe
         Check(!measure.Contains("D minor") && !measure.Contains("Chord unclear") && measure.Contains("Next test line"),
             "Reviewing a later measure keeps its new line without restating a held chord");
         Set(reader, "nashvilleChoice", 2);
-        Call(reader, "GoToGlobalPosition", 6, false);
-        Check((string)Call(reader, "HandleVoiceCommand", "what chord") == Gap + ".",
-            "The explicit current-chord command keeps the full uncertainty context");
-        Call(reader, "GoToGlobalPosition", 4, false);
+        Call(reader, "GoToGlobalPosition", 5, false);
+        Check((int)Call(reader,"SelectedGlobalIndex") == 5, "A lyric-only beat is a real selected position");
         Check(((string)Call(reader, "HandleVoiceCommand", "what chord")).Contains("D minor"),
             "An explicit chord query identifies the current held chord");
         Check((int)Call(reader,"FindChordChange",1,1) == 8,
             "Next chord change skips the held chord, uncertainty and same-chord return");
+    }
+
+    private static void Press(ReaderForm reader, Keys keys)
+    {
+        var score = Get<StableScoreList>(reader, "eventList");
+        score.Focus();
+        Check(score.ContainsFocus, "The native score receives " + keys);
+        var message = Message.Create(score.Handle, 0x100, (IntPtr)(int)(keys & Keys.KeyCode), IntPtr.Zero);
+        if ((bool)Call(reader, "ProcessCmdKey", message, keys)) return;
+        var e = new KeyEventArgs(keys);
+        Call(reader, "OnReaderKeyDown", score, e);
+        Check(e.SuppressKeyPress, "The Reader handles " + keys);
+    }
+
+    private static void At(ReaderForm reader, int index)
+    {
+        Check((int)Call(reader, "SelectedGlobalIndex") == index, "Selected original position " + index);
+    }
+
+    private static void CheckSparseKeyboard(ReaderForm reader)
+    {
+        var chart = BeatChart.FromMeasures("Original sparse guide", Enumerable.Range(0,4)
+            .Select(i => new ChordMeasure { ChordName="D minor" }).ToArray());
+        chart.AudioSourcePath="original-sparse-check.wav";
+        chart.AudioPlaybackEndSeconds=8;
+        chart.PlaybackTempos.Add(new PlaybackTempo { Quarter=0, Bpm=120 });
+        chart.AudioChordCues.Add(new AudioChordSegment { Start=0, End=5.5, Chord="D minor" });
+        chart.AudioChordCues.Add(new AudioChordSegment { Start=5.5, End=6, Chord=Gap });
+        chart.AudioChordCues.Add(new AudioChordSegment { Start=6, End=7, Chord="D minor" });
+        chart.AudioChordCues.Add(new AudioChordSegment { Start=7, End=8, Chord="G major" });
+        chart.Beats[11].ChordName=Gap;
+        chart.Beats[14].ChordName=chart.Beats[15].ChordName="G major";
+        var line=new AudioLyricCue { Start=5.1, End=5.95, Text="echo echo" };
+        line.Words.Add(new AudioLyricWord { Start=5.1, End=5.45, Text="echo" });
+        line.Words.Add(new AudioLyricWord { Start=5.6, End=5.9, Text="echo" });
+        chart.AudioLyricCues.Add(line);
+        Call(reader,"DisplayBeatChart",chart,chart.AudioSourcePath,false);
+        reader.Show();
+        try
+        {
+            var score=Get<StableScoreList>(reader,"eventList");
+            var positions=Get<List<int>>(reader,"visiblePositionIndexes");
+            Check(positions.Distinct().SequenceEqual(new[]{0,10,11,14}),
+                "Only changed harmony or supplied lyric onsets have native rows, including two genuine word repetitions");
+            Press(reader,Keys.Right); At(reader,10);
+            Check(score.SelectedItem.ToString().StartsWith("Measure 3, beat 3.") && score.SelectedItem.ToString().Contains("echo"),
+                "A measure beginning with two empty beats first presents its original beat 3");
+            Press(reader,Keys.Alt|Keys.Shift|Keys.C);
+            Check(Get<TextBox>(reader,"statusBox").Text.Contains("D minor"),"Current chord reports held harmony on the selected lyric-only beat");
+            Press(reader,Keys.Right); At(reader,11);
+            Check(score.SelectedItem.ToString().Contains("echo"),"The separately sung second word remains selectable");
+            Press(reader,Keys.Alt|Keys.Shift|Keys.C);
+            Check(Get<TextBox>(reader,"statusBox").Text.Contains(Gap),"Current chord reports uncertainty on the selected lyric-only beat");
+            Press(reader,Keys.Right); At(reader,14);
+            Check(score.SelectedItem.ToString().StartsWith("Measure 4, beat 3."),"Original beat and measure numbers follow the quiet stretch");
+            Press(reader,Keys.Left); At(reader,11);
+            Press(reader,Keys.Left); At(reader,10);
+            Press(reader,Keys.Left); At(reader,0);
+            Press(reader,Keys.Control|Keys.Shift|Keys.Down); At(reader,10);
+            Press(reader,Keys.Control|Keys.Shift|Keys.Up); At(reader,0);
+            Press(reader,Keys.Control|Keys.Right); At(reader,10);
+            Press(reader,Keys.Control|Keys.Right); At(reader,14);
+            Press(reader,Keys.Control|Keys.Left); At(reader,10);
+            Press(reader,Keys.Control|Keys.Left); At(reader,0);
+            string source=Get<TextBox>(reader,"sourceBox").Text;
+            string report=(string)Call(reader,"BuildExportText");
+            Check(!source.Contains("Measure 2.") && source.Contains("Measure 3. Beat 3.") && Count(source,"echo")==2,
+                "Generated source omits the silent measure and keeps the real position and both lyric events");
+            Check(!report.Contains("## M2") && !report.Contains("## Measure 2") && Count(report,"echo")==2 &&
+                !System.Text.RegularExpressions.Regex.IsMatch(report,@"(?im)^\s*(?:B|Beat\s+)\d+[ .:]*$"),
+                "The readable export has no empty beat or silent measure headings");
+            string saved=(string)Call(reader,"BuildDescriptionText");
+            var state=SavedReadingStore.Decode(saved);
+            Check(state.Chart.Beats.Count==16 && state.Chart.AudioPlaybackEndSeconds==8,"Saving preserves the complete source timeline");
+            string path=System.IO.Path.Combine(System.IO.Path.GetTempPath(),"original-sparse-"+Guid.NewGuid()+".txt");
+            System.IO.File.WriteAllText(path,saved);
+            try
+            {
+                reader.OpenPath(path);
+                Check(Get<List<int>>(reader,"visiblePositionIndexes").Distinct().SequenceEqual(new[]{0,10,11,14}) &&
+                    (string)Call(reader,"BuildExportText")==report,"Reopening restores identical visible positions and readable text");
+            }
+            finally {System.IO.File.Delete(path);}
+        }
+        finally {reader.Hide();}
     }
 
     private static void CheckPlayback(ReaderForm reader)
@@ -160,6 +245,7 @@ internal static class AudioGuideReadingProbe
                     reader.OpenPath(path);
                     CheckReading(reader);
                     CheckPlayback(reader);
+                    CheckSparseKeyboard(reader);
                 }
             }
             finally { System.IO.File.Delete(path); }

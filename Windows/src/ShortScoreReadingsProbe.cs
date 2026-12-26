@@ -13,7 +13,8 @@ class ShortScoreReadingsProbe {
   string xml=Path.Combine(folder,"written-fixture.musicxml");
   File.WriteAllText(xml,"<score-partwise version='3.1'><part-list><score-part id='P1'><part-name>Voice</part-name></score-part></part-list><part id='P1'><measure number='1'><attributes><divisions>1</divisions></attributes>"+
    "<harmony><root><root-step>C</root-step></root><kind>major</kind></harmony><note><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><lyric><text>bright</text></lyric></note>"+
-   "<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony><note><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><lyric><text>bright</text></lyric></note></measure></part></score-partwise>");
+   "<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony><note><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><notations><articulations><staccato/></articulations></notations><lyric><text>bright</text></lyric></note>"+
+   "<note><rest/><duration>1</duration><type>quarter</type></note></measure></part></score-partwise>");
   Type locale=typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale");
   var select=locale.GetMethod("Select",BindingFlags.Static|BindingFlags.NonPublic);
   string previous=(string)locale.GetProperty("Language",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null,null);
@@ -37,6 +38,15 @@ class ShortScoreReadingsProbe {
     r.OpenPath(savedPath);
     Call(r,"GoToGlobalPosition",4,false);
     var rows=(StableScoreList)Get(r,"eventList");
+    var sheetPositions=(System.Collections.Generic.List<int>)Get(r,"visiblePositionIndexes");
+    Check(sheetPositions.Distinct().SequenceEqual(new[]{0,4,8}),
+      language+" reopened sheet omits all nine empty counts and retains the lyric-only position");
+    string reviewed=(string)Call(r,"MeasureChordsAndLyricsText",4);
+    Check(reviewed.Contains("bright bright") && !reviewed.Contains("copper wick") &&
+      !reviewed.Contains("Printed chord: C") && !reviewed.Contains("Accordo scritto: C"),
+      language+" reviewing a repeated written symbol shows its new words");
+    Check(((TextBox)Get(r,"sourceBox")).Text.Replace("\r","").TrimEnd()==source.Replace("\r","").TrimEnd(),
+      language+" the original sheet retains every printed symbol and word");
     string repeated=Convert.ToString(rows.SelectedItem);
     Check(repeated.Contains("bright bright")&&!repeated.Contains(chordLabel) &&
       !((string)Call(r,"FormatPracticePosition",5)).Contains("bright"),
@@ -47,8 +57,15 @@ class ShortScoreReadingsProbe {
     Check(MusicXmlLoader.TryImport(xml,out written,out reason),language+" written MusicXML control imports");
     Call(r,"DisplayBeatChart",written,xml,false);
     string score=(string)Call(r,"BuildExportText");
-    Check(written.Beats.Count==2 && written.Beats[0].ChordName=="C" && written.Beats[1].ChordName=="G" &&
-      written.Beats.All(b=>b.LyricCue=="bright" && b.PlaybackNotes.Count==1) &&
+    var writtenPositions=(System.Collections.Generic.List<int>)Get(r,"visiblePositionIndexes");
+    Check(writtenPositions.Distinct().SequenceEqual(new[]{0,1,2}) && written.Beats[2].PlaybackRests.Count==1 &&
+      rows.Items.Cast<object>().Any(o=>o.ToString().IndexOf("staccato",StringComparison.OrdinalIgnoreCase)>=0),
+      language+" native rows retain the written articulation and a real rest");
+    Call(r,"GoToGlobalPosition",2,false);
+    Check(rows.SelectedItem.ToString().IndexOf(language=="it-IT"?"pausa":"rest",StringComparison.OrdinalIgnoreCase)>=0,
+      language+" the original written rest is selectable");
+    Check(written.Beats.Count==3 && written.Beats[0].ChordName=="C" && written.Beats[1].ChordName=="G" &&
+      written.Beats.Take(2).All(b=>b.LyricCue=="bright" && b.PlaybackNotes.Count==1) &&
       Regex.Matches(score,"bright").Count==2,
       language+" written harmonies, pitches and separately sung repeated words survive");
    }

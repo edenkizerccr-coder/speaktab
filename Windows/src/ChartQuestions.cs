@@ -16,10 +16,26 @@ namespace AccessibleGuitarTabReader {
     if(audioGuide){
      for(int i=0;i<chart.Beats.Count;i++)if(chart.Beats[i].Bar==number){
       var b=chart.Beats[i];string chord=AudioChordAnalyzer.RoutineChordAt(chart,i),lyric=AudioChordAnalyzer.RoutineLyricsAt(chart,i);
+      if(chord.Length==0 && String.IsNullOrWhiteSpace(lyric))continue;
       bool italian=AppLocale.Language=="it-IT";
       lines.Add((italian?"Movimento ":"Beat ")+b.Beat+"."+(chord.Length>0?" "+chord+".":"")+
        (lyric.Length>0?(italian?" Testo cantato: ":" Lyrics: ")+lyric:""));
      }
+     if(lines.Count==0 && chart.Beats.Any(b=>b.Bar==number))
+      return AppLocale.Language=="it-IT"?"Nessun cambio di accordo o testo in questa battuta.":"No chord changes or new lyrics in this measure.";
+    }else if(chart!=null && chart.TimingIsInferred && chart.ChordLyricCueVersion>=1){
+     bool italian=AppLocale.Language=="it-IT";
+     for(int i=0;i<chart.Beats.Count;i++){
+      var b=chart.Beats[i];
+      if(b.Bar!=number)continue;
+      var cues=new List<string>();
+      if(!String.IsNullOrWhiteSpace(b.Section)&&(i==0||b.Section!=chart.Beats[i-1].Section))cues.Add(b.Section);
+      if((i==0||b.IsChange)&&!String.IsNullOrWhiteSpace(b.ChordName))cues.Add(b.ChordName);
+      if(!String.IsNullOrWhiteSpace(b.LyricCue))cues.Add(b.LyricCue);
+      if(cues.Count>0)lines.Add((italian?"Movimento ":"Beat ")+b.Beat+". "+String.Join(". ",cues.ToArray()));
+     }
+     if(lines.Count==0 && chart.Beats.Any(b=>b.Bar==number))
+      return italian?"Nessun cambio di accordo o testo in questa battuta.":"No chord changes or new lyrics in this measure.";
     }else if(chart!=null)foreach(var b in chart.Beats.Where(b=>b.Bar==number))lines.Add(b.Detail + (!String.IsNullOrWhiteSpace(b.LyricText) ? (b.LyricIsVocal ? " Full printed lyric line(s): " : " Text beneath notes: ") + b.LyricText : String.IsNullOrWhiteSpace(b.LyricCue) ? "" : (b.LyricIsVocal ? " Printed lyrics: " : " Text beneath note: ") + b.LyricCue));
     else if(tab!=null)foreach(var b in tab.Events.Where(b=>b.Measure==number))lines.Add(b.Detail);
     return lines.Count==0 ? "Measure "+number+" is not present in the loaded reading." : Notice(chart)+"Measure "+number+":\r\n"+String.Join("\r\n",lines.ToArray());

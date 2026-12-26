@@ -199,10 +199,11 @@ public static class NashvilleNumbersProbe
                 Call(reader, "GoToGlobalPosition", 1, false);
                 string countRow = ((StableScoreList)Get(reader, "eventList")).SelectedItem.ToString();
                 string countAnswer = (string)Call(reader, "ShortPositionForDisplay", 1);
-                Check(countRow.Contains("beat 2") && !countRow.Contains("Hold ") &&
-                    !countRow.Contains("chord") && !countAnswer.Contains("Hold ") &&
-                    !countAnswer.Contains("Chord:") && !countAnswer.Contains("Printed chord:"),
-                    "native score and short answer keep an unchanged beat without repeated chord speech");
+                var visiblePositions=(System.Collections.Generic.List<int>)Get(reader,"visiblePositionIndexes");
+                Check(!visiblePositions.Contains(1) && (int)Call(reader,"SelectedGlobalIndex")!=1 &&
+                    numberChart.Beats[1].Beat==2 && !countRow.Contains("Hold ") &&
+                    !countAnswer.Contains("Hold ") && !countAnswer.Contains("Chord:") && !countAnswer.Contains("Printed chord:"),
+                    "The unchanged count keeps its timing without an extra native score row or synthetic chord speech");
                 string numbered = (string)Call(reader, "MeasureChordsAndLyricsText", 0);
                 Check(numbered.Contains("Printed chord: 1.") &&
                     !numbered.Contains("Nashville number unavailable") &&

@@ -1,4 +1,4 @@
-﻿Scorciatoie da tastiera di SpeakTab per Windows 1.0.99.
+﻿Scorciatoie da tastiera di SpeakTab per Windows 1.0.100.
 Le sequenze di tasti sono indicate nell'ordine in cui vanno premute.
 
 Contenuto

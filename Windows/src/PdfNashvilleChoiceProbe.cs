@@ -110,10 +110,10 @@ class PdfNashvilleChoiceProbe
             string row = list.SelectedItem.ToString();
             string answer = (string)typeof(ReaderForm).GetMethod("ShortPositionForDisplay", PrivateInstance)
                 .Invoke(reader, new object[] { 1 });
-            Check(row.Contains("beat 2") && !row.Contains("Hold ") &&
-                !row.Contains("chord") && !answer.Contains("Hold ") &&
-                !answer.Contains("Chord:"),
-                "native PDF navigation keeps an unchanged beat without a synthetic chord hold");
+            Check(!Field<System.Collections.Generic.List<int>>(reader,"visiblePositionIndexes").Contains(1) &&
+                opened.Beats[1].Beat==2 && !row.Contains("Hold ") &&
+                !answer.Contains("Hold ") && !answer.Contains("Chord:"),
+                "The unchanged PDF count retains its timing without an empty navigation row or synthetic hold");
         }
     }
 
