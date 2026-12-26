@@ -146,6 +146,11 @@ internal static class AudioGuideReadingProbe
             var positions=Get<List<int>>(reader,"visiblePositionIndexes");
             Check(positions.Distinct().SequenceEqual(new[]{0,10,11,14}),
                 "Only changed harmony or supplied lyric onsets have native rows, including two genuine word repetitions");
+            Call(reader,"GoToGlobalPosition",0,true);
+            Press(reader,Keys.Alt|Keys.Right); At(reader,14);
+            Check(score.SelectedItem.ToString().Contains("G major"),"A chord-only arrival immediately identifies its new harmony");
+            Press(reader,Keys.Alt|Keys.Left); At(reader,0);
+            Check(score.SelectedItem.ToString().Contains("D minor"),"Previous change also identifies a standalone opening chord");
             Press(reader,Keys.Right); At(reader,10);
             Check(score.SelectedItem.ToString().StartsWith("Measure 3, beat 3.") && score.SelectedItem.ToString().Contains("echo"),
                 "A measure beginning with two empty beats first presents its original beat 3");

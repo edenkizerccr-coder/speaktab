@@ -12,8 +12,7 @@ namespace AccessibleGuitarTabReader
         private string currentScoreHeading="";
         private string currentStrokeCue="";
         private bool staticScoreRowsReady,buildingStaticScoreRows,staticMultiStaffRows;
-        private enum ScoreRowNavigationIntent { Default, PreviousNote, ChordChange }
-        private ScoreRowNavigationIntent scoreRowNavigationIntent;
+        private bool enteringChordChange;
         private readonly Dictionary<int,int> staticFirstRow=new Dictionary<int,int>();
         private readonly Dictionary<int,int> staticEntryFirstRow=new Dictionary<int,int>();
         private readonly Dictionary<int,int> staticStaffFirstRow=new Dictionary<int,int>();
@@ -140,12 +139,15 @@ namespace AccessibleGuitarTabReader
                         staffs.Add(visibleScoreStaffs[row]);
                         groups.Add(plainGroup);
                     }
-                    // Every navigation route selects the same native row for this musical item.
+                    // Recall pitch rows stay pitch-only. Put a written stroke on
+                    // the first row with a heading, even when it follows the notes.
+                    bool firstHeading = true;
                     for(int row=first;row<labels.Count;row++)
                     {
                         if (recallStyleNavigation && strings[row] >= 0) continue;
 
-                        string heading=row==first?HeadingWithStroke(currentScoreHeading,currentStrokeCue):currentScoreHeading;
+                        string heading=firstHeading?HeadingWithStroke(currentScoreHeading,currentStrokeCue):currentScoreHeading;
+                        firstHeading=false;
                         labels[row]=heading+". "+labels[row];
                     }
                 }
@@ -199,7 +201,7 @@ namespace AccessibleGuitarTabReader
             var choice=measureChoices[choiceIndex];
             int position=requestedPosition>=0&&choice.PositionIndexes.Contains(requestedPosition)?requestedPosition:choice.PositionIndexes[0];
             position=TimeStart(position);
-if(!staticFirstRow.ContainsKey(position) && (IsChordGuideReading() || IsQuietTiePosition(position)))
+            if(!staticFirstRow.ContainsKey(position) && (IsChordGuideReading() || IsQuietTiePosition(position)))
             {
                 int next = position;
                 while(next < PositionCount() && !staticFirstRow.ContainsKey(next)) next = TimeEnd(next) + 1;
@@ -227,39 +229,16 @@ if(!staticFirstRow.ContainsKey(position) && (IsChordGuideReading() || IsQuietTie
                 for(int row=first;row<last;row++)if(visibleStringIndexes[row]!=-2&&visibleScoreStaffs[row]==selectedStaff){target=row;break;}
             if(target==first&&selectedString>=0)
                 for(int row=first;row<last;row++)if(visibleStringIndexes[row]==selectedString){target=row;break;}
-            // Enter a marked beat on its cue row. The other note rows carry
-            // their ordinary location only, so moving through strings is quiet.
+            // Enter a marked beat on its first reading row.
             if(staticStrokeCues.ContainsKey(position) && (selected<0||visiblePositionIndexes[selected]!=position))
                 target=first;
-            // Chord cues are separate from the written note rows. Ordinary
-            // backward movement reads the note; explicit chord navigation
-            // selects the cue, even after starting from a note row.
-            if (scoreRowNavigationIntent != ScoreRowNavigationIntent.Default)
-            {
-                bool chordCue=beatChart==null
-                    ?position==choice.PositionIndexes[0]&&!String.IsNullOrWhiteSpace(choice.InferredChord)
-                    :Enumerable.Range(position,TimeEnd(position)-position+1).Any(i=>
-                        beatChart.Beats[i].IsInferredChange&&
-                            !String.IsNullOrWhiteSpace(beatChart.Beats[i].InferredChordName)||
-                        beatChart.Beats[i].IsChange&&
-                            !String.IsNullOrWhiteSpace(beatChart.Beats[i].ChordName)||
-                        IsPrintedChordSheet() && i == 0 &&
-                            beatChart.Beats[i].Beat==1&&
-                            !String.IsNullOrWhiteSpace(beatChart.Beats[i].ChordName));
-                if(chordCue && scoreRowNavigationIntent==ScoreRowNavigationIntent.ChordChange)
-                    target=first;
-                else if(chordCue && scoreRowNavigationIntent==ScoreRowNavigationIntent.PreviousNote &&
-                    visibleStringIndexes[target]<0)
-                    for(int row=first;row<last;row++)
-                    {
-                        if(visibleStringIndexes[row]<0)continue;
-                        target=row;
-                        break;
-                    }
-            }
-            if (IsPrintedChordSheet() && (selected < 0 || visiblePositionIndexes[selected] != position))
+            // A chord jump and movement away from a cue both enter the notes at
+            // the destination. Vertical movement alone inspects the rows below.
+            bool changingPosition = selected < 0 || visiblePositionIndexes[selected] != position;
+            if (enteringChordChange || (changingPosition && (IsPrintedChordSheet() ||
+                (visibleStringIndexes[first] >= 0 && visibleStringIndexes[target] < 0 && selectedStaff == null))))
                 target = first;
-            if (!IsPrintedChordSheet() && recallStyleNavigation && scoreRowNavigationIntent!=ScoreRowNavigationIntent.ChordChange &&
+            if (!IsPrintedChordSheet() && recallStyleNavigation && !enteringChordChange &&
                 visibleStringIndexes[target] < 0)
             {
                 for (int row = first; row < last; row++)
@@ -695,14 +674,15 @@ if(!staticFirstRow.ContainsKey(position) && (IsChordGuideReading() || IsQuietTie
             if(markings.Count>0)
             {
                 string cue=String.Join("; ",markings.Distinct(StringComparer.OrdinalIgnoreCase).ToArray())+".";
-                if(chordChangeAtTime)
-                {
-                    eventList.Items.Insert(0,cue);visiblePositionIndexes.Insert(0,position);visibleStringIndexes.Insert(0,-1);visibleScoreStaffs.Insert(0,null);
-                }
-                else
-                {
-                    eventList.Items.Add(cue);visiblePositionIndexes.Add(position);visibleStringIndexes.Add(-1);visibleScoreStaffs.Add(null);
-                }
+                // A chord sheet's suggested fingerings do not establish a note
+                // attack. Keep its chord and words first when no notes were supplied.
+                bool hasNoteRows = pitchRows || (stringRows && (!IsPrintedChordSheet() ||
+                    Enumerable.Range(markStart,markEnd-markStart+1).Any(i => beatChart.Beats[i].PlaybackNotes.Count > 0)));
+                int cueRow = chordChangeAtTime && !hasNoteRows && !restPresent ? 0 : eventList.Items.Count;
+                eventList.Items.Insert(cueRow,cue);
+                visiblePositionIndexes.Insert(cueRow,position);
+                visibleStringIndexes.Insert(cueRow,-1);
+                visibleScoreStaffs.Insert(cueRow,null);
             }
             if(instructions.Count>0) {
                 eventList.Items.Add(String.Join(" ",instructions.Distinct()));

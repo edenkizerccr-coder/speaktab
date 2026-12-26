@@ -191,9 +191,7 @@ internal static class ScoreChordProbe
             Check(measures[0].ToString().Contains("Possible C") &&
                   measures[0].ToString().Contains("B7"),
                 "first measure summary includes both suggested chords");
-            Check(positions.Items.Count > 0 &&
-                  positions.Items[0].ToString().Contains("Possible change to C"),
-                "score list announces possible C separately from printed chords");
+            CheckNoteAndChordBelow(form,"Possible change to C");
             Check(positions.AccessibleRole == AccessibleRole.List,
                 "score positions expose a Windows list accessibility role");
             typeof(ReaderForm).GetMethod("GoToChordChange", flags)
@@ -203,9 +201,7 @@ internal static class ScoreChordProbe
             Check(index >= 0 && chart.Beats[index].InferredChordName == "B7" &&
                   chart.Beats[index].IsInferredChange,
                 "Alt+Right Arrow reaches the next possible B7 change");
-            Check(positions.SelectedItem != null &&
-                  positions.SelectedItem.ToString().Contains("Possible change to B7"),
-                "explicit chord-change navigation still reads the suggestion cue");
+            CheckNoteAndChordBelow(form,"Possible change to B7");
             typeof(ReaderForm).GetMethod("MoveToAdjacentPosition", flags)
                 .Invoke(form, new object[] { -1, true });
             index = (int)typeof(ReaderForm).GetMethod("SelectedGlobalIndex", flags)
@@ -220,14 +216,10 @@ internal static class ScoreChordProbe
                 .Invoke(form, null);
             Check(index >= 0 && chart.Beats[index].InferredChordName == "B7",
                 "explicit chord-change navigation remains available after a backward note move");
-            Check(positions.SelectedItem != null &&
-                  positions.SelectedItem.ToString().Contains("Possible change to B7"),
-                "explicit chord-change navigation reads the suggestion after a backward note move");
+            CheckNoteAndChordBelow(form,"Possible change to B7");
             typeof(ReaderForm).GetMethod("GoToChordChange", flags)
                 .Invoke(form, new object[] { -1 });
-            Check(positions.SelectedItem != null &&
-                  positions.SelectedItem.ToString().Contains("Possible change to C"),
-                "Alt+Left Arrow reads the earlier inferred chord cue");
+            CheckNoteAndChordBelow(form,"Possible change to C");
             string description = (string)typeof(ReaderForm)
                 .GetMethod("BuildDescriptionText", flags).Invoke(form, null);
             Check(description.Contains("Possible change to C") &&
@@ -260,9 +252,7 @@ internal static class ScoreChordProbe
                 .GetField("visibleStringIndexes", flags).GetValue(form);
             typeof(ReaderForm).GetMethod("GoToChordChange", flags)
                 .Invoke(form, new object[] { 1 });
-            Check(positions.SelectedItem != null &&
-                  positions.SelectedItem.ToString().Contains("Chord change to G"),
-                "explicit navigation reads the next printed chord cue");
+            CheckNoteAndChordBelow(form,"Chord change to G");
             typeof(ReaderForm).GetMethod("MoveToAdjacentPosition", flags)
                 .Invoke(form, new object[] { -1, true });
             Check(positions.SelectedIndex >= 0 &&
@@ -271,15 +261,32 @@ internal static class ScoreChordProbe
                 "Left Arrow reads a note when returning to a printed chord change");
             typeof(ReaderForm).GetMethod("GoToChordChange", flags)
                 .Invoke(form, new object[] { 1 });
-            Check(positions.SelectedItem != null &&
-                  positions.SelectedItem.ToString().Contains("Chord change to G"),
-                "explicit navigation reads a printed chord cue after a backward note move");
+            CheckNoteAndChordBelow(form,"Chord change to G");
             typeof(ReaderForm).GetMethod("GoToChordChange", flags)
                 .Invoke(form, new object[] { -1 });
-            Check(positions.SelectedItem != null &&
-                  positions.SelectedItem.ToString().Contains("Chord change to C"),
-                "Alt+Left Arrow reads the earlier printed chord cue");
+            CheckNoteAndChordBelow(form,"Chord change to C");
         }
+    }
+
+    private static void CheckNoteAndChordBelow(ReaderForm form, string harmony)
+    {
+        var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var type = typeof(ReaderForm);
+        var list = (StableScoreList)type.GetField("eventList",flags).GetValue(form);
+        var markers = (System.Collections.Generic.List<int>)type.GetField("visibleStringIndexes",flags).GetValue(form);
+        var positions = (System.Collections.Generic.List<int>)type.GetField("visiblePositionIndexes",flags).GetValue(form);
+        int start = list.SelectedIndex;
+        Check(start >= 0 && markers[start] >= 0,"Chord-change arrival selects a written note");
+        if (start < 0) return;
+        int position = positions[start];
+        int chordRow = Enumerable.Range(0,positions.Count).FirstOrDefault(i=>positions[i]==position && list.Items[i].ToString().Contains(harmony));
+        var notes = Enumerable.Range(0,positions.Count).Where(i=>positions[i]==position && markers[i]>=0).ToList();
+        Check(notes.Count>0 && notes.All(i=>i<chordRow) && list.Items[chordRow].ToString().Contains(harmony),
+            harmony+" follows all simultaneous string rows");
+        var vertical = type.GetMethod("MoveStaticScoreVertical",flags);
+        for (int i=start; i<chordRow; i++) vertical.Invoke(form,new object[]{1});
+        Check(list.SelectedIndex==chordRow && list.SelectedItem.ToString().Contains(harmony),
+            "Down through the strings reaches "+harmony);
     }
 
     private static void Check(bool condition, string name)

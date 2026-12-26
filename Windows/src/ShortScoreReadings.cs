@@ -21,7 +21,7 @@ namespace AccessibleGuitarTabReader {
    int group=staticRowGroups[first];
    for(int row=first;row<staticRowGroups.Count&&staticRowGroups[row]==group;row++) {
     string text=Convert.ToString(eventList.Items[row]);
-    string rowHeading=row==first?firstHeading:heading;
+    string rowHeading=text.StartsWith(firstHeading+". ",StringComparison.Ordinal)?firstHeading:heading;
     if(text.StartsWith(rowHeading+". ",StringComparison.Ordinal))text=text.Substring(rowHeading.Length+2);
     if(!String.IsNullOrWhiteSpace(text)) {
      int sourceString=visibleStringIndexes[row];

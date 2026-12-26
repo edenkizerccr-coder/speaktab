@@ -1,4 +1,4 @@
-﻿Scorciatoie da tastiera di SpeakTab per Windows 1.0.100.
+﻿Scorciatoie da tastiera di SpeakTab per Windows 1.0.101.
 Le sequenze di tasti sono indicate nell'ordine in cui vanno premute.
 
 Contenuto
@@ -81,7 +81,7 @@ Ctrl+Alt+Page Down: Prossima nota scritta o resto sul rigo selezionato
 ### Ispezionare note e contrassegni
 
 Alt+Left: Cambio di accordo precedente
-Alt+Right: Prossimo cambio di accordo
+Alt+Right: Prossimo cambio di accordo. Se ci sono note scritte, premi Freccia giù per scorrerle e raggiungere il nome dell’accordo.
 Ctrl+Alt+Y: Leggi Accordi e parole della battuta
 Alt+Shift+P: Segnala la posizione attuale
 Alt+Shift+M: Leggi le corde utilizzate in questa battuta
