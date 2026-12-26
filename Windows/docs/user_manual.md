@@ -1411,6 +1411,8 @@ Recall Score, created by Chris (Chessel85), inspired SpeakTab’s pitch-only rea
 
 <https://github.com/Chessel85/RecallScore>
 
+Studio Player, created by Andrea Dessolis, provides the lv-chordia chord-recognition model pipeline used for local audio chord analysis. Thank you to Andrea Dessolis for the implementation and reference.
+
 # Appendix A. Windows menus
 
 These are SpeakTab's menus in the Windows Reader. Each entry gives the keys for reaching an action through the menu bar. An action that needs a score or particular part becomes available when you open one. For direct keys, see:

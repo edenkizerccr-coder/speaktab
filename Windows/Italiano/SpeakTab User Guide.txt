@@ -1387,6 +1387,8 @@ Recall Score, creato da Chris (Chessel85), ha ispirato la lettura solo intonazio
 
 https://github.com/Chessel85/RecallScore
 
+Studio Player, creato da Andrea Dessolis, fornisce la pipeline del modello lv-chordia usata per l'analisi locale degli accordi dall'audio. Grazie ad Andrea Dessolis per l'implementazione e il riferimento.
+
 ## Appendice A. Menu Windows
 
 Questi sono i menu di SpeakTab nel lettore Windows. Ogni voce fornisce le chiavi per raggiungere un'azione attraverso la barra dei menu. Un'azione che necessita di una partitura o di una parte particolare diventa disponibile quando ne apri una. Per i tasti diretti, vedere:

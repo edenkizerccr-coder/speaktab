@@ -16,7 +16,7 @@ Source: https://musical-artifacts.com/artifacts/635
 Thanks to Chris (Chessel85), developer of RecallScore, for introducing us to the sound bank and inspiring the pitch-only reading and web tab import workflows.
 RecallScore: https://github.com/Chessel85/RecallScore
 
-Audio chord analysis embeds five ChordNet models and the submission chord dictionary from lv-chordia (Music X Lab), used for on-device chord recognition. lv-chordia is distributed under the MIT License; see licenses/lv-chordia-MIT.txt.
+Audio chord analysis embeds five ChordNet models and the submission chord dictionary from lv-chordia (Music X Lab), used for on-device chord recognition. lv-chordia is distributed under the MIT License; see licenses/lv-chordia-MIT.txt. Thanks to Andrea Dessolis, author of Studio Player, for the lv-chordia implementation and reference.
 The on-device inference runtime is Microsoft ONNX Runtime, distributed under the MIT License; its VC++ runtime dependencies are also bundled. See licenses/onnxruntime-MIT.txt and licenses/onnxruntime-ThirdPartyNotices.txt.
 The lv-chordia models were converted to ONNX for local inference; the original recording is not modified by analysis or playback.
 
