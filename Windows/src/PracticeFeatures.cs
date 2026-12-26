@@ -267,7 +267,45 @@ namespace AccessibleGuitarTabReader
             int end=explanation.IndexOfAny(new char[]{'\r','\n'});
             return (end<0?explanation:explanation.Substring(0,end)).TrimEnd('.');
         }
+        private bool IsPrintedChordSheet()
+        {
+            return beatChart != null && beatChart.TimingIsInferred &&
+                beatChart.ChordLyricCueVersion >= 1 && !IsAudioChordGuide();
+        }
+
+        // Chord sheets align words with printed symbols. Their four practice
+        // beats do not place an individual syllable on a particular beat.
+        private string PrintedChordSheetCue(int index)
+        {
+            var step = beatChart.Beats[index];
+            bool italian = AppLocale.Language == "it-IT";
+            var cues = new List<string>();
+            if (!String.IsNullOrWhiteSpace(step.Section) &&
+                (index == 0 || step.Section != beatChart.Beats[index - 1].Section))
+                cues.Add((italian ? "Sezione: " : "Section: ") + step.Section + ".");
+            if ((index == 0 || step.IsChange) && !String.IsNullOrWhiteSpace(step.ChordName))
+                cues.Add((italian ? "Accordo scritto " : "Printed chord ") +
+                    step.ChordName + NashvilleForChord(index, step.ChordName) + ".");
+            if (!String.IsNullOrWhiteSpace(step.LyricCue))
+                cues.Add((italian ? "Testo cantato: " : "Lyrics: ") + step.LyricCue.Trim());
+            return String.Join(" ", cues.ToArray());
+        }
+
         private string FormatPracticePosition(int index)
+        {
+            if (index >= 0 && index < PositionCount() && IsPrintedChordSheet())
+            {
+                var step = beatChart.Beats[index];
+                string heading = AppLocale.Language == "it-IT"
+                    ? "Battuta " + step.Bar + ", movimento di prova " + step.Beat + "."
+                    : "Measure " + step.Bar + ", practice beat " + step.Beat + ".";
+                string cue = PrintedChordSheetCue(index);
+                return cue.Length == 0 ? heading : heading + "\r\n" + cue;
+            }
+            return FormatDetailedPracticePosition(index);
+        }
+
+        private string FormatDetailedPracticePosition(int index)
         {
             if(index<0||index>=PositionCount())return String.Empty;
             if(IsAudioChordGuide())return AudioBeatDescription(index);

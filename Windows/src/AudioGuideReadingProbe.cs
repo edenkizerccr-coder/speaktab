@@ -26,103 +26,143 @@ internal static class AudioGuideReadingProbe
         Console.WriteLine("PASS: " + message);
     }
 
+    private const string Gap = "Chord unclear. Last clear chord was D minor";
+    private static BeatChart LegacyGuide()
+    {
+        var chart = BeatChart.FromMeasures("Original audio guide check", new[] {
+            new ChordMeasure { ChordName = "D minor" }, new ChordMeasure { ChordName = "D minor" },
+            new ChordMeasure { ChordName = "G major" }
+        });
+        chart.AudioSourcePath = "original-check.wav";
+        chart.AudioPlaybackEndSeconds = 6;
+        chart.PlaybackTempos.Add(new PlaybackTempo { Quarter = 0, Bpm = 120 });
+        chart.AudioChordCues.Add(new AudioChordSegment { Start = 0, End = 3, Chord = "D minor" });
+        chart.AudioChordCues.Add(new AudioChordSegment { Start = 3, End = 3.5, Chord = Gap });
+        chart.AudioChordCues.Add(new AudioChordSegment { Start = 3.5, End = 4, Chord = "D minor" });
+        chart.AudioChordCues.Add(new AudioChordSegment { Start = 4, End = 6, Chord = "G major" });
+        chart.AudioLyricCues.Add(new AudioLyricCue { Start = .75, End = 2.6, Text = "First test line" });
+        chart.AudioLyricCues.Add(new AudioLyricCue { Start = 2.6, End = 4.75, Text = "Next test line" });
+        chart.Beats[6].ChordName = Gap;
+        chart.SourceText = chart.Title + "\r\nChord guide estimated from audio analysis.\r\nMeasure 1. D minor.\r\nMeasure 2. D minor.\r\nMeasure 3. G major.";
+        for (int i = 0; i < chart.Beats.Count; i++)
+        {
+            var step = chart.Beats[i];
+            step.SpokenText = "Measure " + step.Bar + ", beat " + step.Beat + ". " + step.ChordName + ".";
+            step.Detail = step.SpokenText;
+            step.LyricCue = step.LyricText = i >= 1 && i < 5 ? "First test line" : i >= 5 && i < 10 ? "Next test line" : "";
+        }
+        return chart;
+    }
+
+    private static int Count(string text, string phrase)
+    {
+        return text.Split(new[] { phrase }, StringSplitOptions.None).Length - 1;
+    }
+
+    private static void CheckReading(ReaderForm reader)
+    {
+        var positions = Get<List<int>>(reader, "visiblePositionIndexes");
+        var score = Get<StableScoreList>(reader, "eventList");
+        var allRows = String.Join("\n", score.Items.Cast<object>().Select(Convert.ToString));
+        Check(Enumerable.Range(0,12).All(positions.Contains), "All twelve estimated beats remain individually navigable");
+        Check(Count(allRows, "D minor") == 1 && Count(allRows, "G major") == 1 &&
+            !allRows.Contains("Chord unclear") && !allRows.Contains("No chord"),
+            "The score names the first chord and its one real change, including across a silent uncertainty");
+        Check(Count(allRows, "First test line") == 1 && Count(allRows, "Next test line") == 1,
+            "Each timed lyric line appears once across beats and the bar line");
+        var source = Get<TextBox>(reader, "sourceBox").Text;
+        Check(Count(source,"D minor") == 1 && Count(source,"G major") == 1 && !source.Contains("Chord unclear"),
+            "The source view regenerates the repeated measure names from the saved guide");
+        foreach (bool concise in new[] { false, true })
+        {
+            Set(reader, "conciseReading", concise);
+            string held = (string)Call(reader, "ShortPositionForDisplay", 4);
+            string full = (string)Call(reader, "FullBeatDescription", 6);
+            string nextLine = (string)Call(reader, "AudioBeatDescription", 5);
+            Check(!held.Contains("D minor") && !held.Contains("First test line") &&
+                !full.Contains("Chord unclear") && !full.Contains("D minor") &&
+                !nextLine.Contains("D minor") && nextLine.Contains("Next test line"),
+                "Held and unresolved beats preserve location without repeating harmony or words, concise " + concise);
+        }
+        string saved = (string)Call(reader, "BuildExportText");
+        Check(Count(saved,"D minor") == 1 && Count(saved,"G major") == 1 && !saved.Contains("Chord unclear") &&
+            Count(saved,"First test line") == 1 && Count(saved,"Next test line") == 1,
+            "The readable export contains exactly the two chord and two lyric events");
+        Check(((string)Call(reader,"BuildDescriptionText")).Contains(saved.TrimEnd()),
+            "Reopenable text includes the same change-only human-readable report");
+        string measure = (string)Call(reader,"MeasureChordsAndLyricsText",5);
+        Check(!measure.Contains("D minor") && !measure.Contains("Chord unclear") && measure.Contains("Next test line"),
+            "Reviewing a later measure keeps its new line without restating a held chord");
+        Set(reader, "nashvilleChoice", 2);
+        Call(reader, "GoToGlobalPosition", 6, false);
+        Check((string)Call(reader, "HandleVoiceCommand", "what chord") == Gap + ".",
+            "The explicit current-chord command keeps the full uncertainty context");
+        Call(reader, "GoToGlobalPosition", 4, false);
+        Check(((string)Call(reader, "HandleVoiceCommand", "what chord")).Contains("D minor"),
+            "An explicit chord query identifies the current held chord");
+        Check((int)Call(reader,"FindChordChange",1,1) == 8,
+            "Next chord change skips the held chord, uncertainty and same-chord return");
+    }
+
+    private static void CheckPlayback(ReaderForm reader)
+    {
+        var status = Get<TextBox>(reader, "statusBox");
+        var live = Get<Label>(reader, "liveChordRegion");
+        Set(reader, "followPlayback", false);
+        Call(reader,"UpdateAudioPlaybackCue",.9);
+        Check(status.Text.Contains("D minor") && status.Text.Contains("First test line") && live.Text=="D minor",
+            "Deliberately starting within a line shows its chord and lyric with only the chord announced");
+        Call(reader,"UpdateAudioPlaybackCue",2.7);
+        Check(status.Text=="Lyrics: Next test line" && live.Text=="D minor",
+            "A new line over the held chord updates only the lyrics");
+        Call(reader,"UpdateAudioPlaybackCue",3.1);
+        Call(reader,"UpdateAudioPlaybackCue",3.7);
+        Check(!status.Text.Contains("D minor") && !status.Text.Contains("unclear") && !status.Text.Contains("test line"),
+            "Uncertainty and returning to the previous harmony have no repeated chord or line");
+        Call(reader,"UpdateAudioPlaybackCue",4.1);
+        Check(status.Text=="G major" && live.Text=="G major", "A genuine chord change names the new chord without repeating the active line");
+        Call(reader,"UpdateAudioPlaybackCue",5.1);
+        Check(!status.Text.Contains("test line") && !status.Text.Contains("G major"), "Ending a lyric clears its words without restating the chord");
+        Set(reader,"quietPlaybackAnnouncements",true);
+        string quiet = status.Text;
+        Call(reader,"UpdateAudioPlaybackCue",4.1);
+        Check(status.Text==quiet, "Quiet playback suppresses automatic updates");
+        Set(reader,"quietPlaybackAnnouncements",false);
+        Call(reader,"UpdateAudioPlaybackCue",4.1);
+        Check(!status.Text.Contains("G major"), "Re-enabling feedback does not announce an unchanged chord");
+        reader.Show();
+        var score = Get<StableScoreList>(reader,"eventList");
+        Set(reader,"followPlayback",true);
+        score.Focus();
+        Check(score.ContainsFocus, "The private test desktop focuses the score");
+        string before = live.Text;
+        Call(reader,"UpdateAudioPlaybackCue",.9);
+        Check(status.Text.Contains("D minor") && live.Text==before,
+            "Focused native score follow and the live region do not both announce the same chord");
+        reader.Hide();
+    }
+
     [STAThread]
     private static int Main()
     {
         try
         {
-            using (ReaderForm reader = ReaderProbeSetup.Create())
+            BeatChart chart = LegacyGuide();
+            string stale = SavedReadingStore.Encode("Obsolete saved text: D minor. D minor.",new SavedReadingData {
+                Chart=chart,SourceText=chart.SourceText,SourcePath=chart.AudioSourcePath,SourceExtension=".wav"
+            });
+            string path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "audio-reading-check-" + Guid.NewGuid() + ".txt");
+            System.IO.File.WriteAllText(path,stale);
+            try
             {
-                BeatChart chart = BeatChart.FromMeasures("Original audio guide check", new[] {
-                    new ChordMeasure { ChordName = "D minor" }, new ChordMeasure { ChordName = "D minor" }
-                });
-                chart.AudioSourcePath = "original-check.wav";
-                chart.AudioChordCues.Add(new AudioChordSegment { Start = 0, End = 4, Chord = "D minor" });
-                chart.AudioLyricCues.Add(new AudioLyricCue { Start = .25, End = 1.5, Text = "First test line" });
-                chart.AudioLyricCues.Add(new AudioLyricCue { Start = 1.5, End = 2.25, Text = "Second test line" });
-                chart.Beats[1].LyricCue = "First test line";
-                chart.Beats[1].LyricText = "First test line";
-                chart.Beats[6].ChordName = "No chord";
-                chart.Beats[7].ChordName = "";
-                Call(reader, "DisplayBeatChart", chart, null, false);
-                var positions = Get<List<int>>(reader, "visiblePositionIndexes");
-                var score = Get<StableScoreList>(reader, "eventList");
-                for (int index = 0; index < chart.Beats.Count; index++)
+                using (ReaderForm reader = ReaderProbeSetup.Create())
                 {
-                    string expected = index < 6 ? "D minor" : "No chord identified";
-                    int row = positions.IndexOf(index);
-                    Check(row >= 0 && score.Items[row].ToString().Contains(expected) &&
-                        ((string)Call(reader, "FullBeatDescription", index)).Contains(expected),
-                        "Score row and full beat explanation contain harmony at position " + (index + 1));
+                    reader.OpenPath(path);
+                    CheckReading(reader);
+                    CheckPlayback(reader);
                 }
-                foreach (bool concise in new[] { false, true })
-                {
-                    Set(reader, "conciseReading", concise);
-                    string description = (string)Call(reader, "ShortPositionForDisplay", 1);
-                    Check(description.Contains("D minor") && description.Contains("First test line"),
-                        "Beat explanation includes harmony and lyrics with concise mode " + concise);
-                }
-                string saved = (string)Call(reader, "BuildExportText");
-                Check(saved.Contains("First test line") && saved.Contains("No chord identified") &&
-                    saved.Split(new[] { "D minor" }, StringSplitOptions.None).Length > 6,
-                    "Saved human-readable text includes ongoing harmony and lyrics");
-                string reopenable = (string)Call(reader, "BuildDescriptionText");
-                Check(reopenable.Contains(saved.TrimEnd()), "Reopenable text keeps the human-readable harmony and lyrics");
-                Console.WriteLine("Saved beat example: " + saved.Split(new[] { "\r\n", "\n" },
-                    StringSplitOptions.RemoveEmptyEntries).First(line => line.Contains("First test line")));
-                Check(((string)Call(reader, "MeasureChordsAndLyricsText", 1)).Contains("First test line"),
-                    "Measure chord and lyric review includes timed words");
-                var status = Get<TextBox>(reader, "statusBox");
-                Call(reader, "UpdateAudioPlaybackCue", .9);
-                Check(status.Text.Contains("D minor") && status.Text.Contains("First test line"), "Seeking into a lyric line shows the active chord and words");
-                var live = Get<Label>(reader, "liveChordRegion");
-                Check(live.Text == "D minor", "The live region announces harmony without speaking over the recorded words");
-                Call(reader, "UpdateAudioPlaybackCue", 1.5);
-                Check(status.Text.Contains("Second test line") && !status.Text.Contains("First test line"), "Lyrics advance at their boundary over an unchanged chord");
-                Call(reader, "UpdateAudioPlaybackCue", 2.25);
-                Check(status.Text == "D minor", "Ending a lyric removes the words while retaining the sounding harmony");
-                Call(reader, "UpdateAudioPlaybackCue", .7);
-                Check(status.Text.Contains("First test line"), "Returning to an earlier loop position restores its current words");
-                Set(reader, "quietPlaybackAnnouncements", true);
-                Call(reader, "UpdateAudioPlaybackCue", 1.6);
-                Check(!status.Text.Contains("Second test line"), "Quiet playback suppresses follow announcements");
-                var locale = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale");
-                var language = locale.GetField("language", BindingFlags.Static | BindingFlags.NonPublic);
-                object previous = language.GetValue(null);
-                try
-                {
-                    foreach (string culture in new[] { "en-US", "it-IT" })
-                    {
-                        language.SetValue(null, culture);
-                        Call(reader, "ClassifyEmptyMeasures");
-                        Check(Get<HashSet<int>>(reader, "emptyMeasureChoices").Count == 0 &&
-                            ((string)Call(reader, "AudioBeatDescription", 7)).Contains(
-                                culture == "it-IT" ? "Nessun accordo identificato" : "No chord identified"),
-                            "Skip empty measures keeps unclear audio beats in " + culture);
-                    }
-                }
-                finally { language.SetValue(null, previous); }
-
-                const string unclear = "Chord unclear. Last clear chord was D minor";
-                chart.AudioChordCues[0].End = 3;
-                chart.AudioChordCues.Add(new AudioChordSegment { Start = 3, End = 4, Chord = unclear });
-                chart.Beats[6].ChordName = unclear;
-                Set(reader, "nashvilleChoice", 2);
-                Set(reader, "quietPlaybackAnnouncements", false);
-                Call(reader, "RebuildMeasureChoices", 6);
-                int unclearRow = positions.IndexOf(6);
-                string rowText = score.Items[unclearRow].ToString();
-                string beatText = (string)Call(reader, "FullBeatDescription", 6);
-                Check(rowText.EndsWith(unclear + ".", StringComparison.Ordinal) &&
-                    beatText.Contains(unclear + ".") && !beatText.Contains("Nashville"),
-                    "Nashville mode preserves an unresolved cue and its previous chord in the score and full explanation");
-                Call(reader, "GoToGlobalPosition", 6, false);
-                Check((string)Call(reader, "HandleVoiceCommand", "what chord") == unclear + ".",
-                    "The spoken chord query reports the unresolved current harmony");
-                Call(reader, "UpdateAudioPlaybackCue", 3.25);
-                Check(status.Text == unclear && live.Text == unclear,
-                    "Playback preserves the exact unresolved cue without treating the previous chord as a current Nashville number");
             }
+            finally { System.IO.File.Delete(path); }
             return 0;
         }
         catch (Exception error) { Console.Error.WriteLine(error.GetBaseException()); return 1; }

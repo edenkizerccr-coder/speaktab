@@ -213,7 +213,7 @@ namespace AccessibleGuitarTabReader {
    for(int index=TimeStart(position);index<=TimeEnd(position);index++) {
     var step=beatChart.Beats[index];
     if(step.IsChange||step.IsInferredChange||!String.IsNullOrWhiteSpace(ShortSourceInstructions(step))||
-     !String.IsNullOrWhiteSpace(step.WrittenStroke)||!String.IsNullOrWhiteSpace(NavigationLyric(step))||
+     !String.IsNullOrWhiteSpace(step.WrittenStroke)||!String.IsNullOrWhiteSpace(NavigationLyric(step,index))||
      (!String.IsNullOrWhiteSpace(step.NotationContext)&&(index==0||step.NotationContext!=beatChart.Beats[index-1].NotationContext)))return true;
     if(index==0||step.Section!=beatChart.Beats[index-1].Section||step.PedalState!=beatChart.Beats[index-1].PedalState||
      step.CurrentWrittenKeySignature!=beatChart.Beats[index-1].CurrentWrittenKeySignature)return true;

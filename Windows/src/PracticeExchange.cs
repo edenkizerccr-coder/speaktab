@@ -71,12 +71,12 @@ namespace AccessibleGuitarTabReader {
     var at=Regex.Match(heading,@"\b(?:B|[Bb]eat\s+)(?<n>\d+(?:\.\d+)?)");
     string beat=at.Success?"B"+at.Groups["n"].Value:"B"+(beatChart==null?"?":beatChart.Beats[i].Beat.ToString(CultureInfo.InvariantCulture));
     if(inferred)beat+=" (practice estimate)";
-    if(beatChart!=null&&!IsAudioChordGuide()&&beatChart.TimingIsInferred&&beatChart.ChordLyricCueVersion>=1)text=beatChart.Beats[i].IsChange?"Chord "+beatChart.Beats[i].ChordName:String.Empty;
+    if(IsPrintedChordSheet())text=PrintedChordSheetCue(i);
     result.Add(new PracticeExchangePosition{Index=i,Measure=MeasureAtPosition(i),Beat=beat,Text=IsQuietTiePosition(i)?"Written continuation; practice comment follows.":text,Note=note??""});
    }return result;
   }
   private string ExchangeIntroduction(){var text=new StringBuilder();if(beatChart!=null&&!String.IsNullOrWhiteSpace(beatChart.SelectedPartName))text.AppendLine("Part: "+beatChart.SelectedPartName+".");AppendReadingOpening(text,false);return text.ToString().Trim();}
-  private string ExchangeSource(){return beatChart==null||beatChart.TimingIsInferred&&beatChart.ChordLyricCueVersion>=1?sourceBox.Text:String.Empty;}
+  private string ExchangeSource(){return beatChart==null || !IsPrintedChordSheet() && beatChart.TimingIsInferred && beatChart.ChordLyricCueVersion>=1 ? sourceBox.Text : String.Empty;}
   private string BuildPracticeMarkdown(){return PracticeExchangeDocument.Markdown(PracticeExchangeIdentity(),beatChart==null?document.Title:beatChart.Title,PracticeExchangePositions(),ExchangeIntroduction(),ExchangeSource());}
   private string BuildPracticeHeadingHtml(){return PracticeExchangeDocument.Html(beatChart==null?document.Title:beatChart.Title,PracticeExchangePositions(),ExchangeIntroduction(),ExchangeSource());}
   private int ApplyPracticeMarkdown(string markdown){

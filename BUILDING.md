@@ -34,9 +34,9 @@ All paths below are inside [`Windows/`](Windows).
 | `licenses/` | Licenses and notices for the third-party libraries and sounds. |
 | `CurrentReadingChecks116.json`, `OptionalFixtureChecks.json`, `PrivateDesktopLauncher.cs`, `fixtures/` | Used by `Check.ps1`. The checks also use the top-level [`Samples/`](Samples) folder. |
 
-The [app download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Windows.zip) includes original practice samples, guides and `MusicRecognition/SoundFonts/Airfont_380_final.sf2`, an optional 263 MB soundfont that exceeds GitHub's 100 MB file limit. These package files are not needed to compile the app; copy their `MusicRecognition` folder beside your built `SpeakTab-1.0.exe` to try the packaged samples and soundfont.
+The [app download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Windows.zip) includes original practice samples, guides and `MusicRecognition/SoundFonts/Airfont_380_final.sf2`, an optional 263 MB soundfont that exceeds GitHub's 100 MB file limit. These package files are not needed to compile the app; copy their `MusicRecognition` folder beside your built `SpeakTab-1.0.exe` to try the packaged samples and soundfont.
 
-Local printed-staff recognition is paused in Windows 1.0.98. The download does not include the Audiveris app, Java runtime or recognition data. Source code for that workflow remains in this repository for review.
+Local printed-staff recognition is paused in Windows 1.0.99. The download does not include the Audiveris app, Java runtime or recognition data. Source code for that workflow remains in this repository for review.
 
 Local audio chord analysis and its tests run in an x64 process with Microsoft's [Visual C++ v14 x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) installed. The build embeds the CPU edition of ONNX Runtime and the chord models. Windows Media Foundation supplies the installed system codecs. The [Windows User Guide](Windows/SpeakTab%20User%20Guide.txt) explains how to add the optional libsndfile decoder. Component versions and sources are in [Audio Attribution](Windows/licenses/AUDIO-ATTRIBUTION.txt).
 

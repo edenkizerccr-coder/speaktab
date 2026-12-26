@@ -75,7 +75,22 @@ class LyricLineProbe{
    using(var review=new ReadingReviewForm(path,chart,0,"")){string prompt=review.BuildGuidePrompt("Read the lyrics without abbreviating",false);Check(prompt.Contains(chart.SourceText),"AI receives complete imported lyrics");Check(!prompt.Contains("lyrics were not supplied"),"AI is not falsely told lyrics are absent");Check(prompt.Contains(PdfRepairFidelity.SourceNotationInstructions),"Written ChatGPT questions retain the shared source-notation instructions");}
   Check(chart.Beats.Where(b=>b.Beat==2).Any(b=>!String.IsNullOrWhiteSpace(b.LyricText)),"Hold positions retain full lyric context");var flags=BindingFlags.NonPublic|BindingFlags.Instance;
   using(var r=ReaderProbeSetup.Create()){r.OpenPath(path);var actual=(BeatChart)typeof(ReaderForm).GetField("beatChart",flags).GetValue(r);var display=typeof(ReaderForm).GetMethod("ShortPositionForDisplay",flags);var detail=typeof(ReaderForm).GetMethod("BeatDetailForDisplay",BindingFlags.NonPublic|BindingFlags.Static);string saved=(string)typeof(ReaderForm).GetMethod("BuildDescriptionText",flags).Invoke(r,null);
-   foreach(var pair in actual.Beats.Select((b,i)=>new{b,i}).Where(x=>!String.IsNullOrWhiteSpace(x.b.LyricText))){string all=pair.b.LyricText;Check(((string)display.Invoke(r,new object[]{pair.i})).Contains((pair.b.LyricCue??"").Replace("\r\n"," / ")),"Chord-linked cue reaches navigation list; full lyrics remain in details and export");if(!((string)detail.Invoke(null,new object[]{pair.b})).Contains(all))throw new Exception("Detail abbreviated lyric text");if(!saved.Contains(all))throw new Exception("Export abbreviated lyric text");}
+   string report=SavedReadingStore.Report(saved);
+   SavedReadingData reopened=SavedReadingStore.Decode(saved);
+   Check(reopened.SourceText.Replace("\r","")==actual.SourceText.Replace("\r","") &&
+       reopened.Chart.SourceText.Replace("\r","")==actual.SourceText.Replace("\r",""),
+       "Every authored source line survives saving and reopening");
+   var cueLines=report.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)
+       .Where(line=>line.Contains("Lyrics: ")).Select(line=>line.Substring(line.IndexOf("Lyrics: ")+8));
+   Check(cueLines.SequenceEqual(actual.Beats.Where(b=>!String.IsNullOrWhiteSpace(b.LyricCue))
+       .Select(b=>b.LyricCue.Trim())), "The readable report gives every supplied position cue once and in order");
+   foreach(var pair in actual.Beats.Select((b,i)=>new{b,i}).Where(x=>!String.IsNullOrWhiteSpace(x.b.LyricText))){
+    string row=(string)display.Invoke(r,new object[]{pair.i});
+    if(!String.IsNullOrWhiteSpace(pair.b.LyricCue))
+     Check(row.Contains(pair.b.LyricCue.Replace("\r\n"," / ")),"The words at this printed chord position reach the navigation row");
+    else Check(!row.Contains(pair.b.LyricText),"An inferred hold does not repeat the full source line");
+    Check(((string)detail.Invoke(null,new object[]{pair.b})).Contains(pair.b.LyricText),"Explicit details keep every original lyric line");
+   }
   }
  }
  string sample="Test\r\n[Verse]\r\nC              G\r\n\r\nHere are complete words beyond the chord column\r\nAnd this line continues without another chord row\r\n";BeatChart c;string error;Check(ChordFileLoader.TryParse(sample,out c,out error),"Blank-gap chord chart parsed");Check(c.Beats.Any(b=>(b.LyricText??"").Contains("continues without another chord row")),"Unchorded lyric continuation retained");Check(c.Beats.Any(b=>!String.IsNullOrWhiteSpace(b.LyricCue)),"Blank line does not suppress chord-word cue");

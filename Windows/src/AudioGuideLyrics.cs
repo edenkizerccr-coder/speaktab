@@ -142,19 +142,11 @@ namespace AccessibleGuitarTabReader
         {
             while (cursor < lines.Count && lines[cursor].End <= start) cursor++;
             var active = new List<string>();
-            var words = new List<string>();
             for (int i=cursor; i<lines.Count && lines[i].Start < end; i++)
-            {
-                var line = lines[i];
-                active.Add(line.Text);
-                if (line.Words == null || line.Words.Count == 0) words.Add(line.Text);
-                else {
-                    foreach (var word in line.Words)
-                        if (word.Start < end && word.End > start) words.Add(word.Text.Trim());
-                }
-            }
+                active.Add(lines[i].Text);
+            // Keep the full line for an explicit lookup. The change-only guide
+            // assigns LyricCue from word or line onsets once its beat grid is ready.
             beat.LyricText = String.Join(" / ", active);
-            beat.LyricCue = words.Count > 0 ? String.Join(" ", words) : beat.LyricText;
         }
     }
 }

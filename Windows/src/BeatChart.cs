@@ -255,6 +255,8 @@ namespace AccessibleGuitarTabReader
         public double AudioPlaybackEndSeconds;
         public bool ShouldSerializeAudioPlaybackStartSeconds() { return AudioPlaybackStartSeconds > 0; }
         public bool ShouldSerializeAudioPlaybackEndSeconds() { return AudioPlaybackEndSeconds > 0; }
+        public int AudioGuideReadoutVersion;
+        public bool ShouldSerializeAudioGuideReadoutVersion() { return AudioGuideReadoutVersion > 0; }
         public string AudioSourcePath = String.Empty;
         public List<AudioChordSegment> AudioChordCues = new List<AudioChordSegment>();
         public List<AudioLyricCue> AudioLyricCues = new List<AudioLyricCue>();

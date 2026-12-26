@@ -12,7 +12,15 @@ namespace AccessibleGuitarTabReader {
    if(measure.Success) {
     int number=Number(measure.Groups[1].Value); if(number<1)return "Please give a measure number, for example measure eight.";
     var lines=new List<string>();
-    if(chart!=null)foreach(var b in chart.Beats.Where(b=>b.Bar==number))lines.Add(b.Detail + (!String.IsNullOrWhiteSpace(b.LyricText) ? (b.LyricIsVocal ? " Full printed lyric line(s): " : " Text beneath notes: ") + b.LyricText : String.IsNullOrWhiteSpace(b.LyricCue) ? "" : (b.LyricIsVocal ? " Printed lyrics: " : " Text beneath note: ") + b.LyricCue));
+    bool audioGuide=chart!=null&&(!String.IsNullOrWhiteSpace(chart.AudioSourcePath)||(chart.AudioChordCues!=null&&chart.AudioChordCues.Count>0));
+    if(audioGuide){
+     for(int i=0;i<chart.Beats.Count;i++)if(chart.Beats[i].Bar==number){
+      var b=chart.Beats[i];string chord=AudioChordAnalyzer.RoutineChordAt(chart,i),lyric=AudioChordAnalyzer.RoutineLyricsAt(chart,i);
+      bool italian=AppLocale.Language=="it-IT";
+      lines.Add((italian?"Movimento ":"Beat ")+b.Beat+"."+(chord.Length>0?" "+chord+".":"")+
+       (lyric.Length>0?(italian?" Testo cantato: ":" Lyrics: ")+lyric:""));
+     }
+    }else if(chart!=null)foreach(var b in chart.Beats.Where(b=>b.Bar==number))lines.Add(b.Detail + (!String.IsNullOrWhiteSpace(b.LyricText) ? (b.LyricIsVocal ? " Full printed lyric line(s): " : " Text beneath notes: ") + b.LyricText : String.IsNullOrWhiteSpace(b.LyricCue) ? "" : (b.LyricIsVocal ? " Printed lyrics: " : " Text beneath note: ") + b.LyricCue));
     else if(tab!=null)foreach(var b in tab.Events.Where(b=>b.Measure==number))lines.Add(b.Detail);
     return lines.Count==0 ? "Measure "+number+" is not present in the loaded reading." : Notice(chart)+"Measure "+number+":\r\n"+String.Join("\r\n",lines.ToArray());
    }

@@ -1,3 +1,11 @@
+SpeakTab for Windows 1.0.99 — Hear the first chord and each chord change
+
+In an audio chord guide, SpeakTab names the first chord and then each change. A chord held across several beats or measures is announced once. Press Ctrl+O to open a recording or a saved Text guide. In Notes and chords, use Left or Right Arrow to move by beat and Ctrl+Page Up or Ctrl+Page Down to move by measure. Press Alt+Shift+C for Current chord or suggestions to hear the full chord at the selected beat or find out whether it is unclear. Uncertain passages keep their place and skip the chord announcement.
+
+When you move by beat, a timed word appears once where it starts. If only the line has a time, the whole line appears once at its start. Words sung twice appear at both sung positions. Press Ctrl+P to play from the selected beat or the start of an active loop. You hear the starting chord and each change after it. During playback, a timed lyric line appears when it begins, including over a held chord. Further beats and chord changes skip a line already shown. Press Alt+N, then R for Reader status to read the latest playback message. Ctrl+P pauses or resumes. Ctrl+Shift+P stops playback.
+
+In a chord sheet opened with Ctrl+O, each chord change and its printed words appear once as you move by beat or measure. Ctrl+1 shows the original sheet. To update from the Reader, press Alt+H, then E for Check for updates.
+
 SpeakTab for Windows 1.0.98 — Chords and timed lyrics by beat
 
 In the Reader, press Ctrl+O to open a full recording or an individual part. A newly analyzed guide names the current chord at every beat, including when a chord continues. Left or Right Arrow moves by beat. Ctrl+Page Up or Ctrl+Page Down moves by measure. “Chord unclear” marks a passage where the harmony is uncertain and gives the last clear chord when available.

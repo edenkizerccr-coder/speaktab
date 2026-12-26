@@ -229,7 +229,7 @@ namespace AccessibleGuitarTabReader
                             !String.IsNullOrWhiteSpace(beatChart.Beats[i].InferredChordName)||
                         beatChart.Beats[i].IsChange&&
                             !String.IsNullOrWhiteSpace(beatChart.Beats[i].ChordName)||
-                        beatChart.TimingIsInferred&&beatChart.ChordLyricCueVersion>=1&&
+                        IsPrintedChordSheet() && i == 0 &&
                             beatChart.Beats[i].Beat==1&&
                             !String.IsNullOrWhiteSpace(beatChart.Beats[i].ChordName));
                 if(chordCue && scoreRowNavigationIntent==ScoreRowNavigationIntent.ChordChange)
@@ -243,7 +243,9 @@ namespace AccessibleGuitarTabReader
                         break;
                     }
             }
-            if (recallStyleNavigation && scoreRowNavigationIntent!=ScoreRowNavigationIntent.ChordChange &&
+            if (IsPrintedChordSheet() && (selected < 0 || visiblePositionIndexes[selected] != position))
+                target = first;
+            if (!IsPrintedChordSheet() && recallStyleNavigation && scoreRowNavigationIntent!=ScoreRowNavigationIntent.ChordChange &&
                 visibleStringIndexes[target] < 0)
             {
                 for (int row = first; row < last; row++)
@@ -624,11 +626,11 @@ namespace AccessibleGuitarTabReader
                     foreach(var cue in StructuredDynamics(step,extension))markings.Add(cue);
                     if(IsAudioChordGuide())
                     {
-                        markings.Add(AudioBeatHarmony(i));
-                        chordChangeAtTime=true;
+                        string change=AudioChangedHarmony(i);
+                        if(change.Length>0){markings.Add(change);chordChangeAtTime=true;}
                     }
-                    else if(beatChart.TimingIsInferred && beatChart.ChordLyricCueVersion>=1 &&
-                        step.Beat==1 && !String.IsNullOrWhiteSpace(step.ChordName))
+                    else if(IsPrintedChordSheet() && (i == 0 || step.IsChange) &&
+                        !String.IsNullOrWhiteSpace(step.ChordName))
                     {
                         markings.Add((AppLocale.Language=="it-IT"?"Accordo scritto ":"Printed chord ")+
                             step.ChordName+NashvilleForChord(i,step.ChordName));
@@ -647,7 +649,7 @@ namespace AccessibleGuitarTabReader
                             :"Possible change to "+step.InferredChordName+" (inferred from notes)");
                         chordChangeAtTime=true;
                     }
-                    string lyric=NavigationLyric(step);
+                    string lyric=NavigationLyric(step,i);
                     if(!String.IsNullOrWhiteSpace(lyric))
                     {
                         string label=(AppLocale.Language=="it-IT"
@@ -688,6 +690,22 @@ namespace AccessibleGuitarTabReader
                 visiblePositionIndexes.Add(position);visibleStringIndexes.Add(-1);visibleScoreStaffs.Add(null);
             }
             currentStrokeCue=String.Join("; ",positionStrokes.Distinct());
+            // Keep a navigation row for each estimated beat. For older saved
+            // guides the generic fallback below would repeat the old spoken chord.
+            if (IsPrintedChordSheet() && !chordChangeAtTime && (stringRows || eventList.Items.Count == 0))
+            {
+                // Keep suggested fingerings available on their own string rows.
+                // Ordinary movement lands on the beat and its new printed words.
+                eventList.Items.Insert(0, String.Empty);
+                visiblePositionIndexes.Insert(0, position);
+                visibleStringIndexes.Insert(0, -1);
+                visibleScoreStaffs.Insert(0, null);
+            }
+            if(eventList.Items.Count==0 && IsAudioChordGuide())
+            {
+                eventList.Items.Add(String.Empty);
+                visiblePositionIndexes.Add(position);visibleStringIndexes.Add(-1);visibleScoreStaffs.Add(null);
+            }
             // A linked tie with a genuine instruction gets that instruction only.
             // Never manufacture an extra musical event to fill an empty list.
             if(eventList.Items.Count==0 && beatChart!=null && !PositionHasNewAttack(position))
@@ -731,7 +749,7 @@ namespace AccessibleGuitarTabReader
                     visibleScoreStaffs.Add(null);
                 }
                 else
-                    eventList.Items[lyricRow] = Convert.ToString(eventList.Items[lyricRow]) + " " + lyrics;
+                    eventList.Items[lyricRow] = (Convert.ToString(eventList.Items[lyricRow]) + " " + lyrics).TrimStart();
             }
             int headingRow=currentStrokeCue.Length>0?0:nextRow;
             if (!recallStyleNavigation || visibleStringIndexes[headingRow] < 0)
