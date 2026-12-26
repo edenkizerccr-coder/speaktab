@@ -270,6 +270,7 @@ namespace AccessibleGuitarTabReader
         private string FormatPracticePosition(int index)
         {
             if(index<0||index>=PositionCount())return String.Empty;
+            if(IsAudioChordGuide())return AudioBeatDescription(index);
             if(AppLocale.Language=="it-IT")return FormatItalianPracticePosition(index);
             int measure=MeasureAtPosition(index);var lines=new List<string>();var extra=new List<string>();
             string original;bool staffNotes=false,suggested=false,held=false;

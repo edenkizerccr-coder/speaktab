@@ -52,14 +52,18 @@ namespace AccessibleGuitarTabReader
             float[] samples = AudioFileDecoder.LoadMono(path, TargetRate, out originalRate, token);
             if (samples.Length == 0) throw new InvalidDataException("The audio file contains no samples.");
             Report(progress, 8);
-            AudioChordAnalysisResult result = AnalyzeSamples(samples, TargetRate, progress, token);
+            AudioChordAnalysisResult result = AnalyzeCore(samples, TargetRate, progress, token, path);
             result.Chart.AudioSourcePath = path;
-            result.Chart.AudioChordCues = result.Segments;
             return result;
         }
 
         // Public for probes and future decoders. Samples are mono at sampleRate.
         public static AudioChordAnalysisResult AnalyzeSamples(float[] samples, int sampleRate, Action<int> progress, CancellationToken token)
+        {
+            return AnalyzeCore(samples, sampleRate, progress, token, null);
+        }
+
+        private static AudioChordAnalysisResult AnalyzeCore(float[] samples, int sampleRate, Action<int> progress, CancellationToken token, string path)
         {
             if (samples == null) throw new ArgumentNullException("samples");
             if (sampleRate <= 0) throw new ArgumentOutOfRangeException("sampleRate");
@@ -94,8 +98,6 @@ namespace AccessibleGuitarTabReader
             Report(progress, 95);
             List<AudioChordSegment> spans = AudioChordDecoder.Decode(probabilities, frameCount, TargetRate, token);
             if (spans == null || spans.Count == 0) throw new InvalidDataException("No recognizable chords were found in the audio.");
-            for (int i = 0; i < spans.Count; i++)
-                spans[i].Chord = AudioChordNames.Display(spans[i].Chord);
             Report(progress, 97);
 
             double hopSeconds = (double)HopSize / TargetRate;
@@ -109,16 +111,14 @@ namespace AccessibleGuitarTabReader
             double firstBarStart = (beatOffset + downbeat * lagFrames) * hopSeconds;
             double duration = (double)mono.Length / TargetRate;
             if (firstBarStart >= duration) firstBarStart = 0;
-            List<ChordMeasure> measures = BuildMeasures(spans, duration, firstBarStart, 4 * secondsPerBeat);
-
-            string title = "Audio analysis";
+            spans = AudioChordGapReview.Review(spans, mono, TargetRate, token);
+            foreach (var span in spans) span.Chord = AudioChordNames.Display(span.Chord);
+            if (path != null) Report(progress, 98);
+            bool explicitTiming = false;
+            var lyrics = path == null ? new List<AudioLyricCue>() : AudioGuideLyrics.Load(path, duration, token, out explicitTiming);
+            token.ThrowIfCancellationRequested();
             string keyName = KeyName(keyRoot, keyMinor);
-            BeatChart chart = BeatChart.FromMeasures(title, measures);
-            chart.AudioFirstDownbeatSeconds = firstBarStart;
-            chart.PlaybackTempos.Add(new PlaybackTempo { Quarter = 0, Bpm = bpm });
-            chart.SourceText = BuildSourceText(title, measures, keyName, bpm);
-            chart.ImportNotice = AppLocale.Text("audio.analysis.notice",
-                "Estimated from audio analysis: chords, key and tempo are approximate. Compare with the original recording.");
+            BeatChart chart = BuildPracticeChart(spans, lyrics, explicitTiming, duration, firstBarStart, bpm, keyName, "Audio analysis");
 
             AudioChordAnalysisResult result = new AudioChordAnalysisResult();
             result.Chart = chart;
@@ -377,22 +377,146 @@ namespace AccessibleGuitarTabReader
             return measures;
         }
 
-        private static string BuildSourceText(string title, List<ChordMeasure> measures, string keyName, double bpm)
+        private static bool HasChord(AudioChordSegment cue)
         {
-            StringBuilder source = new StringBuilder();
-            source.AppendLine(title);
-            source.AppendLine(AppLocale.Text("audio.analysis.source.guide",
-                "Chord guide estimated from audio analysis: 4 beats per bar, one chord per bar."));
-            source.AppendLine(String.Format(CultureInfo.InvariantCulture,
-                AppLocale.Text("audio.analysis.source.key", "Estimated key: {0}. Estimated tempo: {1:0} BPM."),
-                keyName, bpm));
-            source.AppendLine(AppLocale.Text("audio.analysis.source.warning",
-                "Chords and timing are automatic estimates; compare with the original audio."));
-            for (int i = 0; i < measures.Count; i++)
-                source.AppendLine(String.Format(CultureInfo.InvariantCulture,
-                    AppLocale.Text("audio.analysis.source.bar", "Bar {0}: {1}."), i + 1, measures[i].ChordName));
-            return source.ToString();
+            return cue != null && !String.IsNullOrWhiteSpace(cue.Chord) && cue.Chord != "N" && cue.Chord != "X"
+                && cue.Chord != "No chord" && cue.Chord != "Nessun accordo" && !IsUnclearGuideLabel(cue.Chord);
         }
+
+        internal static bool IsUnclearGuideLabel(string label)
+        {
+            if (String.IsNullOrEmpty(label)) return false;
+            return label == "Chord unclear" || label.StartsWith("Chord unclear.", StringComparison.Ordinal) ||
+                label == "Accordo non identificato" || label.StartsWith("Accordo non identificato.", StringComparison.Ordinal);
+        }
+
+        private static string GapLabel(string previous, string first, bool italian)
+        {
+            string label = italian ? "Accordo non identificato" : "Chord unclear";
+            if (previous != null)
+                return label + (italian ? ". L'ultimo accordo identificato era " : ". Last clear chord was ") + previous;
+            if (first != null)
+                return label + (italian ? ". Il primo accordo identificato è " : ". First clear chord is ") + first;
+            return label;
+        }
+
+        // Raw model labels stay available in the analysis result. Playback cues
+        // and beat navigation share these descriptions, including implicit gaps.
+        private static List<AudioChordSegment> PracticeCues(List<AudioChordSegment> spans, double duration, string first, bool italian)
+        {
+            var cues = new List<AudioChordSegment>();
+            double cursor = 0;
+            string previous = null;
+            foreach (var span in spans)
+            {
+                double from = Math.Max(cursor, span.Start), to = Math.Min(duration, span.End);
+                if (to <= from) continue;
+                if (from > cursor)
+                    cues.Add(new AudioChordSegment { Start = cursor, End = from, Chord = GapLabel(previous, first, italian) });
+                bool named = HasChord(span);
+                string label = named ? span.Chord : GapLabel(previous, first, italian);
+                cues.Add(new AudioChordSegment { Start = from, End = to, Chord = label });
+                if (named) previous = label;
+                cursor = to;
+            }
+            if (cursor < duration)
+                cues.Add(new AudioChordSegment { Start = cursor, End = duration, Chord = GapLabel(previous, first, italian) });
+            return cues;
+        }
+
+        internal static BeatChart BuildPracticeChart(List<AudioChordSegment> spans, List<AudioLyricCue> lyrics,
+            bool explicitTiming, double duration, double firstBarStart, double bpm, string keyName, string title)
+        {
+            int firstNamed = spans.FindIndex(HasChord);
+            int lastNamed = spans.FindLastIndex(HasChord);
+            bool italian = AppLocale.Language == "it-IT";
+            string firstChord = firstNamed >= 0 ? spans[firstNamed].Chord : null;
+            if (firstNamed < 0 && lyrics.Count == 0)
+                throw new InvalidDataException(italian ? "Nessun accordo o testo sincronizzato identificato nella registrazione."
+                    : "No chords or timed lyrics could be identified in this recording.");
+            double start = firstNamed >= 0 ? spans[firstNamed].Start : lyrics[0].Start;
+            double end = lastNamed >= 0 ? Math.Min(duration, spans[lastNamed].End) : lyrics[lyrics.Count-1].End;
+            if (explicitTiming && lyrics.Count > 0)
+            {
+                start = Math.Min(start, lyrics[0].Start);
+                end = Math.Max(end, Math.Min(duration, lyrics[lyrics.Count-1].End));
+            }
+            // For a trimmed intro, put the first playable event at measure one.
+            // With a near-zero first chord, retain the model's estimated downbeat.
+            double beatLength = 60 / bpm;
+            double downbeat = start > 0 || firstBarStart >= end ? start : Math.Max(0, firstBarStart);
+            var cues = PracticeCues(spans, duration, firstChord, italian);
+            var measures = BuildMeasures(cues, end, downbeat, 4 * beatLength);
+            if (measures.Count == 0) throw new InvalidDataException(italian ? "Nessun passaggio suonabile." : "No playable passage was found.");
+            var chart = BeatChart.FromMeasures(title, measures);
+            chart.AudioFirstDownbeatSeconds = downbeat;
+            chart.AudioPlaybackStartSeconds = start;
+            chart.AudioPlaybackEndSeconds = end;
+            chart.AudioChordCues = cues;
+            chart.AudioLyricCues = lyrics.FindAll(line => line.End > start && line.Start < end);
+            chart.PlaybackTempos.Add(new PlaybackTempo { Quarter = 0, Bpm = bpm });
+            int spanIndex = 0, lyricIndex = 0;
+            string previous = null;
+            for (int i=0; i<chart.Beats.Count; i++)
+            {
+                double from = i == 0 ? start : downbeat + i * beatLength;
+                if (from >= end) { chart.Beats.RemoveRange(i, chart.Beats.Count-i); break; }
+                double until = Math.Min(end, downbeat + (i+1) * beatLength);
+                while (spanIndex+1 < cues.Count && cues[spanIndex].End <= from) spanIndex++;
+                AudioChordSegment best = null;
+                double longest = 0;
+                for (int j=spanIndex; j<cues.Count && cues[j].Start < until; j++)
+                {
+                    double overlap = Math.Min(until,cues[j].End) - Math.Max(from,cues[j].Start);
+                    if (overlap > longest) { longest = overlap; best = cues[j]; }
+                }
+                var beat = chart.Beats[i];
+                beat.ChordName = best != null ? best.Chord : GapLabel(previous, firstChord, italian);
+                if (i == 0 && firstNamed >= 0 && start == spans[firstNamed].Start)
+                    beat.ChordName = firstChord;
+                bool identified = !IsUnclearGuideLabel(beat.ChordName);
+                beat.IsChange = identified && beat.ChordName != previous;
+                if (identified) previous = beat.ChordName;
+                AudioGuideLyrics.AttachToBeat(beat, chart.AudioLyricCues, ref lyricIndex, from, until);
+                beat.SpokenText = String.Format(italian ? "Battuta {0}, movimento {1}. {2}." : "Measure {0}, beat {1}. {2}.",
+                    beat.Bar, beat.Beat, beat.ChordName);
+                beat.Detail = beat.SpokenText;
+            }
+            for (int i=0; i<chart.Beats.Count; i++)
+                chart.Beats[i].NextChordName = i+1 < chart.Beats.Count && !IsUnclearGuideLabel(chart.Beats[i+1].ChordName)
+                    ? chart.Beats[i+1].ChordName : String.Empty;
+            chart.SourceText = BuildSourceText(title,chart,keyName,bpm);
+            chart.ImportNotice = AppLocale.Text("audio.analysis.notice",
+                "Estimated from audio analysis: chords, key and tempo are approximate. Compare with the original recording.");
+            return chart;
+        }
+
+        private static string BuildSourceText(string title, BeatChart chart, string keyName, double bpm)
+        {
+            bool italian = AppLocale.Language == "it-IT";
+            var source = new StringBuilder();
+            source.AppendLine(title);
+            source.AppendLine(italian ? "Guida agli accordi stimata dall'analisi audio, movimento per movimento." : "Chord guide by beat.");
+            source.AppendLine(String.Format(CultureInfo.InvariantCulture,
+                AppLocale.Text("audio.analysis.source.key","Estimated key: {0}. Estimated tempo: {1:0} BPM."),keyName,bpm));
+            string previousChord = null, previousLine = null;
+            foreach (BeatStep step in chart.Beats)
+            {
+                if (step.Beat == 1) {
+                    if (step.Bar != 1) source.AppendLine();
+                    source.Append(italian ? "Battuta " : "Measure ").Append(step.Bar).Append(". ");
+                }
+                if (step.Beat == 1 || previousChord != step.ChordName) {
+                    if (step.Beat != 1) source.Append(italian ? " Movimento " : " Beat ").Append(step.Beat).Append(". ");
+                    source.Append(step.ChordName).Append(". ");
+                }
+                if (!String.IsNullOrWhiteSpace(step.LyricText) && previousLine != step.LyricText)
+                    source.Append(step.LyricText).Append(' ');
+                previousChord = step.ChordName; previousLine = step.LyricText;
+            }
+            return source.ToString().TrimEnd();
+        }
+
 
         private static string KeyName(int root, bool minor)
         {
@@ -407,7 +531,7 @@ namespace AccessibleGuitarTabReader
             if (progress != null) progress(Math.Max(0, Math.Min(100, percent)));
         }
 
-        private static void Fft(double[] re, double[] im)
+        internal static void Fft(double[] re, double[] im)
         {
             int n = re.Length;
             int j = 0;

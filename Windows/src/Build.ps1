@@ -54,6 +54,7 @@ $sources += @('ScoreComposerConversation.cs','ComposerHarmonics.cs','MusicalMark
 $sources += (Join-Path $work 'SuppliedTextChart.cs')
 $sources += (Join-Path $work 'MidiFootPedalControl.cs')
 $sources += (Join-Path $work 'AppLocale.cs')
+$sources += @('AudioChordGapReview.cs','AudioGuideLyrics.cs','AudioLocalLyricRecognition.cs') | ForEach-Object { Join-Path $work $_ }
 $sources += (Join-Path $work 'AudioChordAnalyzer.cs')
 $sources += (Join-Path $work 'AudioChordResampler.cs')
 $sources += (Join-Path $work 'AudioChordCqt.cs')
@@ -92,6 +93,7 @@ $compilerArguments87=@('/nologo',$target,$main,'/platform:anycpu','/optimize+',
  ('/resource:'+(Join-Path $work 'locales/it-IT.braille-course.tsv')+',SpeakTab.Locale.it-IT.braille-course'),
  ('/resource:'+(Join-Path $work 'locales/it-IT.practice.tsv')+',SpeakTab.Locale.it-IT.practice'),
  ('/resource:'+(Join-Path $assets 'Liblouis-3.39.0-win32.zip')+',LiblouisRuntime'),
+ ('/resource:'+(Join-Path $work 'AudioLocalLyricRecognition.py')+',SpeakTab.AudioLocalLyricRecognition.py'),
  ('/resource:'+(Join-Path $assets 'LyricWords.gz')+',LyricWords.gz'),
  ('/resource:'+(Join-Path $assets 'GuitarSamples.bin')+',GuitarSamples'),
  ('/resource:'+(Join-Path $assets 'NylonGuitarSamples.bin')+',NylonGuitarSamples'),

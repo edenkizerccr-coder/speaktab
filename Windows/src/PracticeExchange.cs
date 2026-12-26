@@ -71,7 +71,7 @@ namespace AccessibleGuitarTabReader {
     var at=Regex.Match(heading,@"\b(?:B|[Bb]eat\s+)(?<n>\d+(?:\.\d+)?)");
     string beat=at.Success?"B"+at.Groups["n"].Value:"B"+(beatChart==null?"?":beatChart.Beats[i].Beat.ToString(CultureInfo.InvariantCulture));
     if(inferred)beat+=" (practice estimate)";
-    if(beatChart!=null&&beatChart.TimingIsInferred&&beatChart.ChordLyricCueVersion>=1)text=beatChart.Beats[i].IsChange?"Chord "+beatChart.Beats[i].ChordName:String.Empty;
+    if(beatChart!=null&&!IsAudioChordGuide()&&beatChart.TimingIsInferred&&beatChart.ChordLyricCueVersion>=1)text=beatChart.Beats[i].IsChange?"Chord "+beatChart.Beats[i].ChordName:String.Empty;
     result.Add(new PracticeExchangePosition{Index=i,Measure=MeasureAtPosition(i),Beat=beat,Text=IsQuietTiePosition(i)?"Written continuation; practice comment follows.":text,Note=note??""});
    }return result;
   }

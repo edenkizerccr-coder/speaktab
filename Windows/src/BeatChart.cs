@@ -249,8 +249,16 @@ namespace AccessibleGuitarTabReader
         // estimated chord timing beside the generated practice chart.
         public double AudioFirstDownbeatSeconds;
         public bool ShouldSerializeAudioFirstDownbeatSeconds() { return AudioFirstDownbeatSeconds > 0; }
+        // Absolute times within the source file. Zero keeps the corresponding
+        // file boundary; the end is exclusive. Chord cues use the same clock.
+        public double AudioPlaybackStartSeconds;
+        public double AudioPlaybackEndSeconds;
+        public bool ShouldSerializeAudioPlaybackStartSeconds() { return AudioPlaybackStartSeconds > 0; }
+        public bool ShouldSerializeAudioPlaybackEndSeconds() { return AudioPlaybackEndSeconds > 0; }
         public string AudioSourcePath = String.Empty;
         public List<AudioChordSegment> AudioChordCues = new List<AudioChordSegment>();
+        public List<AudioLyricCue> AudioLyricCues = new List<AudioLyricCue>();
+        public bool ShouldSerializeAudioLyricCues() { return AudioLyricCues != null && AudioLyricCues.Count > 0; }
         public bool ShouldSerializeAudioSourcePath() { return !String.IsNullOrEmpty(AudioSourcePath); }
         public bool ShouldSerializeAudioChordCues() { return AudioChordCues != null && AudioChordCues.Count > 0; }
         public int PdfTotalPages, PdfReadPages;

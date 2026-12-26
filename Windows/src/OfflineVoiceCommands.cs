@@ -18,6 +18,8 @@ namespace AccessibleGuitarTabReader
         private void ClassifyEmptyMeasures()
         {
             emptyMeasureChoices.Clear();
+            // Every estimated beat in an audio guide has a cue, even when its harmony is unclear.
+            if (IsAudioChordGuide()) return;
             for (int choice = 0; choice < measureChoices.Count; choice++)
             {
                 bool content = false;

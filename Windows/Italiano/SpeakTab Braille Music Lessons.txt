@@ -1,6 +1,6 @@
 Corso di lettura della musica Braille di SpeakTab
 
-Per SpeakTab 1.0.97 per Windows
+Per SpeakTab 1.0.98 per Windows
 
 Queste 22 lezioni presuppongono che tu sappia già leggere il Braille a sei punti. Insegnano i segni della musica Braille attraverso esempi svolti. Negli esempi numerati, un gruppo come 1456 indica i punti di una cella musicale; gli spazi separano le celle. Leggere una lezione non verifica il tuo lavoro.
 

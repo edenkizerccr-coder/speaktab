@@ -108,7 +108,10 @@ namespace AccessibleGuitarTabReader
                     if (IsDisposed || cancellation.IsCancellationRequested) return;
                     int value = Math.Max(0, Math.Min(100, percent));
                     progress.Value = value;
-                    label.Text = String.Format(AppLocale.Text("audio.analysis.progress", "Analyzing audio... {0}%"), value);
+                    if (value == 98)
+                        label.Text = AppLocale.Language == "it-IT" ? "Ricerca del testo sincronizzato nella registrazione..." : "Checking the recording for timed lyrics...";
+                    else
+                        label.Text = String.Format(AppLocale.Text("audio.analysis.progress", "Analyzing audio... {0}%"), value);
                 });
             }
             catch (InvalidOperationException) { }

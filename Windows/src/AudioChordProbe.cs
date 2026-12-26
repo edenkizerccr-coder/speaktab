@@ -211,6 +211,7 @@ internal static class AudioChordProbe
                 "Starting at the first beat preserves the lead-in and follows the detected beat grid");
             var tail = (GuitarPlaybackPlan)range.Invoke(data, new object[] { chart, 15, -1 });
             Check(tail.AudioStartSeconds == 7.75 && tail.Duration == 0.25, "The last selected beat plays through the actual end");
+            CheckMusicalPlaybackRange(chart, data);
             using (var canceled = new CancellationTokenSource())
             {
                 canceled.Cancel();
@@ -230,6 +231,61 @@ internal static class AudioChordProbe
             }
         }
         finally { if (File.Exists(path)) File.Delete(path); }
+    }
+
+    private static void CheckMusicalPlaybackRange(BeatChart chart, object pcm)
+    {
+        Check(!chart.ShouldSerializeAudioPlaybackStartSeconds() && !chart.ShouldSerializeAudioPlaybackEndSeconds(),
+            "A chart without explicit bounds keeps its existing saved format");
+        // In this fixture the music occupies [2.25, 5.00) in an eight-second WAV.
+        chart.AudioPlaybackStartSeconds = 2.25;
+        chart.AudioFirstDownbeatSeconds = 2.25;
+        chart.AudioPlaybackEndSeconds = 5;
+        chart.AudioChordCues = new List<AudioChordSegment> {
+            new AudioChordSegment { Start = 2.25, End = 3.125, Chord = "A major" },
+            new AudioChordSegment { Start = 3.125, End = 5, Chord = "D major" }
+        };
+        var saved = SavedReadingStore.Decode(SavedReadingStore.Encode("", new SavedReadingData { Chart = chart })).Chart;
+        Check(saved.AudioPlaybackStartSeconds == 2.25 && saved.AudioPlaybackEndSeconds == 5 &&
+            saved.AudioChordCues[1].Start == 3.125, "Saved music bounds and interior cues retain absolute recording time");
+
+        var type = pcm.GetType();
+        var range = type.GetMethod("PlanRange");
+        var whole = (GuitarPlaybackPlan)range.Invoke(pcm, new object[] { saved, 0, -1 });
+        Check(whole.AudioStartSeconds == 2.25 && whole.Duration == 2.75 &&
+            whole.Positions.Count == 6 && whole.Positions[0].Seconds == 0 && whole.Positions[5].Seconds == 2.5,
+            "First-beat play starts at the music and places no cursor in the trailing speech");
+        var actual = ((IEnumerable<byte[]>)type.GetMethod("Blocks").Invoke(pcm, new object[] { whole }))
+            .SelectMany(block => block).ToArray();
+        var source = (byte[])type.GetField("Pcm16").GetValue(pcm);
+        int bytesPerSecond = (int)type.GetField("SampleRate").GetValue(pcm) * (int)type.GetField("Channels").GetValue(pcm) * 2;
+        Check(actual.SequenceEqual(source.Skip((int)(2.25 * bytesPerSecond)).Take((int)(2.75 * bytesPerSecond))),
+            "Original PCM starts and stops at the saved sample boundaries");
+
+        var firstBar = (GuitarPlaybackPlan)range.Invoke(pcm, new object[] { saved, 0, 4 });
+        var lastBar = (GuitarPlaybackPlan)range.Invoke(pcm, new object[] { saved, 4, 8 });
+        Check(firstBar.AudioStartSeconds == 2.25 && firstBar.Duration == 2 &&
+            lastBar.AudioStartSeconds == 4.25 && lastBar.Duration == 0.75 && lastBar.Positions.Count == 2,
+            "Measure loops seek in source time and stop at the musical end");
+        try
+        {
+            range.Invoke(pcm, new object[] { saved, 6, -1 });
+            throw new Exception("A beat after the saved musical end opened for playback");
+        }
+        catch (TargetInvocationException error)
+        {
+            Check(error.InnerException is InvalidOperationException, "A beat beyond the saved ending is rejected");
+        }
+        saved.AudioFirstDownbeatSeconds = 0;
+        saved.AudioPlaybackEndSeconds = 0;
+        var startOnly = (GuitarPlaybackPlan)range.Invoke(pcm, new object[] { saved, 1, -1 });
+        Check(startOnly.AudioStartSeconds == 2.75 && startOnly.Duration == 5.25,
+            "A saved start alone anchors the beat grid and leaves the recording end intact");
+        saved.AudioPlaybackStartSeconds = 0;
+        saved.AudioPlaybackEndSeconds = 12;
+        var longEnd = (GuitarPlaybackPlan)range.Invoke(pcm, new object[] { saved, 0, -1 });
+        Check(longEnd.AudioStartSeconds == 0 && longEnd.Duration == 8,
+            "An end beyond the available audio is capped at the file boundary");
     }
 
     private static void Check(bool condition, string message)

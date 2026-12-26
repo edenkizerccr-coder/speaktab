@@ -1,6 +1,6 @@
 ﻿SpeakTab Windows Guided Tutorials
 
-Version 1.0.97
+Version 1.0.98
 
 ## Using the tutorials
 

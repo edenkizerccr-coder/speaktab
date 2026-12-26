@@ -40,6 +40,7 @@ namespace AccessibleGuitarTabReader
         private string NashvilleForChord(int position, string chord)
         {
             if (nashvilleChoice == 0 || String.IsNullOrWhiteSpace(chord)) return String.Empty;
+            if (IsAudioChordGuide() && AudioChordAnalyzer.IsUnclearGuideLabel(chord)) return String.Empty;
             if (NashvilleNumbers.IsNumberChordSymbol(chord)) return String.Empty;
             string tonic = NashvilleTonicAt(position);
             if (tonic.Length == 0)
@@ -122,7 +123,12 @@ namespace AccessibleGuitarTabReader
                     // A chord sheet holds its printed chord through four inferred
                     // beats. Show that printed symbol once, at the start of the
                     // practice measure, rather than four apparent chord events.
-                    if (!String.IsNullOrWhiteSpace(step.ChordName) &&
+                    if (IsAudioChordGuide())
+                    {
+                        string harmony = AudioBeatHarmony(i);
+                        if (!chords.Contains(harmony)) chords.Add(harmony);
+                    }
+                    else if (!String.IsNullOrWhiteSpace(step.ChordName) &&
                         (!beatChart.TimingIsInferred || step.Beat == 1))
                     {
                         string chord = step.ChordName + NashvilleForChord(i, step.ChordName);
@@ -136,7 +142,9 @@ namespace AccessibleGuitarTabReader
                     text.Append(MeasureBeatLabel(beatChart.Beats[at])).Append(": ");
                     if (chords.Count > 0)
                     {
-                        text.Append(AppLocale.Text("music.nashville.printed.chord", "Printed chord: ")).Append(String.Join("; ", chords.ToArray()));
+                        if (!IsAudioChordGuide())
+                            text.Append(AppLocale.Text("music.nashville.printed.chord", "Printed chord: "));
+                        text.Append(String.Join("; ", chords.ToArray()));
                         hasChord = true;
                     }
                     if (lyrics.Count > 0)
