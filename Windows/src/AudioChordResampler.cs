@@ -40,7 +40,7 @@ namespace AccessibleGuitarTabReader
             if (sourceRate == targetRate) return input;
             // librosa.load resamples without the scale=True energy factor.
             if (sourceRate == targetRate * 2) return Decimate2(input, 1.0);
-            return ResampleWindowedSinc(input, sourceRate, targetRate, 1.0);
+            return ResampleRational(input, sourceRate, targetRate, 1.0);
         }
 
         public static float[] Decimate2(float[] input, double scale)
@@ -69,49 +69,85 @@ namespace AccessibleGuitarTabReader
             return output;
         }
 
-        private static float[] ResampleWindowedSinc(float[] input, int sourceRate, int targetRate, double scale)
+        private static float[] ResampleRational(float[] input, int sourceRate, int targetRate, double scale)
         {
             int inputLength = input.Length;
             if (inputLength == 0) return new float[0];
             long outputLengthLong = ((long)inputLength * targetRate + sourceRate - 1) / sourceRate;
             if (outputLengthLong < 1) outputLengthLong = 1;
             int outputLength = (int)outputLengthLong;
-            double ratio = (double)sourceRate / targetRate;
+            int divisor = Gcd(sourceRate, targetRate);
+            int num = sourceRate / divisor;
+            int den = targetRate / divisor;
             double cutoff = sourceRate > targetRate ? (double)targetRate / sourceRate : 1.0;
             cutoff *= 0.96;
-            double halfWidth = 32.0 / Math.Min(1.0, cutoff);
+            double halfWidth = 16.0 / Math.Min(1.0, cutoff);
             int radius = (int)Math.Ceiling(halfWidth);
+            int taps = 2 * radius;
             double beta = 9.0;
             double i0Beta = BesselI0(beta);
-            double[] weights = new double[2 * radius + 2];
-            float[] output = new float[outputLength];
-            for (int j = 0; j < outputLength; j++)
+            int[] phaseBase = new int[den];
+            double[] weights = new double[(int)((long)den * taps)];
+            for (int phase = 0; phase < den; phase++)
             {
-                double position = j * (double)sourceRate / targetRate;
-                int start = (int)Math.Floor(position) - radius + 1;
-                int end = (int)Math.Floor(position) + radius;
-                double sum = 0.0;
-                double weightSum = 0.0;
-                int used = 0;
-                for (int i = start; i <= end; i++)
+                long numerator = (long)phase * num;
+                phaseBase[phase] = (int)(numerator / den);
+                double fraction = (double)(numerator % den) / den;
+                int offset = phase * taps;
+                for (int tap = 0; tap < taps; tap++)
                 {
-                    if (i < 0 || i >= inputLength) continue;
-                    double x = position - i;
+                    double x = fraction + radius - 1 - tap;
                     double normalized = x / halfWidth;
-                    if (normalized <= -1.0 || normalized >= 1.0) continue;
+                    if (normalized <= -1.0 || normalized >= 1.0)
+                    {
+                        weights[offset + tap] = 0.0;
+                        continue;
+                    }
                     double window = BesselI0(beta * Math.Sqrt(1.0 - normalized * normalized)) / i0Beta;
                     double arg = Math.PI * cutoff * x;
                     double sinc = Math.Abs(arg) < 1e-12 ? 1.0 : Math.Sin(arg) / arg;
-                    double w = cutoff * sinc * window;
-                    weights[used] = w;
-                    sum += w * input[i];
-                    weightSum += w;
-                    used++;
+                    weights[offset + tap] = cutoff * sinc * window;
                 }
-                if (used == 0 || Math.Abs(weightSum) < 1e-12) output[j] = 0f;
-                else output[j] = (float)(scale * sum / weightSum);
+            }
+            float[] output = new float[outputLength];
+            int currentPhase = 0;
+            long baseIndex = 0;
+            for (int j = 0; j < outputLength; j++)
+            {
+                int center = (int)(baseIndex + phaseBase[currentPhase]);
+                int start = center - radius + 1;
+                int offset = currentPhase * taps;
+                double sum = 0.0;
+                double weightSum = 0.0;
+                int first = Math.Max(0, -start);
+                int last = Math.Min(taps, inputLength - start);
+                for (int tap = first; tap < last; tap++)
+                {
+                    double w = weights[offset + tap];
+                    if (w == 0.0) continue;
+                    sum += w * input[start + tap];
+                    weightSum += w;
+                }
+                output[j] = Math.Abs(weightSum) < 1e-12 ? 0f : (float)(scale * sum / weightSum);
+                currentPhase++;
+                if (currentPhase == den)
+                {
+                    currentPhase = 0;
+                    baseIndex += num;
+                }
             }
             return output;
+        }
+
+        private static int Gcd(int a, int b)
+        {
+            while (b != 0)
+            {
+                int t = a % b;
+                a = b;
+                b = t;
+            }
+            return a;
         }
 
         private static double BesselI0(double x)
