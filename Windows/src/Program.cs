@@ -1806,7 +1806,7 @@ namespace AccessibleGuitarTabReader
                 Title = forParts ? "This reading has no selectable parts. Choose a playable score." : "Open",
                 Filter = forParts ? scores : "All files (*.*)|*.*|" + scores +
                     "|PDF documents and scanned images|*.pdf;*.png;*.jpg;*.jpeg;*.tif;*.tiff" +
-                    "|" + AppLocale.Text("audio.analysis.filter", "Audio files for chord analysis (WAV PCM)") + "|*.wav;*.wave" +
+                    "|" + AppLocale.Text("audio.analysis.filter", "Audio files for chord analysis (WAV, MP3, FLAC, OGG, M4A, WMA)") + "|*.wav;*.wave;*.mp3;*.flac;*.ogg;*.oga;*.opus;*.m4a;*.aac;*.wma;*.aif;*.aiff;*.aifc;*.mp4;*.m4b" +
                     "|Saved readings and text tabs|*.txt;*.md;*.tab;*.asc;*.chord;*.chords;*.crd;*.cho;*.pro" +
                     "|SpeakTab score projects|*.speaktabscore",
                 FilterIndex = 1, RestoreDirectory = true,
@@ -2441,15 +2441,15 @@ namespace AccessibleGuitarTabReader
                     ShowRepairWindow(new RemediationForm(path, null, mainChat.Connection, false, mainChat.SelectedModel));
                     return;
                 }
-                if (extension == ".wav" || extension == ".wave")
+                if (AudioFileDecoder.IsSupportedExtension(path))
                 {
                     AnalyzeAudioChords(path);
                     return;
                 }
-                if (new[] { ".mp3", ".flac", ".ogg", ".oga", ".m4a", ".aac", ".wma", ".aif", ".aiff", ".opus" }.Contains(extension))
+                if (new[] { ".ape", ".wv", ".mka", ".mpc", ".ra", ".rm", ".dsf", ".dff" }.Contains(extension))
                 {
                     MessageBox.Show(this, AppLocale.Text("audio.analysis.unsupported",
-                        "Audio chord analysis currently reads uncompressed PCM WAV files. Convert this file to WAV (PCM) and open it again."),
+                        "This audio format is not supported. Use WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA or AIFF."),
                         AppLocale.Text("audio.analysis.title", "Analyze audio for chords"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
@@ -3403,7 +3403,7 @@ namespace AccessibleGuitarTabReader
             nextAudioChordCue = 0;
             statusBox.Text = AppLocale.Text("audio.analysis.preparing", "Preparing audio playback...");
             AudioPcmData pcm;
-            try { pcm = WavPcmFile.Load(path); }
+            try { pcm = AudioFileDecoder.LoadPcm16(path); }
             catch (Exception error)
             {
                 ShowPlaybackError(String.Format(AppLocale.Text("audio.analysis.play.error",

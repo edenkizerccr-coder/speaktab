@@ -26,7 +26,7 @@ namespace AccessibleGuitarTabReader
         public string Notice;
     }
 
-    // Estimates a chord chart from a PCM WAV recording with the same
+    // Estimates a chord chart from an audio recording with the same
     // lv-chordia model pipeline used by Studio Player: exact tuning estimation
     // and hybrid CQT features, a five-model ChordNet ensemble via ONNX Runtime,
     // and XHMM decoding over the embedded submission chord dictionary.
@@ -50,7 +50,7 @@ namespace AccessibleGuitarTabReader
             if (!File.Exists(path)) throw new FileNotFoundException("The audio file could not be found.", path);
             Report(progress, 2);
             int originalRate;
-            float[] samples = LoadWavMono(path, TargetRate, out originalRate);
+            float[] samples = AudioFileDecoder.LoadMono(path, TargetRate, out originalRate);
             if (samples.Length == 0) throw new InvalidDataException("The audio file contains no samples.");
             Report(progress, 8);
             AudioChordAnalysisResult result = AnalyzeSamples(samples, TargetRate, progress, token);
@@ -467,7 +467,7 @@ namespace AccessibleGuitarTabReader
             }
         }
 
-        private static float[] LoadWavMono(string path, int targetRate, out int originalRate)
+        internal static float[] LoadWavMono(string path, int targetRate, out int originalRate)
         {
             originalRate = 0;
             using (FileStream stream = File.OpenRead(path))

@@ -60,6 +60,7 @@ $sources += (Join-Path $work 'AudioChordCqt.cs')
 $sources += (Join-Path $work 'AudioChordOrt.cs')
 $sources += (Join-Path $work 'AudioChordDecoder.cs')
 $sources += (Join-Path $work 'AudioChordNames.cs')
+$sources += (Join-Path $work 'AudioFileDecoder.cs')
 $sources += (Join-Path $work 'AudioFilePlayback.cs')
 $sources += (Join-Path $work 'AudioChordAnalysisForm.cs')
 $sources += (Join-Path $work 'ItalianControls.cs')
@@ -108,6 +109,7 @@ $compilerArguments87=@('/nologo',$target,$main,'/platform:anycpu','/optimize+',
  ('/resource:'+(Join-Path $assets 'msvcp140_1.dll.gz')+',msvcp140_1.dll.gz'),
  ('/resource:'+(Join-Path $assets 'vcruntime140.dll.gz')+',vcruntime140.dll.gz'),
  ('/resource:'+(Join-Path $assets 'vcruntime140_1.dll.gz')+',vcruntime140_1.dll.gz'),
+ ('/resource:'+(Join-Path $assets 'sndfile.dll.gz')+',sndfile.dll.gz'),
  ('/out:'+$output))+$sources
 $responseFile87=Join-Path $work 'SpeakTab.compile.rsp'
 [IO.File]::WriteAllLines($responseFile87,@($compilerArguments87|ForEach-Object {'"'+$_+'"'}),[Text.UTF8Encoding]::new($false))

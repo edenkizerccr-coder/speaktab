@@ -325,8 +325,8 @@ music.info.percussion.endings	finali alternativi per i passaggi {0}
 audio.analysis.title	Analisi degli accordi dall'audio
 audio.analysis.progress	Analisi dell'audio in corso... {0}%
 audio.analysis.label	Avanzamento dell'analisi degli accordi
-audio.analysis.filter	File audio per l'analisi degli accordi (WAV PCM)
-audio.analysis.unsupported	L'analisi degli accordi supporta per ora file WAV PCM non compressi. Converti il file in WAV (PCM) e riaprilo.
+audio.analysis.filter	File audio per l'analisi degli accordi (WAV, MP3, FLAC, OGG, M4A, WMA)
+audio.analysis.unsupported	Formato audio non supportato. Usa file WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA o AIFF.
 audio.analysis.error	Impossibile analizzare il file audio: {0}
 audio.analysis.ready	Analisi audio completata: {0} battute, tonalità {1}, circa {2:0} BPM. Gli accordi sono stime: confronta con la registrazione originale.
 audio.analysis.notice	Stima dall'analisi audio: accordi, tonalità e tempo sono approssimativi. Confronta con la registrazione originale.

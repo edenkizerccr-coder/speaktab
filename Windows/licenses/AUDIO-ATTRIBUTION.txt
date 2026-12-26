@@ -19,3 +19,5 @@ RecallScore: https://github.com/Chessel85/RecallScore
 Audio chord analysis embeds five ChordNet models and the submission chord dictionary from lv-chordia (Music X Lab), used for on-device chord recognition. lv-chordia is distributed under the MIT License; see licenses/lv-chordia-MIT.txt.
 The on-device inference runtime is Microsoft ONNX Runtime, distributed under the MIT License; its VC++ runtime dependencies are also bundled. See licenses/onnxruntime-MIT.txt and licenses/onnxruntime-ThirdPartyNotices.txt.
 The lv-chordia models were converted to ONNX for local inference; the original recording is not modified by analysis or playback.
+
+Compressed audio decoding embeds libsndfile 1.2.2 (Erik de Castro Lopo and contributors, GNU Lesser General Public License version 2.1; see licenses/libsndfile-LGPL-2.1.txt; sources: https://github.com/libsndfile/libsndfile) for MP3, FLAC, OGG/Opus, AIFF and WAV. Formats not handled by libsndfile use the Windows Media Foundation codecs already installed with Windows.
