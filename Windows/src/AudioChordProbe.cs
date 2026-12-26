@@ -18,7 +18,7 @@ internal static class AudioChordProbe
             double bpm = 120.0;
             double beat = 60.0 / bpm;
             double bar = 4.0 * beat;
-            string[] expected = { "C:maj", "G:maj", "A:min", "F:maj" };
+            string[] expected = { "C major", "G major", "A minor", "F major" };
             int[][] midi =
             {
                 new[] { 48, 60, 64, 67 },
@@ -77,8 +77,8 @@ internal static class AudioChordProbe
                         .GetField("beatChart", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
                         .GetValue(reader);
                     Check(opened != null && opened.Beats.Count == 16, "Audio file opens as a four-bar chord guide");
-                    Check(opened.Beats[0].ChordName == "C:maj" && opened.Beats[4].ChordName == "G:maj" &&
-                        opened.Beats[8].ChordName == "A:min" && opened.Beats[12].ChordName == "F:maj",
+                    Check(opened.Beats[0].ChordName == "C major" && opened.Beats[4].ChordName == "G major" &&
+                        opened.Beats[8].ChordName == "A minor" && opened.Beats[12].ChordName == "F major",
                         "Opened audio guide keeps the detected chord order");
                     Check(opened.AudioSourcePath == path, "Opened audio guide stores its source path");
                     Check(opened.AudioChordCues != null && opened.AudioChordCues.Count >= 4,
@@ -101,10 +101,24 @@ internal static class AudioChordProbe
             {
                 AudioChordAnalysisResult italian = AudioChordAnalyzer.AnalyzeSamples(samples, rate, null, CancellationToken.None);
                 Check(italian.KeyName == "Do maggiore", "Italian key name: " + italian.KeyName);
+                Check(italian.Segments.Exists(delegate(AudioChordSegment segment) { return segment.Chord == "Fa maggiore"; }),
+                    "Italian chord names are readable and localized");
+                Check(italian.Segments.Exists(delegate(AudioChordSegment segment) { return segment.Chord == "Nessun accordo"; }),
+                    "Italian no-chord name is localized");
+                Check(AudioChordNames.Display("Bb:maj/5") == "Si bemolle maggiore con il basso in Fa",
+                    "Italian slash chord name: " + AudioChordNames.Display("Bb:maj/5"));
+                Check(AudioChordNames.Display("C:min/b7") == "Do minore con il basso in Si bemolle",
+                    "Italian flat bass chord name: " + AudioChordNames.Display("C:min/b7"));
+                Check(AudioChordNames.Display("C:sus4(b7)") == "Do settima sus4",
+                    "Italian suspended seventh chord name: " + AudioChordNames.Display("C:sus4(b7)"));
                 Check(italian.Chart.SourceText.Contains("Guida agli accordi stimata dall'analisi audio"), "Italian source text");
                 Check(italian.Chart.ImportNotice.Contains("Stima dall'analisi audio"), "Italian import notice");
             }
             finally { select.Invoke(null, new object[] { "en-US" }); }
+            Check(AudioChordNames.Display("F:maj") == "F major" && AudioChordNames.Display("A:min") == "A minor" &&
+                AudioChordNames.Display("Bb:maj/5") == "B flat major with F in the bass" &&
+                AudioChordNames.Display("N") == "No chord",
+                "English chord names are readable");
             var cueType = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.ReaderStatusBox", true);
             var cue = (System.Windows.Forms.TextBox)Activator.CreateInstance(cueType);
             cue.AccessibleDescription = "Current app status";

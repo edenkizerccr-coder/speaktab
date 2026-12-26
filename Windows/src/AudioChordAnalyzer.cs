@@ -95,6 +95,8 @@ namespace AccessibleGuitarTabReader
             Report(progress, 95);
             List<AudioChordSegment> spans = AudioChordDecoder.Decode(probabilities, frameCount, TargetRate);
             if (spans == null || spans.Count == 0) throw new InvalidDataException("No recognizable chords were found in the audio.");
+            for (int i = 0; i < spans.Count; i++)
+                spans[i].Chord = AudioChordNames.Display(spans[i].Chord);
             Report(progress, 97);
 
             double hopSeconds = (double)HopSize / TargetRate;
