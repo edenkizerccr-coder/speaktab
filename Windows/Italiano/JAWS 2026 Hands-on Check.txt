@@ -1,4 +1,4 @@
-SpeakTab 1.0.96 — Piano di verifica pratica con JAWS (non ancora eseguito)
+SpeakTab 1.0.97 — Piano di verifica pratica con JAWS (non ancora eseguito)
 
 Usa la tua configurazione abituale di JAWS e uno spartito che conosci. Salva il lavoro prima della prova. Questi passaggi descrivono ciò che va verificato; non attestano che SpeakTab sia già stato accettato sul tuo dispositivo.
 

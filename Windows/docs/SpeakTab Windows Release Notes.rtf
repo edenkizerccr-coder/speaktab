@@ -1,0 +1,20 @@
+{\rtf1\ansi\ansicpg1252\uc1\deff0\deflang1033
+{\fonttbl{\f0\fswiss Aptos;}}
+{\colortbl;\red32\green40\blue50;\red22\green59\blue87;\red23\green79\blue116;}
+{\stylesheet{\s0\f0\fs24 Normal;}{\s1\sbasedon0\snext0\keepn\b\fs44 Title;}{\s2\sbasedon0\snext0\outlinelevel0\keepn\b\fs30 Heading 1;}}
+{\info{\title SpeakTab for Windows 1.0.97 release notes}{\author SpeakTab}{\operator SpeakTab}{\creatim\yr2026\mo12\dy26}}
+\paperw11909\paperh16834\margl1094\margr1094\margt878\margb864\widowctrl
+\pard\plain\f0\lang1033\s1\b\fs44\cf0\sa120\keepn\sl259\slmult1 SpeakTab for Windows 1.0.97 release notes\par
+\pard\plain\f0\lang1033\s0\fs24\cf1\sa90\sl259\slmult1 SpeakTab for Windows 1.0.97 adds local audio chord analysis and playback of the original recording. To get the update in the Reader, press Alt+H, then E for Check for updates.\par
+\pard\plain\f0\lang1033\s2\outlinelevel0\b\fs30\cf2\sb100\sa40\keepn\sl259\slmult1 Read chords from a recording\par
+\pard\plain\f0\lang1033\s0\fs24\cf1\sa90\sl259\slmult1 In the Reader, press Ctrl+O and open one audio file of up to 30 minutes. Use a full mix with vocals and instruments together, or open one isolated part (a stem). SpeakTab analyzes the file on your computer and leaves the recording intact. The guide estimates the key, tempo and one chord per four-beat measure. Listen for chord changes that fall between those estimates.\par
+\pard\plain\f0\lang1033\s2\outlinelevel0\b\fs30\cf2\sb100\sa40\keepn\sl259\slmult1 Listen and navigate\par
+\pard\plain\f0\lang1033\s0\fs24\cf1\sa90\sl259\slmult1 Select a beat with Left or Right Arrow, or move by measure with Ctrl+Page Up or Ctrl+Page Down. Press Ctrl+P to play the recording from the selected beat. For a loop, press Ctrl+Shift+9, choose the first and last measures, enable the loop and press Ctrl+P. Playback starts at the beginning of the loop.\par
+\pard\plain\f0\lang1033\s0\fs24\cf1\sa90\sl259\slmult1 Your screen reader announces each detected chord as playback reaches it. F12 silences or resumes spoken chord cues. Ctrl+P pauses or resumes in place. Ctrl+Shift+P stops playback.\par
+\pard\plain\f0\lang1033\s2\outlinelevel0\b\fs30\cf2\sb100\sa40\keepn\sl259\slmult1 Control playback volume\par
+\pard\plain\f0\lang1033\s0\fs24\cf1\sa90\sl259\slmult1 Ctrl+Alt+Plus raises the music volume by 10 percentage points. Ctrl+Alt+Minus lowers it by 10. Ctrl+Alt+Space mutes or unmutes the music. Ctrl+Alt+Period reports its volume. Screen-reader speech has its own volume. Music volume returns to 100% when you restart SpeakTab.\par
+\pard\plain\f0\lang1033\s0\fs24\cf1\sa90\sl259\slmult1 In the Playback menu, press Alt+P, then V to raise volume, O to lower it, M to mute or unmute, or R to hear the level. To play checked score parts, press Alt+P, then A, or use Ctrl+Shift+M by default. Personal shortcut assignments take priority. To customize them, press Alt+S, then K, then M.\par
+\pard\plain\f0\lang1033\s2\outlinelevel0\b\fs30\cf2\sb100\sa40\keepn\sl259\slmult1 Audio formats and setup\par
+\pard\plain\f0\lang1033\s0\fs24\cf1\sa90\sl259\slmult1 Analysis requires x64 Windows and the {\field{\*\fldinst HYPERLINK "https://aka.ms/vc14/vc_redist.x64.exe"}{\fldrslt{\ul\cf3 Microsoft Visual C++ v14 x64 Redistributable}}}. PCM WAV opens directly. Windows codecs handle other formats, including MP3, FLAC, M4A/AAC and WMA. If Windows cannot decode MP3, FLAC, Ogg/Vorbis, Opus, AIFF or WAV, copy bin\\sndfile.dll from the {\field{\*\fldinst HYPERLINK "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2-win64.zip"}{\fldrslt{\ul\cf3 official libsndfile 1.2.2 Windows x64 ZIP}}} beside SpeakTab.exe, then retry with Ctrl+O. For M4A/AAC or WMA, another option is to open a PCM WAV copy.\par
+\pard\plain\f0\lang1033\s0\fs24\cf1\sa90\sl259\slmult1 Gianluca Apollaro contributed the feature. Thanks to Andrea Dessolis, author of Studio Player, for the lv-chordia implementation and reference.\par
+}
