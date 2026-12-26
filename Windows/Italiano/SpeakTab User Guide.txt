@@ -2,7 +2,7 @@
 
 ## Introduzione
 
-Per SpeakTab 1.0.96
+Per SpeakTab 1.0.97
 
 Questa guida copre gli attuali comandi di lettore, compositore, esercitazione, riparazione e guida Windows. Le funzionalità etichettate come sperimentali hanno i loro limiti spiegati nelle sezioni pertinenti.
 
@@ -24,7 +24,7 @@ Se scrivi musica, il compositore di SpeakTab ti consente di inserire e modificar
 
 ### Scarica e avvia l'app Windows
 
-Scaricare SpeakTab 1.0.96 per Windows (ZIP) dal sito Web SpeakTab:
+Scaricare SpeakTab 1.0.97 per Windows (ZIP) dal sito Web SpeakTab:
 
 https://speaktab.pages.dev/
 

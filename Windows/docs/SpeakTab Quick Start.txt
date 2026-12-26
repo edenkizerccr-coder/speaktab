@@ -1,6 +1,6 @@
 ﻿SpeakTab for Windows Quick Start
 
-Version 1.0.96
+Version 1.0.97
 
 ## Understand the two workspaces
 
@@ -8,7 +8,7 @@ The Reader opens a score you already have. The Composer is for writing or editin
 
 ## Open and read your first score
 
-1. Open SpeakTab.exe from the complete extracted Windows ZIP. MusicXML, Guitar Pro, MuseScore, MIDI and saved text readings open in the Reader. A .speaktabscore project opens in Composer. Selecting a PDF opens its reading and repair choices. All files appear in the file chooser.
+1. Open SpeakTab.exe from the complete extracted Windows ZIP. MusicXML, Guitar Pro, MuseScore, MIDI and saved text readings open in the Reader. In the Reader, press Ctrl+O to open a complete audio recording, estimate the chords and hear their changes during playback with Ctrl+P. A .speaktabscore project opens in Composer. Selecting a PDF opens its reading and repair choices. All files appear in the file chooser.
 
 Uncheck Show this introduction whenever SpeakTab starts to go directly to the Reader on future launches. To reopen it, press Alt+S to open Settings, release the keys, then press W. Tab to Open welcome guide now and press Space.
 

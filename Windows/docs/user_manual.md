@@ -1,6 +1,6 @@
 ﻿# SpeakTab for Windows User Guide
 
-For SpeakTab 1.0.96
+For SpeakTab 1.0.97
 
 ## Table of contents
 
@@ -48,7 +48,7 @@ If you write music, SpeakTab’s Composer lets you enter and edit notes, hear wh
 
 ## Download and start the Windows app
 
-Download SpeakTab 1.0.96 for Windows (ZIP) from the SpeakTab website:
+Download SpeakTab 1.0.97 for Windows (ZIP) from the SpeakTab website:
 
 <https://speaktab.pages.dev/>
 
