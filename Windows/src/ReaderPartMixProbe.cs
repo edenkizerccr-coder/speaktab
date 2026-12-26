@@ -57,6 +57,42 @@ class ReaderPartMixProbe
         guitar.PlaybackMeasures[0].RepeatCount = 2;
         var unchanged = SavedReadingStore.Encode("", new SavedReadingData { Chart = guitar });
         GuitarPlaybackPlan plan;
+        var lateReading=Part(1,"Piano",72,1);
+        var combined=Part(0,"Piano",60,0);
+        combined.IsMidiImport=true;
+        combined.PlaybackTempos.Add(new PlaybackTempo { Quarter=0,Bpm=120 });
+        var lateNote=new BeatStep { PlaybackQuarter=1,Bar=1,Beat=2 };
+        lateNote.PlaybackNotes.Add(new PlaybackNote { Midi=72,Duration=.5,SourceVoice="2" });
+        combined.Beats.Insert(1,lateNote);
+        combined.PlaybackMeasures[0].AfterStep=2;
+        combined.PlaybackMeasures[1].FirstStep=2;
+        combined.PlaybackMeasures[1].AfterStep=3;
+        var midiPlan=typeof(ScorePartMix).GetMethod("PlanMidi",BindingFlags.Static|BindingFlags.NonPublic);
+        var midi=(GuitarPlaybackPlan)midiPlan.Invoke(null,new object[]{lateReading,combined,0,-1,1d,120,null});
+        Check(midi.Sounds.Any(s=>s.Midi==60 && s.Start==0) && midi.Sounds.Any(s=>s.Midi==72 && s.Start==.5) &&
+            midi.Positions[0].Seconds==.5,"A later selected MIDI channel retains the earlier channel and aligns its own follow cursor");
+        var midiLoop=(GuitarPlaybackPlan)midiPlan.Invoke(null,new object[]{lateReading,combined,0,1,1d,120,null});
+        Check(midiLoop.Sounds.Count==1 && midiLoop.Sounds[0].Midi==72 && midiLoop.Sounds[0].Start==0,
+            "MIDI looping from the first note of a late channel respects its selected beat");
+        var earlyGuitar=Part(0,"Guitar",64,0);
+        earlyGuitar.PlaybackTempos.Add(new PlaybackTempo { Quarter=0,Bpm=120 });
+        byte[] lateMix=ScorePartMix.Render(lateReading,new[]{earlyGuitar,lateReading},new[]{0},0,-1,1,120,false,
+            CancellationToken.None,out plan);
+        Check(Audible(lateMix,0,.2) && Math.Abs(plan.Positions.First().Seconds-.5)<.0001,
+            "An earlier part sounds at the opening while the reading part enters on beat two");
+        var livePlan=typeof(GuitarPlayback).GetMethod("PlanReading",BindingFlags.Static|BindingFlags.NonPublic);
+        var delayed=(GuitarPlaybackPlan)livePlan.Invoke(null,new object[]{lateReading,null,lateReading.OpenMidiNotes,0,1d,120,false,-1,false});
+        Check(Math.Abs(delayed.Sounds[0].Start-.5)<.0001,"A part played alone preserves its initial silence");
+        var preview=GuitarPlayback.Plan(lateReading,null,lateReading.OpenMidiNotes,0,1,120,false,1,true,.4);
+        Check(preview.Sounds[0].Start==0,"An explicitly selected note preview still starts at its attack");
+        var loopPlan=(GuitarPlaybackPlan)livePlan.Invoke(null,new object[]{lateReading,null,lateReading.OpenMidiNotes,0,1d,120,false,1,false});
+        Check(loopPlan.Sounds[0].Start==0,"A loop on the first written attack begins exactly there");
+        lateReading.PlaybackMeasures[0].RepeatStart=true;
+        lateReading.PlaybackMeasures[0].RepeatEnd=true;
+        lateReading.PlaybackMeasures[0].RepeatCount=2;
+        var repeated=(GuitarPlaybackPlan)livePlan.Invoke(null,new object[]{lateReading,null,lateReading.OpenMidiNotes,0,1d,120,false,-1,false});
+        Check(repeated.Sounds.Count==3 && Math.Abs(repeated.Sounds[0].Start-.5)<.0001 &&
+            Math.Abs(repeated.Sounds[1].Start-2.5)<.0001,"Written repeats preserve the rest before the first attack on each visit");
         byte[] mix = ScorePartMix.Render(guitar, score, new[] { 1, 2 }, 0, -1, 1, 90, false,
             CancellationToken.None, out plan);
         Check(!Audible(mix, 0, .45) && Audible(mix, .5, .74) && Audible(mix, 1, 1.24),

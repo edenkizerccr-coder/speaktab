@@ -54,7 +54,7 @@ Strum directions can be upstrum, up strum, upstroke or strum up, and downstrum, 
 
 
 
-After Apply, Ctrl+P starts the applied score and Escape stops it. Hear proposed score remains a separate Tab-to-button action before Apply. In the main reader Ctrl+P still plays from the selected reading position. Instrument preparation can take time; wait while the status says Preparing, or press Escape to cancel.
+After Apply, Ctrl+P starts the applied score and Escape stops it. Hear proposed score remains a separate Tab-to-button action before Apply. In the main Reader, Ctrl+P plays from the beginning of the score or the active loop. After a pause, Ctrl+P resumes at the paused point. Instrument preparation can take time; wait while the status says Preparing, or press Escape to cancel.
 
 
 

@@ -1,6 +1,6 @@
 ﻿Tutorial guidati di SpeakTab per Windows
 
-Versione 1.0.101
+Versione 1.0.102
 
 ## Come usare i tutorial
 
@@ -302,7 +302,7 @@ Passo 1 di 5: Riproduci un breve passaggio
 
 Cosa fare
 Seleziona una posizione con Ctrl+2 e le frecce.
-Ctrl+P: avvia la riproduzione da lì; premilo di nuovo per mettere in pausa o riprendere.
+Ctrl+P: La riproduzione parte dall’inizio dello spartito o del loop attivo. Premi di nuovo Ctrl+P per mettere in pausa o riprendere dallo stesso punto.
 Ctrl+Shift+P: interrompe la riproduzione.
 F12: disattiva o riprende gli annunci automatici di nota, movimento e battuta durante la riproduzione. La musica continua; la navigazione manuale e l'insegnante IA non cambiano.
 
@@ -414,8 +414,8 @@ Passo 4 di 4: Ritorna alla riproduzione normale
 Cosa fare
 Ctrl+Shift+P: Interrompe la riproduzione.
 Ctrl+Shift+0: cancella il loop utilizzando la riga numerica. L'alternativa del menu è Alt+R, quindi C.
-Ctrl+2: focalizza note e accordi e scegli una posizione iniziale.
-Ctrl+P: suona da quella posizione.
+Ctrl+2: Porta il focus su Note e accordi.
+Ctrl+P: Riproduci lo spartito dall’inizio.
 
 Cosa aspettarsi
 La riproduzione normale continua oltre la fine del loop precedente.
@@ -2550,7 +2550,7 @@ Passo 3 di 4: Segui la riproduzione e cambia visualizzazione
 
 Cosa fare
 Alt+S, poi P, poi F: Apri Segui la riproduzione. Abilitalo e applica.
-Ctrl+P: avvia la riproduzione dalla posizione corrente.
+Ctrl+P: Riproduci dall’inizio dello spartito o del loop attivo.
 Ctrl+Shift+P: Interrompe la riproduzione.
 
 Cosa aspettarsi

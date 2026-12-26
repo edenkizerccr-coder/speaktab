@@ -2,7 +2,7 @@
 
 ## Introduzione
 
-Per SpeakTab 1.0.101
+Per SpeakTab 1.0.102
 
 Questa guida copre gli attuali comandi di lettore, compositore, esercitazione, riparazione e guida Windows. Le funzionalità etichettate come sperimentali hanno i loro limiti spiegati nelle sezioni pertinenti.
 
@@ -24,7 +24,7 @@ Se scrivi musica, il compositore di SpeakTab ti consente di inserire e modificar
 
 ### Scarica e avvia l'app Windows
 
-Scarica SpeakTab 1.0.101 per Windows (ZIP) dal sito di SpeakTab:
+Scarica SpeakTab 1.0.102 per Windows (ZIP) dal sito di SpeakTab:
 
 https://speaktab.pages.dev/
 
@@ -376,9 +376,9 @@ Per cercare separatamente nelle raccolte di spartiti scritti, premi Ctrl+Shift+F
 
 ## Suonare ed esercitarsi su un passaggio
 
-Con una partitura aperta, spostati nella posizione da cui desideri iniziare.
+Con uno spartito aperto, puoi lasciare la selezione sulla nota che stai studiando. La riproduzione comincia dalla prima battuta o dal primo movimento del loop di studio attivo.
 
-- Ctrl+P: Suona da lì; premerlo di nuovo per mettere in pausa o riprendere.
+- Ctrl+P: La riproduzione parte dall’inizio dello spartito o del loop attivo. Premi di nuovo Ctrl+P per mettere in pausa o riprendere dallo stesso punto.
 - Ctrl+Shift+P, oppure Alt+P, poi S: Interrompe la riproduzione e riporta il focus sul movimento corrente in Note e accordi.
 
 Il messaggio di interruzione rimane disponibile in Stato. Se la riproduzione non può iniziare, scegliere OK nella finestra di dialogo di errore per tornare alla stessa nota.
@@ -426,7 +426,7 @@ Inserisci la percentuale di velocità e scegli Applica. Se la partitura non indi
 
 ### Riproduzione di una guida audio
 
-In Note e accordi, usa Freccia sinistra o Freccia destra per scegliere un movimento, oppure Ctrl+Pagina su o Ctrl+Pagina giù per spostarti di una battuta. Premi Ctrl+P per riprodurre la registrazione originale dal movimento selezionato. In una guida appena analizzata, Ctrl+P sulla prima battuta avvia la registrazione all'inizio del passaggio musicale. La riproduzione si ferma alla fine del passaggio salvato. Se una vecchia guida salvata include un'introduzione, premi Ctrl+O e apri la registrazione originale per analizzarla di nuovo.
+Premi Ctrl+P per riprodurre la registrazione dall’inizio del file audio, compresa l’eventuale introduzione prima del primo accordo. Se un loop di studio è attivo, la riproduzione parte dal suo primo movimento. In Note e accordi, Freccia sinistra o destra scorre le posizioni con qualcosa da leggere, mentre Ctrl+Pagina su o Ctrl+Pagina giù cambia battuta. Quando premi Riproduci, la selezione può trovarsi in qualsiasi punto della guida, anche dopo la riapertura di una lettura salvata.
 
 Premi di nuovo Ctrl+P per mettere in pausa o riprendere dallo stesso punto. Ctrl+Shift+P interrompe la riproduzione e riporta il focus su Note e accordi. Escape annulla la preparazione della riproduzione. Per ripetere un passaggio, premi Ctrl+Shift+9, imposta la prima e l'ultima battuta e premi Ctrl+P. La riproduzione comincia dall'inizio del loop e si ripete fino al suo ultimo movimento, alla velocità originale.
 
@@ -500,7 +500,7 @@ Se non senti nulla, controlla le pause e assicurati che sia selezionata una part
 
 - Alt+S, poi P, poi P: Attiva o disattiva Riproduci note mentre ti muovi.
 
-Dopo aver confermato il mix con OK, Ctrl+Shift+M o Riproduzione > Riproduci parti selezionate, avvia tali parti dalla posizione corrente. Ctrl+P o Riproduzione > Riproduci o metti in pausa avvia la parte di lettura in una partitura MusicXML, MuseScore o Guitar Pro e tutti i canali in una partitura MIDI. Durante la riproduzione di un mix selezionato, Ctrl+P lo mette in pausa o lo riprende. Il mix confermato dura per questa sessione.
+Dopo aver confermato il mix con OK, Ctrl+Shift+M o Riproduzione > Riproduci parti selezionate, avvia le parti dall’inizio dello spartito o del loop attivo. Ctrl+P o Riproduzione > Riproduci o metti in pausa avvia la parte di lettura in una partitura MusicXML, MuseScore o Guitar Pro e tutti i canali in una partitura MIDI. Durante la riproduzione di un mix selezionato, Ctrl+P lo mette in pausa o lo riprende. Il mix confermato dura per questa sessione.
 
 ### Scelta di un suono di riproduzione
 
@@ -2493,14 +2493,14 @@ Un salto di sezione richiede la sua etichetta nella partitura. La risposta segna
 
 #### Riproduzione
 
-- “play”: Inizia dalla selezione o riprende la riproduzione in pausa. Se la musica è già in riproduzione, continua.
-- “start playing”: Inizia dalla selezione o riprende la riproduzione in pausa. Se la musica è già in riproduzione, continua.
-- “play from here”: Inizia dalla selezione o riprende la riproduzione in pausa. Se la musica è già in riproduzione, continua.
-- “play music”: Inizia dalla selezione o riprende la riproduzione in pausa. Se la musica è già in riproduzione, continua.
+- “play”: Parte dall’inizio del brano o del loop attivo, oppure riprende dal punto di pausa. Se la musica è già in riproduzione, continua.
+- “start playing”: Parte dall’inizio del brano o del loop attivo, oppure riprende dal punto di pausa. Se la musica è già in riproduzione, continua.
+- “play from here”: Parte dall’inizio del brano o del loop attivo, oppure riprende dal punto di pausa. Se la musica è già in riproduzione, continua.
+- “play music”: Parte dall’inizio del brano o del loop attivo, oppure riprende dal punto di pausa. Se la musica è già in riproduzione, continua.
 - “pause”: Mette in pausa la riproduzione attiva nel punto corrente. Utilizzare il comando Riprendi per continuare.
 - “pause playback”: Mette in pausa la riproduzione attiva nel punto corrente. Utilizzare il comando Riprendi per continuare.
-- “resume”: Inizia dalla selezione o riprende la riproduzione in pausa. Se la musica è già in riproduzione, continua.
-- “continue playing”: Inizia dalla selezione o riprende la riproduzione in pausa. Se la musica è già in riproduzione, continua.
+- “resume”: Parte dall’inizio del brano o del loop attivo, oppure riprende dal punto di pausa. Se la musica è già in riproduzione, continua.
+- “continue playing”: Parte dall’inizio del brano o del loop attivo, oppure riprende dal punto di pausa. Se la musica è già in riproduzione, continua.
 - “slower”: modifica la velocità di riproduzione di dieci punti percentuali all'interno dell'intervallo disponibile. La risposta riporta la nuova percentuale.
 - “play slower”: modifica la velocità di riproduzione di dieci punti percentuali all'interno dell'intervallo disponibile. La risposta riporta la nuova percentuale.
 - “faster”: modifica la velocità di riproduzione di dieci punti percentuali all'interno dell'intervallo disponibile. La risposta riporta la nuova percentuale.
@@ -2872,7 +2872,7 @@ Inizia con alcune battute che conosci. Rallenta la musica finché non riesci a s
 
 Cosa fare
 Selezionare una posizione con Ctrl+2 e le frecce.
-Ctrl+P: Inizia la riproduzione da lì; premerlo di nuovo per mettere in pausa o riprendere.
+Ctrl+P: La riproduzione parte dall’inizio dello spartito o del loop attivo. Premi di nuovo Ctrl+P per mettere in pausa o riprendere dallo stesso punto.
 Ctrl+Shift+P: Interrompe la riproduzione.
 F12: Silenzia o riprendi la nota automatica di SpeakTab, movimento e battuta gli annunci durante la riproduzione. La musica continua; la navigazione manuale e l'insegnante AI non sono influenzati.
 
@@ -2984,8 +2984,8 @@ Se un punto finale è sbagliato, interrompere e impostare nuovamente entrambi. F
 Cosa fare
 Ctrl+Shift+P: Interrompe la riproduzione.
 Ctrl+Shift+0: Cancella il ciclo utilizzando la riga numerica. L'alternativa del menu è Alt+R, quindi C.
-Ctrl+2: Concentra note e accordi e scegli una posizione iniziale.
-Ctrl+P: Suona da quella posizione.
+Ctrl+2: Porta il focus su Note e accordi.
+Ctrl+P: Riproduci lo spartito dall’inizio.
 
 Cosa aspettarsi
 La riproduzione normale continua oltre la fine del loop precedente.
@@ -5119,7 +5119,7 @@ Se le celle musicali sperimentali sembrano errate, seleziona Usa display Braille
 
 Cosa fare
 Alt+S, poi P, poi F: Apri Segui riproduzione. Abilitalo e applica.
-Ctrl+P: Suona da casa tua.
+Ctrl+P: Riproduci dall’inizio dello spartito o del loop attivo.
 Ctrl+Shift+P: Interrompe la riproduzione.
 
 Cosa aspettarsi

@@ -1,3 +1,17 @@
+Note di rilascio di SpeakTab per Windows 1.0.102
+
+Ctrl+P avvia lo spartito o la registrazione dall’inizio. Puoi lasciare il Lettore sulla nota che stai studiando oppure riaprire una lettura salvata a metà battuta. Se un loop di studio è attivo, la riproduzione parte dal suo primo movimento.
+
+Premi Ctrl+O per aprire la musica e Ctrl+P per avviare la riproduzione. Lo spartito comincia dalla prima battuta. La registrazione originale parte dall’inizio del file audio, compresa l’eventuale introduzione prima del primo accordo. Ctrl+2 porta il focus su Note e accordi. Freccia sinistra o destra scorre le posizioni di lettura. Ctrl+Pagina su o Ctrl+Pagina giù cambia battuta.
+
+Durante la riproduzione, premi Ctrl+P per mettere in pausa. Premi ancora Ctrl+P per riprendere dallo stesso punto. Per ricominciare, premi Ctrl+Shift+P per interrompere la riproduzione e poi Ctrl+P per riavviarla.
+
+Ctrl+Shift+M riproduce le parti selezionate dall’inizio dello spartito o del loop attivo. Durante la riproduzione del mix, Ctrl+P lo mette in pausa o lo riprende.
+
+Per ripetere un passaggio, premi Ctrl+Shift+1 sul suo primo movimento. Spostati sull’ultimo movimento e premi Ctrl+Shift+2 per attivare il loop. Ctrl+P avvia la riproduzione dall’inizio del passaggio.
+
+Per tornare all’inizio del brano intero, premi Ctrl+Shift+P per fermare la riproduzione, Ctrl+Shift+0 per cancellare il loop e Ctrl+P per suonare. Per controllare gli aggiornamenti, premi Alt+H, poi E.
+
 Note di rilascio di SpeakTab per Windows 1.0.101
 
 Quando le note e un cambio di accordo occupano la stessa posizione, il Lettore comincia da una nota. Il nome dell’accordo ha una riga propria sotto le note.

@@ -32,6 +32,53 @@ class AudioPlaybackShortcutProbe
             .Invoke(reader, new object[] { message, key });
     }
 
+
+    private static void CheckRestoredStart()
+    {
+        string folder = Path.Combine(Path.GetTempPath(),"playback-origin-" + Guid.NewGuid());
+        Directory.CreateDirectory(folder);
+        string source = Path.Combine(folder,"timing.musicxml");
+        string note="<note><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><type>quarter</type></note>";
+        File.WriteAllText(source,"<score-partwise><part-list><score-part id='P'><part-name>Piano</part-name></score-part></part-list><part id='P'><measure number='1'><attributes><divisions>1</divisions></attributes>"+String.Concat(Enumerable.Repeat(note,4))+"</measure></part></score-partwise>");
+        var readerType = typeof(ReaderForm);
+        using(var first=ReaderProbeSetup.Create())
+        {
+            readerType.GetField("practiceStorageOverride",Fields).SetValue(first,folder);
+            first.OpenPath(source);
+            readerType.GetMethod("GoToGlobalPosition",Fields).Invoke(first,new object[]{2,false});
+            readerType.GetMethod("SavePracticePosition",Fields).Invoke(first,null);
+        }
+        using(var reopened=ReaderProbeSetup.Create())
+        {
+            readerType.GetField("practiceStorageOverride",Fields).SetValue(reopened,folder);
+            reopened.OpenPath(source);
+            Check((int)readerType.GetMethod("SelectedGlobalIndex",Fields).Invoke(reopened,null)==2,
+                "The saved reader position reopens at beat three");
+            var range=readerType.GetMethod("PlaybackRange",Fields);
+            var bounds=new object[]{0,0};
+            range.Invoke(reopened,bounds);
+            Check((int)bounds[0]==0 && (int)bounds[1]==-1,
+                "Fresh playback starts at the beginning despite the restored mid-measure reading position");
+            var chart=(BeatChart)readerType.GetField("beatChart",Fields).GetValue(reopened);
+            var plan=typeof(GuitarPlayback).GetMethod("PlanReading",BindingFlags.Static|BindingFlags.NonPublic);
+            var full=(GuitarPlaybackPlan)plan.Invoke(null,new object[]{chart,null,chart.OpenMidiNotes,bounds[0],1d,120,false,bounds[1],false});
+            Check(full.Positions.Count==4 && full.Positions[0].Index==0 && full.Sounds.Count==4,"Complete score playback retains the opening notes");
+            Press(reopened,Keys.Control|Keys.Shift|Keys.D1);
+            range.Invoke(reopened,bounds);
+            Check((int)bounds[0]==0 && (int)bounds[1]==-1,"Setting just a loop start keeps ordinary Play at the beginning");
+            readerType.GetMethod("GoToGlobalPosition",Fields).Invoke(reopened,new object[]{3,false});
+            Press(reopened,Keys.Control|Keys.Shift|Keys.D2);
+            range.Invoke(reopened,bounds);
+            Check((int)bounds[0]==2 && (int)bounds[1]==4,"An enabled loop keeps the exact selected start and inclusive last beat");
+            var loop=(GuitarPlaybackPlan)plan.Invoke(null,new object[]{chart,null,chart.OpenMidiNotes,bounds[0],1d,120,false,bounds[1],false});
+            Check(loop.Positions.Select(p=>p.Index).SequenceEqual(new[]{2,3}) && loop.Sounds.First().Start==0,"The first loop attack plays immediately");
+            Press(reopened,Keys.Control|Keys.Shift|Keys.D0);
+            range.Invoke(reopened,bounds);
+            Check((int)bounds[0]==0 && (int)bounds[1]==-1 && (int)readerType.GetMethod("SelectedGlobalIndex",Fields).Invoke(reopened,null)==3,
+                "Clearing the loop restores full playback without moving the reading cursor");
+        }
+    }
+
     [STAThread]
     private static int Main()
     {
@@ -48,6 +95,7 @@ class AudioPlaybackShortcutProbe
         try
         {
             pathField.SetValue(null, path);
+            CheckRestoredStart();
             using (var reader = ReaderProbeSetup.Create())
             {
                 var actions = Actions(reader);

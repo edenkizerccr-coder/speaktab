@@ -263,6 +263,14 @@ internal static class AudioChordProbe
             "Original PCM starts and stops at the saved sample boundaries");
 
         var firstBar = (GuitarPlaybackPlan)range.Invoke(pcm, new object[] { saved, 0, 4 });
+        var transport = type.GetMethod("PlanReading");
+        var fromFileStart = (GuitarPlaybackPlan)transport.Invoke(pcm,new object[]{saved,0,-1});
+        Check(fromFileStart.AudioStartSeconds==0 && fromFileStart.Duration==5 &&
+            fromFileStart.Positions[0].Seconds==2.25 && saved.AudioChordCues[1].Start==3.125,
+            "Fresh original playback includes the file lead-in and keeps absolute chord and cursor timing");
+        var firstBeatLoop = (GuitarPlaybackPlan)transport.Invoke(pcm,new object[]{saved,0,4});
+        Check(firstBeatLoop.AudioStartSeconds==firstBar.AudioStartSeconds && firstBeatLoop.Duration==firstBar.Duration,
+            "A loop on the first guide beat uses its musical start rather than replaying the file lead-in");
         var lastBar = (GuitarPlaybackPlan)range.Invoke(pcm, new object[] { saved, 4, 8 });
         Check(firstBar.AudioStartSeconds == 2.25 && firstBar.Duration == 2 &&
             lastBar.AudioStartSeconds == 4.25 && lastBar.Duration == 0.75 && lastBar.Positions.Count == 2,

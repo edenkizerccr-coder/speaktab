@@ -37,7 +37,7 @@ namespace AccessibleGuitarTabReader
             playPartsButton = new Button {
                 Text = "Play parts together",
                 AutoSize = true,
-                AccessibleDescription = "Play the checked parts from the current position. All parts are checked the first time."
+                AccessibleDescription = "Play the checked parts from the beginning or the active loop start. All parts are checked the first time."
             };
             playPartsButton.Click += delegate { PlayPartsTogether(); };
             row.Controls.Add(playPartsButton);

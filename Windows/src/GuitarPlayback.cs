@@ -37,6 +37,21 @@ namespace AccessibleGuitarTabReader
         private static readonly Lazy<Dictionary<int, float[]>> samples = new Lazy<Dictionary<int, float[]>>(LoadSamples, true);
         public static GuitarPlaybackPlan Plan(BeatChart chart, TabDocument tab, int[] tuning, int start, double speed, int practiceBpm, bool practiceStrum, int endExclusive = -1, bool allowSilence = false, double previewSeconds = 0)
         {
+            return PlanRange(chart, tab, tuning, start, speed, practiceBpm, practiceStrum, endExclusive, allowSilence, previewSeconds, false);
+        }
+
+        internal static double OpeningQuarter(BeatChart chart)
+        {
+            return chart.PlaybackMeasures.Count > 0 ? chart.PlaybackMeasures[0].StartQuarter : 0;
+        }
+
+        internal static GuitarPlaybackPlan PlanReading(BeatChart chart, TabDocument tab, int[] tuning, int start, double speed, int practiceBpm, bool practiceStrum, int endExclusive, bool allowSilence = false)
+        {
+            return PlanRange(chart, tab, tuning, start, speed, practiceBpm, practiceStrum, endExclusive, allowSilence, 0, start == 0 && endExclusive < 0);
+        }
+
+        private static GuitarPlaybackPlan PlanRange(BeatChart chart, TabDocument tab, int[] tuning, int start, double speed, int practiceBpm, bool practiceStrum, int endExclusive, bool allowSilence, double previewSeconds, bool fromBeginning)
+        {
             var plan = new GuitarPlaybackPlan();
             speed = Math.Max(.25, Math.Min(2, speed)); practiceBpm = Math.Max(30, Math.Min(240, practiceBpm));
             bool timed = chart != null && chart.Beats.Count > 0 && chart.Beats.All(b => b.PlaybackQuarter >= 0);
@@ -51,11 +66,11 @@ namespace AccessibleGuitarTabReader
             bool hasForm=timed&&endExclusive<0&&chart.PlaybackMeasures.Any(m=>m.Form!=null);
             if (timed && endExclusive < 0 && (hasForm||chart.PlaybackMeasures.Any(m => m.RepeatEnd)))
             {
-                GuitarPlaybackPlan repeated = PlanWrittenRepeats(chart, start, speed, practiceBpm, allowSilence);
+                GuitarPlaybackPlan repeated = PlanWrittenRepeats(chart, start, speed, practiceBpm, allowSilence, fromBeginning);
                 if (repeated != null) return repeated;
             }
             var tempos = chart == null ? new List<PlaybackTempo>() : chart.PlaybackTempos.Where(t=>t.Bpm>0).OrderBy(t=>t.Quarter).ToList();
-            double initial = timed ? chart.Beats[start].PlaybackQuarter : start;
+            double initial = timed ? (fromBeginning ? OpeningQuarter(chart) : chart.Beats[start].PlaybackQuarter) : start;
             Func<double,double> time = q => timed ? TimeAt(q, tempos, practiceBpm) / speed : q * 60.0 / practiceBpm / speed;
             double origin = time(initial); var sustained = new Dictionary<string,GuitarSound>();
             for (int i=start;i<count;i++)
@@ -133,13 +148,13 @@ namespace AccessibleGuitarTabReader
         }
 
         private static GuitarPlaybackPlan PlanWrittenRepeats(BeatChart chart, int start,
-            double speed, int practiceBpm, bool allowSilence)
+            double speed, int practiceBpm, bool allowSilence, bool fromBeginning)
         {
             bool hasForm=chart.PlaybackMeasures.Any(m=>m.Form!=null);
             List<int> order = hasForm ? EncodedJumpOrder(chart.PlaybackMeasures) : WrittenMeasureOrder(chart.PlaybackMeasures);
             if (order == null) return null; // malformed marks: preserve linear playback
-            int firstVisit = -1;
-            for (int v = 0; v < order.Count; v++)
+            int firstVisit = fromBeginning && order.Count > 0 ? 0 : -1;
+            for (int v = 0; firstVisit < 0 && v < order.Count; v++)
             {
                 PlaybackMeasure m = chart.PlaybackMeasures[order[v]];
                 if (m.FirstStep <= start && start < m.AfterStep) { firstVisit = v; break; }
@@ -161,8 +176,9 @@ namespace AccessibleGuitarTabReader
                     measure.EndQuarter < measure.StartQuarter) return null;
                 if (previousMeasure >= 0 && measureIndex != previousMeasure + 1)
                     sustained.Clear();
-                int firstStep = v == firstVisit ? start : measure.FirstStep;
-                double quarterStart = v == firstVisit
+                bool partialMeasure = v == firstVisit && !fromBeginning;
+                int firstStep = partialMeasure ? start : measure.FirstStep;
+                double quarterStart = partialMeasure
                     ? chart.Beats[start].PlaybackQuarter : measure.StartQuarter;
                 if (quarterStart > measure.EndQuarter + .0001) return null;
                 for (int i = firstStep; i < measure.AfterStep; i++)

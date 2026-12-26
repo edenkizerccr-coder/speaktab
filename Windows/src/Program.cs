@@ -3391,7 +3391,7 @@ namespace AccessibleGuitarTabReader
                 }
             }
             string message = "Playback speed " + playbackSpeed + " percent.";
-            if (changed && playing) message += " Playback restarts from the selected beat.";
+            if (changed && playing) message += loopEnabled ? " Playback restarts at the loop start." : " Playback restarts from the beginning.";
             if (!changed && requestedPercent < 25) message += " Already at the slowest speed.";
             if (!changed && requestedPercent > 200) message += " Already at the fastest speed.";
             if(wasGradual)message+=" Automatic playback speed increases turned off by manual speed change.";
@@ -3528,6 +3528,14 @@ namespace AccessibleGuitarTabReader
                 beatChart.AudioChordCues != null && beatChart.AudioChordCues.Count > 0;
         }
 
+        // The reading cursor belongs to navigation and practice notes. Only an
+        // enabled loop supplies a start and end for a new transport session.
+        private void PlaybackRange(out int start, out int endExclusive)
+        {
+            start = loopEnabled ? loopStart : 0;
+            endExclusive = loopEnabled ? loopEnd + 1 : -1;
+        }
+
         private async void PlayAudioSource(bool continuingLoop = false)
         {
             StopPracticeDrums();
@@ -3540,8 +3548,8 @@ namespace AccessibleGuitarTabReader
                 return;
             }
             var chart = beatChart;
-            int selected = loopEnabled ? loopStart : Math.Max(0, SelectedGlobalIndex());
-            int end = loopEnabled ? loopEnd + 1 : -1;
+            int selected, end;
+            PlaybackRange(out selected, out end);
             // A repeating loop can reuse its decoded recording until the user stops.
             AudioPcmData pcm = Object.ReferenceEquals(activeAudioChart, chart) ? activeAudioPcm : null;
             StopPlaybackCore(false, false);
@@ -3555,7 +3563,7 @@ namespace AccessibleGuitarTabReader
                     pcm = await Task.Run(() => AudioFileDecoder.LoadPcm16(path, pending.Token), pending.Token);
                 }
                 pending.Token.ThrowIfCancellationRequested();
-                GuitarPlaybackPlan plan = pcm.PlanRange(chart, selected, end);
+                GuitarPlaybackPlan plan = pcm.PlanReading(chart, selected, end);
                 plan.Notice = AppLocale.Text("audio.analysis.playing.notice",
                     "Original audio playback with chord announcements. Ctrl+P pauses or resumes. Ctrl+Shift+P stops.");
                 activeAudioChart = chart;
@@ -3601,8 +3609,8 @@ namespace AccessibleGuitarTabReader
             var pending=new System.Threading.CancellationTokenSource();playbackPending=pending;
             try
             {
-                int selected=loopEnabled ? loopStart : Math.Max(0,SelectedGlobalIndex());
-                int end = loopEnabled ? loopEnd + 1 : -1;
+                int selected, end;
+                PlaybackRange(out selected, out end);
                 int speed = playbackSpeed, bpm = practiceBpm;
                 bool countIn = countInEnabled, strum = practiceStrum;
                 var reading = beatChart;
@@ -3634,7 +3642,7 @@ namespace AccessibleGuitarTabReader
                     }
                     else
                     {
-                        preparedPlan = GuitarPlayback.Plan(chart, tab, tuning, selected, speed / 100.0, bpm, strum, end);
+                        preparedPlan = GuitarPlayback.PlanReading(chart, tab, tuning, selected, speed / 100.0, bpm, strum, end);
                         if (chart != null && chart.IsMidiImport && chart.SelectedPartIndex == 0)
                             preparedPlan.Notice = "Playing all MIDI parts.";
                     }
@@ -3794,7 +3802,7 @@ namespace AccessibleGuitarTabReader
             playTimer.Stop();playbackClock.Stop();playbackPlan=null;audio.Stop();
             ReaderStatusBox readerStatus = statusBox as ReaderStatusBox;
             if (readerStatus != null) readerStatus.EndLiveCues();
-            if(reportStatus && statusBox!=null && !IsDisposed)statusBox.Text="Playback stopped. Ctrl+P starts from the selected position.";
+            if(reportStatus && statusBox!=null && !IsDisposed)statusBox.Text = loopEnabled ? "Playback stopped. Ctrl+P starts at the loop start." : "Playback stopped. Ctrl+P starts from the beginning.";
         }
 
         private SaveFileDialog CreateSaveReadingDialog()

@@ -222,7 +222,8 @@ namespace AccessibleGuitarTabReader
         internal static GuitarPlaybackPlan PlanMidi(BeatChart reading, BeatChart combined,
             int startIndex, int endExclusive, double speed, int practiceBpm, HashSet<string> voices = null)
         {
-            double start = reading.Beats[startIndex].PlaybackQuarter;
+            double start = startIndex == 0 && endExclusive < 0
+                ? GuitarPlayback.OpeningQuarter(combined) : reading.Beats[startIndex].PlaybackQuarter;
             double? end = endExclusive < 0 ? (double?)null : endExclusive < reading.Beats.Count
                 ? reading.Beats[endExclusive].PlaybackQuarter : combined.PlaybackEndQuarter;
             var timeline = combined.PlaybackMeasures;
@@ -230,7 +231,7 @@ namespace AccessibleGuitarTabReader
             if (voices != null) mix.Sounds.RemoveAll(sound => !voices.Contains((sound.MidiChannel + 1).ToString()));
             if (mix.Sounds.Count == 0)
                 throw new InvalidOperationException("There are no notes in the playback range.");
-            var follow = GuitarPlayback.Plan(reading, null, reading.OpenMidiNotes,
+            var follow = GuitarPlayback.PlanReading(reading, null, reading.OpenMidiNotes,
                 startIndex, speed, practiceBpm, false, endExclusive, true);
             mix.Positions = follow.Positions;
             mix.Notice = "Playing all MIDI parts.";
@@ -283,7 +284,8 @@ namespace AccessibleGuitarTabReader
         {
             token.ThrowIfCancellationRequested();
             string notice = "Playing " + String.Join(", ", checkedParts.Select(i => original[i].SelectedPartName)) + ".";
-            double start = reading.Beats[startIndex].PlaybackQuarter;
+            double start = startIndex == 0 && endExclusive < 0
+                ? GuitarPlayback.OpeningQuarter(original[0]) : reading.Beats[startIndex].PlaybackQuarter;
             var tempos = WrittenTempos(original);
             if (!tempos.Any(t => t.Quarter <= start)) notice += " The mix starts at the practice tempo of " + practiceBpm + " BPM.";
             if (reading.IsMidiImport)
@@ -323,7 +325,7 @@ namespace AccessibleGuitarTabReader
                 parts[index] = MakePlan(chart, all[index].PlaybackMeasures, measures, tempos, start, end, speed, practiceBpm);
             }
             var audible = checkedParts.Select(i => parts[i]).Where(p => p.Plan.Sounds.Count > 0).ToArray();
-            if (audible.Length == 0) throw new InvalidOperationException("The checked parts contain rests in this range. Choose another starting position or check a part with notes.");
+            if (audible.Length == 0) throw new InvalidOperationException("The checked parts contain rests in this range. Check a part with notes or change the practice loop.");
             if (countIn)
             {
                 foreach (var item in parts.Values)
@@ -506,7 +508,7 @@ namespace AccessibleGuitarTabReader
             if (playWhenConfirmed) PlayCheckedParts(true);
             else
             {
-                statusBox.Text = "Playback parts saved. Ctrl+Shift+M plays them from the selected position.";
+                statusBox.Text = "Playback parts saved. Ctrl+Shift+M plays the checked parts.";
                 FocusScore();
             }
         }
@@ -542,8 +544,8 @@ namespace AccessibleGuitarTabReader
             var pending = new CancellationTokenSource();
             playbackPending = pending;
             BeatChart reading = beatChart;
-            int selected = loopEnabled ? loopStart : TimeStart(Math.Max(0, SelectedGlobalIndex()));
-            int end = loopEnabled ? loopEnd + 1 : -1;
+            int selected, end;
+            PlaybackRange(out selected, out end);
             double speed = playbackSpeed / 100.0;
             int bpm = practiceBpm;
             bool countIn = countInEnabled;
