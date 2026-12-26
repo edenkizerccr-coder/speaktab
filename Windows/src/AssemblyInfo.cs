@@ -1,5 +1,6 @@
 using System.Reflection;
 
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly: AssemblyTitle("SpeakTab")]
 [assembly: AssemblyDescription("SpeakTab - a music reader and composer with PDF OCR, text, Guitar Pro, MusicXML and MuseScore import")]
 [assembly: AssemblyProduct("SpeakTab")]

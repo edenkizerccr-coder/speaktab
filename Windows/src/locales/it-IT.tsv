@@ -337,4 +337,6 @@ audio.analysis.source.bar	Battuta {0}: {1}.
 audio.analysis.source.missing	Impossibile trovare il file audio originale: {0}
 audio.analysis.preparing	Preparazione della riproduzione audio...
 audio.analysis.playing.notice	Riproduzione dell'audio originale con annunci degli accordi. Ctrl+P mette in pausa o riprende. Ctrl+Shift+P interrompe.
+audio.analysis.announcements.quiet	Annunci di riproduzione silenziati.
+audio.analysis.announcements.on	Annunci di riproduzione riattivati.
 audio.analysis.play.error	Impossibile riprodurre l'audio: {0}

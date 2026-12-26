@@ -16,6 +16,11 @@ namespace AccessibleGuitarTabReader
         [STAThread]
         private static void Main(string[] args)
         {
+            // Enable .NET Framework 4.8 WinForms accessibility improvements
+            // (UIA live regions and notifications) before any control is created.
+            AppContext.SetSwitch("Switch.UseLegacyAccessibilityFeatures", false);
+            AppContext.SetSwitch("Switch.UseLegacyAccessibilityFeatures.2", false);
+            AppContext.SetSwitch("Switch.UseLegacyAccessibilityFeatures.3", false);
             AppDomain.CurrentDomain.AssemblyResolve += ResolveEmbeddedAssembly;
             if (GuitarProImportWorker.IsInspectionCommand(args))
             {
@@ -147,6 +152,7 @@ namespace AccessibleGuitarTabReader
         private int textCapo;
         private string textTuningNotice = String.Empty;
         private readonly TextBox statusBox;
+        private readonly LiveChordRegion liveChordRegion;
         private readonly TextBox savedFileBox;
         private readonly Label introLabel;
         private readonly Label listLabel;
@@ -305,7 +311,9 @@ namespace AccessibleGuitarTabReader
             mainChat.TogglePlaybackAnnouncementsRequested = delegate
             {
                 quietPlaybackAnnouncements = !quietPlaybackAnnouncements;
-                AnnounceReaderStatus(quietPlaybackAnnouncements ? "Playback announcements quiet." : "Playback announcements on.");
+                AnnounceLiveMessage(quietPlaybackAnnouncements
+                    ? AppLocale.Text("audio.analysis.announcements.quiet", "Playback announcements quiet.")
+                    : AppLocale.Text("audio.analysis.announcements.on", "Playback announcements on."));
             };
             mainChat.SpeechMuteChanged += value => AnnounceReaderStatus(value ? "ChatGPT speech silenced." : "ChatGPT speech resumed.");
             chatWindow = new Form {
@@ -460,6 +468,11 @@ namespace AccessibleGuitarTabReader
             statusBox.Text = "Ctrl+O opens a file. Ctrl+V pastes a tab link or music.";
             statusBox.TabIndex = 12;statusBox.TabStop=false;
             layout.Controls.Add(statusBox, 0, 11);
+            liveChordRegion = new LiveChordRegion();
+            liveChordRegion.Location = new Point(ClientSize.Width - 2, ClientSize.Height - 2);
+            liveChordRegion.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            Controls.Add(liveChordRegion);
+            liveChordRegion.BringToFront();
 
             TableLayoutPanel savedFileRow = new TableLayoutPanel();
             savedFileRow.Dock = DockStyle.Fill;
@@ -1648,18 +1661,18 @@ namespace AccessibleGuitarTabReader
         {
             if(playbackPlan==null) { playTimer.Stop();return; }
             double elapsed=playbackClock.Elapsed.TotalSeconds;
-            if (IsAudioSourceReading() && !quietPlaybackAnnouncements)
+            if (IsAudioSourceReading())
             {
                 while (nextAudioChordCue < beatChart.AudioChordCues.Count &&
                     beatChart.AudioChordCues[nextAudioChordCue].Start <= elapsed + 0.05)
                 {
                     string chord = beatChart.AudioChordCues[nextAudioChordCue].Chord;
                     nextAudioChordCue++;
-                    if (!String.IsNullOrWhiteSpace(chord))
+                    if (!quietPlaybackAnnouncements && !String.IsNullOrWhiteSpace(chord))
                     {
                         ReaderStatusBox readerStatus = statusBox as ReaderStatusBox;
                         if (readerStatus != null) readerStatus.BeginLiveCues();
-                        AnnounceReaderStatus(chord);
+                        AnnounceLiveChord(chord);
                     }
                 }
             }

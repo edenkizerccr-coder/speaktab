@@ -14,6 +14,9 @@ internal static class AudioChordProbe
     {
         try
         {
+            AppContext.SetSwitch("Switch.UseLegacyAccessibilityFeatures", false);
+            AppContext.SetSwitch("Switch.UseLegacyAccessibilityFeatures.2", false);
+            AppContext.SetSwitch("Switch.UseLegacyAccessibilityFeatures.3", false);
             int rate = 22050;
             double bpm = 120.0;
             double beat = 60.0 / bpm;
@@ -126,11 +129,24 @@ internal static class AudioChordProbe
             cueType.GetMethod("Announce", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public).Invoke(cue, new object[] { "C" });
             Check(cue.Text == "C" && cue.AccessibleName == "C" &&
                 String.IsNullOrEmpty(cue.AccessibleDescription) &&
-                cue.AccessibleRole == System.Windows.Forms.AccessibleRole.StaticText,
-                "Live chord cues announce only the chord, without a status description or alert role word");
+                cue.AccessibleRole == System.Windows.Forms.AccessibleRole.Alert,
+                "Normal status announcements keep the alert role while live cues hide the status description");
             cueType.GetMethod("EndLiveCues", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public).Invoke(cue, null);
             Check(cue.AccessibleDescription == "Current app status",
                 "Stopping playback restores the status description");
+            var improvements = typeof(System.Windows.Forms.Form).Assembly.GetType("System.AccessibilityImprovements", true);
+            bool level3 = (bool)improvements.GetProperty("Level3",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)
+                .GetValue(null, null);
+            Check(level3, "WinForms .NET 4.8 accessibility live regions are enabled");
+            var liveType = typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.LiveChordRegion", true);
+            var live = (System.Windows.Forms.Label)Activator.CreateInstance(liveType);
+            liveType.GetMethod("Announce", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public).Invoke(live, new object[] { "Fa maggiore" });
+            Check(live.Text == "Fa maggiore" && live.AccessibleName == "Fa maggiore" &&
+                live.AccessibleRole == System.Windows.Forms.AccessibleRole.StaticText &&
+                ((System.Windows.Forms.Automation.IAutomationLiveRegion)live).LiveSetting ==
+                    System.Windows.Forms.Automation.AutomationLiveSetting.Assertive,
+                "Live chord cues use a dedicated assertive live region without an alert role word");
             Console.WriteLine("Audio chord analysis passed.");
             return 0;
         }

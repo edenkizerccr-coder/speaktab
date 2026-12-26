@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using System.Windows.Forms.Automation;
 namespace AccessibleGuitarTabReader
 {
     // Keep a second native edit control from reporting the selected note again.
@@ -75,11 +76,7 @@ namespace AccessibleGuitarTabReader
         public void Announce(string message)
         {
             string text = AppLocale.UiTextLoose(message);
-            Text=text;AccessibleName=text;
-            // During live audio cues the status box is only a speech pipe for
-            // the chord name: the Alert role would make screen readers append
-            // the localized role word ("avviso") after every chord.
-            AccessibleRole = liveCueDescription != null ? AccessibleRole.StaticText : AccessibleRole.Alert;
+            Text=text;AccessibleName=text;AccessibleRole=AccessibleRole.Alert;
             AccessibilityNotifyClients(AccessibleEvents.NameChange,-1);
             AccessibilityNotifyClients(AccessibleEvents.ValueChange,-1);
             AccessibilityNotifyClients(AccessibleEvents.SystemAlert,-1);
@@ -89,11 +86,43 @@ namespace AccessibleGuitarTabReader
             AccessibleName=AppLocale.Text("reader.status.name","Reader status");AccessibleRole=AccessibleRole.Text;base.OnTextChanged(e);
         }
     }
+    // Dedicated UIA live region for live chord cues. Keeping it separate from
+    // the status box preserves normal status alerts and lets NVDA speak the
+    // chord text without appending the localized Alert role word.
+    internal sealed class LiveChordRegion : Label, IAutomationLiveRegion
+    {
+        public LiveChordRegion()
+        {
+            AutoSize = false;
+            Size = new Size(1, 1);
+            TabStop = false;
+            AccessibleRole = AccessibleRole.StaticText;
+            LiveSetting = AutomationLiveSetting.Off;
+        }
+        public void Announce(string message)
+        {
+            string text = AppLocale.UiTextLoose(message);
+            LiveSetting = AutomationLiveSetting.Off;
+            Text = text;
+            AccessibleName = text;
+            LiveSetting = AutomationLiveSetting.Assertive;
+            try { AccessibilityObject.RaiseLiveRegionChanged(); }
+            catch (InvalidOperationException) { }
+        }
+    }
     public partial class ReaderForm
     {
         private string userProvidedTuning = String.Empty;
         private bool userTuningEdited;
         private void AnnounceReaderStatus(string message) { ((ReaderStatusBox)statusBox).Announce(message); }
+        private void AnnounceLiveMessage(string message)
+        {
+            string text = AppLocale.UiTextLoose(message);
+            statusBox.Text = text;
+            statusBox.AccessibleName = text;
+            if (liveChordRegion != null) liveChordRegion.Announce(text);
+        }
+        private void AnnounceLiveChord(string chord) { AnnounceLiveMessage(chord); }
         private BeatChart compactAvailabilityChart;
         private int compactAvailabilityCount = -1;
         private bool compactAvailability;
