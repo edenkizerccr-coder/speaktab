@@ -141,7 +141,7 @@ Progetti SpeakTab modificabili: .speaktabscore
 
 ### Stima degli accordi da una registrazione audio
 
-SpeakTab può stimare una guida agli accordi da una registrazione senza spartito. L'analisi viene eseguita localmente sul computer e non modifica il file audio originale.
+SpeakTab può stimare una guida agli accordi da una registrazione senza spartito. Premi Ctrl+O per aprire una registrazione completa senza separare voci e strumenti. Se hai già un file audio separato per una parte (uno stem), puoi aprirlo da solo. L'analisi viene eseguita localmente sul computer e non modifica il file audio originale.
 
 - Ctrl+O: Apri un file WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA o AIFF.
 - Escape o Annulla nella finestra Analisi degli accordi dall'audio: Annulla l'analisi e torna alla lettura precedente.

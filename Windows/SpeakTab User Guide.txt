@@ -141,7 +141,7 @@ Editable SpeakTab projects: .speaktabscore
 
 ### Estimating chords from an audio recording
 
-SpeakTab can estimate a chord guide from a recording without a score. The analysis runs locally on your computer and does not change the original audio file.
+SpeakTab can estimate a chord guide from a recording without a score. Press Ctrl+O to open one complete recording without separating the vocals and instruments. If you already have a separate audio file for one part (a stem), you can open it on its own. The analysis runs locally on your computer and does not change the original audio file.
 
 - Ctrl+O: Open a WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA or AIFF file.
 - Escape or Cancel in Analyze audio for chords: Cancel the analysis and return to the previous reading.
