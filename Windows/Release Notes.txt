@@ -1,3 +1,17 @@
+SpeakTab for Windows 1.0.102 release notes
+
+Ctrl+P starts the score or recording at the beginning. You can leave the Reader on the note you are studying or reopen a saved reading partway through a measure. An active practice loop starts at its first marked beat.
+
+Press Ctrl+O to open the music. Press Ctrl+P to play. A score begins at the opening measure. An original recording begins at the start of the audio file, including any lead-in before the first chord. Ctrl+2 focuses Notes and chords. Left or Right Arrow moves between reading positions. Ctrl+Page Up or Ctrl+Page Down moves by measure.
+
+During playback, press Ctrl+P to pause. Press Ctrl+P again to continue where you paused. To start over, press Ctrl+Shift+P to stop, then Ctrl+P to play again.
+
+Ctrl+Shift+M plays the checked parts from the beginning or from the start of the active loop. While the mix plays, Ctrl+P pauses and resumes it.
+
+For a passage you want to repeat, press Ctrl+Shift+1 at its first beat. Move to the last beat and press Ctrl+Shift+2 to enable the loop. Press Ctrl+P to play from its start.
+
+To return to the beginning of the whole piece, press Ctrl+Shift+P to stop, Ctrl+Shift+0 to clear the loop and Ctrl+P to play. To check for updates, press Alt+H, then E.
+
 SpeakTab for Windows 1.0.101 release notes
 
 When notes and a chord change share a position, the Reader starts on a note. The chord name is on a separate row below the notes.

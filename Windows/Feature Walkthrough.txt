@@ -1,6 +1,6 @@
 ﻿SpeakTab Windows Guided Tutorials
 
-Version 1.0.101
+Version 1.0.102
 
 ## Using the tutorials
 
@@ -307,7 +307,7 @@ Step 1 of 5: Play a short section
 
 What to do
 Select a position with Ctrl+2 and the arrows.
-Ctrl+P: Start playback from there; press it again to pause or resume.
+Ctrl+P: Start at the beginning of the score or the active loop. Press Ctrl+P again to pause or resume in place.
 Ctrl+Shift+P: Stop playback.
 F12: Silence or resume SpeakTab's automatic note, beat and measure announcements during playback. The music continues; manual navigation and the AI teacher are unaffected.
 
@@ -419,8 +419,8 @@ Step 4 of 4: Return to ordinary playback
 What to do
 Ctrl+Shift+P: Stop playback.
 Ctrl+Shift+0: Clear the loop using the number row. The menu alternative is Alt+R, then C.
-Ctrl+2: Focus Notes and chords and choose a starting position.
-Ctrl+P: Play from that position.
+Ctrl+2: Focus Notes and chords.
+Ctrl+P: Play from the beginning of the score.
 
 What to expect
 Ordinary playback continues past the former loop end.
@@ -2555,7 +2555,7 @@ Step 3 of 4: Follow playback and switch views
 
 What to do
 Alt+S, then P, then F: Open Follow playback. Enable it and apply.
-Ctrl+P: Play from your place.
+Ctrl+P: Play from the beginning of the score or the active loop.
 Ctrl+Shift+P: Stop playback.
 
 What to expect

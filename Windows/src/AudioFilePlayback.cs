@@ -14,6 +14,21 @@ namespace AccessibleGuitarTabReader
         public byte[] Pcm16;
         public double DurationSeconds;
 
+        public GuitarPlaybackPlan PlanReading(BeatChart chart, int startIndex, int endExclusive)
+        {
+            var plan = PlanRange(chart, startIndex, endExclusive);
+            if (startIndex == 0 && endExclusive < 0 && plan.AudioStartSeconds > 0)
+            {
+                // The guide may begin after the recording. Play the lead-in
+                // and keep every cursor event on its original recording time.
+                double leadIn = plan.AudioStartSeconds;
+                foreach (var cursor in plan.Positions) cursor.Seconds += leadIn;
+                plan.Duration += leadIn;
+                plan.AudioStartSeconds = 0;
+            }
+            return plan;
+        }
+
         public GuitarPlaybackPlan PlanRange(BeatChart chart, int startIndex, int endExclusive)
         {
             if (startIndex < 0 || startIndex >= chart.Beats.Count)

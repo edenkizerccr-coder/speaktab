@@ -2,7 +2,7 @@
 
 ## Introduction
 
-For SpeakTab 1.0.101
+For SpeakTab 1.0.102
 
 This guide covers the current Windows Reader, Composer, practice, repair and help commands. Features labelled experimental have their limits explained in the relevant sections.
 
@@ -24,7 +24,7 @@ If you write music, SpeakTab’s Composer lets you enter and edit notes, hear wh
 
 ### Download and start the Windows app
 
-Download SpeakTab 1.0.101 for Windows (ZIP) from the SpeakTab website:
+Download SpeakTab 1.0.102 for Windows (ZIP) from the SpeakTab website:
 
 https://speaktab.pages.dev/
 
@@ -376,9 +376,9 @@ For a separate search of written score collections, Ctrl+Shift+F opens Find nota
 
 ## Playing and practising a passage
 
-With a score open, move to the position where you want to begin.
+With a score open, you can leave the selection on the note you are studying. Playback starts at the opening measure or the first beat of an active practice loop.
 
-- Ctrl+P: Play from there; press it again to pause or resume.
+- Ctrl+P: Start at the beginning of the score or the active loop. Press Ctrl+P again to pause or resume in place.
 - Ctrl+Shift+P, or Alt+P, then S: Stop playback and return focus to the current beat in Notes and chords.
 
 The stop message remains available in Status. If playback cannot start, choose OK in the error dialog to return to the same note.
@@ -426,7 +426,7 @@ Enter the speed percentage and choose Apply. If the score supplies no tempo, set
 
 ### Playing an audio guide
 
-In Notes and chords, use Left or Right Arrow to select a beat, or Ctrl+Page Up or Ctrl+Page Down to move by measure. Press Ctrl+P to play the original recording from the selected beat. In a newly analyzed guide, Ctrl+P at measure 1 starts the recording at the beginning of the musical passage and playback stops at its saved ending. If an older saved guide includes a lead-in, press Ctrl+O and open the original recording to analyze it again.
+Press Ctrl+P to play the original recording from the beginning of the audio file, including any lead-in before the first chord. An active practice loop starts at its first marked beat. In Notes and chords, Left or Right Arrow moves between readable cues, and Ctrl+Page Up or Ctrl+Page Down moves by measure. A selected or restored reading position can be anywhere in the guide when you press Play.
 
 Press Ctrl+P again to pause or resume in place. Ctrl+Shift+P stops and returns focus to Notes and chords. Escape cancels playback preparation. To repeat a range, press Ctrl+Shift+9 to set the first and last measures, then Ctrl+P. Playback starts at the loop start and repeats through its last beat at the recorded speed.
 
@@ -500,7 +500,7 @@ If you hear nothing, check for rests and make sure a sounding part is checked.
 
 - Alt+S, then P, then P: Turn Play notes as you move on or off.
 
-After you confirm the mix with OK, Ctrl+Shift+M or Playback > Play checked parts starts those parts from your current position. Ctrl+P or Playback > Play or pause starts the reading part in a MusicXML, MuseScore, or Guitar Pro score, and all channels in a MIDI score. While a checked mix is playing, Ctrl+P pauses or resumes it. The confirmed mix lasts for this session.
+After you confirm the mix with OK, Ctrl+Shift+M or Playback > Play checked parts starts those parts from the beginning of the score or active loop. Ctrl+P or Playback > Play or pause starts the reading part in a MusicXML, MuseScore, or Guitar Pro score, and all channels in a MIDI score. While a checked mix is playing, Ctrl+P pauses or resumes it. The confirmed mix lasts for this session.
 
 ### Choosing a playback sound
 
@@ -2493,14 +2493,14 @@ A section jump requires its label in the score. The reply reports a missing meas
 
 #### Playback
 
-- “play”: Starts from the selection or resumes paused playback. If music is already playing, it continues.
-- “start playing”: Starts from the selection or resumes paused playback. If music is already playing, it continues.
-- “play from here”: Starts from the selection or resumes paused playback. If music is already playing, it continues.
-- “play music”: Starts from the selection or resumes paused playback. If music is already playing, it continues.
+- “play”: Starts from the beginning of the piece or the active loop, or resumes at the pause point. If music is already playing, it continues.
+- “start playing”: Starts from the beginning of the piece or the active loop, or resumes at the pause point. If music is already playing, it continues.
+- “play from here”: Starts from the beginning of the piece or the active loop, or resumes at the pause point. If music is already playing, it continues.
+- “play music”: Starts from the beginning of the piece or the active loop, or resumes at the pause point. If music is already playing, it continues.
 - “pause”: Pauses active playback at its current point. Use the Resume command to continue.
 - “pause playback”: Pauses active playback at its current point. Use the Resume command to continue.
-- “resume”: Starts from the selection or resumes paused playback. If music is already playing, it continues.
-- “continue playing”: Starts from the selection or resumes paused playback. If music is already playing, it continues.
+- “resume”: Starts from the beginning of the piece or the active loop, or resumes at the pause point. If music is already playing, it continues.
+- “continue playing”: Starts from the beginning of the piece or the active loop, or resumes at the pause point. If music is already playing, it continues.
 - “slower”: Changes playback speed by ten percentage points within the available range. The reply reports the new percentage.
 - “play slower”: Changes playback speed by ten percentage points within the available range. The reply reports the new percentage.
 - “faster”: Changes playback speed by ten percentage points within the available range. The reply reports the new percentage.
@@ -2872,7 +2872,7 @@ Start with a few measures you know. Slow the music until you can play along, the
 
 What to do
 Select a position with Ctrl+2 and the arrows.
-Ctrl+P: Start playback from there; press it again to pause or resume.
+Ctrl+P: Start at the beginning of the score or the active loop. Press Ctrl+P again to pause or resume in place.
 Ctrl+Shift+P: Stop playback.
 F12: Silence or resume SpeakTab's automatic note, beat and measure announcements during playback. The music continues; manual navigation and the AI teacher are unaffected.
 
@@ -2984,8 +2984,8 @@ If an endpoint is wrong, stop and set both again. F11 reports the selected posit
 What to do
 Ctrl+Shift+P: Stop playback.
 Ctrl+Shift+0: Clear the loop using the number row. The menu alternative is Alt+R, then C.
-Ctrl+2: Focus Notes and chords and choose a starting position.
-Ctrl+P: Play from that position.
+Ctrl+2: Focus Notes and chords.
+Ctrl+P: Play from the beginning of the score.
 
 What to expect
 Ordinary playback continues past the former loop end.
@@ -5119,7 +5119,7 @@ If experimental music cells look wrong, check Use computer Braille display. With
 
 What to do
 Alt+S, then P, then F: Open Follow playback. Enable it and apply.
-Ctrl+P: Play from your place.
+Ctrl+P: Play from the beginning of the score or the active loop.
 Ctrl+Shift+P: Stop playback.
 
 What to expect
