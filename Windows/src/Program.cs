@@ -707,10 +707,10 @@ namespace AccessibleGuitarTabReader
             playback.DropDownItems.Add(NewMenuItem("&Normal speed (100%)", Keys.None, delegate { ChangePlaybackSpeed(100); }));
             playback.DropDownItems.Add(NewMenuItem("&Current playback speed", Keys.None, delegate { AnnounceReaderStatus("Playback speed " + playbackSpeed + " percent."); statusBox.Focus(); }));
             playback.DropDownItems.Add(new ToolStripSeparator());
-            playback.DropDownItems.Add(NewMenuItem("Volume up 10%", Keys.Control | Keys.Alt | Keys.Shift | Keys.Up, delegate { ChangePlaybackVolume(10); }));
-            playback.DropDownItems.Add(NewMenuItem("Volume down 10%", Keys.Control | Keys.Alt | Keys.Shift | Keys.Down, delegate { ChangePlaybackVolume(-10); }));
-            playback.DropDownItems.Add(NewMenuItem("Mute or unmute playback", Keys.None, delegate { TogglePlaybackMute(); }));
-            playback.DropDownItems.Add(NewMenuItem("Current playback volume", Keys.None, delegate { ReportPlaybackVolume(); }));
+            playback.DropDownItems.Add(NewMenuItem("Volume up 10%", Keys.Control | Keys.Alt | Keys.Oemplus, delegate { ChangePlaybackVolume(10); }));
+            playback.DropDownItems.Add(NewMenuItem("Volume down 10%", Keys.Control | Keys.Alt | Keys.OemMinus, delegate { ChangePlaybackVolume(-10); }));
+            playback.DropDownItems.Add(NewMenuItem("Mute or unmute playback", Keys.Control | Keys.Alt | Keys.Space, delegate { TogglePlaybackMute(); }));
+            playback.DropDownItems.Add(NewMenuItem("Current playback volume", Keys.Control | Keys.Alt | Keys.OemPeriod, delegate { ReportPlaybackVolume(); }));
             playback.DropDownItems.Add(new ToolStripSeparator());
             ToolStripMenuItem help = new ToolStripMenuItem("&Help");
             help.DropDownItems.Add(NewMenuItem("&Guided tutorials...", Keys.None, delegate { ShowTutorials(); }));
@@ -1223,8 +1223,10 @@ namespace AccessibleGuitarTabReader
             else if (e.KeyData == (Keys.Control | Keys.Home) && eventList.Focused) { GoToGlobalPosition(NavigationStart(0), eventList.Focused); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.End) && eventList.Focused) { GoToGlobalPosition(NavigationStart(PositionCount() - 1), eventList.Focused); e.SuppressKeyPress = true; }
             else if (e.Control && e.Shift && e.KeyCode == Keys.P) { OnStopClick(sender,e); e.SuppressKeyPress = true; }
-            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.Shift | Keys.Up)) { ChangePlaybackVolume(10); e.SuppressKeyPress = true; }
-            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.Shift | Keys.Down)) { ChangePlaybackVolume(-10); e.SuppressKeyPress = true; }
+            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.Oemplus)) { ChangePlaybackVolume(10); e.SuppressKeyPress = true; }
+            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.OemMinus)) { ChangePlaybackVolume(-10); e.SuppressKeyPress = true; }
+            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.Space)) { TogglePlaybackMute(); e.SuppressKeyPress = true; }
+            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.OemPeriod)) { ReportPlaybackVolume(); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.P)) { PlayFromSelection(); e.SuppressKeyPress = true; }
             else if (e.Control && e.Shift && e.KeyCode == Keys.O) { QueueOpenDialog(); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.O)) { e.SuppressKeyPress = true; QueueOpenDialog(); }
