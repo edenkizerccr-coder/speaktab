@@ -29,7 +29,7 @@ namespace AccessibleGuitarTabReader {
    try {
     conciseReading=false;compactReading=false;
     for(int i=TimeStart(index);i<=TimeEnd(index);i++){
-     foreach(string line in (italian?FormatItalianPracticePosition(i):FormatPracticePosition(i)).Split(new[]{"\r\n","\n"},StringSplitOptions.RemoveEmptyEntries))
+     foreach(string line in FormatPracticePosition(i).Split(new[]{"\r\n","\n"},StringSplitOptions.RemoveEmptyEntries))
       if(!lines.Contains(line))lines.Add(line);
      if(beatChart!=null && String.IsNullOrEmpty(beatChart.Beats[i].LyricWordContext) &&
         (IsGuitarProPath(currentPath??"") || IsGuitarProPath("score"+savedSourceExtension))){
@@ -110,7 +110,7 @@ namespace AccessibleGuitarTabReader {
      .Append(italian?heldText:ReaderBeatText(heldText));
    }
    bool currentChord=beatChart.Beats.Skip(TimeStart(index)).Take(TimeEnd(index)-TimeStart(index)+1).Any(b=>!String.IsNullOrWhiteSpace(b.ChordName));
-   if(!currentChord) {
+   if(!currentChord&&!IsAudioChordGuide()) {
     var chord=beatChart.Beats.Take(TimeStart(index)).LastOrDefault(b=>!String.IsNullOrWhiteSpace(b.ChordName));
     if(chord!=null)text.Append(italian?"\r\nUltimo accordo scritto: ":"\r\nLast written chord: ").Append(chord.ChordName)
      .Append(NashvilleForChord(beatChart.Beats.IndexOf(chord),chord.ChordName))

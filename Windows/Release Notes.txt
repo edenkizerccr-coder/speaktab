@@ -1,3 +1,15 @@
+SpeakTab for Windows 1.0.98 — Chords and timed lyrics by beat
+
+In the Reader, press Ctrl+O to open a full recording or an individual part. A newly analyzed guide names the current chord at every beat, including when a chord continues. Left or Right Arrow moves by beat. Ctrl+Page Up or Ctrl+Page Down moves by measure. “Chord unclear” marks a passage where the harmony is uncertain and gives the last clear chord when available.
+
+Ctrl+P starts playback at the selected beat or the start of an active loop. The guide leaves out unsupported material before and after the musical passage. A timed lyric line supplied in an LRC file can preserve a sung opening before the first identified chord. Ctrl+P pauses or resumes and Ctrl+Shift+P stops.
+
+To follow lyrics, put a timed .lrc file with the same base name beside the recording, then open the recording with Ctrl+O. SpeakTab can also use a local timed analysis already saved for that recording by SpeakTab Audio Chords. When neither source provides lyrics, its installed offline recognizer and cached model can estimate words. Check estimated words against the recording. During playback, Status shows the current chord and lyric line. Alt+N, then R opens Reader status. F12 silences or resumes announcements.
+
+Ctrl+S saves the guide as Text with its beat-by-beat chords and timed lyrics. Ctrl+O reopens the saved reading. Keep the original recording at its linked location for Ctrl+P playback. The saved guide can be used without the separate stems. To update a guide created in an earlier version, open the original audio with Ctrl+O and save the new reading. For instrument notes, rhythms and fingerings, use Ctrl+O to open your existing score.
+
+To update from an earlier Windows release, press Alt+H, then E for Check for updates.
+
 SpeakTab for Windows 1.0.97 — Audio chord analysis and playback
 
 In the Reader, press Ctrl+O to open a complete recording with its vocals and instruments together, or open a separate part (a stem). Supported formats include WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA and AIFF. SpeakTab estimates the key, tempo and one chord for each bar in four-beat bars, then opens an estimated chord guide. The analysis uses the same Studio Player lv-chordia model pipeline: hybrid CQT features, a five-model ChordNet ensemble through ONNX Runtime on CPU, and XHMM decoding over the embedded chord dictionary. Chords, key and tempo are estimates; compare them with the original recording. Files longer than 30 minutes are not accepted.

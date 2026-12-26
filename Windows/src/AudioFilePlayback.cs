@@ -21,11 +21,16 @@ namespace AccessibleGuitarTabReader
             double bpm = chart.PlaybackTempos.Count > 0 ? chart.PlaybackTempos[0].Bpm : 120;
             if (!(bpm > 0) || Double.IsInfinity(bpm)) bpm = 120;
             double secondsPerBeat = 60.0 / bpm;
-            // Index zero includes the lead-in before the first detected downbeat.
-            Func<int, double> beatTime = index => index == 0 ? 0 : chart.AudioFirstDownbeatSeconds + index * secondsPerBeat;
+            // First-beat playback includes any lead-in inside the saved range.
+            // Later beats and all chord cues stay on the original recording's clock.
+            double rangeStart = chart.AudioPlaybackStartSeconds > 0 ? chart.AudioPlaybackStartSeconds : 0;
+            double rangeEnd = chart.AudioPlaybackEndSeconds > 0
+                ? Math.Min(chart.AudioPlaybackEndSeconds, DurationSeconds) : DurationSeconds;
+            double downbeat = chart.AudioFirstDownbeatSeconds > rangeStart ? chart.AudioFirstDownbeatSeconds : rangeStart;
+            Func<int, double> beatTime = index => index == 0 ? rangeStart : downbeat + index * secondsPerBeat;
             double start = beatTime(startIndex);
             int endIndex = endExclusive < 0 ? chart.Beats.Count : Math.Min(chart.Beats.Count, endExclusive);
-            double end = endIndex == chart.Beats.Count ? DurationSeconds : Math.Min(DurationSeconds, beatTime(endIndex));
+            double end = endIndex == chart.Beats.Count ? rangeEnd : Math.Min(rangeEnd, beatTime(endIndex));
             if (start >= end) throw new InvalidOperationException(AppLocale.Text("audio.analysis.play.beyond",
                 "The recording ends before this beat. Choose an earlier beat."));
             var plan = new GuitarPlaybackPlan { AudioStartSeconds = start, Duration = end - start };

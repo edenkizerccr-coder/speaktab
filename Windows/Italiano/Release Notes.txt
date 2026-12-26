@@ -1,3 +1,15 @@
+SpeakTab per Windows 1.0.98 — Accordi e testo sincronizzato per movimento
+
+Nel Lettore, premi Ctrl+O per aprire una registrazione completa o una traccia separata. Una nuova guida indica l'accordo in corso su ogni movimento, anche quando continua dal movimento precedente. Freccia sinistra o destra si sposta di un movimento. Ctrl+Pagina su o Ctrl+Pagina giù si sposta di una battuta. Quando l'armonia è incerta, la guida indica «Accordo non identificato» e, se disponibile, ricorda l'ultimo accordo identificato.
+
+Ctrl+P riproduce la registrazione dal movimento selezionato o dall'inizio di un loop attivo. La guida esclude i tratti iniziali e finali privi di contenuto musicale identificato. Una riga sincronizzata fornita in un file LRC può conservare un inizio cantato prima del primo accordo identificato. Ctrl+P mette in pausa o riprende e Ctrl+Shift+P interrompe la riproduzione.
+
+Per seguire il testo cantato, metti accanto alla registrazione un file .lrc con lo stesso nome di base, poi premi Ctrl+O per aprire la registrazione. SpeakTab può anche usare un'analisi sincronizzata della stessa registrazione già salvata in locale da SpeakTab Audio Chords. Se nessuna delle due fonti contiene il testo, il riconoscitore offline e il modello già installati possono stimare le parole. Verificale ascoltando la registrazione. Durante la riproduzione, Stato mostra l'accordo e la riga cantata in quel momento. Alt+N, poi R apre Stato del lettore. F12 silenzia o riattiva gli annunci.
+
+Ctrl+S salva la guida in formato Testo con gli accordi per movimento e il testo sincronizzato. Ctrl+O riapre la lettura salvata. Per riprodurla con Ctrl+P, mantieni la registrazione originale nella posizione collegata. La guida salvata funziona anche senza le tracce separate. Per aggiornare una guida creata con una versione precedente, premi Ctrl+O per aprire la registrazione originale e salva la nuova lettura. Per le note, i ritmi e le diteggiature dello strumento, premi Ctrl+O e apri lo spartito che hai già.
+
+Per aggiornare una versione precedente di SpeakTab per Windows, premi Alt+H, poi E per Controlla aggiornamenti.
+
 SpeakTab per Windows 1.0.97 — Analisi degli accordi dall'audio e riproduzione
 
 Nel Lettore, premi Ctrl+O per aprire una registrazione completa con voci e strumenti insieme, oppure un file separato per una parte (uno stem). I formati supportati includono WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA e AIFF. SpeakTab stima tonalità, tempo e un accordo per ogni battuta in battute di quattro movimenti, quindi apre una guida agli accordi stimata. L'analisi usa la stessa pipeline del modello lv-chordia di Studio Player: caratteristiche CQT ibride, un insieme di cinque modelli ChordNet tramite ONNX Runtime su CPU e decodifica XHMM sul dizionario di accordi incorporato. Accordi, tonalità e tempo sono stime; confrontali con la registrazione originale. I file più lunghi di 30 minuti non vengono accettati.

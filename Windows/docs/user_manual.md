@@ -1,6 +1,6 @@
 ﻿# SpeakTab for Windows User Guide
 
-For SpeakTab 1.0.97
+For SpeakTab 1.0.98
 
 ## Table of contents
 
@@ -48,7 +48,7 @@ If you write music, SpeakTab’s Composer lets you enter and edit notes, hear wh
 
 ## Download and start the Windows app
 
-Download SpeakTab 1.0.97 for Windows (ZIP) from the SpeakTab website:
+Download SpeakTab 1.0.98 for Windows (ZIP) from the SpeakTab website:
 
 <https://speaktab.pages.dev/>
 
@@ -170,11 +170,13 @@ SpeakTab can estimate a chord guide from a recording without a score. Press Ctrl
 * Ctrl+O: Open a WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA or AIFF file.
 * Escape or Cancel in Analyze audio for chords: Cancel the analysis and return to the previous reading.
 
-SpeakTab reads the recording, estimates the key, tempo and one chord for each bar in four-beat bars, then opens the result as a chord guide in the Reader. When analysis finishes, Status reports the number of bars, key and approximate tempo. Music source or score summary (Ctrl+1) gives the same estimate and lists the chord found for every bar. Files longer than 30 minutes are refused.
+SpeakTab estimates the key, tempo and chord changes and opens a chord guide in the Reader. Measure 1 begins with the first supported musical passage. The guide leaves out opening and closing material with no detected chord or supplied lyric line. In Notes and chords, press Left or Right Arrow to move by beat, or Ctrl+Page Up or Ctrl+Page Down to move by measure. Each beat names the current chord, even when it continues from the previous beat. A passage inside the guide with no reliable chord stays in place. The guide says “Chord unclear” and names the last clear chord when available. Press Ctrl+1 for Music source or score summary. The recording can be up to 30 minutes long.
 
-The chords, key and tempo are automatic estimates, not a verified transcription. The guide can miss passing chords, use a different chord spelling or place a change at a different beat from the recording. Compare it with the recording, especially before using it to practise.
+To include timed lyrics, place an LRC file beside the recording with the same base name and the .lrc extension, then press Ctrl+O to open the recording. A timed sung line in the LRC can begin before the first detected chord and still appear in measure 1. SpeakTab can also reuse a local timed analysis from SpeakTab Audio Chords that matches the recording. If neither source supplies lyrics, the Reader can use that companion’s installed offline recognizer and cached model to estimate words from the recording. Check those words by listening. Without usable lyrics, a chord guide still works.
 
-Detected chord names follow the interface language and the Note names setting (Alt+S, then R, then M). With English and letter note names, SpeakTab shows F major, D minor, No chord and B flat major with F in the bass. With Italian and Do/Re/Mi note names, it shows Fa maggiore, Re minore, Nessun accordo and Si bemolle maggiore con il basso in Fa. Slash chords name the bass note as well as the main chord.
+The guide gives estimated harmony. It can miss a passing chord or place a change on a different beat. For written notes, rhythms or fingerings, compare it with an existing instrument score. Press Ctrl+S to save the guide as Text, then Ctrl+O to open the score. Press Ctrl+O and open the saved Text guide to return. It keeps its timed lyrics and chords. Ctrl+P uses the linked original recording. You can leave any separate stems where they are.
+
+Detected chord names follow the interface language and the Note names setting (Alt+S, then R, then M). With English and letter note names, SpeakTab shows F major, D minor and B flat major with F in the bass. With Italian and Do/Re/Mi note names, it shows Fa maggiore, Re minore and Si bemolle maggiore con il basso in Fa. Slash chords name the bass note as well as the main chord.
 
 Chord analysis requires x64 Windows and the Microsoft Visual C++ v14 x64 Redistributable. If SpeakTab asks for this component, download the installer from Microsoft at https://aka.ms/vc14/vc_redist.x64.exe, run it, then reopen SpeakTab and press Ctrl+O to try the recording again.
 
@@ -448,11 +450,11 @@ Enter the speed percentage and choose Apply. If the score supplies no tempo, set
 
 ## Playing an audio guide
 
-In Notes and chords, use Left or Right Arrow to select a beat, or Ctrl+Page Up or Ctrl+Page Down to move by measure. Press Ctrl+P to play the original recording from the selected beat. Starting at the first beat includes any lead-in. If the selected beat falls past the end of the recording, choose an earlier beat.
+In Notes and chords, use Left or Right Arrow to select a beat, or Ctrl+Page Up or Ctrl+Page Down to move by measure. Press Ctrl+P to play the original recording from the selected beat. In a newly analyzed guide, Ctrl+P at measure 1 starts the recording at the beginning of the musical passage and playback stops at its saved ending. If an older saved guide includes a lead-in, press Ctrl+O and open the original recording to analyze it again.
 
 Press Ctrl+P again to pause or resume in place. Ctrl+Shift+P stops and returns focus to Notes and chords. Escape cancels playback preparation. To repeat a range, press Ctrl+Shift+9 to set the first and last measures, then Ctrl+P. Playback starts at the loop start and repeats through its last beat at the recorded speed.
 
-As playback reaches each detected chord, SpeakTab announces its name and shows it in Status. The guide shows four beats per bar and one chord per bar. To move the selection as the recording plays, turn on Follow playback with Alt+S, then P, then F. F12 quiets announcements and suspends automatic following until announcements resume.
+As playback reaches each detected chord, SpeakTab announces its name and shows it in Status. A chord change can occur within a measure. When timed lyrics are available, Status shows the current sung line beside the chord. Press Alt+N, then R for Reader status. The live cue speaks the chord as the recording plays. To move the selection as the recording plays, turn on Follow playback with Alt+S, then P, then F. F12 quiets announcements and suspends automatic following until announcements resume.
 
 * F12: Silence or resume playback announcements, including chord names. While announcements are silent, chord cues are skipped instead of being saved to speak later.
 

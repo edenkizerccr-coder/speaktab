@@ -1,6 +1,8 @@
 [
   "AudioNativeLibraryProbe",
   "AudioChordProbe",
+  "AudioGuideReadingProbe",
+  "AudioGuideContentProbe",
   "AudioPlaybackShortcutProbe",
   "LoopFeedbackProbe",
   "ComposerTutorialsProbe",

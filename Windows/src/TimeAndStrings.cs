@@ -622,7 +622,12 @@ namespace AccessibleGuitarTabReader
                         instruction = PitchOnlyRhythmDots.Replace(instruction, String.Empty).Trim().TrimEnd(';').TrimEnd();
                     if(!String.IsNullOrWhiteSpace(instruction))instructions.Add(instruction);
                     foreach(var cue in StructuredDynamics(step,extension))markings.Add(cue);
-                    if(beatChart.TimingIsInferred && beatChart.ChordLyricCueVersion>=1 &&
+                    if(IsAudioChordGuide())
+                    {
+                        markings.Add(AudioBeatHarmony(i));
+                        chordChangeAtTime=true;
+                    }
+                    else if(beatChart.TimingIsInferred && beatChart.ChordLyricCueVersion>=1 &&
                         step.Beat==1 && !String.IsNullOrWhiteSpace(step.ChordName))
                     {
                         markings.Add((AppLocale.Language=="it-IT"?"Accordo scritto ":"Printed chord ")+
