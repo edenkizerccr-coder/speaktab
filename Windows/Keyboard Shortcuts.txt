@@ -16,7 +16,7 @@ Contents
 
 ## Open and import music
 
-Ctrl+O: Open a file or saved reading
+Ctrl+O: Open a file, audio recording or saved reading
 Ctrl+Shift+O: Open file (older alias for Ctrl+O)
 Ctrl+Shift+F: Find notation
 F2: Find song tabs and chord charts
@@ -133,7 +133,11 @@ Ctrl+Shift+Page Down: Decrease playback speed 10%
 Ctrl+Shift+Page Up: Increase playback speed 10%
 Ctrl+Alt+Shift+5: Restore normal speed (100%)
 Ctrl+Shift+F8: Report current playback speed
-F12: Toggle playback announcements
+Ctrl+Alt+Plus (+): Increase playback volume 10%
+Ctrl+Alt+Minus (-): Decrease playback volume 10%
+Ctrl+Alt+Space: Mute or unmute playback
+Ctrl+Alt+Period (.): Report current playback volume
+F12: Toggle playback announcements, including chord names
 Escape during Reader playback: Stop playback and return to the current Reader beat
 
 ### MIDI foot pedal
@@ -449,7 +453,11 @@ Alt+P, then D: Speed down 10%
 Alt+P, then U: Speed up 10%
 Alt+P, then N: Normal speed (100%)
 Alt+P, then C: Current playback speed
-Alt+P, then M: Play checked parts
+Alt+P, then V: Volume up 10%
+Alt+P, then O: Volume down 10%
+Alt+P, then M: Mute or unmute playback
+Alt+P, then R: Current playback volume
+Alt+P, then A: Play checked parts
 Alt+P, then Q: Silence or resume playback announcements
 
 ### Practice menu

@@ -8,7 +8,7 @@ Questa guida copre gli attuali comandi di lettore, compositore, esercitazione, r
 
 SpeakTab ti aiuta a leggere, ascoltare ed esercitarti nella musica. Può descrivere le note e i ritmi di una partitura, leggere le tablature per chitarra e le tablature per altri strumenti e segnalare i cambi di accordi in una canzone. Puoi leggere quelle descrizioni con uno screen reader o un display Braille aggiornabile. Se una partitura è composta da più parti, puoi seguire lo strumento o la voce che desideri imparare e ascoltare quella parte mentre ti eserciti.
 
-Inizia con un file musicale che già possiedi o prova un brano di esercitazione incluso. Puoi cercare altra musica in un secondo momento. SpeakTab legge file di spartiti, tablature testuali e grafici di accordi supportati. La musica può essere scritta per uno strumento o una voce, oppure per più parti insieme.
+Inizia con un file musicale che già possiedi o prova un brano di esercitazione incluso. Puoi cercare altra musica in un secondo momento. SpeakTab legge file di spartiti, tablature testuali e grafici di accordi supportati. Puoi anche aprire una registrazione audio supportata per stimare una guida agli accordi e riprodurre la registrazione mentre vengono annunciati gli accordi rilevati. La musica può essere scritta per uno strumento o una voce, oppure per più parti insieme.
 
 Il file determina quali dettagli sono disponibili. Ad esempio, una partitura può darti le altezze e il ritmo di un passaggio senza dire quali dita usare.
 
@@ -135,7 +135,24 @@ Testo normale: .txt (tablatura testuale, diagramma di accordi o lettura di testo
 
 Letture Markdown salvate: .md
 
+Audio per la stima degli accordi: .wav, .wave, .mp3, .flac, .ogg, .oga, .opus, .m4a, .aac, .wma, .aif, .aiff, .aifc, .mp4, .m4b
+
 Progetti SpeakTab modificabili: .speaktabscore
+
+### Stima degli accordi da una registrazione audio
+
+SpeakTab può stimare una guida agli accordi da una registrazione senza spartito. L'analisi viene eseguita localmente sul computer e non modifica il file audio originale.
+
+- Ctrl+O: Apri un file WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA o AIFF.
+- Escape o Annulla nella finestra Analisi degli accordi dall'audio: Chiudi l'analisi senza aprire una guida.
+
+SpeakTab legge la registrazione, stima la tonalità, il tempo e un accordo per ogni battuta in battute di quattro movimenti, quindi apre il risultato come guida agli accordi nel Lettore. Al termine dell'analisi, Stato riporta il numero di battute, la tonalità e il tempo approssimativo. Fonte musicale o riepilogo della partitura (Ctrl+1) fornisce la stessa stima ed elenca l'accordo trovato per ogni battuta. I file più lunghi di 30 minuti vengono rifiutati.
+
+Gli accordi, la tonalità e il tempo sono stime automatiche, non una trascrizione verificata. La guida può omettere accordi di passaggio, usare una diversa scrittura dell'accordo o indicare un cambio in un movimento diverso dalla registrazione. Confrontala con la registrazione, soprattutto prima di usarla per esercitarti.
+
+I nomi degli accordi rilevati seguono la lingua dell'interfaccia e l'impostazione Nomi delle note. Ad esempio, con l'inglese e i nomi delle note in lettere SpeakTab mostra F major, D minor, No chord e B flat major with F in the bass. Con l'italiano e i nomi delle note Do/Re/Mi mostra Fa maggiore, Re minore, Nessun accordo e Si bemolle maggiore con il basso in Fa. Gli accordi con basso indicano anche la nota al basso oltre all'accordo principale.
+
+Se un file non può essere decodificato, SpeakTab mostra un messaggio di errore invece di aprire una guida. Usa uno dei formati audio elencati; i file APE, WV, MKA, MPC, RealAudio e DSD non sono supportati.
 
 ## Muoversi attraverso la musica
 
@@ -401,6 +418,29 @@ Per una velocità esatta, aprire Velocità, tempo e suono dello strumento:
 
 Inserisci la percentuale di velocità e scegli Applica. Se la partitura non indica un tempo, nella stessa finestra imposta Movimenti di esercizio al minuto.
 
+### Riproduzione di una guida audio
+
+Quando apri una registrazione, Ctrl+P riproduce l'audio originale invece di uno spartito sintetizzato. Ctrl+P mette in pausa o riprende, mentre Ctrl+Shift+P interrompe e riporta il focus su Note e accordi. L'audio originale viene riprodotto alla velocità registrata; i comandi di velocità riguardano la riproduzione dello spartito, non la registrazione.
+
+Quando la riproduzione raggiunge ogni accordo rilevato, SpeakTab ne annuncia il nome e lo mostra in Stato. L'annuncio contiene solo il nome dell'accordo, senza un'etichetta di avviso aggiunta. La guida mostra quattro movimenti per battuta e un accordo per battuta.
+
+- F12: Silenzia o riattiva gli annunci di riproduzione, compresi i nomi degli accordi. Mentre gli annunci sono silenziati, gli accordi vengono saltati invece di essere conservati per essere letti in seguito.
+
+### Modifica del volume di riproduzione
+
+Questi controlli modificano il volume della riproduzione musicale nel Lettore, compresa la riproduzione dello spartito e dell'audio originale. Non modificano la voce dello screen reader o le risposte vocali di ChatGPT.
+
+- Ctrl+Alt+Più (+): Aumenta il volume di riproduzione di dieci punti percentuali.
+- Ctrl+Alt+Meno (-): Diminuisci il volume di riproduzione di dieci punti percentuali.
+- Ctrl+Alt+Spazio: Silenzia o riattiva l'audio.
+- Ctrl+Alt+Punto (.): Segnala il volume di riproduzione attuale.
+- Alt+P, poi V: Aumenta il volume di riproduzione di dieci punti percentuali da Riproduzione > Alza il volume del 10%.
+- Alt+P, poi O: Diminuisci il volume di riproduzione di dieci punti percentuali da Riproduzione > Abbassa il volume del 10%.
+- Alt+P, poi M: Silenzia o riattiva l'audio da Riproduzione > Silenzia o riattiva l'audio.
+- Alt+P, poi R: Segnala il volume di riproduzione attuale da Riproduzione > Volume di riproduzione attuale.
+
+Il volume parte dal 100% e cambia a passi del 10% tra 0 e 100%. Alzare il volume mentre l'audio è muto riattiva l'audio. Ogni modifica viene mostrata in Stato e annunciata. Il livello dura per la sessione corrente di SpeakTab e torna al 100% dopo il riavvio di SpeakTab.
+
 ### Ripetere una battuta o un passaggio
 
 - Ctrl+Shift+L: Battute Open Loop con Prima battuta e Ultima battuta entrambe impostate sulla battuta selezionata.
@@ -426,7 +466,7 @@ In Impostazioni > Riproduzione ed esercitazione, queste opzioni ti aiutano a seg
 
 - Alt+S, poi P, poi O: Impostare un conteggio di quattro movimento prima della riproduzione.
 - Alt+S, poi P, poi F: Attiva o disattiva la riproduzione Segui in modo che la posizione di lettura avanzi con la musica.
-- F12: Silenzia o riprendi la nota automatica, movimento e battuta gli annunci durante la riproduzione. La musica continua a suonare.
+- F12: Silenzia o riprendi gli annunci automatici di note, movimenti, battute e accordi durante la riproduzione. La musica continua a suonare.
 
 Per un ritmo senza partitura:
 
@@ -667,6 +707,8 @@ Nel Lettore, apri la finestra standard Salva file:
 In Salva file, scegli la cartella e inserisci un nome in Nome file. In Salva come tipo scegli Testo, Word, Markdown, HTML, Braille testuale contratto o Braille testuale non contratto. Testo è la scelta iniziale. Attiva Salva. Con Testo, SpeakTab crea un file di lettura .txt nella cartella scelta; la partitura originale resta invariata.
 
 Una lettura di testo (.txt) conserva la parte selezionata, le descrizioni, la tua posizione, il loop di pratica, la velocità di riproduzione, il tempo di pratica, il suono dello strumento, i promemoria e qualsiasi accordatura inserita. Apri il file .txt salvato con Ctrl+O da qualunque posizione lo hai salvato, anche se la partitura originale non è disponibile. Conserva l'originale se desideri un'altra parte o la notazione completa.
+
+Una lettura di testo creata da una registrazione audio conserva anche la guida agli accordi stimata e il percorso del file audio originale. La riproduzione usa quel file audio finché rimane nella stessa posizione; se è stato spostato, SpeakTab segnala che non riesce a trovarlo.
 
 Se chiudi o cambi con modifiche non salvate, SpeakTab chiede se salvare, uscire senza salvare o mantenere aperta la lettura. Se un salvataggio fallisce, SpeakTab segnala il problema e mantiene aperta la lettura. Controllare il nome della cartella o del file, quindi premere Ctrl+S per riprovare.
 
@@ -1589,7 +1631,15 @@ Nel Compositore questo riproduce la partitura applicata, così come il pulsante 
 - Ctrl+Alt+Shift+5: Velocità normale (100%)
 - Alt+P, poi C: Velocità di riproduzione attuale
 - Ctrl+Shift+F8: Velocità di riproduzione attuale
-- Alt+P, poi M: Riproduci parti selezionate (M)
+- Alt+P, poi V: Alza il volume del 10%
+- Ctrl+Alt+Più (+): Alza il volume del 10%
+- Alt+P, poi O: Abbassa il volume del 10%
+- Ctrl+Alt+Meno (-): Abbassa il volume del 10%
+- Alt+P, poi M: Silenzia o riattiva l'audio
+- Ctrl+Alt+Spazio: Silenzia o riattiva l'audio
+- Alt+P, poi R: Volume di riproduzione attuale
+- Ctrl+Alt+Punto (.): Volume di riproduzione attuale
+- Alt+P, poi A: Riproduci parti selezionate (M)
 - Ctrl+Shift+M: Riproduci parti selezionate (M)
 - Alt+P, poi Q: Disattiva o riprendi la riproduzione degli annunci (Q)
 - F12: Disattiva o riprendi la riproduzione degli annunci (Q)
@@ -1941,7 +1991,7 @@ Questi comandi Windows assegnati sono raggruppati per attività. Quando un tasto
 
 ### Apri e importa musica
 
-- Ctrl+O: Apri un file o una lettura salvata
+- Ctrl+O: Apri un file, una registrazione audio o una lettura salvata
 - Ctrl+Shift+O: Apri file (alias precedente per Ctrl+O)
 - Ctrl+Shift+F: Trova la notazione
 - F2: Trova le tablature dei brani e le tabelle degli accordi
@@ -2058,7 +2108,11 @@ Questi comandi Windows assegnati sono raggruppati per attività. Quando un tasto
 - Ctrl+Shift+Page Up: Aumenta la velocità di riproduzione del 10%
 - Ctrl+Alt+Shift+5: Ripristina la velocità normale (100%)
 - Ctrl+Shift+F8: Segnala la velocità di riproduzione corrente
-- F12: Attiva/disattiva la riproduzione degli annunci
+- Ctrl+Alt+Più (+): Aumenta il volume di riproduzione del 10%
+- Ctrl+Alt+Meno (-): Diminuisci il volume di riproduzione del 10%
+- Ctrl+Alt+Spazio: Silenzia o riattiva l'audio
+- Ctrl+Alt+Punto (.): Segnala il volume di riproduzione attuale
+- F12: Attiva/disattiva la riproduzione degli annunci, compresi i nomi degli accordi
 - Escape during Lettore playback: Interrompe la riproduzione
 
 #### Pedale MIDI

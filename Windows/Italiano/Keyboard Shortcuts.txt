@@ -17,7 +17,7 @@ Contenuto
 
 ## Apri e importa musica
 
-Ctrl+O: Apri un file o una lettura salvata
+Ctrl+O: Apri un file, una registrazione audio o una lettura salvata
 Ctrl+Shift+O: Apri file (alias precedente per Ctrl+O)
 Ctrl+Shift+F: Trova la notazione
 F2: Trova tablature e prospetti di accordi...
@@ -134,7 +134,11 @@ Ctrl+Shift+Page Down: Diminuisci la velocità di riproduzione del 10%
 Ctrl+Shift+Page Up: Aumenta la velocità di riproduzione del 10%
 Ctrl+Alt+Shift+5: Ripristina la velocità normale (100%)
 Ctrl+Shift+F8: Segnala la velocità di riproduzione corrente
-F12: Attiva o disattiva gli annunci durante la riproduzione
+Ctrl+Alt+Più (+): Aumenta il volume di riproduzione del 10%
+Ctrl+Alt+Meno (-): Diminuisci il volume di riproduzione del 10%
+Ctrl+Alt+Spazio: Silenzia o riattiva l'audio
+Ctrl+Alt+Punto (.): Segnala il volume di riproduzione attuale
+F12: Attiva o disattiva gli annunci durante la riproduzione, compresi i nomi degli accordi
 Escape durante la riproduzione nel Lettore: interrompe la riproduzione e torna alla movimento corrente del Lettore
 
 ### Pedale MIDI
@@ -450,7 +454,11 @@ Alt+P, poi D: Riduci la velocità del 10%
 Alt+P, poi U: Aumenta la velocità del 10%
 Alt+P, poi N: Velocità normale (100%)
 Alt+P, poi C: Velocità di riproduzione attuale
-Alt+P, poi M: Riproduci parti controllate
+Alt+P, poi V: Alza il volume del 10%
+Alt+P, poi O: Abbassa il volume del 10%
+Alt+P, poi M: Silenzia o riattiva l'audio
+Alt+P, poi R: Volume di riproduzione attuale
+Alt+P, poi A: Riproduci le parti selezionate
 Alt+P, poi Q: Disattiva o riprendi gli annunci durante la riproduzione
 
 ### Menù di pratica
