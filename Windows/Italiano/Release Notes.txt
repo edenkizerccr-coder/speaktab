@@ -1,3 +1,11 @@
+SpeakTab per Windows 1.0.99 — Ascoltare il primo accordo e i cambi successivi
+
+Nella guida agli accordi di una registrazione, SpeakTab annuncia il primo accordo e poi ogni cambio. Se un accordo dura più movimenti o più battute, il suo nome si sente una sola volta. Premi Ctrl+O per aprire una registrazione o una guida salvata in formato Testo. In Note e accordi, usa Freccia sinistra o Freccia destra per spostarti di un movimento e Ctrl+Pagina su o Ctrl+Pagina giù per spostarti di una battuta. Se l'accordo è incerto, la guida mantiene la posizione e salta l'annuncio. Premi Alt+Shift+C per Accordo corrente o suggerimenti per ascoltare il nome completo dell'accordo sul movimento selezionato o sapere se è incerto.
+
+Quando ti sposti di un movimento, ogni parola sincronizzata appare una volta sul movimento in cui comincia. Se è sincronizzata solo la riga, questa compare una sola volta all'inizio. Una parola cantata due volte appare entrambe le volte. Premi Ctrl+P per avviare la riproduzione dal movimento selezionato o dall'inizio del loop attivo. Sentirai il primo accordo e poi ogni cambio. Durante la riproduzione ogni riga appare quando comincia, anche mentre lo stesso accordo continua. I movimenti e i cambi di accordo successivi non ripetono la riga già mostrata. Per leggere l'ultimo messaggio di riproduzione, premi Alt+N, poi R per Stato del lettore. Ctrl+P mette in pausa o riprende. Ctrl+Shift+P interrompe la riproduzione.
+
+In uno schema di accordi aperto con Ctrl+O, ogni cambio e le parole scritte in quella posizione compaiono una sola volta mentre ti sposti per movimento o per battuta. Ctrl+1 mostra lo schema originale. Per aggiornare SpeakTab dal Lettore, premi Alt+H, poi E per Controlla aggiornamenti.
+
 SpeakTab per Windows 1.0.98 — Accordi e testo sincronizzato per movimento
 
 Nel Lettore, premi Ctrl+O per aprire una registrazione completa o una traccia separata. Una nuova guida indica l'accordo in corso su ogni movimento, anche quando continua dal movimento precedente. Freccia sinistra o destra si sposta di un movimento. Ctrl+Pagina su o Ctrl+Pagina giù si sposta di una battuta. Quando l'armonia è incerta, la guida indica «Accordo non identificato» e, se disponibile, ricorda l'ultimo accordo identificato.

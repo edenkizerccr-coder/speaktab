@@ -125,8 +125,8 @@ namespace AccessibleGuitarTabReader
                     // practice measure, rather than four apparent chord events.
                     if (IsAudioChordGuide())
                     {
-                        string harmony = AudioBeatHarmony(i);
-                        if (!chords.Contains(harmony)) chords.Add(harmony);
+                        string change = AudioChangedHarmony(i);
+                        if (change.Length > 0 && !chords.Contains(change)) chords.Add(change);
                     }
                     else if (!String.IsNullOrWhiteSpace(step.ChordName) &&
                         (!beatChart.TimingIsInferred || step.Beat == 1))
@@ -134,7 +134,7 @@ namespace AccessibleGuitarTabReader
                         string chord = step.ChordName + NashvilleForChord(i, step.ChordName);
                         if (!chords.Contains(chord)) chords.Add(chord);
                     }
-                    string lyric = NavigationLyric(step);
+                    string lyric = NavigationLyric(step, i);
                     if (!String.IsNullOrWhiteSpace(lyric) && !lyrics.Contains(lyric)) lyrics.Add(lyric);
                 }
                 if (chords.Count > 0 || lyrics.Count > 0)
@@ -157,7 +157,7 @@ namespace AccessibleGuitarTabReader
                 }
                 at = end + 1;
             }
-            if (!hasChord)
+            if (!hasChord && !IsAudioChordGuide())
             {
                 text.Append(AppLocale.Text("music.nashville.no.chords", "No printed chord names in this measure.\r\n"));
                 BeatStep previous = beatChart.Beats.Take(first).LastOrDefault(

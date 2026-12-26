@@ -29,7 +29,7 @@ namespace AccessibleGuitarTabReader {
    try {
     conciseReading=false;compactReading=false;
     for(int i=TimeStart(index);i<=TimeEnd(index);i++){
-     foreach(string line in FormatPracticePosition(i).Split(new[]{"\r\n","\n"},StringSplitOptions.RemoveEmptyEntries))
+     foreach(string line in FormatDetailedPracticePosition(i).Split(new[]{"\r\n","\n"},StringSplitOptions.RemoveEmptyEntries))
       if(!lines.Contains(line))lines.Add(line);
      if(beatChart!=null && String.IsNullOrEmpty(beatChart.Beats[i].LyricWordContext) &&
         (IsGuitarProPath(currentPath??"") || IsGuitarProPath("score"+savedSourceExtension))){

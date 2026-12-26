@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.98 keyboard shortcuts.
+SpeakTab for Windows 1.0.99 keyboard shortcuts.
 
 Contents
 - Open and import music

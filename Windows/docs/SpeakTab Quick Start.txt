@@ -1,6 +1,6 @@
 ﻿SpeakTab for Windows Quick Start
 
-Version 1.0.98
+Version 1.0.99
 
 ## Understand the two workspaces
 

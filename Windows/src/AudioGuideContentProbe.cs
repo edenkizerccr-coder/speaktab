@@ -18,6 +18,7 @@ internal static class AudioGuideContentProbe
         {
             InternalMethod("AppLocale", "Select").Invoke(null, new object[] { "en-US" });
             CheckPracticeChart();
+            CheckChangeOnlyText();
             CheckTimedLyrics();
             CheckGapReview();
             Console.WriteLine("Audio practice chart, lyrics, and gap review passed.");
@@ -121,6 +122,36 @@ internal static class AudioGuideContentProbe
             !first.LyricCue.Contains("glimmers") && saved.Beats[1].LyricCue.Contains("glimmers"),
             "Two words within one beat and a word on the next beat must stay at their own positions.");
     }
+
+    private static void CheckChangeOnlyText()
+    {
+        var cue = new AudioLyricCue { Start=2.05, End=4.8, Text="silver turn turn" };
+        cue.Words.Add(new AudioLyricWord { Start=2.05, End=3.15, Text="silver" });
+        cue.Words.Add(new AudioLyricWord { Start=3.2, End=3.4, Text="turn" });
+        cue.Words.Add(new AudioLyricWord { Start=3.7, End=4.2, Text="turn" });
+        var line = new AudioLyricCue { Start=5, End=6.9, Text="the lantern glows" };
+        var spans = new List<AudioChordSegment> { Span(0,2,"No chord"), Span(2,3.5,"A major"),
+            Span(3.5,4.5,"No chord"), Span(4.5,6.5,"A major"), Span(6.5,8,"E major") };
+        var chart = Build(new List<AudioLyricCue> {cue,line},false,spans);
+        var content = chart.SourceText.Substring(chart.SourceText.IndexOf("Measure 1.",StringComparison.Ordinal));
+        Check(content.Split(new[]{"A major"},StringSplitOptions.None).Length-1==1 &&
+            content.Split(new[]{"E major"},StringSplitOptions.None).Length-1==1 &&
+            content.IndexOf("unclear",StringComparison.OrdinalIgnoreCase)<0,
+            "Source view names only actual changes across bar lines and unresolved spans.");
+        Check(content.Split(new[]{"silver"},StringSplitOptions.None).Length-1==1 &&
+            content.Split(new[]{"turn"},StringSplitOptions.None).Length-1==2 &&
+            content.Split(new[]{"the lantern glows"},StringSplitOptions.None).Length-1==1,
+            "Source view retains two true word attacks but never repeats a held word or an untimed line.");
+        Check(chart.Beats[4].SpokenText.IndexOf("A major",StringComparison.Ordinal)<0 &&
+            !chart.Beats[4].SpokenText.Contains("unclear") &&
+            chart.Beats.Where(b=>b.SpokenText.Contains("A major")).Count()==1,
+            "Saved spoken beat descriptions omit carried chords and uncertainty labels.");
+        string source = chart.SourceText;
+        InternalMethod("AudioChordAnalyzer","RefreshGuideSource").Invoke(null,new object[]{chart});
+        Check(source==chart.SourceText,"Reopening the generated guide preserves its change-only source.");
+    }
+
+
 
     private static void CheckTimedLyrics()
     {

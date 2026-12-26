@@ -478,44 +478,145 @@ namespace AccessibleGuitarTabReader
                 beat.IsChange = identified && beat.ChordName != previous;
                 if (identified) previous = beat.ChordName;
                 AudioGuideLyrics.AttachToBeat(beat, chart.AudioLyricCues, ref lyricIndex, from, until);
-                beat.SpokenText = String.Format(italian ? "Battuta {0}, movimento {1}. {2}." : "Measure {0}, beat {1}. {2}.",
-                    beat.Bar, beat.Beat, beat.ChordName);
-                beat.Detail = beat.SpokenText;
             }
             for (int i=0; i<chart.Beats.Count; i++)
                 chart.Beats[i].NextChordName = i+1 < chart.Beats.Count && !IsUnclearGuideLabel(chart.Beats[i+1].ChordName)
                     ? chart.Beats[i+1].ChordName : String.Empty;
-            chart.SourceText = BuildSourceText(title,chart,keyName,bpm);
+            chart.SourceText = BuildSourceHeader(title,keyName,bpm);
+            RefreshGuideSource(chart);
             chart.ImportNotice = AppLocale.Text("audio.analysis.notice",
                 "Estimated from audio analysis: chords, key and tempo are approximate. Compare with the original recording.");
             return chart;
         }
 
-        private static string BuildSourceText(string title, BeatChart chart, string keyName, double bpm)
+        // The full active chord remains in the chart for explicit queries.
+        // Ordinary reading uses events, not the held state on every beat.
+        internal static string RoutineLabel(string chord)
+        {
+            string label = (chord ?? String.Empty).Trim();
+            switch (label)
+            {
+                case "": case "N": case "X": case "No chord": case "No chord identified":
+                case "Nessun accordo": case "Nessun accordo identificato": return String.Empty;
+            }
+            return IsUnclearGuideLabel(label) ? String.Empty : label;
+        }
+
+        internal static string RoutineChordAt(BeatChart chart, int index)
+        {
+            string chord = RoutineLabel(chart.Beats[index].ChordName);
+            if (chord.Length == 0) return String.Empty;
+            for (int prior=index-1; prior>=0; prior--)
+            {
+                string last = RoutineLabel(chart.Beats[prior].ChordName);
+                if (last.Length > 0)
+                    return String.Equals(chord,last,StringComparison.OrdinalIgnoreCase) ? String.Empty : chord;
+            }
+            return chord;
+        }
+
+        internal static string RoutineLyricsAt(BeatChart chart, int index)
+        {
+            var lines = chart.AudioLyricCues;
+            if (lines == null || lines.Count == 0)
+            {
+                var beat = chart.Beats[index];
+                string here = !String.IsNullOrWhiteSpace(beat.LyricCue) ? beat.LyricCue : beat.LyricText;
+                if (String.IsNullOrWhiteSpace(here) || index == 0) return here ?? String.Empty;
+                var prior = chart.Beats[index-1];
+                string last = !String.IsNullOrWhiteSpace(prior.LyricCue) ? prior.LyricCue : prior.LyricText;
+                return String.Equals(here,last,StringComparison.Ordinal) ? String.Empty : here;
+            }
+
+            double bpm = chart.PlaybackTempos.Count > 0 ? chart.PlaybackTempos[0].Bpm : 120;
+            if (!(bpm > 0) || Double.IsInfinity(bpm)) bpm = 120;
+            double beatLength = 60 / bpm;
+            double downbeat = Math.Max(chart.AudioPlaybackStartSeconds, chart.AudioFirstDownbeatSeconds);
+            double start = index == 0 ? chart.AudioPlaybackStartSeconds : downbeat + index * beatLength;
+            double end = downbeat + (index+1) * beatLength;
+            if (chart.AudioPlaybackEndSeconds > 0) end = Math.Min(end, chart.AudioPlaybackEndSeconds);
+
+            int low=0, high=lines.Count;
+            while (low < high)
+            {
+                int middle = low + (high-low)/2;
+                if (lines[middle].Start < start) low=middle+1; else high=middle;
+            }
+            var words = new List<string>();
+            for (int i=Math.Max(0,low-1); i<lines.Count && lines[i].Start < end; i++)
+            {
+                var line = lines[i];
+                if (line.End <= start) continue;
+                if (line.Words == null || line.Words.Count == 0)
+                {
+                    if ((line.Start >= start || index == 0) && !String.IsNullOrWhiteSpace(line.Text))
+                        words.Add(line.Text.Trim());
+                }
+                else foreach (var word in line.Words)
+                {
+                    if (word.Start < end && (word.Start >= start || (index == 0 && word.End > start)) &&
+                        !String.IsNullOrWhiteSpace(word.Text)) words.Add(word.Text.Trim());
+                }
+            }
+            return String.Join(" ",words);
+        }
+
+        internal static void RefreshGuideSource(BeatChart chart)
+        {
+            if (chart == null || chart.Beats == null || chart.Beats.Count == 0 ||
+                (String.IsNullOrWhiteSpace(chart.AudioSourcePath) && (chart.AudioChordCues == null || chart.AudioChordCues.Count == 0)))
+                return;
+            bool italian = AppLocale.Language == "it-IT";
+            string text = chart.SourceText ?? String.Empty;
+            string[] lines = text.Replace("\r\n","\n").Split('\n');
+            // Keep the saved title, key, tempo and notices. Replace just the
+            // generated measure listing, never arbitrary authored source text.
+            bool generated = lines.Length > 1 && (lines[1].StartsWith("Chord guide",StringComparison.OrdinalIgnoreCase) ||
+                lines[1].StartsWith("Guida agli accordi",StringComparison.OrdinalIgnoreCase));
+            var source = new StringBuilder();
+            if (generated)
+            {
+                foreach (string line in lines)
+                {
+                    if (System.Text.RegularExpressions.Regex.IsMatch(line,@"^(?:Measure|Bar|Battuta)\s+\d+[.:]",System.Text.RegularExpressions.RegexOptions.IgnoreCase)) break;
+                    if (line.Length > 0) source.AppendLine(line);
+                }
+            }
+            for (int i=0; i<chart.Beats.Count; i++)
+            {
+                var beat = chart.Beats[i];
+                string chord = RoutineChordAt(chart,i);
+                string lyric = RoutineLyricsAt(chart,i);
+                string position = String.Format(italian ? "Battuta {0}, movimento {1}." : "Measure {0}, beat {1}.",beat.Bar,beat.Beat);
+                beat.SpokenText = chord.Length > 0 ? position + " " + chord + "." : position;
+                beat.Detail = beat.SpokenText;
+                beat.IsChange = chord.Length > 0;
+                if (chart.AudioLyricCues != null && chart.AudioLyricCues.Count > 0) beat.LyricCue = lyric;
+                if (generated)
+                {
+                    if (beat.Beat == 1) {
+                        if (i != 0) source.AppendLine();
+                        source.Append(italian ? "Battuta " : "Measure ").Append(beat.Bar).Append('.');
+                    }
+                    if (chord.Length > 0 || lyric.Length > 0) {
+                        if (beat.Beat != 1) source.Append(italian ? " Movimento " : " Beat ").Append(beat.Beat).Append('.');
+                        if (chord.Length > 0) source.Append(' ').Append(chord).Append('.');
+                        if (lyric.Length > 0) source.Append(' ').Append(lyric);
+                    }
+                }
+            }
+            if (generated) chart.SourceText = source.ToString().TrimEnd();
+            chart.AudioGuideReadoutVersion = 1;
+        }
+
+        private static string BuildSourceHeader(string title, string keyName, double bpm)
         {
             bool italian = AppLocale.Language == "it-IT";
-            var source = new StringBuilder();
-            source.AppendLine(title);
-            source.AppendLine(italian ? "Guida agli accordi stimata dall'analisi audio, movimento per movimento." : "Chord guide by beat.");
-            source.AppendLine(String.Format(CultureInfo.InvariantCulture,
-                AppLocale.Text("audio.analysis.source.key","Estimated key: {0}. Estimated tempo: {1:0} BPM."),keyName,bpm));
-            string previousChord = null, previousLine = null;
-            foreach (BeatStep step in chart.Beats)
-            {
-                if (step.Beat == 1) {
-                    if (step.Bar != 1) source.AppendLine();
-                    source.Append(italian ? "Battuta " : "Measure ").Append(step.Bar).Append(". ");
-                }
-                if (step.Beat == 1 || previousChord != step.ChordName) {
-                    if (step.Beat != 1) source.Append(italian ? " Movimento " : " Beat ").Append(step.Beat).Append(". ");
-                    source.Append(step.ChordName).Append(". ");
-                }
-                if (!String.IsNullOrWhiteSpace(step.LyricText) && previousLine != step.LyricText)
-                    source.Append(step.LyricText).Append(' ');
-                previousChord = step.ChordName; previousLine = step.LyricText;
-            }
-            return source.ToString().TrimEnd();
+            return title + Environment.NewLine + (italian ? "Guida agli accordi stimata dall'analisi audio." : "Chord guide estimated from audio.") +
+                Environment.NewLine + String.Format(CultureInfo.InvariantCulture,
+                    AppLocale.Text("audio.analysis.source.key","Estimated key: {0}. Estimated tempo: {1:0} BPM."),keyName,bpm);
         }
+
 
 
         private static string KeyName(int root, bool minor)

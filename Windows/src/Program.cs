@@ -165,6 +165,7 @@ namespace AccessibleGuitarTabReader
         private int[] openMidiNotes;
         private int nextPlayIndex;
         private string lastAudioPlaybackChord;
+        private string lastNamedAudioPlaybackChord;
         private AudioLyricCue lastAudioPlaybackLyric;
         private AudioPcmData activeAudioPcm;
         private BeatChart activeAudioChart;
@@ -316,7 +317,6 @@ namespace AccessibleGuitarTabReader
             mainChat.TogglePlaybackAnnouncementsRequested = delegate
             {
                 quietPlaybackAnnouncements = !quietPlaybackAnnouncements;
-                lastAudioPlaybackChord = null;
                 AnnounceLiveMessage(quietPlaybackAnnouncements
                     ? AppLocale.Text("audio.analysis.announcements.quiet", "Playback announcements quiet.")
                     : AppLocale.Text("audio.analysis.announcements.on", "Playback announcements on."));
@@ -1388,10 +1388,9 @@ namespace AccessibleGuitarTabReader
                 @"(?m)^Verse [^:\r\n]+: ", String.Empty);
         }
 
-        private string NavigationLyric(BeatStep step)
+        private string NavigationLyric(BeatStep step, int index)
         {
-            if(IsAudioChordGuide() && String.IsNullOrWhiteSpace(step.LyricCue))
-                return step.LyricText ?? String.Empty;
+            if(IsAudioChordGuide())return AudioChordAnalyzer.RoutineLyricsAt(beatChart,index);
             if(beatChart!=null&&beatChart.TimingIsInferred)return step.LyricCue??String.Empty;
             return QuietSingleVerseLyrics(step, String.IsNullOrWhiteSpace(step.LyricText)?step.LyricCue:step.LyricText);
         }
@@ -1399,9 +1398,9 @@ namespace AccessibleGuitarTabReader
         {
             string description=CurrentReaderPosition(globalIndex);
             if(AppLocale.Language=="it-IT")return CompactPairsActive?description.Replace("\r\n","; "):description;
-            if(beatChart!=null&&!String.IsNullOrWhiteSpace(beatChart.Beats[globalIndex].LyricText)){
+            if(beatChart!=null&&!IsAudioChordGuide()&&!IsPrintedChordSheet()&&!String.IsNullOrWhiteSpace(beatChart.Beats[globalIndex].LyricText)){
                 var step=beatChart.Beats[globalIndex];string lyric=step.LyricText;
-                string navigation=NavigationLyric(step);
+                string navigation=NavigationLyric(step,globalIndex);
                 description=description.Replace(lyric,navigation.Replace("\r\n"," / "));
                 if(String.IsNullOrWhiteSpace(navigation))description=description.Replace("Lyrics: ","").Replace("Text beneath notes: ","");
             }
@@ -1445,10 +1444,12 @@ namespace AccessibleGuitarTabReader
                     }
                     if (IsAudioChordGuide())
                     {
-                        if (currentChoice.Summary.Length == 0) currentChoice.Summary = AudioBeatHarmony(i);
-                        else if (step.IsChange) currentChoice.Summary += " / " + AudioBeatHarmony(i);
+                        string change = AudioChangedHarmony(i);
+                        if (change.Length > 0)
+                            currentChoice.Summary += (currentChoice.Summary.Length == 0 ? "" : " / ") + change;
                     }
                     else if (!String.IsNullOrWhiteSpace(step.ChordName) &&
+                        (!IsPrintedChordSheet() || i == 0 || step.IsChange) &&
                         (currentChoice.Summary.Length == 0 || step.IsChange))
                     {
                         string chord = "Chord " + Brief(step.ChordName, 30) + NashvilleForChord(i, step.ChordName);
@@ -1470,7 +1471,7 @@ namespace AccessibleGuitarTabReader
             }
             foreach (MeasureChoice choice in measureChoices)
             {
-                if (choice.Summary.Length == 0 &&
+                if (choice.Summary.Length == 0 && !IsAudioChordGuide() &&
                     (beatChart == null || !beatChart.UsesScoreChordInference))
                 {
                     var positions = new List<int[]>();
@@ -1697,9 +1698,13 @@ namespace AccessibleGuitarTabReader
             if (elapsed < playbackPlan.Duration) return;
             if (loopEnabled && loopStart >= 0 && loopEnd >= loopStart)
             {
-                if (!IsAudioSourceReading()) AdvanceGradualSpeed();
-                if (playingPartMix) PlayCheckedParts(true);
-                else PlayFromSelection();
+                if (IsAudioSourceReading()) PlayAudioSource(true);
+                else
+                {
+                    AdvanceGradualSpeed();
+                    if (playingPartMix) PlayCheckedParts(true);
+                    else PlayFromSelection();
+                }
             }
             else StopPlayback();
         }
@@ -2178,7 +2183,9 @@ namespace AccessibleGuitarTabReader
             StopPlayback();
             ClearSavedReading();
             beatChart = chart;
-            lastAudioPlaybackChord = null;
+            if (IsAudioChordGuide()) AudioChordAnalyzer.RefreshGuideSource(chart);
+            lastAudioPlaybackChord = lastNamedAudioPlaybackChord = null;
+            lastAudioPlaybackLyric = null;
             nashvilleChoice = 0;
             document = null;
             ResetUserTuning();
@@ -3223,6 +3230,19 @@ namespace AccessibleGuitarTabReader
             {
                 int start = selected < 0 ? (direction > 0 ? -1 : beatChart.Beats.Count) : selected;
                 string currentChord = String.Empty;
+                if (IsAudioChordGuide())
+                {
+                    // Alt+Left/Right follows named harmonic changes across uncertain passages.
+                    for (int i = Math.Min(start, beatChart.Beats.Count - 1); i >= 0 && currentChord.Length == 0; i--)
+                        currentChord = AudioChordAnalyzer.RoutineLabel(beatChart.Beats[i].ChordName);
+                    for (int i = start + direction; i >= 0 && i < beatChart.Beats.Count; i += direction)
+                    {
+                        string change = AudioChordAnalyzer.RoutineChordAt(beatChart, i);
+                        if (change.Length > 0 && !String.Equals(change, currentChord, StringComparison.OrdinalIgnoreCase))
+                            return i;
+                    }
+                    return -1;
+                }
                 for (int i = Math.Min(start, beatChart.Beats.Count - 1); i >= 0; i--)
                 {
                     BeatStep beat = beatChart.Beats[i];
@@ -3419,14 +3439,22 @@ namespace AccessibleGuitarTabReader
             return AudioHarmonyLabel(beatChart.Beats[index].ChordName, index);
         }
 
+        private string AudioChangedHarmony(int index)
+        {
+            string change = AudioChordAnalyzer.RoutineChordAt(beatChart, index);
+            return String.IsNullOrEmpty(change) ? String.Empty : AudioHarmonyLabel(change, index);
+        }
+
         private string AudioBeatDescription(int index)
         {
             BeatStep step = beatChart.Beats[index];
             bool italian = AppLocale.Language == "it-IT";
             string heading = italian ? "Battuta " + step.Bar + ", movimento " + step.Beat :
                 "Measure " + step.Bar + ", beat " + step.Beat;
-            string text = heading + ".\r\n" + AudioBeatHarmony(index) + ".";
-            string lyric = !String.IsNullOrWhiteSpace(step.LyricText) ? step.LyricText : step.LyricCue;
+            string text = heading + ".";
+            string change = AudioChangedHarmony(index);
+            if (change.Length > 0) text += "\r\n" + change + ".";
+            string lyric = AudioChordAnalyzer.RoutineLyricsAt(beatChart, index);
             if (!String.IsNullOrWhiteSpace(lyric))
                 text += "\r\n" + (italian ? "Testo cantato: " : "Lyrics: ") + lyric;
             return text;
@@ -3453,20 +3481,29 @@ namespace AccessibleGuitarTabReader
             if (quietPlaybackAnnouncements) return;
             AudioChordSegment chord = ActiveAudioCue(beatChart.AudioChordCues, sourceSeconds, c => c.Start, c => c.End);
             AudioLyricCue lyric = ActiveAudioCue(beatChart.AudioLyricCues, sourceSeconds, c => c.Start, c => c.End);
-            string harmony = AudioHarmonyLabel(chord == null ? null : chord.Chord);
-            bool chordChanged = !String.Equals(harmony, lastAudioPlaybackChord, StringComparison.Ordinal);
-            if (!chordChanged && Object.ReferenceEquals(lyric, lastAudioPlaybackLyric)) return;
+            string harmony = AudioChordAnalyzer.RoutineLabel(chord == null ? null : chord.Chord);
+            bool lyricChanged = !Object.ReferenceEquals(lyric, lastAudioPlaybackLyric);
+            bool spanChanged = !String.Equals(harmony, lastAudioPlaybackChord, StringComparison.OrdinalIgnoreCase);
+            if (!spanChanged && !lyricChanged) return;
+            bool announceChord = harmony.Length > 0 &&
+                !String.Equals(harmony, lastNamedAudioPlaybackChord, StringComparison.OrdinalIgnoreCase);
+            if (announceChord) lastNamedAudioPlaybackChord = harmony;
             lastAudioPlaybackChord = harmony;
             lastAudioPlaybackLyric = lyric;
-            string text = harmony;
-            if (lyric != null && !String.IsNullOrWhiteSpace(lyric.Text))
-                text += ". " + (AppLocale.Language == "it-IT" ? "Testo cantato: " : "Lyrics: ") + lyric.Text.Trim();
+
+            string text = announceChord ? harmony : String.Empty;
+            if (lyricChanged && lyric != null && !String.IsNullOrWhiteSpace(lyric.Text))
+                text += (text.Length == 0 ? "" : ". ") +
+                    (AppLocale.Language == "it-IT" ? "Testo cantato: " : "Lyrics: ") + lyric.Text.Trim();
+            if (text.Length == 0)
+                text = AppLocale.Language == "it-IT" ? "Riproduzione in corso." : "Playback in progress.";
             ((ReaderStatusBox)statusBox).BeginLiveCues();
-            // The status is available to sighted and Braille readers. Only the chord
-            // goes to the assertive live region, so words do not speak over the singer.
             statusBox.Text = text;
             statusBox.AccessibleName = text;
-            if (chordChanged && liveChordRegion != null) liveChordRegion.Announce(harmony);
+            // A focused native score row already speaks its changes when Follow
+            // playback moves the selection. Other focus locations use the live cue.
+            if (announceChord && !(followPlayback && eventList.ContainsFocus) && !statusBox.ContainsFocus &&
+                liveChordRegion != null) liveChordRegion.Announce(harmony);
         }
 
         private bool IsAudioSourceReading()
@@ -3475,7 +3512,7 @@ namespace AccessibleGuitarTabReader
                 beatChart.AudioChordCues != null && beatChart.AudioChordCues.Count > 0;
         }
 
-        private async void PlayAudioSource()
+        private async void PlayAudioSource(bool continuingLoop = false)
         {
             StopPracticeDrums();
             if (loadingFile) return;
@@ -3507,7 +3544,11 @@ namespace AccessibleGuitarTabReader
                     "Original audio playback with chord announcements. Ctrl+P pauses or resumes. Ctrl+Shift+P stops.");
                 activeAudioChart = chart;
                 activeAudioPcm = pcm;
-                lastAudioPlaybackChord = null;
+                if (!continuingLoop)
+                {
+                    lastAudioPlaybackChord = lastNamedAudioPlaybackChord = null;
+                    lastAudioPlaybackLyric = null;
+                }
                 await Task.Run(() => StreamReaderPlayback(plan, pending, "", (ushort)pcm.Channels,
                     pcm.Blocks(plan), (uint)pcm.SampleRate), pending.Token);
             }
@@ -3889,11 +3930,19 @@ namespace AccessibleGuitarTabReader
                         foreach (int fret in step.Frets)
                             if (fret >= 0) { hasStringFrets = true; break; }
                 }
-                if(!IsAudioChordGuide()&&beatChart.TimingIsInferred&&beatChart.ChordLyricCueVersion>=1&&!String.IsNullOrWhiteSpace(beatChart.SourceText))
+                if (IsPrintedChordSheet())
                 {
-                    // The original chart already gives complete chord/lyric
-                    // alignment. Keep it once, without generated beat repeats.
-                    result.AppendLine();result.AppendLine(sourceBox.Text);
+                    // The reopenable payload keeps the original sheet, including
+                    // its spacing, annotations and complete, unaligned lyric lines.
+                    for (int i = 0; i < beatChart.Beats.Count; i++)
+                    {
+                        string cue = PrintedChordSheetCue(i);
+                        if (cue.Length == 0) continue;
+                        var step = beatChart.Beats[i];
+                        result.AppendLine().Append(AppLocale.Language == "it-IT" ? "Battuta " : "Measure ")
+                            .Append(step.Bar).Append(AppLocale.Language == "it-IT" ? ", movimento di prova " : ", practice beat ")
+                            .Append(step.Beat).Append(". ").AppendLine(cue);
+                    }
                 }
                 else
                 {

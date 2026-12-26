@@ -5,9 +5,60 @@ class ShortScoreReadingsProbe {
  static object Call(object r,string n,params object[] a){return r.GetType().GetMethod(n,F).Invoke(r,a);}
  static void Check(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("PASS: "+name);}
  static string ChartData(BeatChart c){string saved=SavedReadingStore.Encode("",new SavedReadingData{Chart=c});string payload=saved.Substring(saved.IndexOf("## REOPENABLE READING DATA\n",StringComparison.Ordinal)+"## REOPENABLE READING DATA\n".Length).Trim();var xml=new System.Xml.XmlDocument();xml.LoadXml(System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(payload)));return xml.DocumentElement.OuterXml.Replace("\r\n","\n");}
+ static void ChordSheetChanges(string folder)
+ {
+  string source="Original practice\r\nVerse:\r\n[C]copper wick [C]bright bright [G]paper kite\r\n";
+  string path=Path.Combine(folder,"printed-fixture.cho");
+  File.WriteAllText(path,source);
+  string xml=Path.Combine(folder,"written-fixture.musicxml");
+  File.WriteAllText(xml,"<score-partwise version='3.1'><part-list><score-part id='P1'><part-name>Voice</part-name></score-part></part-list><part id='P1'><measure number='1'><attributes><divisions>1</divisions></attributes>"+
+   "<harmony><root><root-step>C</root-step></root><kind>major</kind></harmony><note><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><lyric><text>bright</text></lyric></note>"+
+   "<harmony><root><root-step>G</root-step></root><kind>major</kind></harmony><note><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><lyric><text>bright</text></lyric></note></measure></part></score-partwise>");
+  Type locale=typeof(ReaderForm).Assembly.GetType("AccessibleGuitarTabReader.AppLocale");
+  var select=locale.GetMethod("Select",BindingFlags.Static|BindingFlags.NonPublic);
+  string previous=(string)locale.GetProperty("Language",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null,null);
+  try
+  {
+   foreach(string language in new[]{"en-US","it-IT"})
+   using(var r=ReaderProbeSetup.Create())
+   {
+    select.Invoke(null,new object[]{language});
+    r.OpenPath(path);
+    string chordLabel=language=="it-IT"?"Accordo scritto ":"Printed chord ";
+    string exported=(string)Call(r,"BuildExportText");
+    Check(Regex.Matches(exported,Regex.Escape(chordLabel+"C.")).Count==1 &&
+      Regex.Matches(exported,Regex.Escape(chordLabel+"G.")).Count==1 &&
+      Regex.Matches(exported,"copper wick|bright bright|paper kite").Count==3,
+      language+" readable sheet retains new words and first/change-only harmony");
+    string saved=(string)Call(r,"BuildDescriptionText");
+    Check(SavedReadingStore.Decode(saved).SourceText.Replace("\r","")==source.Replace("\r",""),
+      language+" saved Text preserves authored chord markers and words");
+    string savedPath=Path.Combine(folder,"saved-"+language+".txt");File.WriteAllText(savedPath,saved);
+    r.OpenPath(savedPath);
+    Call(r,"GoToGlobalPosition",4,false);
+    var rows=(StableScoreList)Get(r,"eventList");
+    string repeated=Convert.ToString(rows.SelectedItem);
+    Check(repeated.Contains("bright bright")&&!repeated.Contains(chordLabel) &&
+      !((string)Call(r,"FormatPracticePosition",5)).Contains("bright"),
+      language+" saved sheet speaks the lyric at its repeated symbol once across measures");
+    Check(((string)Call(r,"FullBeatDescription",5)).Contains("copper wick bright bright paper kite"),
+      language+" explicit full details still return the entire supplied lyric line");
+    BeatChart written;string reason;
+    Check(MusicXmlLoader.TryImport(xml,out written,out reason),language+" written MusicXML control imports");
+    Call(r,"DisplayBeatChart",written,xml,false);
+    string score=(string)Call(r,"BuildExportText");
+    Check(written.Beats.Count==2 && written.Beats[0].ChordName=="C" && written.Beats[1].ChordName=="G" &&
+      written.Beats.All(b=>b.LyricCue=="bright" && b.PlaybackNotes.Count==1) &&
+      Regex.Matches(score,"bright").Count==2,
+      language+" written harmonies, pitches and separately sung repeated words survive");
+   }
+  }
+  finally {select.Invoke(null,new object[]{previous});}
+ }
  [STAThread]static int Main(){try{
  AppDomain.CurrentDomain.AssemblyResolve+=delegate(object s,ResolveEventArgs e){using(var stream=typeof(ReaderForm).Assembly.GetManifestResourceStream("Embedded."+new AssemblyName(e.Name).Name+".dll")){if(stream==null)return null;var b=new byte[stream.Length];stream.Read(b,0,b.Length);return Assembly.Load(b);}};
  string output=Path.GetFullPath(Environment.GetEnvironmentVariable("COMPOSER_TEST_OUTPUT")??"work/short-readings-test");Directory.CreateDirectory(output);
+ ChordSheetChanges(output);
  string original=Environment.GetEnvironmentVariable("SPEAKTAB_GP_READING_FIXTURE");
  if(!String.IsNullOrEmpty(original)){
  byte[] source=File.ReadAllBytes(original);GuitarProSong song;BeatChart chart=null;string reason;

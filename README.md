@@ -4,17 +4,17 @@ SpeakTab is an accessible music reader and composer for Windows, with a separate
 
 ## Download the apps
 
-- **Windows 1.0.98:** [Download the complete Windows ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Windows.zip). Extract it before opening `SpeakTab.exe`.
+- **Windows 1.0.99:** [Download the complete Windows ZIP](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Windows.zip). Extract it before opening `SpeakTab.exe`.
 - **Android 15 or later:** [Download the main Android beta](https://github.com/edenkizerccr-coder/speaktab/releases/download/android-v0.6.12-beta5/SpeakTab-0.6.12-beta5.apk).
 - **Android 12–14:** [Download the compatibility beta](https://github.com/edenkizerccr-coder/speaktab/releases/download/android-compat-v0.6.12-beta4/SpeakTab-0.6.12-beta4.apk).
 
 The [SpeakTab website](https://speaktab.pages.dev/) explains the editions and links directly to their downloads. **Code** on GitHub is for developers; **Releases** holds the ready-to-use apps.
 
-## Windows 1.0.98
+## Windows 1.0.99
 
 In the Reader, press **Ctrl+O** to open a full recording up to 30 minutes long. SpeakTab estimates the chords, key and tempo locally. Press **Ctrl+P** to play the original audio from the selected beat or active practice loop. **F12** toggles spoken chord changes. A separate vocal or instrument track is optional.
 
-Each beat in an audio guide shows the current chord. The guide starts with the first identified chord or timed lyric pickup. During original-audio playback, Status follows the chord and the available lyric line. Open Status with **Alt+N, then R**. SpeakTab can read a matching local LRC lyric file or reuse timed lyrics for that exact recording. When the optional local recognizer and model are installed, it can also estimate lyrics from the recording. **Ctrl+S** saves the chords and timed words together.
+The Reader names the first chord and each change. A chord held over more beats or measures is spoken once. Timed words appear when they begin, or a lyric line appears once when only line timing is available. **Alt+Shift+C** requests the current chord, including any uncertainty. **Alt+N, then R** opens the latest playback status. **Ctrl+S** saves the chords and timed words together.
 
 Gianluca Apollaro contributed local audio chord analysis. The Windows user manual covers supported audio formats and the optional decoder.
 
@@ -32,14 +32,14 @@ Written questions can use a ChatGPT account, a Claude API key, or a Google AI St
 
 ## Help and keyboard commands
 
-The Windows 1.0.98 documents are direct Word and RTF downloads:
+The Windows 1.0.99 documents are direct Word and RTF downloads:
 
 | Document | English Word | English RTF | Italiano Word | Italiano RTF |
 | --- | --- | --- | --- | --- |
-| User manual | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Windows-User-Manual-1.0.98.docx) | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Windows-User-Manual-1.0.98.rtf) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Manuale-Windows-Italiano-1.0.98.docx) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Manuale-Windows-Italiano-1.0.98.rtf) |
-| Keyboard reference | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Windows-Keyboard-Shortcuts-1.0.98.docx) | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Windows-Keyboard-Shortcuts-1.0.98.rtf) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Scorciatoie-Windows-Italiano-1.0.98.docx) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Scorciatoie-Windows-Italiano-1.0.98.rtf) |
-| Guided tutorials | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Windows-Guided-Tutorials-1.0.98.docx) | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Windows-Guided-Tutorials-1.0.98.rtf) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Tutorial-Windows-Italiano-1.0.98.docx) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Tutorial-Windows-Italiano-1.0.98.rtf) |
-| Braille music lessons | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Windows-Braille-Music-Lessons-1.0.98.docx) | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Windows-Braille-Music-Lessons-1.0.98.rtf) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Lezioni-Musica-Braille-Italiano-1.0.98.docx) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.98/SpeakTab-Lezioni-Musica-Braille-Italiano-1.0.98.rtf) |
+| User manual | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Windows-User-Manual-1.0.99.docx) | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Windows-User-Manual-1.0.99.rtf) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Manuale-Windows-Italiano-1.0.99.docx) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Manuale-Windows-Italiano-1.0.99.rtf) |
+| Keyboard reference | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Windows-Keyboard-Shortcuts-1.0.99.docx) | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Windows-Keyboard-Shortcuts-1.0.99.rtf) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Scorciatoie-Windows-Italiano-1.0.99.docx) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Scorciatoie-Windows-Italiano-1.0.99.rtf) |
+| Guided tutorials | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Windows-Guided-Tutorials-1.0.99.docx) | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Windows-Guided-Tutorials-1.0.99.rtf) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Tutorial-Windows-Italiano-1.0.99.docx) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Tutorial-Windows-Italiano-1.0.99.rtf) |
+| Braille music lessons | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Windows-Braille-Music-Lessons-1.0.99.docx) | [Download](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Windows-Braille-Music-Lessons-1.0.99.rtf) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Lezioni-Musica-Braille-Italiano-1.0.99.docx) | [Scarica](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.99/SpeakTab-Lezioni-Musica-Braille-Italiano-1.0.99.rtf) |
 
 For Android 15 or later, use the main beta5 [Word guide](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.Android.User.Guide.0.6.12-beta5-2026-12-04.docx), [RTF guide](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.Android.User.Guide.0.6.12-beta5-2026-12-04.rtf), [Word keyboard reference](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.Android.Keyboard.Shortcuts.0.6.12-beta5-2026-12-04.docx), or [RTF keyboard reference](https://github.com/edenkizerccr-coder/speaktab/releases/download/v1.0.93/SpeakTab.Android.Keyboard.Shortcuts.0.6.12-beta5-2026-12-04.rtf).
 
