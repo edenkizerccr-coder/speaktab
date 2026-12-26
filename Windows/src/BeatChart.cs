@@ -245,6 +245,14 @@ namespace AccessibleGuitarTabReader
         // One-time import limitation or coverage note. Keep it out of each
         // beat so the reading remains concise for JAWS and Braille.
         public string ImportNotice;
+        // Local audio-source playback keeps the original recording and its
+        // estimated chord timing beside the generated practice chart.
+        public double AudioFirstDownbeatSeconds;
+        public bool ShouldSerializeAudioFirstDownbeatSeconds() { return AudioFirstDownbeatSeconds > 0; }
+        public string AudioSourcePath = String.Empty;
+        public List<AudioChordSegment> AudioChordCues = new List<AudioChordSegment>();
+        public bool ShouldSerializeAudioSourcePath() { return !String.IsNullOrEmpty(AudioSourcePath); }
+        public bool ShouldSerializeAudioChordCues() { return AudioChordCues != null && AudioChordCues.Count > 0; }
         public int PdfTotalPages, PdfReadPages;
         public string SourceText;
         public bool TimingIsInferred;

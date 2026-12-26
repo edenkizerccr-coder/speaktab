@@ -12,7 +12,7 @@ using(var r=ReaderProbeSetup.Create()){
 var actions=(List<ReaderShortcutAction>)Get(r,"readerShortcutActions");
 var retired=new[]{Keys.Control|Keys.Alt|Keys.Space,Keys.Control|Keys.Alt|Keys.Shift|Keys.Space,Keys.Control|Keys.Shift|Keys.Q};
 Check(actions.Any(a=>a.Id.Contains("Continue saved PDF repair")),"Saved PDF continuation remains a menu action");
-Check(!actions.Any(a=>retired.Contains(a.Key)),"All three redundant direct bindings are absent");
+Check(actions.Where(a=>retired.Contains(a.Key)).Single().Id=="Playback > Mute or unmute playback","Only music playback mute reuses a retired speech key");
 Check(actions.Single(a=>a.Id=="ChatGPT > Focus ChatGPT question").Key==Keys.F5,"F5 remains the question key"); Check(actions.Single(a=>a.Id=="ChatGPT > Show or hide chat panel").DisplayId.Contains("written ChatGPT questions"),"Written ChatGPT keeps the existing shortcut identity");
 Check(actions.Single(a=>a.Id=="Voice > Start continuous AI teacher").Key==Keys.F8&&actions.Single(a=>a.Id=="Voice > Stop AI teacher and microphone").Key==Keys.F9,"F8 start and F9 stop retain their existing actions");
 Check(actions.Single(a=>a.Id=="Voice > Silence or resume speech").Key==Keys.F12&&actions.Single(a=>a.Id=="Voice > Silence or resume speech").DisplayId.Contains("playback announcements"),"F12 has the explicit playback-announcement caption while its legacy storage ID is retained");

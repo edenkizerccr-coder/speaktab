@@ -1,3 +1,13 @@
+Audio chord analysis and playback
+
+In the Reader, Ctrl+O now opens WAV, MP3, FLAC, OGG/Opus, M4A/AAC, WMA and AIFF recordings for local chord analysis. SpeakTab estimates the key, tempo and one chord for each bar in four-beat bars, then opens an estimated chord guide. The analysis uses the same Studio Player lv-chordia model pipeline: hybrid CQT features, a five-model ChordNet ensemble through ONNX Runtime on CPU, and XHMM decoding over the embedded chord dictionary. Chords, key and tempo are estimates; compare them with the original recording. Files longer than 30 minutes are not accepted.
+
+Thanks to Andrea Dessolis, author of Studio Player, for the lv-chordia implementation and reference used for this analysis. Chord analysis requires x64 Windows and the Microsoft Visual C++ v14 x64 Redistributable. PCM WAV works directly. For other recordings SpeakTab uses installed Windows codecs and can also use an optional libsndfile decoder for supported formats. The User guide explains installation and recovery.
+
+Ctrl+P plays the recording from the selected beat or the start of an active loop. Ctrl+P pauses or resumes in place and Ctrl+Shift+P stops. Each detected chord is announced as playback reaches it, using a live region that speaks only the chord name without an added alert word. F12 silences or resumes playback announcements, including chord cues. Chord names are localized; for example, Italian shows Fa maggiore and Nessun accordo, while English shows F major and No chord.
+
+Playback > Volume up 10% (Ctrl+Alt+Plus), Volume down 10% (Ctrl+Alt+Minus), Mute or unmute playback (Ctrl+Alt+Space) and Current playback volume (Ctrl+Alt+Period) adjust Reader music playback without changing screen-reader speech. Volume starts at 100 percent and returns to 100 percent after restarting SpeakTab. Existing personal shortcut assignments take priority. Alt+P, then M mutes or unmutes playback. Alt+P, then A plays checked parts, as does Ctrl+Shift+M by default.
+
 SpeakTab for Windows 1.0.96
 
 Settings > Interface language (Alt+S, then L) now offers the Italian Windows interface. Choose Italiano, save, then close and reopen SpeakTab. Reader and Composer menus, controls, settings explanations, status messages, practice and search windows, repair and review windows, Welcome pages, F1 help, tutorials, user guide, keyboard reference and Word manual are in Italian. Existing keyboard commands and menu access letters retain their routes. Literal typed Composer phrases and fixed Voice control phrases still use English syntax; the Italian references show those phrases exactly. Titles, lyrics, chord symbols and other text supplied by a music file remain as written.

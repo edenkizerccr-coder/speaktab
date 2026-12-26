@@ -29,6 +29,7 @@ namespace AccessibleGuitarTabReader
         public List<PlaybackCursor> Positions = new List<PlaybackCursor>();
         public double Duration;
         public string Notice;
+        public double AudioStartSeconds;
     }
     public static class GuitarPlayback
     {

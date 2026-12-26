@@ -58,6 +58,7 @@ namespace AccessibleGuitarTabReader
         Task pump;
         bool disposed;
         bool outputPaused;
+        int outputVolume = 100;
         long submitted;
         LiveMicrophonePcmConverter converter;
         public event Action<byte[]> Captured;
@@ -131,6 +132,28 @@ namespace AccessibleGuitarTabReader
                 outputPaused = paused;
             }
         }
+        internal void SetOutputVolume(int percent)
+        {
+            if (percent < 0) percent = 0;
+            if (percent > 100) percent = 100;
+            lock (gate) { outputVolume = percent; }
+        }
+        static byte[] ScalePcm16(byte[] pcm, int percent)
+        {
+            byte[] result = new byte[pcm.Length];
+            int length = pcm.Length & ~1;
+            for (int i = 0; i < length; i += 2)
+            {
+                short sample = (short)(pcm[i] | (pcm[i + 1] << 8));
+                int scaled = (sample * percent) / 100;
+                if (scaled > 32767) scaled = 32767;
+                else if (scaled < -32768) scaled = -32768;
+                result[i] = (byte)(scaled & 0xFF);
+                result[i + 1] = (byte)((scaled >> 8) & 0xFF);
+            }
+            if ((pcm.Length & 1) != 0) result[pcm.Length - 1] = pcm[pcm.Length - 1];
+            return result;
+        }
         void ReclaimOutput()
         {
             for(int i=output.Count-1;i>=0;i--)if((output[i].Read().flags&1)!=0){var b=output[i];Check(waveOutUnprepareHeader(outputHandle,b.header,Size),"Releasing played audio");b.Free();output.RemoveAt(i);}
@@ -145,8 +168,9 @@ namespace AccessibleGuitarTabReader
                 ReclaimOutput();
                 // Bound queued playback so a broken stream cannot grow memory indefinitely.
                 if(submitted-PlayedBytes()>speakerFormat.bytes*120)throw new InvalidOperationException("Live voice playback fell too far behind. Stop and restart conversation.");
-                var b=new Buffer(pcm.Length);Marshal.Copy(pcm,0,b.data,pcm.Length);
-                try{Check(waveOutPrepareHeader(outputHandle,b.header,Size),"Preparing live speech");output.Add(b);Check(waveOutWrite(outputHandle,b.header,Size),"Playing live speech");submitted+=pcm.Length;}
+                byte[] data = outputVolume == 100 ? pcm : ScalePcm16(pcm, outputVolume);
+                var b=new Buffer(data.Length);Marshal.Copy(data,0,b.data,data.Length);
+                try{Check(waveOutPrepareHeader(outputHandle,b.header,Size),"Preparing live speech");output.Add(b);Check(waveOutWrite(outputHandle,b.header,Size),"Playing live speech");submitted+=data.Length;}
                 catch{if(!output.Contains(b))b.Free();throw;}
             }
         }

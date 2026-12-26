@@ -104,8 +104,8 @@ class ReaderPartMixProbe
             Check(sound.DropDownItems.OfType<ToolStripMenuItem>().Any(c =>
                     c.Text.Replace("&", "").StartsWith("Playback parts") &&
                     c.AccessibleDescription.Contains("Menu keys Alt S")) &&
-                commands.Any(c => c.Text.Contains("Play checked parts") && c.Text.Contains("&M")),
-                "Settings offers playback-part selection and Playback retains M for playing the chosen mix");
+                commands.Any(c => c.Text == "Pl&ay checked parts" && c.AccessibleDescription.Contains("Alt P, then A")),
+                "Settings offers playback-part selection and Playback, then A plays the chosen mix");
             Check(commands.Any(c => c.Text.Contains("Play or pause") && c.ShortcutKeys == (Keys.Control | Keys.P)),
                 "Ctrl+P is the shared Play or pause command");
             Check(commands.Any(c => c.Text == "&Stop" && c.ShortcutKeys == (Keys.Control | Keys.Shift | Keys.P)),
