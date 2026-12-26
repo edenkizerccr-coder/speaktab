@@ -125,8 +125,9 @@ internal static class AudioChordProbe
             cueType.GetMethod("BeginLiveCues", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public).Invoke(cue, null);
             cueType.GetMethod("Announce", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public).Invoke(cue, new object[] { "C" });
             Check(cue.Text == "C" && cue.AccessibleName == "C" &&
-                String.IsNullOrEmpty(cue.AccessibleDescription),
-                "Live chord cues announce only the chord, without a status description");
+                String.IsNullOrEmpty(cue.AccessibleDescription) &&
+                cue.AccessibleRole == System.Windows.Forms.AccessibleRole.StaticText,
+                "Live chord cues announce only the chord, without a status description or alert role word");
             cueType.GetMethod("EndLiveCues", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public).Invoke(cue, null);
             Check(cue.AccessibleDescription == "Current app status",
                 "Stopping playback restores the status description");

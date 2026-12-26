@@ -75,7 +75,11 @@ namespace AccessibleGuitarTabReader
         public void Announce(string message)
         {
             string text = AppLocale.UiTextLoose(message);
-            Text=text;AccessibleName=text;AccessibleRole=AccessibleRole.Alert;
+            Text=text;AccessibleName=text;
+            // During live audio cues the status box is only a speech pipe for
+            // the chord name: the Alert role would make screen readers append
+            // the localized role word ("avviso") after every chord.
+            AccessibleRole = liveCueDescription != null ? AccessibleRole.StaticText : AccessibleRole.Alert;
             AccessibilityNotifyClients(AccessibleEvents.NameChange,-1);
             AccessibilityNotifyClients(AccessibleEvents.ValueChange,-1);
             AccessibilityNotifyClients(AccessibleEvents.SystemAlert,-1);
