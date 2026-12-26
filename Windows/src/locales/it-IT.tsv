@@ -339,4 +339,8 @@ audio.analysis.preparing	Preparazione della riproduzione audio...
 audio.analysis.playing.notice	Riproduzione dell'audio originale con annunci degli accordi. Ctrl+P mette in pausa o riprende. Ctrl+Shift+P interrompe.
 audio.analysis.announcements.quiet	Annunci di riproduzione silenziati.
 audio.analysis.announcements.on	Annunci di riproduzione riattivati.
+playback.volume.level	Volume di riproduzione: {0} percento.
+playback.volume.changed	Volume {0} percento.
+playback.volume.muted	Audio muto.
+playback.volume.unmuted	Audio riattivato. Volume {0} percento.
 audio.analysis.play.error	Impossibile riprodurre l'audio: {0}

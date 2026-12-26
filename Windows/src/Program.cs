@@ -175,6 +175,8 @@ namespace AccessibleGuitarTabReader
         private LiveVoiceAudio readerPlaybackOutput;
         private bool readerPlaybackPaused;
         private int playbackSpeed = 100;
+        private int playbackVolume = 100;
+        private bool playbackMuted;
         private int practiceBpm = 90;
         private bool practiceStrum = true;
         private bool enhancedGuitarSound;
@@ -705,6 +707,11 @@ namespace AccessibleGuitarTabReader
             playback.DropDownItems.Add(NewMenuItem("&Normal speed (100%)", Keys.None, delegate { ChangePlaybackSpeed(100); }));
             playback.DropDownItems.Add(NewMenuItem("&Current playback speed", Keys.None, delegate { AnnounceReaderStatus("Playback speed " + playbackSpeed + " percent."); statusBox.Focus(); }));
             playback.DropDownItems.Add(new ToolStripSeparator());
+            playback.DropDownItems.Add(NewMenuItem("Volume up 10%", Keys.Control | Keys.Alt | Keys.Shift | Keys.Up, delegate { ChangePlaybackVolume(10); }));
+            playback.DropDownItems.Add(NewMenuItem("Volume down 10%", Keys.Control | Keys.Alt | Keys.Shift | Keys.Down, delegate { ChangePlaybackVolume(-10); }));
+            playback.DropDownItems.Add(NewMenuItem("Mute or unmute playback", Keys.Control | Keys.Alt | Keys.Shift | Keys.M, delegate { TogglePlaybackMute(); }));
+            playback.DropDownItems.Add(NewMenuItem("Current playback volume", Keys.Control | Keys.Alt | Keys.Shift | Keys.V, delegate { ReportPlaybackVolume(); }));
+            playback.DropDownItems.Add(new ToolStripSeparator());
             ToolStripMenuItem help = new ToolStripMenuItem("&Help");
             help.DropDownItems.Add(NewMenuItem("&Guided tutorials...", Keys.None, delegate { ShowTutorials(); }));
             help.DropDownItems.Add(NewMenuItem("&User guide", Keys.None, delegate { ShowReleaseDocument("SpeakTab User Guide.txt", "User guide"); }));
@@ -1216,6 +1223,10 @@ namespace AccessibleGuitarTabReader
             else if (e.KeyData == (Keys.Control | Keys.Home) && eventList.Focused) { GoToGlobalPosition(NavigationStart(0), eventList.Focused); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.End) && eventList.Focused) { GoToGlobalPosition(NavigationStart(PositionCount() - 1), eventList.Focused); e.SuppressKeyPress = true; }
             else if (e.Control && e.Shift && e.KeyCode == Keys.P) { OnStopClick(sender,e); e.SuppressKeyPress = true; }
+            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.Shift | Keys.Up)) { ChangePlaybackVolume(10); e.SuppressKeyPress = true; }
+            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.Shift | Keys.Down)) { ChangePlaybackVolume(-10); e.SuppressKeyPress = true; }
+            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.Shift | Keys.M)) { TogglePlaybackMute(); e.SuppressKeyPress = true; }
+            else if (e.KeyData == (Keys.Control | Keys.Alt | Keys.Shift | Keys.V)) { ReportPlaybackVolume(); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.P)) { PlayFromSelection(); e.SuppressKeyPress = true; }
             else if (e.Control && e.Shift && e.KeyCode == Keys.O) { QueueOpenDialog(); e.SuppressKeyPress = true; }
             else if (e.KeyData == (Keys.Control | Keys.O)) { e.SuppressKeyPress = true; QueueOpenDialog(); }
@@ -3286,6 +3297,45 @@ namespace AccessibleGuitarTabReader
             MessageBox.Show(this, boundary, "Chord changes", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
+        private void ApplyPlaybackVolume()
+        {
+            int effective = playbackMuted ? 0 : playbackVolume;
+            lock (readerPlaybackGate)
+            {
+                if (readerPlaybackOutput != null) readerPlaybackOutput.SetOutputVolume(effective);
+            }
+        }
+
+        private void ChangePlaybackVolume(int delta)
+        {
+            int next = Math.Max(0, Math.Min(100, playbackVolume + delta));
+            playbackVolume = next;
+            if (playbackMuted && next > 0) playbackMuted = false;
+            ApplyPlaybackVolume();
+            if (playbackMuted)
+                AnnounceLiveMessage(AppLocale.Text("playback.volume.muted", "Playback muted."));
+            else
+                AnnounceLiveMessage(String.Format(AppLocale.Text("playback.volume.changed", "Volume {0} percent."), playbackVolume));
+        }
+
+        private void TogglePlaybackMute()
+        {
+            playbackMuted = !playbackMuted;
+            ApplyPlaybackVolume();
+            if (playbackMuted)
+                AnnounceLiveMessage(AppLocale.Text("playback.volume.muted", "Playback muted."));
+            else
+                AnnounceLiveMessage(String.Format(AppLocale.Text("playback.volume.unmuted", "Playback unmuted. Volume {0} percent."), playbackVolume));
+        }
+
+        private void ReportPlaybackVolume()
+        {
+            if (playbackMuted)
+                AnnounceLiveMessage(AppLocale.Text("playback.volume.muted", "Playback muted."));
+            else
+                AnnounceLiveMessage(String.Format(AppLocale.Text("playback.volume.level", "Playback volume: {0} percent."), playbackVolume));
+        }
+
         private string ChangePlaybackSpeed(int requestedPercent)
         {
             bool wasGradual=gradualSpeed.Enabled;gradualSpeed.Disable();gradualSpeedNotice="";
@@ -3528,6 +3578,7 @@ namespace AccessibleGuitarTabReader
                 {
                     token.ThrowIfCancellationRequested();
                     output.SetOutputPaused(readerPlaybackPaused);
+                    output.SetOutputVolume(playbackMuted ? 0 : playbackVolume);
                     readerPlaybackOutput = output;
                 }
                 try
