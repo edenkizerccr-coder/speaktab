@@ -1,3 +1,17 @@
+Note di rilascio di SpeakTab per Windows 1.0.101
+
+Quando le note e un cambio di accordo occupano la stessa posizione, il Lettore comincia da una nota. Il nome dell’accordo ha una riga propria sotto le note.
+
+Premi Ctrl+O per aprire la musica e Ctrl+2 per Note e accordi. Spostati con Freccia sinistra o destra. Se la posizione contiene note scritte e un cambio di accordo, premi Freccia giù per scorrere le righe di note o corde fino al nome dell’accordo. Con Freccia su puoi risalire le stesse righe.
+
+Alt+Freccia destra raggiunge il cambio successivo e Alt+Freccia sinistra quello precedente. Se nella posizione di arrivo ci sono note scritte, senti una nota. Con Freccia giù raggiungi l’accordo sotto le note. Se la posizione contiene solo un accordo, ne senti subito il nome.
+
+Da qualsiasi riga della posizione, usa Freccia sinistra o destra per proseguire nella musica. Ctrl+Pagina su e Ctrl+Pagina giù si spostano per battuta.
+
+La guida legge il primo accordo e poi ogni cambio. Una parola nuova può avere una riga propria mentre l’accordo rimane lo stesso. I movimenti con il solo numero di posizione vengono saltati. Per controllare l’armonia, premi Alt+Shift+C per Accordo corrente o suggerimenti.
+
+Premi Ctrl+P per avviare la riproduzione dalla posizione selezionata. Per Controlla aggiornamenti nel Lettore, premi Alt+H, poi E.
+
 SpeakTab per Windows 1.0.100 — Saltare i movimenti vuoti nel Lettore
 
 Premi Ctrl+2 per Note e accordi e usa Freccia sinistra o destra per raggiungere la posizione precedente o successiva con musica o parole. Un movimento che avrebbe solo il numero di posizione non ha una riga. Una nota, una pausa scritta, un’indicazione, un cambio di accordo o una parola possono avere una riga propria. Ctrl+Pagina su o Ctrl+Pagina giù si sposta per battuta. I numeri indicano le posizioni originali. Note e legature conservano la loro durata e Ctrl+P riproduce la musica con i tempi originali.

@@ -1,4 +1,4 @@
-SpeakTab for Windows 1.0.100 keyboard shortcuts.
+SpeakTab for Windows 1.0.101 keyboard shortcuts.
 
 Contents
 - Open and import music
@@ -80,7 +80,7 @@ Ctrl+Alt+Page Down: Next written note or rest on selected staff
 ### Inspect notes and markings
 
 Alt+Left: Previous chord change
-Alt+Right: Next chord change
+Alt+Right: Next chord change. When written notes are present, press Down Arrow through the notes to reach the chord name.
 Ctrl+Alt+Y: Read measure chords and lyrics
 Alt+Shift+P: Report current position
 Alt+Shift+M: Read strings used in this measure

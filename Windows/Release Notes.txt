@@ -1,3 +1,17 @@
+SpeakTab for Windows 1.0.101 release notes
+
+When notes and a chord change share a position, the Reader starts on a note. The chord name is on a separate row below the notes.
+
+Press Ctrl+O to open the music, then Ctrl+2 for Notes and chords. Move with Left or Right Arrow. At a position with written notes and a chord change, press Down Arrow through the note or string rows to hear the chord name. Up Arrow takes you back through the same rows.
+
+Alt+Right Arrow jumps to the next change and Alt+Left Arrow jumps to the previous one. A jump to a position with written notes lands on a note. Down Arrow reaches the chord below. If the position has only a chord, you hear its name as soon as you arrive.
+
+From any row at that position, press Left or Right Arrow to continue through the music. Ctrl+Page Up and Ctrl+Page Down move by measure.
+
+The guide reads the first chord and then each change. A new lyric can have its own row while the chord holds. Beats with only a position number are skipped. Press Alt+Shift+C for Current chord or suggestions when you want to check the harmony.
+
+Press Ctrl+P to play from your position. For Check for updates in the Reader, press Alt+H, then E.
+
 SpeakTab for Windows 1.0.100 — Skip empty beats in the Reader
 
 Press Ctrl+2 for Notes and chords, then use Left or Right Arrow to move to the previous or next position with music or words. Beats with only a position number have no row. A written note, rest, marking, chord change or lyric can have a row of its own. Ctrl+Page Up or Ctrl+Page Down moves by measure. The numbers still identify the original positions. Notes and ties keep their durations, and Ctrl+P plays with the original timing.

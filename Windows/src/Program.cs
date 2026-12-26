@@ -1593,10 +1593,7 @@ namespace AccessibleGuitarTabReader
                 statusBox.Text = direction > 0 ? "End of score." : "Beginning of score.";
                 return;
             }
-            var priorIntent=scoreRowNavigationIntent;
-            scoreRowNavigationIntent=direction<0?ScoreRowNavigationIntent.PreviousNote:ScoreRowNavigationIntent.Default;
-            try{GoToGlobalPosition(next, focusPositions);}
-            finally{scoreRowNavigationIntent=priorIntent;}
+            GoToGlobalPosition(next, focusPositions);
             AnnounceSkippedMeasures(skipped);
         }
 
@@ -2132,7 +2129,15 @@ namespace AccessibleGuitarTabReader
             else if(command.StartsWith("go to measure ") || command.StartsWith("go to bar ") || command.StartsWith("measure ") || command.StartsWith("bar "))
             { int number=VoiceNavigationForm.MeasureNumber(command);foreach(var choice in measureChoices)if(choice.Number==number){target=choice.PositionIndexes[0];break;}if(target<0)return "Measure "+number+" is not present in this reading."; }
             else if(command=="next chord" || command=="previous chord")
-            { int direction=command=="next chord"?1:-1;target=FindChordChange(selected,direction);if(target<0)return direction>0?"No later written or inferred chord change.":"No earlier written or inferred chord change."; }
+            {
+                int direction=command=="next chord"?1:-1;
+                target=FindChordChange(selected,direction);
+                if(target<0)return direction>0?"No later written or inferred chord change.":"No earlier written or inferred chord change.";
+                StopPlayback();
+                EnterChordChange(target,false);
+                voiceStringIndex=-1;
+                return Convert.ToString(eventList.SelectedItem);
+            }
             else if(command=="next section" || command=="previous section")
             { if(beatChart==null)return "This tab has no named sections.";int direction=command=="next section"?1:-1;string current=beatChart.Beats[selected].Section;for(int i=selected+direction;i>=0&&i<beatChart.Beats.Count;i+=direction)if(beatChart.Beats[i].Section.Length>0&&beatChart.Beats[i].Section!=current){target=i;while(target>0&&beatChart.Beats[target-1].Section==beatChart.Beats[target].Section)target--;break;}if(target<0)return "No further named section in that direction."; }
             else if(command.StartsWith("go to "))
@@ -3303,15 +3308,19 @@ namespace AccessibleGuitarTabReader
             return -1;
         }
 
+        private void EnterChordChange(int position, bool focusPositions)
+        {
+            enteringChordChange = true;
+            try { GoToGlobalPosition(position, focusPositions); }
+            finally { enteringChordChange = false; }
+        }
+
         private void GoToChordChange(int direction)
         {
             int target = FindChordChange(SelectedGlobalIndex(), direction);
             if (target >= 0)
             {
-                var priorIntent=scoreRowNavigationIntent;
-                scoreRowNavigationIntent=ScoreRowNavigationIntent.ChordChange;
-                try{GoToGlobalPosition(target, true);}
-                finally{scoreRowNavigationIntent=priorIntent;}
+                EnterChordChange(target,true);
                 return;
             }
             FocusScore();

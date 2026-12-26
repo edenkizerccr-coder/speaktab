@@ -2,7 +2,7 @@
 
 ## Introduzione
 
-Per SpeakTab 1.0.100
+Per SpeakTab 1.0.101
 
 Questa guida copre gli attuali comandi di lettore, compositore, esercitazione, riparazione e guida Windows. Le funzionalità etichettate come sperimentali hanno i loro limiti spiegati nelle sezioni pertinenti.
 
@@ -24,7 +24,7 @@ Se scrivi musica, il compositore di SpeakTab ti consente di inserire e modificar
 
 ### Scarica e avvia l'app Windows
 
-Scarica SpeakTab 1.0.100 per Windows (ZIP) dal sito di SpeakTab:
+Scarica SpeakTab 1.0.101 per Windows (ZIP) dal sito di SpeakTab:
 
 https://speaktab.pages.dev/
 
@@ -173,7 +173,7 @@ Nello stile di lettura completo, i due potrebbero sembrare simili. Usa Tab quand
 
 ### Muoversi per posizione, movimento o battuta
 
-Premi Ctrl+2 per portare il focus su Note e accordi. Freccia sinistra o destra raggiunge la posizione precedente o successiva con qualcosa da leggere. Una nota, una pausa scritta, un’indicazione, un cambio di accordo o una parola possono avere una riga propria. I movimenti vuoti non hanno una riga, perciò i numeri di movimento o di battuta possono saltare. Una nota legata conserva la sua durata scritta e Ctrl+P riproduce la musica con i tempi originali. Un movimento è l'impulso che conti, ma due note brevi possono occupare posizioni separate all'interno di un movimento. Con focus su note e accordi:
+Premi Ctrl+2 per portare il focus su Note e accordi. Freccia sinistra o destra raggiunge la posizione precedente o successiva con qualcosa da leggere. Una nota, una pausa scritta, un’indicazione, un cambio di accordo o una parola possono avere una riga propria. Quando note scritte e accordo occupano la stessa posizione, arrivi su una nota. Premi Freccia giù per scorrere le note e raggiungere il nome dell’accordo. Freccia su ti riporta alle note. I movimenti vuoti non hanno una riga, perciò i numeri di movimento o di battuta possono saltare. Una nota legata conserva la sua durata scritta e Ctrl+P riproduce la musica con i tempi originali. Un movimento è l'impulso che conti, ma due note brevi possono occupare posizioni separate all'interno di un movimento. Con focus su note e accordi:
 
 - Right Arrow: Passa alla posizione scritta successiva.
 - Left Arrow: Passa alla posizione scritta precedente.
@@ -212,7 +212,7 @@ Quando il file contiene nomi di accordi, questi comandi portano da un cambio di 
 - Alt+Right Arrow: Passa al cambio di accordo successivo.
 - Alt+Left Arrow: Passa al cambio di accordo precedente.
 
-Quando un'indicazione di accordo e delle note occupano la stessa posizione, il normale Left Arrow raggiunge la nota scritta precedente o la riga di una corda. Se è selezionato un pentagramma, salta le posizioni che hanno un simbolo di accordo ma nessuna nuova nota su quel pentagramma. Alt+Left Arrow e Alt+Right Arrow selezionano direttamente le indicazioni dei cambi di accordo, anche da una riga di note. Up Arrow e Down Arrow permettono di esaminare le altre righe nella stessa posizione.
+Premi Ctrl+2 per Note e accordi. Alt+Freccia destra raggiunge il cambio di accordo successivo e Alt+Freccia sinistra quello precedente. Se nella posizione di arrivo ci sono sia note scritte sia un accordo, senti una nota appena arrivi. Premi Freccia giù per scorrere le eventuali altre righe di note o corde fino al nome dell’accordo, sotto le note. Con Freccia su puoi risalire le righe. Freccia sinistra o destra prosegue nella musica dalla stessa posizione. Se hai scelto un pentagramma, Freccia sinistra e destra seguono le nuove note su quel pentagramma. Se la posizione contiene solo un accordo, ne senti subito il nome.
 
 Quando il file etichetta le sezioni, utilizza:
 

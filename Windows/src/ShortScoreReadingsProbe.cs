@@ -5,6 +5,77 @@ class ShortScoreReadingsProbe {
  static object Call(object r,string n,params object[] a){return r.GetType().GetMethod(n,F).Invoke(r,a);}
  static void Check(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("PASS: "+name);}
  static string ChartData(BeatChart c){string saved=SavedReadingStore.Encode("",new SavedReadingData{Chart=c});string payload=saved.Substring(saved.IndexOf("## REOPENABLE READING DATA\n",StringComparison.Ordinal)+"## REOPENABLE READING DATA\n".Length).Trim();var xml=new System.Xml.XmlDocument();xml.LoadXml(System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(payload)));return xml.DocumentElement.OuterXml.Replace("\r\n","\n");}
+ [System.Runtime.InteropServices.DllImport("user32.dll",EntryPoint="PostMessageW")]
+ static extern bool PostKey(IntPtr handle,uint message,IntPtr key,IntPtr data);
+ static void ReaderKey(ReaderForm reader, StableScoreList list, Keys key)
+ {
+  if((key&Keys.Modifiers)==Keys.None)
+  {
+   ReaderProbeSetup.NeutralPostedKeyModifiers();
+   Check(PostKey(list.Handle,0x100,(IntPtr)(int)key,IntPtr.Zero) &&
+     PostKey(list.Handle,0x101,(IntPtr)(int)key,IntPtr.Zero),"Post "+key+" to the focused score");
+   Application.DoEvents();
+   return;
+  }
+  var message=Message.Create(list.Handle,0x100,new IntPtr((int)(key&Keys.KeyCode)),IntPtr.Zero);
+  var args=new object[]{message,key};
+  Check((bool)reader.GetType().GetMethod("ProcessCmdKey",F).Invoke(reader,args),"Reader handles "+key);
+  Application.DoEvents();
+ }
+
+ static string FocusedReading(ReaderForm reader,StableScoreList list,int expectedPosition)
+ {
+  Check(list.Focused && list.FocusedItem!=null && list.FocusedItem.Text==Convert.ToString(list.SelectedItem) &&
+    (int)Call(reader,"SelectedGlobalIndex")==expectedPosition,"Native focused item belongs to position "+expectedPosition);
+  return list.FocusedItem.Text;
+ }
+
+ static void FirstNoteAtChordChange(string folder)
+ {
+  const string start="<score-partwise><part-list><score-part id='P'><part-name>Piano</part-name></score-part></part-list><part id='P'><measure number='1'><attributes><divisions>1</divisions></attributes>";
+  const string harmony="<harmony><root><root-step>{0}</root-step></root><kind>major</kind></harmony>";
+  const string note="<note><pitch><step>{0}</step><octave>4</octave></pitch><duration>1</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>";
+  string path=Path.Combine(folder,"note-before-harmony.musicxml");
+  File.WriteAllText(path,start+String.Format(harmony,"C")+String.Format(note,"D")+
+    String.Format(harmony,"G")+String.Format(note,"F")+String.Format(note,"A")+
+    String.Format(harmony,"F")+"<note><rest/><duration>1</duration><type>quarter</type></note></measure></part></score-partwise>");
+  foreach(bool recall in new[]{false,true})
+  using(var reader=ReaderProbeSetup.Create())
+  {
+   reader.OpenPath(path);
+   reader.GetType().GetField("recallStyleNavigation",F).SetValue(reader,recall);
+   Call(reader,"RebuildMeasureChoices",0);
+   reader.Show();reader.Activate();
+   var list=(StableScoreList)Get(reader,"eventList");
+   list.Focus();Application.DoEvents();
+   Check(FocusedReading(reader,list,0).Contains("D4"),"Opening a mixed beat first presents its written note, Recall "+recall);
+   ReaderKey(reader,list,Keys.Alt|Keys.Right);
+   string arrival=FocusedReading(reader,list,1);
+   Check(arrival.Contains("F4")&&!arrival.Contains("Chord change"),"Forward chord jump names the written note on first arrival");
+   ReaderKey(reader,list,Keys.Down);
+   string harmonyRow=FocusedReading(reader,list,1);
+   Check(harmonyRow.Contains("Chord change to G")&&!harmonyRow.Contains("F4"),"Plain Down reaches the separate written G chord");
+   ReaderKey(reader,list,Keys.Up);
+   Check(FocusedReading(reader,list,1)==arrival,"Plain Up returns to the same note");
+   ReaderKey(reader,list,Keys.Down);
+   ReaderKey(reader,list,Keys.Right);
+   Check(FocusedReading(reader,list,2).Contains("A4"),"Right from the chord resumes ordinary note movement");
+   ReaderKey(reader,list,Keys.Left);
+   Check(FocusedReading(reader,list,1)==arrival,"Returning and first arrival give the same note");
+   ReaderKey(reader,list,Keys.Alt|Keys.Left);
+   Check(FocusedReading(reader,list,0).Contains("D4"),"Backward chord jump first names the written note");
+   ReaderKey(reader,list,Keys.Down);
+   Check(FocusedReading(reader,list,0).Contains("Chord change to C"),"Opening chord is available below its note");
+   ReaderKey(reader,list,Keys.Alt|Keys.Right);
+   Check(FocusedReading(reader,list,1)==arrival,"A jump from another chord row selects the note at its destination");
+   ReaderKey(reader,list,Keys.Right);
+   ReaderKey(reader,list,Keys.Right);
+   Check(FocusedReading(reader,list,3).IndexOf("rest",StringComparison.OrdinalIgnoreCase)>=0,"Written rest remains the primary row");
+   ReaderKey(reader,list,Keys.Down);
+   Check(FocusedReading(reader,list,3).Contains("Chord change to F"),"Chord is accessible below a written rest");
+   reader.Hide();
+  }
+ }
  static void ChordSheetChanges(string folder)
  {
   string source="Original practice\r\nVerse:\r\n[C]copper wick [C]bright bright [G]paper kite\r\n";
@@ -51,6 +122,9 @@ class ShortScoreReadingsProbe {
     Check(repeated.Contains("bright bright")&&!repeated.Contains(chordLabel) &&
       !((string)Call(r,"FormatPracticePosition",5)).Contains("bright"),
       language+" saved sheet speaks the lyric at its repeated symbol once across measures");
+    Call(r,"GoToChordChange",1);
+    Check(Convert.ToString(rows.SelectedItem).Contains(chordLabel+"G") && Convert.ToString(rows.SelectedItem).Contains("paper kite"),
+      language+" a chord sheet with suggested fingerings keeps its chord and new lyric on arrival");
     Check(((string)Call(r,"FullBeatDescription",5)).Contains("copper wick bright bright paper kite"),
       language+" explicit full details still return the entire supplied lyric line");
     BeatChart written;string reason;
@@ -76,6 +150,7 @@ class ShortScoreReadingsProbe {
  AppDomain.CurrentDomain.AssemblyResolve+=delegate(object s,ResolveEventArgs e){using(var stream=typeof(ReaderForm).Assembly.GetManifestResourceStream("Embedded."+new AssemblyName(e.Name).Name+".dll")){if(stream==null)return null;var b=new byte[stream.Length];stream.Read(b,0,b.Length);return Assembly.Load(b);}};
  string output=Path.GetFullPath(Environment.GetEnvironmentVariable("COMPOSER_TEST_OUTPUT")??"work/short-readings-test");Directory.CreateDirectory(output);
  ChordSheetChanges(output);
+ FirstNoteAtChordChange(output);
  string original=Environment.GetEnvironmentVariable("SPEAKTAB_GP_READING_FIXTURE");
  if(!String.IsNullOrEmpty(original)){
  byte[] source=File.ReadAllBytes(original);GuitarProSong song;BeatChart chart=null;string reason;
