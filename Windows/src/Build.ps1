@@ -55,6 +55,10 @@ $sources += (Join-Path $work 'SuppliedTextChart.cs')
 $sources += (Join-Path $work 'MidiFootPedalControl.cs')
 $sources += (Join-Path $work 'AppLocale.cs')
 $sources += (Join-Path $work 'AudioChordAnalyzer.cs')
+$sources += (Join-Path $work 'AudioChordResampler.cs')
+$sources += (Join-Path $work 'AudioChordCqt.cs')
+$sources += (Join-Path $work 'AudioChordOrt.cs')
+$sources += (Join-Path $work 'AudioChordDecoder.cs')
 $sources += (Join-Path $work 'AudioFilePlayback.cs')
 $sources += (Join-Path $work 'AudioChordAnalysisForm.cs')
 $sources += (Join-Path $work 'ItalianControls.cs')
@@ -91,6 +95,18 @@ $compilerArguments87=@('/nologo',$target,$main,'/platform:anycpu','/optimize+',
  ('/resource:'+(Join-Path $assets 'PianoSamples.bin')+',PianoSamples'),
  ('/resource:'+(Join-Path $assets 'GeneralUser-GS.sf2')+',GeneralUserGS'),
  ('/resource:'+(Join-Path $assets 'Original-Practice-Chart.txt')+',DreamsPdfText'),
+ ('/resource:'+(Join-Path $assets 'SoxrDecimate2.bin')+',SoxrDecimate2.bin'),
+ ('/resource:'+(Join-Path $assets 'submission_chord_list.txt')+',submission_chord_list.txt'),
+ ('/resource:'+(Join-Path $assets 'chordnet_0.gz')+',chordnet_0.gz'),
+ ('/resource:'+(Join-Path $assets 'chordnet_1.gz')+',chordnet_1.gz'),
+ ('/resource:'+(Join-Path $assets 'chordnet_2.gz')+',chordnet_2.gz'),
+ ('/resource:'+(Join-Path $assets 'chordnet_3.gz')+',chordnet_3.gz'),
+ ('/resource:'+(Join-Path $assets 'chordnet_4.gz')+',chordnet_4.gz'),
+ ('/resource:'+(Join-Path $assets 'onnxruntime.dll.gz')+',onnxruntime.dll.gz'),
+ ('/resource:'+(Join-Path $assets 'msvcp140.dll.gz')+',msvcp140.dll.gz'),
+ ('/resource:'+(Join-Path $assets 'msvcp140_1.dll.gz')+',msvcp140_1.dll.gz'),
+ ('/resource:'+(Join-Path $assets 'vcruntime140.dll.gz')+',vcruntime140.dll.gz'),
+ ('/resource:'+(Join-Path $assets 'vcruntime140_1.dll.gz')+',vcruntime140_1.dll.gz'),
  ('/out:'+$output))+$sources
 $responseFile87=Join-Path $work 'SpeakTab.compile.rsp'
 [IO.File]::WriteAllLines($responseFile87,@($compilerArguments87|ForEach-Object {'"'+$_+'"'}),[Text.UTF8Encoding]::new($false))

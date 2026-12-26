@@ -18,7 +18,7 @@ internal static class AudioChordProbe
             double bpm = 120.0;
             double beat = 60.0 / bpm;
             double bar = 4.0 * beat;
-            string[] expected = { "C", "G", "Am", "F" };
+            string[] expected = { "C:maj", "G:maj", "A:min", "F:maj" };
             int[][] midi =
             {
                 new[] { 48, 60, 64, 67 },
@@ -77,8 +77,8 @@ internal static class AudioChordProbe
                         .GetField("beatChart", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
                         .GetValue(reader);
                     Check(opened != null && opened.Beats.Count == 16, "Audio file opens as a four-bar chord guide");
-                    Check(opened.Beats[0].ChordName == "C" && opened.Beats[4].ChordName == "G" &&
-                        opened.Beats[8].ChordName == "Am" && opened.Beats[12].ChordName == "F",
+                    Check(opened.Beats[0].ChordName == "C:maj" && opened.Beats[4].ChordName == "G:maj" &&
+                        opened.Beats[8].ChordName == "A:min" && opened.Beats[12].ChordName == "F:maj",
                         "Opened audio guide keeps the detected chord order");
                     Check(opened.AudioSourcePath == path, "Opened audio guide stores its source path");
                     Check(opened.AudioChordCues != null && opened.AudioChordCues.Count >= 4,

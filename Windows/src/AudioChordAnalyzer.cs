@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -26,32 +26,23 @@ namespace AccessibleGuitarTabReader
         public string Notice;
     }
 
-    // Estimates a chord chart from a PCM WAV recording with a small, local
-    // chroma + template + Viterbi analysis. It does not use a neural model or
-    // a network service. Results are practice estimates, not verified
-    // transcriptions: the UI labels them as provisional and keeps the source
-    // audio unchanged.
+    // Estimates a chord chart from a PCM WAV recording with the same
+    // lv-chordia model pipeline used by Studio Player: exact tuning estimation
+    // and hybrid CQT features, a five-model ChordNet ensemble via ONNX Runtime,
+    // and XHMM decoding over the embedded submission chord dictionary.
+    // Results are practice estimates, not verified transcriptions: the UI
+    // labels them as provisional and keeps the source audio unchanged.
     public static class AudioChordAnalyzer
     {
         private const int TargetRate = 22050;
         private const int FftSize = 8192;
         private const int HopSize = 2048;
-        private const double MinChordSeconds = 0.40;
-        private const double SilenceRms = 0.0012;
-        private const int MaxMeasures = 500;
-
-        private sealed class ChordTemplate
-        {
-            public string Name;
-            public double[] Vector;
-            public double Penalty;
-        }
+        private const int MaxMeasuresCount = 500;
 
         private static readonly string[] PitchNames = { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
         private static readonly string[] ItalianPitchNames = { "Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si" };
         private static readonly double[] MajorProfile = { 6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88 };
         private static readonly double[] MinorProfile = { 6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17 };
-        private static readonly ChordTemplate[] Templates = BuildTemplates();
 
         public static AudioChordAnalysisResult Analyze(string path, Action<int> progress, CancellationToken token)
         {
@@ -75,181 +66,47 @@ namespace AccessibleGuitarTabReader
             if (sampleRate <= 0) throw new ArgumentOutOfRangeException("sampleRate");
             if (samples.Length < 512) throw new InvalidDataException("The audio is too short to analyze.");
             token.ThrowIfCancellationRequested();
-            float[] mono = sampleRate == TargetRate ? samples : Resample(samples, sampleRate, TargetRate);
-            int frameCount = (mono.Length + HopSize - 1) / HopSize;
-            int half = FftSize / 2;
-            double hopSeconds = (double)HopSize / TargetRate;
+            float[] mono = sampleRate == TargetRate ? samples : AudioChordResampler.ResampleToTarget(samples, sampleRate, TargetRate);
 
-            double[] window = new double[FftSize];
-            for (int i = 0; i < FftSize; i++)
-                window[i] = 0.5 - 0.5 * Math.Cos(2.0 * Math.PI * i / (FftSize - 1));
-
-            int[] binPc1 = new int[half + 1];
-            int[] binPc2 = new int[half + 1];
-            double[] binW1 = new double[half + 1];
-            double[] binW2 = new double[half + 1];
-            for (int k = 0; k <= half; k++)
-            {
-                double frequency = (double)k * TargetRate / FftSize;
-                if (frequency < 55.0 || frequency > 2200.0) continue;
-                double midi = 69.0 + 12.0 * Math.Log(frequency / 440.0) / Math.Log(2.0);
-                int low = (int)Math.Floor(midi);
-                double fraction = midi - low;
-                binPc1[k] = ((low % 12) + 12) % 12;
-                binPc2[k] = (((low + 1) % 12) + 12) % 12;
-                binW1[k] = 1.0 - fraction;
-                binW2[k] = fraction;
-            }
-
-            double[][] chromaFrames = new double[frameCount][];
-            bool[] silentFrames = new bool[frameCount];
-            double[] onset = new double[frameCount];
-            double[] previousMagnitude = new double[half + 1];
-            double[] magnitude = new double[half + 1];
-            double[] re = new double[FftSize];
-            double[] im = new double[FftSize];
-
-            for (int frame = 0; frame < frameCount; frame++)
-            {
-                token.ThrowIfCancellationRequested();
-                int start = frame * HopSize;
-                double energy = 0.0;
-                for (int i = 0; i < FftSize; i++)
-                {
-                    int source = start + i;
-                    double sample = source < mono.Length ? mono[source] : 0.0;
-                    energy += sample * sample;
-                    re[i] = sample * window[i];
-                    im[i] = 0.0;
-                }
-                int available = Math.Min(FftSize, mono.Length - start);
-                double rms = Math.Sqrt(energy / Math.Max(1, available));
-                silentFrames[frame] = rms < SilenceRms;
-                Fft(re, im);
-
-                double flux = 0.0;
-                double[] chroma = new double[12];
-                for (int k = 1; k <= half; k++)
-                {
-                    double mag = Math.Sqrt(re[k] * re[k] + im[k] * im[k]);
-                    magnitude[k] = mag;
-                    double difference = mag - previousMagnitude[k];
-                    if (difference > 0.0) flux += difference;
-                    int pc1 = binPc1[k];
-                    if (pc1 >= 0 && mag > 0.0)
-                    {
-                        chroma[pc1] += mag * binW1[k];
-                        chroma[binPc2[k]] += mag * binW2[k];
-                    }
-                }
-                onset[frame] = flux;
-                double norm = 0.0;
-                for (int c = 0; c < 12; c++) norm += chroma[c] * chroma[c];
-                norm = Math.Sqrt(norm);
-                if (norm > 1e-12 && !silentFrames[frame])
-                    for (int c = 0; c < 12; c++) chroma[c] /= norm;
-                else
-                    for (int c = 0; c < 12; c++) chroma[c] = 0.0;
-                chromaFrames[frame] = chroma;
-                double[] swap = previousMagnitude;
-                previousMagnitude = magnitude;
-                magnitude = swap;
-                if ((frame & 31) == 0) Report(progress, 8 + (int)(72.0 * frame / Math.Max(1, frameCount)));
-            }
-
-            Report(progress, 82);
-            int stateCount = Templates.Length + 1; // last state is "no chord"
-            int noChordState = Templates.Length;
-            double[,] back = new double[frameCount, stateCount];
-            int[,] backIndex = new int[frameCount, stateCount];
-            double[] previous = new double[stateCount];
-            double[] current = new double[stateCount];
-            int[] stateAtFrame = new int[frameCount];
-            for (int frame = 0; frame < frameCount; frame++)
-            {
-                double[] chroma = chromaFrames[frame];
-                bool silent = silentFrames[frame];
-                double hidden = -0.25;
-                double noChord = silent ? 0.62 : -0.35;
-                double globalBest = Double.NegativeInfinity;
-                int globalBestIndex = 0;
-                if (frame > 0)
-                {
-                    for (int s = 0; s < stateCount; s++)
-                        if (previous[s] > globalBest) { globalBest = previous[s]; globalBestIndex = s; }
-                }
-                for (int s = 0; s < stateCount; s++)
-                {
-                    double emission;
-                    if (s == noChordState) emission = noChord;
-                    else if (silent || chroma == null) emission = hidden;
-                    else
-                    {
-                        double dot = 0.0;
-                        double[] vector = Templates[s].Vector;
-                        for (int c = 0; c < 12; c++) dot += chroma[c] * vector[c];
-                        emission = dot - Templates[s].Penalty;
-                    }
-                    if (frame == 0)
-                    {
-                        current[s] = emission;
-                        back[frame, s] = 0.0;
-                        backIndex[frame, s] = s;
-                    }
-                    else
-                    {
-                        double stay = previous[s] + 0.14;
-                        if (stay >= globalBest)
-                        {
-                            current[s] = stay + emission;
-                            backIndex[frame, s] = s;
-                        }
-                        else
-                        {
-                            current[s] = globalBest + emission;
-                            backIndex[frame, s] = globalBestIndex;
-                        }
-                    }
-                }
-                double[] swap = previous;
-                previous = current;
-                current = swap;
-            }
-            int lastState = 0;
-            double lastScore = previous[0];
-            for (int s = 1; s < stateCount; s++)
-                if (previous[s] > lastScore) { lastScore = previous[s]; lastState = s; }
-            int cursor = lastState;
-            for (int frame = frameCount - 1; frame >= 0; frame--)
-            {
-                stateAtFrame[frame] = cursor;
-                cursor = backIndex[frame, cursor];
-            }
-
-            List<AudioChordSegment> spans = BuildSpans(stateAtFrame, noChordState, hopSeconds);
-            MergeShortSpans(spans, MinChordSeconds);
-            if (spans.Count == 0) throw new InvalidDataException("No recognizable chords were found in the audio.");
-            Report(progress, 90);
-
-            double[] globalChroma = new double[12];
-            for (int frame = 0; frame < frameCount; frame++)
-            {
-                if (silentFrames[frame]) continue;
-                double[] chroma = chromaFrames[frame];
-                for (int c = 0; c < 12; c++) globalChroma[c] += chroma[c];
-            }
+            double[] onset;
+            double[] globalChroma;
+            ComputeTempoFeatures(mono, progress, token, out onset, out globalChroma);
             int keyRoot;
             bool keyMinor;
             DetectKey(globalChroma, out keyRoot, out keyMinor);
+            Report(progress, 17);
 
+            float[][] cqt = AudioChordCqt.ComputeHybridCqt(mono, delegate(int percent)
+            {
+                Report(progress, 17 + (int)(63.0 * percent / 100.0));
+            }, token);
+            int frameCount = cqt[0].Length;
+            float[] modelInput = AudioChordCqt.BuildModelInput(cqt, frameCount);
+            Report(progress, 71);
+
+            float[][] probabilities;
+            using (AudioChordOnnx onnx = new AudioChordOnnx())
+            {
+                probabilities = onnx.ComputeEnsemble(modelInput, frameCount, token, delegate(int percent)
+                {
+                    Report(progress, 71 + (int)(23.0 * percent / 100.0));
+                });
+            }
+            Report(progress, 95);
+            List<AudioChordSegment> spans = AudioChordDecoder.Decode(probabilities, frameCount, TargetRate);
+            if (spans == null || spans.Count == 0) throw new InvalidDataException("No recognizable chords were found in the audio.");
+            Report(progress, 97);
+
+            double hopSeconds = (double)HopSize / TargetRate;
+            int[] tempoStates = BuildTempoStates(spans, onset.Length, hopSeconds);
             double bpm;
             int beatOffset;
             int downbeat;
-            EstimateTempo(onset, stateAtFrame, hopSeconds, out bpm, out beatOffset, out downbeat);
+            EstimateTempo(onset, tempoStates, hopSeconds, out bpm, out beatOffset, out downbeat);
             List<ChordMeasure> measures = BuildMeasures(spans, hopSeconds, bpm, beatOffset, downbeat);
             if (measures.Count == 0) measures = BuildFallbackMeasures(spans);
-            if (measures.Count > MaxMeasures)
-                measures.RemoveRange(MaxMeasures, measures.Count - MaxMeasures);
+            if (measures.Count > MaxMeasuresCount)
+                measures.RemoveRange(MaxMeasuresCount, measures.Count - MaxMeasuresCount);
 
             string title = "Audio analysis";
             string keyName = KeyName(keyRoot, keyMinor);
@@ -272,59 +129,100 @@ namespace AccessibleGuitarTabReader
             return result;
         }
 
-        private static List<AudioChordSegment> BuildSpans(int[] states, int noChordState, double hopSeconds)
+        private static void ComputeTempoFeatures(float[] mono, Action<int> progress, CancellationToken token,
+            out double[] onset, out double[] globalChroma)
         {
-            List<AudioChordSegment> spans = new List<AudioChordSegment>();
-            int start = 0;
-            for (int frame = 1; frame <= states.Length; frame++)
+            int frameCount = (mono.Length + HopSize - 1) / HopSize;
+            int half = FftSize / 2;
+            double[] window = new double[FftSize];
+            for (int i = 0; i < FftSize; i++)
+                window[i] = 0.5 - 0.5 * Math.Cos(2.0 * Math.PI * i / (FftSize - 1));
+
+            int[] binPc1 = new int[half + 1];
+            int[] binPc2 = new int[half + 1];
+            double[] binW1 = new double[half + 1];
+            double[] binW2 = new double[half + 1];
+            for (int k = 0; k <= half; k++)
             {
-                if (frame < states.Length && states[frame] == states[start]) continue;
-                if (states[start] != noChordState)
-                {
-                    AudioChordSegment segment = new AudioChordSegment();
-                    segment.Start = start * hopSeconds;
-                    segment.End = frame * hopSeconds;
-                    segment.Chord = Templates[states[start]].Name;
-                    spans.Add(segment);
-                }
-                start = frame;
+                double frequency = (double)k * TargetRate / FftSize;
+                if (frequency < 55.0 || frequency > 2200.0) continue;
+                double midi = 69.0 + 12.0 * Math.Log(frequency / 440.0) / Math.Log(2.0);
+                int low = (int)Math.Floor(midi);
+                double fraction = midi - low;
+                binPc1[k] = ((low % 12) + 12) % 12;
+                binPc2[k] = (((low + 1) % 12) + 12) % 12;
+                binW1[k] = 1.0 - fraction;
+                binW2[k] = fraction;
             }
-            return spans;
+
+            onset = new double[frameCount];
+            globalChroma = new double[12];
+            double[] previousMagnitude = new double[half + 1];
+            double[] magnitude = new double[half + 1];
+            double[] re = new double[FftSize];
+            double[] im = new double[FftSize];
+            for (int frame = 0; frame < frameCount; frame++)
+            {
+                token.ThrowIfCancellationRequested();
+                int start = frame * HopSize;
+                double energy = 0.0;
+                for (int i = 0; i < FftSize; i++)
+                {
+                    int source = start + i;
+                    double sample = source < mono.Length ? mono[source] : 0.0;
+                    energy += sample * sample;
+                    re[i] = sample * window[i];
+                    im[i] = 0.0;
+                }
+                int available = Math.Min(FftSize, mono.Length - start);
+                double rms = Math.Sqrt(energy / Math.Max(1, available));
+                bool silent = rms < 0.0012;
+                Fft(re, im);
+                double flux = 0.0;
+                double[] chroma = new double[12];
+                for (int k = 1; k <= half; k++)
+                {
+                    double mag = Math.Sqrt(re[k] * re[k] + im[k] * im[k]);
+                    magnitude[k] = mag;
+                    double difference = mag - previousMagnitude[k];
+                    if (difference > 0.0) flux += difference;
+                    int pc1 = binPc1[k];
+                    if (pc1 >= 0 && mag > 0.0)
+                    {
+                        chroma[pc1] += mag * binW1[k];
+                        chroma[binPc2[k]] += mag * binW2[k];
+                    }
+                }
+                onset[frame] = flux;
+                double norm = 0.0;
+                for (int c = 0; c < 12; c++) norm += chroma[c] * chroma[c];
+                norm = Math.Sqrt(norm);
+                if (norm > 1e-12 && !silent)
+                    for (int c = 0; c < 12; c++) globalChroma[c] += chroma[c] / norm;
+                double[] swap = previousMagnitude;
+                previousMagnitude = magnitude;
+                magnitude = swap;
+                if ((frame & 31) == 0)
+                    Report(progress, 8 + (int)(8.0 * frame / Math.Max(1, frameCount)));
+            }
         }
 
-        private static void MergeShortSpans(List<AudioChordSegment> spans, double minimumSeconds)
+        private static int[] BuildTempoStates(List<AudioChordSegment> spans, int frameCount, double hopSeconds)
         {
-            bool changed = true;
-            while (changed)
+            int[] states = new int[frameCount];
+            int cursor = 0;
+            int current = 0;
+            for (int frame = 0; frame < frameCount; frame++)
             {
-                changed = false;
-                for (int i = 0; i < spans.Count; i++)
-                {
-                    if (spans[i].End - spans[i].Start >= minimumSeconds) continue;
-                    if (spans.Count == 1) return;
-                    if (i > 0)
-                    {
-                        spans[i - 1].End = spans[i].End;
-                        spans.RemoveAt(i);
-                    }
-                    else
-                    {
-                        spans[1].Start = spans[0].Start;
-                        spans.RemoveAt(0);
-                    }
-                    changed = true;
-                    break;
-                }
+                double time = frame * hopSeconds;
+                while (cursor < spans.Count && spans[cursor].End <= time) cursor++;
+                if (cursor < spans.Count && spans[cursor].Start <= time)
+                    current = cursor + 1;
+                else
+                    current = 0;
+                states[frame] = current;
             }
-            for (int i = 1; i < spans.Count; )
-            {
-                if (String.Equals(spans[i - 1].Chord, spans[i].Chord, StringComparison.Ordinal))
-                {
-                    spans[i - 1].End = spans[i].End;
-                    spans.RemoveAt(i);
-                }
-                else i++;
-            }
+            return states;
         }
 
         private static void DetectKey(double[] chroma, out int root, out bool minor)
@@ -457,7 +355,7 @@ namespace AccessibleGuitarTabReader
             double barLength = 4.0 * beatSeconds;
             double lastEnd = spans[spans.Count - 1].End;
             string lastChord = null;
-            for (int bar = 0; bar < MaxMeasures; bar++)
+            for (int bar = 0; bar < MaxMeasuresCount; bar++)
             {
                 double start = firstBarStart + bar * barLength;
                 if (start >= lastEnd - 0.2 * barLength) break;
@@ -489,7 +387,7 @@ namespace AccessibleGuitarTabReader
         private static List<ChordMeasure> BuildFallbackMeasures(List<AudioChordSegment> spans)
         {
             List<ChordMeasure> measures = new List<ChordMeasure>();
-            for (int i = 0; i < spans.Count && measures.Count < MaxMeasures; i++)
+            for (int i = 0; i < spans.Count && measures.Count < MaxMeasuresCount; i++)
             {
                 ChordMeasure measure = new ChordMeasure();
                 measure.ChordName = spans[i].Chord;
@@ -526,53 +424,6 @@ namespace AccessibleGuitarTabReader
         private static void Report(Action<int> progress, int percent)
         {
             if (progress != null) progress(Math.Max(0, Math.Min(100, percent)));
-        }
-
-        private static ChordTemplate[] BuildTemplates()
-        {
-            string[] suffixes = { "", "m", "7", "m7", "maj7", "sus4", "sus2", "dim" };
-            int[][] intervals =
-            {
-                new[] { 0, 4, 7 },
-                new[] { 0, 3, 7 },
-                new[] { 0, 4, 7, 10 },
-                new[] { 0, 3, 7, 10 },
-                new[] { 0, 4, 7, 11 },
-                new[] { 0, 5, 7 },
-                new[] { 0, 2, 7 },
-                new[] { 0, 3, 6 }
-            };
-            double[][] weights =
-            {
-                new[] { 1.0, 0.9, 0.8 },
-                new[] { 1.0, 0.9, 0.8 },
-                new[] { 1.0, 0.9, 0.8, 0.65 },
-                new[] { 1.0, 0.9, 0.8, 0.65 },
-                new[] { 1.0, 0.9, 0.8, 0.65 },
-                new[] { 1.0, 0.85, 0.8 },
-                new[] { 1.0, 0.8, 0.85 },
-                new[] { 1.0, 0.9, 0.8 }
-            };
-            List<ChordTemplate> list = new List<ChordTemplate>();
-            for (int root = 0; root < 12; root++)
-            {
-                for (int type = 0; type < suffixes.Length; type++)
-                {
-                    double[] vector = new double[12];
-                    for (int i = 0; i < intervals[type].Length; i++)
-                        vector[(root + intervals[type][i]) % 12] = weights[type][i];
-                    double norm = 0.0;
-                    for (int i = 0; i < 12; i++) norm += vector[i] * vector[i];
-                    norm = Math.Sqrt(norm);
-                    for (int i = 0; i < 12; i++) vector[i] /= norm;
-                    ChordTemplate template = new ChordTemplate();
-                    template.Name = PitchNames[root] + suffixes[type];
-                    template.Vector = vector;
-                    template.Penalty = type >= 2 ? 0.018 : type >= 5 ? 0.012 : 0.0;
-                    list.Add(template);
-                }
-            }
-            return list.ToArray();
         }
 
         private static void Fft(double[] re, double[] im)
@@ -612,25 +463,6 @@ namespace AccessibleGuitarTabReader
                     }
                 }
             }
-        }
-
-        private static float[] Resample(float[] input, int sourceRate, int targetRate)
-        {
-            if (sourceRate == targetRate) return input;
-            int outputLength = (int)Math.Round((double)input.Length * targetRate / sourceRate);
-            if (outputLength < 1) outputLength = 1;
-            float[] output = new float[outputLength];
-            double ratio = (double)sourceRate / targetRate;
-            for (int i = 0; i < outputLength; i++)
-            {
-                double position = i * ratio;
-                int index = (int)position;
-                double fraction = position - index;
-                float a = input[Math.Min(index, input.Length - 1)];
-                float b = input[Math.Min(index + 1, input.Length - 1)];
-                output[i] = (float)(a + (b - a) * fraction);
-            }
-            return output;
         }
 
         private static float[] LoadWavMono(string path, int targetRate, out int originalRate)
@@ -697,7 +529,7 @@ namespace AccessibleGuitarTabReader
                 if (frameBytes <= 0) throw new InvalidDataException("Invalid WAV channel layout.");
                 long frameCountLong = maxBytes / frameBytes;
                 if (frameCountLong <= 0) throw new InvalidDataException("The WAV file contains no samples.");
-                if (frameCountLong > 22050L * 60L * 30L)
+                if (frameCountLong > (long)sampleRate * 60L * 30L)
                     throw new InvalidDataException("The audio file is longer than the 30-minute analysis limit.");
                 stream.Seek(dataOffset, SeekOrigin.Begin);
                 byte[] data = reader.ReadBytes((int)(frameCountLong * frameBytes));
@@ -726,8 +558,9 @@ namespace AccessibleGuitarTabReader
                     mono[frame] = (float)(sum / channels);
                 }
                 originalRate = sampleRate;
-                return Resample(mono, sampleRate, targetRate);
+                return AudioChordResampler.ResampleToTarget(mono, sampleRate, targetRate);
             }
         }
     }
 }
+
